@@ -1,0 +1,24 @@
+abstract final class AppRoutes {
+  AppRoutes._();
+
+  static const String splash1 = '/splash1';
+  static const String splash2 = '/splash2';
+
+  static const String login = '/login';
+  static const String register = '/register';
+
+  static const String home = '/home';
+
+  // Статьи (ваш поток)
+  static const String sections = '/sections';
+  static const String section = '/sections/:sectionId';
+
+  static const String articles = '/articles';
+  static const String article = '/article/:id';
+
+  // Остальное
+  static const String media = '/media';
+  static const String subscription = '/subscription';
+  static const String profile = '/profile';
+  static const String contacts = '/contacts';
+}
