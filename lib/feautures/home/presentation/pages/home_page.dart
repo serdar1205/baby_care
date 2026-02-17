@@ -1,50 +1,61 @@
+import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_logo.dart';
+import 'package:baby_care/core/ui/widgets/search_widget.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:flutter/material.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () async {},
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                _LogoSection(),
-                SizedBox(height: 16),
-
-                SizedBox(height: 50, child: _QuickFiltersSection()),
-                SizedBox(height: 20),
-                _AdviceBanner(),
-                SizedBox(height: 24),
-                _PopularArticlesSection(),
-                SizedBox(height: 20),
-                _QuickTilesSection(),
-                SizedBox(height: 20),
-                _MiniAdBanner(),
-                SizedBox(height: 40),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _LogoSection extends StatelessWidget {
-  const _LogoSection();
+class _HomePageState extends State<HomePage> {
+  final TextEditingController searchCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text('LOGO', style: Theme.of(context).textTheme.titleLarge),
+    return AppScaffold(
+      title: 'Bäbejigmiň idegi',
+      child: RefreshIndicator(
+        onRefresh: () async {},
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 16),
+              HomePageSearchWidget(
+                searchCtrl: searchCtrl,
+                onSearch: () {
+                  // если нужен поиск — добавим в cubit отдельный метод
+                },
+                onClear: () => searchCtrl.clear(),
+              ),
+              SizedBox(height: 10),
+
+              SizedBox(height: 50, child: _QuickFiltersSection()),
+              SizedBox(height: 20),
+              _AdviceBanner(),
+              SizedBox(height: 24),
+              _PopularArticlesSection(),
+              SizedBox(height: 20),
+              _QuickTilesSection(),
+              SizedBox(height: 20),
+              _MiniAdBanner(),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -59,12 +70,14 @@ class _QuickFiltersSection extends StatelessWidget {
     return ListView.builder(
       scrollDirection: Axis.horizontal,
       itemCount: filters.length,
+      padding: EdgeInsets.all(3.0),
       itemBuilder: (context, index) {
         final e = filters[index];
         return Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(2.0),
           child: ActionChip(
-            label: Text(e),
+            padding: EdgeInsets.zero,
+            label: Text(e, style: Theme.of(context).textTheme.bodySmall),
             onPressed: () {
               // переход в /articles с фильтром
             },
@@ -92,14 +105,17 @@ class _AdviceBanner extends StatelessWidget {
         children: [
           Text('Совет дня', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 12),
-          Container(
-            height: 120,
-            decoration: BoxDecoration(
-              color: AppColors.card,
+          ClipRRect(
               borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Center(child: Text('Баннер из админки')),
-          ),
+              child: ImageWithShimmer(imageUrl: '', width: double.infinity, height: 150)),
+          // Container(
+          //   height: 120,
+          //   decoration: BoxDecoration(
+          //     color: AppColors.card,
+          //     borderRadius: BorderRadius.circular(12),
+          //   ),
+          //   child: const Center(child: Text('Баннер из админки')),
+          // ),
         ],
       ),
     );
@@ -114,10 +130,7 @@ class _PopularArticlesSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Популярные статьи',
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
+        Text('Новые  статьи', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
         Row(
           children: const [
@@ -143,13 +156,10 @@ class _ArticleCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            height: 90,
-            decoration: BoxDecoration(
-              color: AppColors.card,
+
+          ClipRRect(
               borderRadius: BorderRadius.circular(12),
-            ),
-          ),
+              child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: 90)),
           const SizedBox(height: 8),
           const Text(
             'Название статьи',
@@ -169,7 +179,10 @@ class _ArticleCard extends StatelessWidget {
                   color: AppColors.accentGreen,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text('Читать',style: TextStyle(color: AppColors.textOnPrimary),),
+                child: const Text(
+                  'Читать',
+                  style: TextStyle(color: AppColors.textOnPrimary),
+                ),
               ),
             ),
           ),
@@ -184,30 +197,50 @@ class _QuickTilesSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tiles = ['Это нормально?', 'Прикорм', 'Рост и вес', 'Когда к врачу?'];
+    final tiles = ['Alamatlar', 'Prikorm', 'Kalkulyator', 'Keseller'];
 
-    return GridView.builder(
-      itemCount: tiles.length,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 2.4,
-      ),
-      itemBuilder: (_, index) {
-        return InkWell(
-          onTap: () {},
-          child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: AppColors.card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minWidth: constraints.maxWidth, // центрирование
             ),
-            child: Center(
-              child: Text(tiles[index], textAlign: TextAlign.center),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: tiles.map((e) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () {},
+                    child: Container(
+                      width: 90, // фиксированная ширина → нет сжатия
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: AppColors.card,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: 40)),
+                          const SizedBox(height: 6),
+                          Text(
+                            e,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
             ),
           ),
         );
@@ -221,15 +254,19 @@ class _MiniAdBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 80,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: const Center(child: Text('Мини рекламный баннер')),
-    );
+    return  ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: 120));
+
+    // return Container(
+    //   height: 100,
+    //   width: double.infinity,
+    //   decoration: BoxDecoration(
+    //     color: AppColors.card,
+    //     borderRadius: BorderRadius.circular(16),
+    //     border: Border.all(color: AppColors.border),
+    //   ),
+    //   child: const Center(child: Text('Мини рекламный баннер')),
+    // );
   }
 }

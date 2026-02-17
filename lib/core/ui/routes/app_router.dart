@@ -1,24 +1,27 @@
-
 import 'package:baby_care/app/app.dart';
+import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/article_page.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/category_details_page.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/category_page.dart';
+import 'package:baby_care/feautures/auth/presentation/pages/login_page.dart';
+import 'package:baby_care/feautures/auth/presentation/pages/register.dart';
+import 'package:baby_care/feautures/auth/presentation/pages/splash2.dart';
+import 'package:baby_care/feautures/auth/presentation/pages/splash_screen.dart';
 import 'package:baby_care/feautures/home/presentation/pages/home_page.dart';
-import 'package:baby_care/feautures/media/presentation/pages/audio_page.dart' show AudioPage;
+import 'package:baby_care/feautures/media/presentation/pages/audio_page.dart';
 import 'package:baby_care/feautures/media/presentation/pages/media_page.dart';
+import 'package:baby_care/feautures/subscriprion/presentation/pages/payment_result_page.dart';
+import 'package:baby_care/feautures/subscriprion/presentation/pages/subscription_page.dart';
+import 'package:baby_care/feautures/user/presentation/page/user_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../feautures/articles/presentation/pages/article_detail_page.dart' show ArticlePage;
-import '../../../feautures/check_list/presentation/pages/check_list_page.dart' show ChecklistsPage;
+import '../../../feautures/articles/presentation/pages/article_detail_page.dart';
 import '../../../feautures/media/presentation/pages/video_page.dart';
-import '../../../feautures/profile/presentation/pages/profile_page.dart' show ProfilePage;
-
-
+import '../../../feautures/profile/presentation/pages/profile_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: '/home',
+    initialLocation: AppRoutes.splash1,
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -29,9 +32,9 @@ class AppRouter {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/home',
+                path: AppRoutes.home,
                 pageBuilder: (context, state) =>
-                const MaterialPage(child: HomePage()),
+                    const MaterialPage(child: HomePage()),
               ),
             ],
           ),
@@ -40,9 +43,9 @@ class AppRouter {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/sections',
+                path: AppRoutes.sections,
                 pageBuilder: (context, state) =>
-                const MaterialPage(child: SectionsPage()),
+                    const MaterialPage(child: SectionsPage()),
                 routes: [
                   GoRoute(
                     path: ':sectionId',
@@ -62,12 +65,11 @@ class AppRouter {
               ),
 
               GoRoute(
-                path: '/articles',
+                path: AppRoutes.articles,
                 pageBuilder: (context, state) {
                   final categoryId =
                       state.uri.queryParameters['categoryId'] ?? '';
-                  final title =
-                      state.uri.queryParameters['title'] ?? 'Makala';
+                  final title = state.uri.queryParameters['title'] ?? 'Makala';
                   return MaterialPage(
                     child: ArticlesListPage(
                       categoryId: categoryId,
@@ -78,11 +80,10 @@ class AppRouter {
               ),
 
               GoRoute(
-                path: '/article/:id',
+                path: AppRoutes.article,
                 pageBuilder: (context, state) {
                   final id = state.pathParameters['id']!;
-                  final title =
-                      state.uri.queryParameters['title'] ?? 'Makala';
+                  final title = state.uri.queryParameters['title'] ?? 'Makala';
                   return MaterialPage(
                     child: ArticlePage(articleId: id, title: title),
                   );
@@ -91,34 +92,23 @@ class AppRouter {
             ],
           ),
 
-          // 2) Чек-листы
-          // StatefulShellBranch(
-          //   routes: [
-          //     GoRoute(
-          //       path: '/checklists',
-          //       pageBuilder: (context, state) =>
-          //       const MaterialPage(child: ChecklistsPage()),
-          //     ),
-          //   ],
-          // ),
-
           // 2) Media
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/media',
+                path: AppRoutes.media,
                 pageBuilder: (context, state) =>
-                const MaterialPage(child: MediaPage()),
+                    const MaterialPage(child: MediaPage()),
                 routes: [
                   GoRoute(
-                    path: 'video',
+                    path: AppRoutes.video,
                     pageBuilder: (context, state) =>
                         MaterialPage(child: VideoPage()),
                   ),
                   GoRoute(
-                    path: 'audio',
+                    path: AppRoutes.audio,
                     pageBuilder: (context, state) =>
-                    const MaterialPage(child: AudioPage()),
+                        const MaterialPage(child: AudioPage()),
                   ),
                 ],
               ),
@@ -128,17 +118,41 @@ class AppRouter {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/profile',
+                path: AppRoutes.profile,
                 pageBuilder: (context, state) =>
-                const MaterialPage(child: ProfilePage()),
+                    const MaterialPage(child: ProfilePage()),
               ),
             ],
           ),
         ],
       ),
 
+      GoRoute(
+        path: AppRoutes.splash1,
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.splash2,
+        builder: (context, state) => const Splash2Page(),
+      ),
+      GoRoute(path: AppRoutes.login, builder: (context, state) => LoginPage()),
+      GoRoute(
+        path: AppRoutes.register,
+        builder: (context, state) => const RegisterPage(),
+      ),
 
-
+      GoRoute(
+        path: AppRoutes.user,
+        builder: (context, state) => UserDetailsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.subscription,
+        builder: (context, state) => SubscriptionDetailsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.payments,
+        builder: (context, state) => PaymentsHistoryPage(),
+      ),
     ],
   );
 }

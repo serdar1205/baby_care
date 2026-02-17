@@ -21,4 +21,8 @@ abstract final class AppRoutes {
   static const String subscription = '/subscription';
   static const String profile = '/profile';
   static const String contacts = '/contacts';
+  static const String video = '/video';
+  static const String audio = '/audio';
+  static const String user = '/user';
+  static const String payments = '/payments';
 }

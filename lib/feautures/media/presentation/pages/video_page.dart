@@ -1,3 +1,4 @@
+import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
@@ -15,18 +16,9 @@ class VideoPage extends StatelessWidget {
       'kategoriýa',
     ];
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('video bölümi'),
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 12),
-            child: Text('logo'),
-          )
-        ],
-      ),
-      body: GridView.builder(
+    return AppScaffold(
+      title: 'video bölümi',
+      child: GridView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: items.length,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(

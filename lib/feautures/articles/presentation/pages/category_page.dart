@@ -1,4 +1,5 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/ui/app_scaffold.dart';
@@ -11,7 +12,7 @@ class SectionsPage extends StatelessWidget {
     final items = _mockSections;
 
     return AppScaffold(
-      title: 'makala bölümi',
+      title: 'Makalalar',
       child: GridView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: items.length,
@@ -40,15 +41,20 @@ class SectionsPage extends StatelessWidget {
               child: Column(
                 children: [
                   Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      margin: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: AppColors.bannerBackground,
+                    child:
+
+                    ClipRRect(
                         borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Center(child: Text('surat')),
-                    ),
+                        child: ImageWithShimmer(imageUrl: '', width: double.infinity, height: 80)),
+                    // Container(
+                    //   width: double.infinity,
+                    //   margin: const EdgeInsets.all(12),
+                    //   decoration: BoxDecoration(
+                    //     color: AppColors.bannerBackground,
+                    //     borderRadius: BorderRadius.circular(12),
+                    //   ),
+                    //   child: const Center(child: Text('surat')),
+                    // ),
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),

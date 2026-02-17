@@ -1,0 +1,66 @@
+import 'package:dio/dio.dart';
+import '../storage/secure_storage.dart';
+
+class AuthInterceptor extends Interceptor {
+  final Dio dio;
+  final SecureStorage secureStorage;
+
+  AuthInterceptor({
+    required this.dio,
+    required this.secureStorage,
+  });
+
+  @override
+  void onRequest(
+      RequestOptions options,
+      RequestInterceptorHandler handler,
+      ) async {
+    final accessToken = await secureStorage.getAccessToken();
+
+    if (accessToken != null && accessToken.isNotEmpty) {
+      options.headers['Authorization'] = 'Bearer $accessToken';
+    }
+
+    handler.next(options);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) async {
+    if (err.response?.statusCode == 401) {
+      try {
+        final refreshToken = await secureStorage.getRefreshToken();
+
+        if (refreshToken == null) {
+          handler.next(err);
+          return;
+        }
+
+        final response = await dio.post(
+          '/auth/refresh',
+          data: {'refreshToken': refreshToken},
+        );
+
+        final newAccessToken = response.data['accessToken'];
+        final newRefreshToken = response.data['refreshToken'];
+
+        await secureStorage.saveTokens(
+          accessToken: newAccessToken,
+          refreshToken: newRefreshToken,
+        );
+
+        // повторяем оригинальный запрос
+        final requestOptions = err.requestOptions;
+        requestOptions.headers['Authorization'] =
+        'Bearer $newAccessToken';
+
+        final clonedResponse = await dio.fetch(requestOptions);
+        handler.resolve(clonedResponse);
+        return;
+      } catch (_) {
+        await secureStorage.clearTokens();
+      }
+    }
+
+    handler.next(err);
+  }
+}

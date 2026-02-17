@@ -1,4 +1,5 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
 
 class AppScaffold extends StatelessWidget {
@@ -18,33 +19,12 @@ class AppScaffold extends StatelessWidget {
       appBar: AppBar(
         title: Text(title),
         actions: const [
-          _LogoChip(),
+          AppLogo(),
           SizedBox(width: 12),
         ],
       ),
-      body: SafeArea(child: child),
+      body: SafeArea(child: child),//71 03 80 48
     );
   }
 }
 
-class _LogoChip extends StatelessWidget {
-  const _LogoChip();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 28,
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Text(
-        'logo',
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
-    );
-  }
-}
