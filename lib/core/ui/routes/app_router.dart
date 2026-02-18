@@ -3,6 +3,7 @@ import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/article_page.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/category_details_page.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/category_page.dart';
+import 'package:baby_care/feautures/auth/presentation/pages/aditional_data_page.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/login_page.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/register.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/splash2.dart';
@@ -139,6 +140,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.register,
         builder: (context, state) => const RegisterPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.additionalDataPage,
+        builder: (context, state) => const AdditionalDataPage(),
       ),
 
       GoRoute(

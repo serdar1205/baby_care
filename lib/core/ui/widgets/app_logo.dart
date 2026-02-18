@@ -8,7 +8,7 @@ class AppLogo extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRRect(
         borderRadius: BorderRadius.circular(100),
-        child: Image.asset(ImageAssets.logo,height: 40,width: 40,));
+        child: Image.asset(ImageAssets.logo,height: 65,width: 65,fit: BoxFit.cover,));
   }
 }
 

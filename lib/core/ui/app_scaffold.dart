@@ -17,7 +17,9 @@ class AppScaffold extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text(title),
+        title: Text(title,style:TextStyle(
+          fontSize: 26,color: AppColors.primary
+        ) ,),
         actions: const [
           AppLogo(),
           SizedBox(width: 12),

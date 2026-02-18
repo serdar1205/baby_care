@@ -1,9 +1,11 @@
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/feautures/auth/presentation/pages/register.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -13,43 +15,76 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  bool isVisible = true;
-  bool remember = false;
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
 
-  bool validate() {
-    bool isValid = _formKey.currentState?.validate() ?? false;
+  final _phoneController = TextEditingController();
+  final _passwordController = TextEditingController();
 
-    return isValid;
-  }
+  late final MaskTextInputFormatter _phoneFormatter;
 
   @override
   void initState() {
     super.initState();
 
-    _emailController.addListener(_onTextChanged);
-    _passwordController.addListener(_onTextChanged);
-  }
+    _phoneFormatter = MaskTextInputFormatter(
+      mask: '+993 ## ## ## ##',
+      filter: {'#': RegExp(r'\d')},
+    );
 
-  void _onTextChanged() {
-    setState(() {});
+    _setCountryTM();
+
+    _phoneController.addListener(_onTextChanged);
+    _passwordController.addListener(_onTextChanged);
   }
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _phoneController.removeListener(_onTextChanged);
+    _passwordController.removeListener(_onTextChanged);
+    _phoneController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  bool isDisableBtn() {
-    if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
-      return true;
-    } else {
-      return false;
-    }
+  void _onTextChanged() => setState(() {});
+
+  void _setCountryTM() {
+    _phoneController.text = '+993 ';
+    _phoneController.selection = TextSelection.collapsed(
+      offset: _phoneController.text.length,
+    );
+  }
+
+  String? _phoneValidator(String? value) {
+    if (value == null || value.trim().isEmpty) return 'Введите номер телефона';
+
+    final digits = value.replaceAll(RegExp(r'\D'), '');
+    if (digits.length != 11) return 'Введите полный номер';
+    if (!digits.startsWith('993')) return 'Неверный код страны';
+
+    return null;
+  }
+
+  String? _passwordValidator(String? v) {
+    if (v == null || v.trim().isEmpty) return 'Введите пароль';
+    if (v.trim().length < 6) return 'Минимум 6 символов';
+    return null;
+  }
+
+  bool get _isButtonDisabled {
+    final phoneDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
+    return phoneDigits.length != 11 || _passwordController.text.trim().isEmpty;
+  }
+
+  void _submit() {
+    final isValid = _formKey.currentState?.validate() ?? false;
+    if (!isValid) return;
+
+    // TODO: call auth bloc/api
+    // final phone = _phoneController.text.trim();
+    // final password = _passwordController.text;
+
+    context.go(AppRoutes.home);
   }
 
   @override
@@ -63,23 +98,20 @@ class _LoginPageState extends State<LoginPage> {
               child: Form(
                 key: _formKey,
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 30.0),
-                      child:
-                      SvgPicture.asset(
+                      child: SvgPicture.asset(
                         ImageAssets.appIcon,
                         width: 170,
                         fit: BoxFit.contain,
                         alignment: Alignment.center,
-                      )
-
+                      ),
                     ),
-                    Align(
+                    const Align(
                       alignment: Alignment.centerLeft,
-                      child: const Text(
+                      child: Text(
                         'Войти',
                         style: TextStyle(
                           color: AppColors.textPrimary,
@@ -89,9 +121,9 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Align(
+                    const Align(
                       alignment: Alignment.centerLeft,
-                      child: const Text(
+                      child: Text(
                         'Войдите в систему, чтобы продолжить работу',
                         style: TextStyle(
                           color: AppColors.textSecondary,
@@ -100,73 +132,53 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     const SizedBox(height: 40),
-                    _EmailField(controller: _emailController),
-                    const SizedBox(height: 16),
-                    _PasswordField(controller: _passwordController),
-                    const SizedBox(height: 16),
-                    const SizedBox(height: 20),
-                    // BlocConsumer<AuthBloc, AuthState>(
-                    //   listener: (context, state) {
-                    //     if (state is Authenticated) {
-                    //       toastification.show(
-                    //         context: context,
-                    //         title: Text(AppStrings.loggedSuccessfully),
-                    //         type: ToastificationType.success,
-                    //         icon: const Icon(Icons.check_rounded),
-                    //         autoCloseDuration: const Duration(seconds: 3),
-                    //       );
-                    //       context.read<CurrentCompanyCubit>().loadCompany();
-                    //
-                    //       context.go(AppRoutes.orderPage);
-                    //     } else if (state is AuthConnectionError) {
-                    //       toastification.show(
-                    //         context: context,
-                    //         title: Text(AppStrings.noInternet),
-                    //         type: ToastificationType.error,
-                    //         icon: const Icon(Icons.close_rounded),
-                    //         autoCloseDuration: const Duration(seconds: 5),
-                    //       );
-                    //     } else if (state is AuthFailure) {
-                    //       toastification.show(
-                    //         context: context,
-                    //         title: Text(state.error),
-                    //         type: ToastificationType.error,
-                    //         icon: const Icon(Icons.close_rounded),
-                    //         autoCloseDuration: const Duration(seconds: 5),
-                    //       );
-                    //     }
-                    //   },
-                    //   builder: (context, state) {
-                    //     print('state -- $state');
-                    //     return MainButton(
-                    //       buttonTile: AppStrings.login,
-                    //       onPressed: () {
-                    //         final email = _emailController.text;
-                    //         final password = _passwordController.text;
-                    //
-                    //         if (validate()) {
-                    //           context.read<AuthBloc>().add(
-                    //             LogInEvent(
-                    //               LoginParams(email: email, password: password),
-                    //               remember,
-                    //             ),
-                    //           );
-                    //         }
-                    //       },
-                    //
-                    //       isDisable: isDisableBtn(),
-                    //       isLoading: state is AuthLoading,
-                    //     );
-                    //   },
-                    // ),
-                    const SizedBox(height: 16),
-                    GestureDetector(
+
+                    TextFormField(
+                      controller: _phoneController,
+                      keyboardType: TextInputType.phone,
+                      inputFormatters: [_phoneFormatter],
+                      decoration: const InputDecoration(
+                        labelText: 'Телефон',
+                        prefixIcon: Icon(Icons.phone, color: AppColors.primary),
+                      ),
+                      validator: _phoneValidator,
                       onTap: () {
-                        // TODO: navigate to login
-                        context.go(AppRoutes.register);
+                        if (_phoneController.text.trim().isEmpty ||
+                            _phoneController.text == '+993') {
+                          _setCountryTM();
+                        }
+                        if (_phoneController.selection.baseOffset < 5) {
+                          _phoneController.selection = TextSelection.collapsed(
+                            offset: _phoneController.text.length,
+                          );
+                        }
                       },
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    PasswordField(
+                      controller: _passwordController,
+                      validator: _passwordValidator,
+                    ),
+
+                    const SizedBox(height: 22),
+
+                    SizedBox(
+                      width: double.infinity,
+                      height: 48,
+                      child: ElevatedButton(
+                        onPressed: _isButtonDisabled ? null : _submit,
+                        child: const Text('Войти'),
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    GestureDetector(
+                      onTap: () => context.go(AppRoutes.register),
                       child: const Text(
-                        'Registerasiya',
+                        'Регистрация',
                         style: TextStyle(
                           color: AppColors.primary,
                           fontSize: 14,
@@ -185,77 +197,5 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-class _EmailField extends StatelessWidget {
-  final TextEditingController controller;
 
-  const _EmailField({required this.controller});
-
-  @override
-  Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      decoration: InputDecoration(
-        labelText: 'Введите ваш email',
-        prefixIcon: const Icon(Icons.email, color: AppColors.primary),
-      ),
-      validator: (value) {
-        if (value == null || value.isEmpty) {
-          return 'Пожалуйста, введите ваш email';
-        }
-        final emailRegExp = RegExp(
-          r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$',
-        );
-        if (!emailRegExp.hasMatch(value)) {
-          return 'Пожалуйста, введите корректный email';
-        }
-        return null;
-      },
-    );
-  }
-}
-
-class _PasswordField extends StatefulWidget {
-  final TextEditingController controller;
-
-  const _PasswordField({required this.controller});
-
-  @override
-  State<_PasswordField> createState() => _PasswordFieldState();
-}
-
-class _PasswordFieldState extends State<_PasswordField> {
-  bool _isObscured = true;
-
-  @override
-  Widget build(BuildContext context) {
-    return TextFormField(
-      controller: widget.controller,
-      obscureText: _isObscured,
-      decoration: InputDecoration(
-        labelText: 'Введите пароль',
-        prefixIcon: const Icon(Icons.lock, color: AppColors.primary),
-        suffixIcon: IconButton(
-          icon: Icon(
-            _isObscured ? Icons.visibility_off : Icons.visibility,
-            color: AppColors.primary,
-          ),
-          onPressed: () {
-            setState(() {
-              _isObscured = !_isObscured;
-            });
-          },
-        ),
-      ),
-      validator: (value) {
-        if (value == null || value.isEmpty) {
-          return 'Пожалуйста, введите пароль';
-        }
-        if (value.length < 6) {
-          return 'Пароль должен быть не менее 6 символов';
-        }
-        return null;
-      },
-    );
-  }
-}
 
