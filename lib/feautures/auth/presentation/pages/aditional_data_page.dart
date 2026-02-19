@@ -1,7 +1,11 @@
 import 'package:baby_care/core/ui/routes/app_router.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/feautures/auth/data/models/register_request.dart';
+import 'package:baby_care/feautures/auth/presentation/pages/register.dart';
+import 'package:baby_care/feautures/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 enum Gender { male, female }
@@ -9,7 +13,9 @@ enum Gender { male, female }
 enum Pregnant { yes, no }
 
 class AdditionalDataPage extends StatefulWidget {
-  const AdditionalDataPage({super.key});
+  const AdditionalDataPage({super.key, required this.draft});
+  final RegisterDraft draft;
+
 
   @override
   State<AdditionalDataPage> createState() => _AdditionalDataPageState();
@@ -62,16 +68,10 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
 
   bool _isDisableBtn() {
     // обязательные (минимум): ФИО + телефон + возраст
-    if (_fullNameController.text.trim().isEmpty) return true;
-    if (_phoneController.text.trim().isEmpty) return true;
     if (_ageController.text.trim().isEmpty) return true;
     return false;
   }
 
-  String? _requiredText(String? v, {String message = 'Обязательное поле'}) {
-    if (v == null || v.trim().isEmpty) return message;
-    return null;
-  }
 
   String? _intValidator(String? v, {String? emptyMsg, int? min, int? max}) {
     if (v == null || v.trim().isEmpty)
@@ -83,17 +83,31 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
     return null;
   }
 
-  String? _phoneValidator(String? v) {
-    if (v == null || v.trim().isEmpty) return 'Введите телефон';
-    // Простая проверка: цифры, +, пробел, -, ()
-    final cleaned = v.replaceAll(RegExp(r'[^\d]'), '');
-    if (cleaned.length < 8) return 'Некорректный номер';
-    return null;
+
+  void _submit() {
+    if (!_validate()) return;
+
+    final request = RegisterRequest(
+      fullName: widget.draft.fullName,
+      phone: widget.draft.phone,
+      password: widget.draft.password,
+      age: int.parse(_ageController.text.trim()),
+      gender: _gender == Gender.male ? "male" : "female",
+      location: _addressController.text.trim(),
+      childrenCount:
+      int.tryParse(_childrenCountController.text.trim()) ?? 0,
+      youngestChildAgeMonths:
+      int.tryParse(_youngestChildAgeController.text.trim()) ?? 0,
+      isPregnant: _pregnant == Pregnant.yes,
+    );
+
+    context.read<AuthBloc>().add(
+      RegisterEvent( request: request),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDisabled = false; //_isDisableBtn();
 
     return Scaffold(
       body: SafeArea(
@@ -211,7 +225,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                       prefixIcon: Icons.family_restroom,
                       keyboardType: TextInputType.number,
                       validator: (v) =>
-                          _intValidator(v, emptyMsg: null, min: 0, max: 20),
+                          _intValidator(v, emptyMsg: null, min: 0, max: 10),
                     ),
                     const SizedBox(height: 18),
 
@@ -237,46 +251,63 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
 
                     const SizedBox(height: 22),
 
-                    SizedBox(
-                      width: double.infinity,
-                      height: 48,
-                      child: ElevatedButton(
-                        onPressed: isDisabled
-                            ? null
-                            : () {
+                    BlocConsumer<AuthBloc, AuthState>(
+                      listener: (context, state) {
+                        if (state is Authenticated) {
                           context.go(AppRoutes.home);
+                        }
 
-                          if (_validate()) {
-                            // TODO: отправка на API
-                            // final payload = {
-                            //   "fullName": _fullNameController.text.trim(),
-                            //   "age": int.parse(_ageController.text.trim()),
-                            //   "address": _addressController.text.trim(),
-                            //   "phone": _phoneController.text.trim(),
-                            //   "childrenCount": int.tryParse(_childrenCountController.text.trim()) ?? 0,
-                            //   "youngestChildAgeMonths": int.tryParse(_youngestChildAgeController.text.trim()),
-                            //   "gender": _gender == Gender.male ? "male" : "female",
-                            //   "pregnant": _pregnant == Pregnant.yes,
-                            // };
-                          }
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          disabledBackgroundColor: AppColors.buttonDisabled,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                        if (state is AuthFailure) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(state.error)),
+                          );
+                        }
+
+                        if (state is AuthConnectionError) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Нет подключения к интернету')),
+                          );
+                        }
+                      },
+                      builder: (context, state) {
+                        final isLoading = state is AuthLoading;
+
+                        return  SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: ElevatedButton(
+                            onPressed: (_isDisableBtn() || isLoading) ? null : _submit,
+
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              disabledBackgroundColor: AppColors.buttonDisabled,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: isLoading
+                                ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                                : const Text(
+                              'Создать аккаунт',
+                              style: TextStyle(
+                                color: AppColors.textOnPrimary,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+
                           ),
-                        ),
-                        child: const Text(
-                          'Создать аккаунт',
-                          style: TextStyle(
-                            color: AppColors.textOnPrimary,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
+
                     const SizedBox(height: 16),
 
                   ],

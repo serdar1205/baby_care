@@ -9,7 +9,7 @@ class ApiResult<T> {
     this.error,
   });
 
-  factory ApiResult.success(T data) {
+  factory ApiResult.success([T? data]) {
     return ApiResult._(data: data);
   }
 
@@ -17,6 +17,6 @@ class ApiResult<T> {
     return ApiResult._(error: error);
   }
 
-  bool get isSuccess => data != null;
+  bool get isSuccess => error == null;
   bool get isFailure => error != null;
 }

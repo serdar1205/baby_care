@@ -1,6 +1,7 @@
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/feautures/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -24,18 +25,15 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _goNext() async {
-    context.go(AppRoutes.splash2);
-    //  final authState = context.read<AuthBloc>().state;
-    //
-    //  if (!mounted) return;
-    //
-    //  if (authState is Authenticated) {
-    //    // Fetch companies data
-    // //   context.read<CompanyCubit>().getCompanies(1);
-    //    context.go(AppRoutes.orderPage);
-    //  } else {
-    //    context.go(AppRoutes.loginPage);
-    //  }
+    final authState = context.read<AuthBloc>().state;
+
+    if (!mounted) return;
+
+    if (authState is Authenticated) {
+      context.go(AppRoutes.home);
+    } else {
+      context.go(AppRoutes.splash2);
+    }
   }
 
   @override

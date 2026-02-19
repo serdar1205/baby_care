@@ -20,14 +20,18 @@ class ArticlePage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           // Media (image/video)
-          Container(
-            height: 210,
-            decoration: BoxDecoration(
-              color: AppColors.bannerBackground,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
+          AspectRatio(
+            aspectRatio: 16 / 9,
+
+            child: Container(
+              height: 210,
+              decoration: BoxDecoration(
+                color: AppColors.bannerBackground,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: const Center(child: Text('makala degişli surat / gysga wideo')),
             ),
-            child: const Center(child: Text('makala degişli surat / gysga wideo')),
           ),
           const SizedBox(height: 16),
 

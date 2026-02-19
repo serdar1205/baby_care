@@ -1,6 +1,5 @@
 import 'package:baby_care/core/ui/app_scaffold.dart';
-import 'package:baby_care/core/ui/theme/app_colors.dart';
-import 'package:baby_care/core/ui/widgets/shimmer_image.dart' show ImageWithShimmer, img, img2;
+import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -70,37 +69,23 @@ class _MediaTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child:
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
 
+      child: Stack(
+        children: [
           ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: double.infinity)),
-          // Container(
-          //   decoration: BoxDecoration(
-          //     color: AppColors.card,
-          //     borderRadius: BorderRadius.circular(16),
-          //     border: Border.all(color: AppColors.border),
-          //   ),
-          //   child: Center(
-          //     child: Text(
-          //       title,
-          //       textAlign: TextAlign.center,
-          //     ),
-          //   ),
-          // ),
+      Center(
+        child: Text(
+          title,
+          textAlign: TextAlign.center,
         ),
-    Center(
-      child: Text(
-        title,
-        textAlign: TextAlign.center,
       ),
-    ),
-      ],
+        ],
+      ),
     );
   }
 }

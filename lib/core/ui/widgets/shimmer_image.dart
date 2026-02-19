@@ -22,7 +22,7 @@ class ImageWithShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
-      imageUrl: imageUrl.isNotEmpty ? imageUrl : img2,//'${ApiEndpoints.baseUrl}/$imageUrl',
+      imageUrl: imageUrl.isNotEmpty ?  '${ApiEndpoints.baseUrl}/$imageUrl':img2,
       height: height,
       width: width,
       fit: BoxFit.cover,

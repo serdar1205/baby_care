@@ -1,0 +1,32 @@
+import 'package:baby_care/app/locator.dart';
+import 'package:baby_care/core/constants/strings/endpoints.dart';
+import 'package:baby_care/core/network/dio_client.dart';
+import 'package:baby_care/core/result/api_error.dart';
+import 'package:baby_care/core/result/api_result.dart';
+import 'package:baby_care/core/result/dio_error_mapper.dart';
+import 'package:baby_care/core/storage/secure_storage.dart';
+import 'package:dio/dio.dart';
+
+import 'models/category_dto.dart';
+
+class ArticlesApi {
+  final DioClient client;
+
+  ArticlesApi(this.client);
+
+  Future<ApiResult<List<ArticleCategoryModel>>> getArticleCategories() async {
+    try {
+      final response = await client.dio.get(ApiEndpoints.rootCategories);
+
+      final model = CategoriesResponse.fromJson(response.data);
+
+      return ApiResult.success(model.data);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+}

@@ -62,18 +62,20 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   void _submit() {
-    final isValid = _formKey.currentState?.validate() ?? false;
-    if (!isValid) return;
+    if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    // TODO: API call
-    // final payload = {
-    //   "fullName": _fullNameController.text.trim(),
-    //   "phone": _phoneController.text.trim(),
-    //   "password": _passwordController.text,
-    // };
+    final draft = RegisterDraft(
+      fullName: _fullNameController.text.trim(),
+      phone: _phoneController.text.trim(),
+      password: _passwordController.text.trim(),
+    );
 
-    context.push(AppRoutes.additionalDataPage);
+    context.push(
+      AppRoutes.additionalDataPage,
+      extra: draft,
+    );
   }
+
 
   // Validators
   String? _fullNameValidator(String? v) {
@@ -221,6 +223,20 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 }
+
+
+class RegisterDraft {
+  final String fullName;
+  final String phone;
+  final String password;
+
+  RegisterDraft({
+    required this.fullName,
+    required this.phone,
+    required this.password,
+  });
+}
+
 
 class PasswordField extends StatefulWidget {
   final TextEditingController controller;

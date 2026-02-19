@@ -1,8 +1,11 @@
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/feautures/auth/data/models/register_request.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/register.dart';
+import 'package:baby_care/feautures/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
@@ -80,12 +83,16 @@ class _LoginPageState extends State<LoginPage> {
     final isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) return;
 
-    // TODO: call auth bloc/api
-    // final phone = _phoneController.text.trim();
-    // final password = _passwordController.text;
+    final req = LoginRequest(
+      phone: _phoneController.text.trim(),
+      password: _passwordController.text.trim(),
+    );
 
-    context.go(AppRoutes.home);
+    context.read<AuthBloc>().add(
+      LogInEvent(req),
+    );
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -164,14 +171,61 @@ class _LoginPageState extends State<LoginPage> {
 
                     const SizedBox(height: 22),
 
-                    SizedBox(
-                      width: double.infinity,
-                      height: 48,
-                      child: ElevatedButton(
-                        onPressed: _isButtonDisabled ? null : _submit,
-                        child: const Text('Войти'),
-                      ),
+                    BlocConsumer<AuthBloc, AuthState>(
+                      listener: (context, state) {
+                        if (state is Authenticated) {
+                          context.go(AppRoutes.home);
+                        }
+
+                        if (state is AuthFailure) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(state.error)),
+                          );
+                        }
+
+                        if (state is AuthConnectionError) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Нет подключения к интернету')),
+                          );
+                        }
+                      },
+                      builder: (context, state) {
+                        final isLoading = state is AuthLoading;
+
+                        return SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: ElevatedButton(
+                            onPressed: (_isButtonDisabled || isLoading) ? null : _submit,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              disabledBackgroundColor: AppColors.buttonDisabled,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: isLoading
+                                ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                                : const Text(
+                              'Войти',
+                              style: TextStyle(
+                                color: AppColors.textOnPrimary,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
+
 
                     const SizedBox(height: 16),
 

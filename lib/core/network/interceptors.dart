@@ -21,15 +21,23 @@ class AuthInterceptor extends Interceptor {
       options.headers['Authorization'] = 'Bearer $accessToken';
     }
 
+    // final lang = await secureStorage.getLanguage();
+    options.headers['Lang'] = 'tk' ;//lang;
+
     handler.next(options);
   }
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) async {
+    // предотвращаем бесконечный цикл
+    if (err.requestOptions.path.contains('/auth/refresh')) {
+      handler.next(err);
+      return;
+    }
+
     if (err.response?.statusCode == 401) {
       try {
         final refreshToken = await secureStorage.getRefreshToken();
-
         if (refreshToken == null) {
           handler.next(err);
           return;
@@ -40,15 +48,13 @@ class AuthInterceptor extends Interceptor {
           data: {'refreshToken': refreshToken},
         );
 
-        final newAccessToken = response.data['accessToken'];
-        final newRefreshToken = response.data['refreshToken'];
+        final newAccessToken = response.data['data']['token'];
 
         await secureStorage.saveTokens(
           accessToken: newAccessToken,
-          refreshToken: newRefreshToken,
+          refreshToken: refreshToken,
         );
 
-        // повторяем оригинальный запрос
         final requestOptions = err.requestOptions;
         requestOptions.headers['Authorization'] =
         'Bearer $newAccessToken';

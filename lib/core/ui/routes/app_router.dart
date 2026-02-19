@@ -2,7 +2,7 @@ import 'package:baby_care/app/app.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/article_page.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/category_details_page.dart';
-import 'package:baby_care/feautures/articles/presentation/pages/category_page.dart';
+import 'package:baby_care/feautures/articles/presentation/pages/articles_category_page.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/aditional_data_page.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/login_page.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/register.dart';
@@ -46,7 +46,7 @@ class AppRouter {
               GoRoute(
                 path: AppRoutes.sections,
                 pageBuilder: (context, state) =>
-                    const MaterialPage(child: SectionsPage()),
+                    const MaterialPage(child: ArticlesCategoryPage()),
                 routes: [
                   GoRoute(
                     path: ':sectionId',
@@ -143,8 +143,12 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.additionalDataPage,
-        builder: (context, state) => const AdditionalDataPage(),
+        builder: (context, state) {
+          final draft = state.extra as RegisterDraft;
+          return AdditionalDataPage(draft: draft);
+        },
       ),
+
 
       GoRoute(
         path: AppRoutes.user,
@@ -161,230 +165,3 @@ class AppRouter {
     ],
   );
 }
-
-// final goRouter = GoRouter(
-//   initialLocation: AppRoutes.splash,
-//   navigatorKey: rootNavKey,
-//   routes: [
-//     StatefulShellRoute.indexedStack(
-//       builder: (context, state, navigationShell) {
-//         return ScaffoldWithNestedNavigation(navigationShell: navigationShell);
-//       },
-//       branches: [
-//         StatefulShellBranch(
-//           navigatorKey: shellNavKey1,
-//           routes: [
-//             GoRoute(
-//               path: AppRoutes.orderPage,
-//               pageBuilder: (context, state) {
-//                 return const NoTransitionPage(child: OrdersPage());
-//               },
-//             ),
-//           ],
-//         ),
-//
-//         StatefulShellBranch(
-//           navigatorKey: shellNavKey2,
-//           routes: [
-//             GoRoute(
-//               path: AppRoutes.financePage,
-//               pageBuilder: (context, state) {
-//                 return const NoTransitionPage(child: FinanceHomePage());
-//               },
-//             ),
-//           ],
-//         ),
-//
-//         StatefulShellBranch(
-//           navigatorKey: shellNavKey4,
-//           routes: [
-//             GoRoute(
-//               path: AppRoutes.chatPage,
-//               pageBuilder: (context, state) {
-//                 return const NoTransitionPage(child: ChatsListPage());
-//               },
-//             ),
-//           ],
-//         ),
-//         StatefulShellBranch(
-//           navigatorKey: shellNavKey3,
-//           routes: [
-//             GoRoute(
-//               path: AppRoutes.projectsPage,
-//               pageBuilder: (context, state) {
-//                 return const NoTransitionPage(child: ProjectsPage());
-//               },
-//             ),
-//           ],
-//         ),
-//
-//
-//         StatefulShellBranch(
-//           navigatorKey: shellNavKey5,
-//           routes: [
-//             GoRoute(
-//               path: AppRoutes.menuPage,
-//               pageBuilder: (context, state) {
-//                 return const NoTransitionPage(child: MenuPage());
-//               },
-//             ),
-//           ],
-//         ),
-//       ],
-//     ),
-//
-//     GoRoute(
-//       path: AppRoutes.splash,
-//       builder: (context, state) {
-//         return SplashScreen();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.contactsPage,
-//       builder: (context, state) {
-//         return ContactsPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: '${AppRoutes.orderDetails}/:id/:title',
-//       builder: (context, state) {
-//         final id = int.parse(state.pathParameters['id']!);
-//         final title = state.pathParameters['title']!;
-//
-//         return OrderDetailsPage(id: id, title: title);
-//       },
-//     ),
-//
-//     GoRoute(
-//       path: AppRoutes.transactions,
-//       builder: (context, state) {
-//         return TransactionsPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.editTransactions,
-//       builder: (context, state) {
-//         final id = state.extra as int? ?? 1;
-//         return EditTransactionPage(id: id);
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.createTransactions,
-//       builder: (context, state) {
-//         final id = state.extra as int? ?? 1;
-//         return CreateTransactionPage();
-//       },
-//     ),
-//
-//     GoRoute(
-//       path: AppRoutes.projectDetails,
-//       builder: (context, state) {
-//         final id = state.extra as int? ?? 1;
-//
-//         return ProjectDetailsPage(projectId: id,);
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.createProject,
-//       builder: (context, state) {
-//         return CreateProjectPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.employeePage,
-//       builder: (context, state) {
-//         return EmployeesPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.cashbox,
-//       builder: (context, state) {
-//         return CashboxesPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.productsPage,
-//       builder: (context, state) {
-//         return ProductsPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.servicesPage,
-//       builder: (context, state) {
-//         return ServicesPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.warehousePage,
-//       builder: (context, state) {
-//         return WarehousePage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.warehouseDetails,
-//       builder: (context, state) {
-//         return WarehouseDetails();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.chatPage,
-//       builder: (context, state) {
-//         return ChatMobileDemo(); //ChatPreviewPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.loginPage,
-//       builder: (context, state) {
-//         return LoginPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.cashboxListPage,
-//       builder: (context, state) {
-//         return CashboxListPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.currencyHistoryPage,
-//       builder: (context, state) {
-//         return CurrencyRateHistoryPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.profilePage,
-//       builder: (context, state) {
-//         return ProfilePage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.switchCompanyPage,
-//       builder: (context, state) {
-//         return SwitchCompanyPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.createOrderPage,
-//       builder: (context, state) {
-//         return CreateOrderPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.companiesPage,
-//       builder: (context, state) {
-//         return CompaniesPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.newsPage,
-//       builder: (context, state) {
-//         return WhatsNewPage();
-//       },
-//     ),
-//     GoRoute(
-//       path: AppRoutes.supportPage,
-//       builder: (context, state) {
-//         return SupportPage();
-//       },
-//     ),
-//   ],
-// );
