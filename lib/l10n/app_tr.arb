@@ -1,0 +1,56 @@
+{
+  "@@locale": "tr",
+  "app_name": "Bäbejigmiň idegi",
+
+  "auth_login": "Girmek",
+  "auth_register": "Hasaba almak",
+  "auth_continue": "Dowam etmek",
+  "auth_create_account": "Hasap döretmek",
+  "auth_already_have_account": "Hasabyňyz barmy?",
+  "auth_no_account": "Hasabyňyz ýokmy?",
+  "auth_enter_phone": "Telefon belgini giriziň",
+  "auth_enter_password": "Paroly giriziň",
+  "auth_enter_full_name": "Adyňyzy we familiýaňyzy giriziň",
+  "auth_min_password": "Iň az 6 nyşan",
+  "auth_invalid_phone": "Dogry telefon belgini giriziň",
+
+  "additional_data_title": "Goşmaça maglumatlar",
+  "additional_data_subtitle": "Dowam etmek üçin maglumatlary dolduryň",
+
+  "field_age": "Ýaşy",
+  "field_gender": "Jynsy",
+  "field_male": "Erkek",
+  "field_female": "Zenan",
+  "field_pregnant": "Göwrelimi?",
+  "field_yes": "Hawa",
+  "field_no": "Ýok",
+  "field_children_count": "Çagalaryň sany",
+  "field_youngest_child_age": "Iň kiçi çaganyň ýaşy",
+  "field_address": "Salgysy",
+
+  "home_title": "Baş sahypa",
+  "articles_title": "Makalalar",
+  "checklists_title": "Barlag sanawlary",
+
+  "categories_title": "Kategoriýalar",
+  "popular_articles": "Meşhur makalalar",
+  "daily_tip": "Günüň maslahaty",
+
+  "subscription_title": "Ýazylyşyk",
+  "subscription_status": "Ýazylyşygyň ýagdaýy",
+  "subscription_expiry": "Tamamlanýan senesi",
+  "subscription_buy": "Ýazylyşyga goşulmak",
+
+  "payment_history": "Tölegleriň taryhy",
+  "logout": "Çykmak",
+
+  "error_connection": "Internet baglanyşygy ýok",
+  "error_server": "Serwer säwligi",
+  "error_unknown": "Ýalňyşlyk ýüze çykdy",
+
+  "profile": "Profil",
+  "user": "Ulanyjy",
+  "userSub": "Ady, telefon, email",
+  "subscriptionSub": "Ýagdaýy / gutarýan senesi",
+  "paymentsSub": "Tölegleriň sanawy"
+}

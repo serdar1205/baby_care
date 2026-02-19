@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import '../storage/secure_storage.dart';
-
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 class AuthInterceptor extends Interceptor {
   final Dio dio;
   final SecureStorage secureStorage;
@@ -20,9 +21,14 @@ class AuthInterceptor extends Interceptor {
     if (accessToken != null && accessToken.isNotEmpty) {
       options.headers['Authorization'] = 'Bearer $accessToken';
     }
+    String languageCode = await secureStorage.getLanguage() ?? 'tr';
+
+    if (languageCode == 'tr') {
+      languageCode = 'tk';
+    }
 
     // final lang = await secureStorage.getLanguage();
-    options.headers['Lang'] = 'tk' ;//lang;
+    options.headers['Lang'] = languageCode;
 
     handler.next(options);
   }

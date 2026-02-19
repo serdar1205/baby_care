@@ -5,6 +5,7 @@ class SecureStorage {
 
   static const _accessKey = 'access_token';
   static const _refreshKey = 'refresh_token';
+  static const _langKey = 'lang';
 
   SecureStorage(this.storage);
 
@@ -32,11 +33,20 @@ class SecureStorage {
   }
 
 
-  Future<String?> getLanguage() =>
-      storage.read(key: 'Lang');
+  Future<String?> getLanguage() async {
+    return await storage.read(key: _langKey);
+  }
 
-  Future<String?> setLanguage() =>
-      storage.read(key: 'Lang');
+  Future<void> setLanguage(String languageCode) async {
+    await storage.write(
+      key: _langKey,
+      value: languageCode,
+    );
+  }
+
+  Future<void> clearLanguage() async {
+    await storage.delete(key: _langKey);
+  }
 
 
 

@@ -1,8 +1,8 @@
 import 'package:baby_care/app/app.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/article_page.dart';
-import 'package:baby_care/feautures/articles/presentation/pages/category_details_page.dart';
 import 'package:baby_care/feautures/articles/presentation/pages/articles_category_page.dart';
+import 'package:baby_care/feautures/articles/presentation/pages/subcategory_page.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/aditional_data_page.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/login_page.dart';
 import 'package:baby_care/feautures/auth/presentation/pages/register.dart';
@@ -54,9 +54,11 @@ class AppRouter {
                       final sectionId = state.pathParameters['sectionId']!;
                       final title =
                           state.uri.queryParameters['title'] ?? 'Bölüm';
+                      int id = int.parse(sectionId);
+
                       return MaterialPage(
                         child: SectionGridPage(
-                          sectionId: sectionId,
+                          sectionId: id,
                           title: title,
                         ),
                       );

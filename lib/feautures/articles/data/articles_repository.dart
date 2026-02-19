@@ -12,4 +12,7 @@ class ArticlesRepository {
   Future<ApiResult<List<ArticleCategoryModel>>>  getArticleCategories() {
     return remote.getArticleCategories();
   }
+  Future<ApiResult<List<ArticleCategoryModel>>>  getArticleSubCategories(int id) {
+    return remote.getArticleSubCategories(id);
+  }
 }

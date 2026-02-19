@@ -1,0 +1,56 @@
+{
+  "@@locale": "ru",
+  "app_name": "Bäbejigmiň idegi",
+
+  "auth_login": "Войти",
+  "auth_register": "Регистрация",
+  "auth_continue": "Продолжить",
+  "auth_create_account": "Создать аккаунт",
+  "auth_already_have_account": "У вас уже есть аккаунт?",
+  "auth_no_account": "Нет аккаунта?",
+  "auth_enter_phone": "Введите номер телефона",
+  "auth_enter_password": "Введите пароль",
+  "auth_enter_full_name": "Введите имя и фамилию",
+  "auth_min_password": "Минимум 6 символов",
+  "auth_invalid_phone": "Введите корректный номер",
+
+  "additional_data_title": "Дополнительные данные",
+  "additional_data_subtitle": "Заполните данные, чтобы продолжить",
+
+  "field_age": "Возраст",
+  "field_gender": "Пол",
+  "field_male": "Мужской",
+  "field_female": "Женский",
+  "field_pregnant": "Вы беременны?",
+  "field_yes": "Да",
+  "field_no": "Нет",
+  "field_children_count": "Сколько детей",
+  "field_youngest_child_age": "Возраст младшего",
+  "field_address": "Адрес",
+
+  "home_title": "Главная",
+  "articles_title": "Статьи",
+  "checklists_title": "Чек-листы",
+
+  "categories_title": "Категории",
+  "popular_articles": "Популярные статьи",
+  "daily_tip": "Совет дня",
+
+  "subscription_title": "Подписка",
+  "subscription_status": "Статус подписки",
+  "subscription_expiry": "Дата окончания",
+  "subscription_buy": "Оформить подписку",
+
+  "payment_history": "История оплат",
+  "logout": "Выйти",
+
+  "error_connection": "Нет подключения к интернету",
+  "error_server": "Ошибка сервера",
+  "error_unknown": "Произошла ошибка",
+
+  "profile": "Профиль",
+  "user": "Пользователь",
+  "userSub": "ФИО, телефон, email",
+  "subscriptionSub": "Статус / дата окончания",
+  "paymentsSub": "Список оплат"
+}

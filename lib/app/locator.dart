@@ -1,13 +1,17 @@
 import 'package:baby_care/core/constants/strings/endpoints.dart';
 import 'package:baby_care/core/network/dio_client.dart';
+import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/feautures/articles/data/articles_api.dart';
 import 'package:baby_care/feautures/articles/data/articles_repository.dart';
+import 'package:baby_care/feautures/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/feautures/auth/data/auth_datasource.dart';
 import 'package:baby_care/feautures/auth/data/auth_repository.dart';
 import 'package:baby_care/feautures/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../feautures/articles/presentation/state/article_category/article_category_cubit.dart';
@@ -25,6 +29,7 @@ Future<void> initLocator() async {
   locator.registerLazySingleton<FlutterSecureStorage>(() => secureStorage);
 
   locator.registerLazySingleton<SecureStorage>(() => SecureStorage(secureStorage));
+
 
   // final sharedPrefs = await SharedPreferences.getInstance();
   //
@@ -69,9 +74,11 @@ Future<void> initLocator() async {
   );
 
   ///blocs
+  locator.registerSingleton<LanguageCubit>(LanguageCubit());
   locator.registerSingleton<AuthBloc>(AuthBloc(locator()));
   locator<AuthBloc>().add(CheckAuthEvent());
 
   locator.registerSingleton<ArticleCategoriesCubit>(ArticleCategoriesCubit(locator()));
+  locator.registerSingleton<ArticleSubCategoryCubit>(ArticleSubCategoryCubit(locator()));
 
 }

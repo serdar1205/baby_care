@@ -1,7 +1,10 @@
+import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/app_router.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/theme/app_theme.dart';
+import 'package:baby_care/feautures/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/feautures/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -15,18 +18,36 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(providers: [
-      BlocProvider<AuthBloc>(create: (context) => locator<AuthBloc>()),
-      BlocProvider<ArticleCategoriesCubit>(create: (context) => locator<ArticleCategoriesCubit>()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<LanguageCubit>(
+          create: (context) => locator<LanguageCubit>(),
+        ),
+        BlocProvider<AuthBloc>(create: (context) => locator<AuthBloc>()),
+        BlocProvider<ArticleCategoriesCubit>(
+          create: (context) => locator<ArticleCategoriesCubit>(),
+        ),
+        BlocProvider<ArticleSubCategoryCubit>(
+          create: (context) => locator<ArticleSubCategoryCubit>(),
+        ),
+      ],
+      child: Builder(
+        builder: (context) {
+          final locale = context.select((LanguageCubit cubit) => cubit.state);
 
-    ], child: MaterialApp.router(
-      theme: AppTheme.light(),
-      routerConfig: AppRouter.router,
-      debugShowCheckedModeBanner: false,
-    ));
+          return MaterialApp.router(
+            theme: AppTheme.light(),
+            routerConfig: AppRouter.router,
+            debugShowCheckedModeBanner: false,
+            locale: locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+          );
+        },
+      ),
+    );
   }
 }
-
 
 class AppShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
@@ -52,13 +73,24 @@ class AppShell extends StatelessWidget {
         unselectedItemColor: AppColors.textHint,
         type: BottomNavigationBarType.fixed,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'Главная'),
-          BottomNavigationBarItem(icon: Icon(Icons.article_rounded), label: 'Статьи'),
-          BottomNavigationBarItem(icon: Icon(Icons.music_note_sharp), label: 'Media'),
-          BottomNavigationBarItem(icon: Icon(Icons.person_rounded), label: 'Профиль'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_rounded),
+            label: 'Главная',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.article_rounded),
+            label: 'Статьи',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.music_note_sharp),
+            label: 'Media',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_rounded),
+            label: 'Профиль',
+          ),
         ],
       ),
     );
   }
 }
-

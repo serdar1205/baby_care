@@ -80,16 +80,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   Future<void> _logOut(LogOutEvent event, Emitter<AuthState> emit) async {
-    // emit(AuthLoading());
-    //
-    // final result = await repository.logout(); // если тоже ApiResult
-    //
-    // if (!emit.isDone) {
-    //   if (result.isSuccess) {
-    //     emit(AuthInitial());
-    //   } else {
-    //     emit(AuthFailure(result.error?.message ?? 'Error'));
-    //   }
-    // }
+
+    final result = await repository.logout(); // если тоже ApiResult
+
+    if (!emit.isDone) {
+      if (result.isSuccess) {
+        emit(AuthInitial());
+      } else {
+        emit(AuthFailure(result.error?.message ?? 'Error'));
+      }
+    }
   }
 }

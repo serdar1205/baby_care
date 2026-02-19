@@ -1,6 +1,10 @@
+import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/feautures/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 enum AppLang { ru, tm }
@@ -13,85 +17,55 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  AppLang _lang = AppLang.ru;
 
   @override
   Widget build(BuildContext context) {
-    final t = _texts();
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text(t.profile),
+        title: Text(l10n.profile),
         actions: [
-          _LanguageSwitcher(
-            value: _lang,
-            onChanged: (v) => setState(() => _lang = v),
-          ),
+          const LanguageSwitcher(),
           const SizedBox(width: 8),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          _card(t.user, t.userSub, () {
+          _card(l10n.user, l10n.userSub, () {
             context.push(AppRoutes.user);
           }),
           const SizedBox(height: 12),
-          _card(t.subscription, t.subscriptionSub, () {
+          _card(l10n.subscription_title, l10n.subscriptionSub, () {
             context.push(AppRoutes.subscription);
           }),
           const SizedBox(height: 12),
-          _card(t.payments, t.paymentsSub, () {
+          _card(l10n.payment_history, l10n.paymentsSub, () {
             context.push(AppRoutes.payments);
           }),
           const SizedBox(height: 12),
 
           ElevatedButton(
             onPressed: () {},
-            child: Text(t.subscribeBtn),
+            child: Text(l10n.subscription_buy),
           ),
 
           const SizedBox(height: 8),
 
           OutlinedButton(
-            onPressed: () {},
-            child: Text(t.logout),
+            onPressed: () {
+              context.read<AuthBloc>().add(LogOutEvent());
+              context.go(AppRoutes.splash1);
+            },
+            child: Text(l10n.logout),
           ),
         ],
       ),
     );
   }
 
-  _ProfileTexts _texts() {
-    switch (_lang) {
-      case AppLang.tm:
-        return const _ProfileTexts(
-          profile: 'Profil',
-          user: 'Ulanyjy',
-          userSub: 'F.A.A., telefon, email',
-          subscription: 'Abuna',
-          subscriptionSub: 'Ýagdaýy / gutarýan senesi',
-          payments: 'Tölegleriň taryhy',
-          paymentsSub: 'Tölegler (gödek görnüş)',
-          subscribeBtn: 'Abuna ýazylmak',
-          logout: 'Çykmak',
-        );
-      case AppLang.ru:
-      default:
-        return const _ProfileTexts(
-          profile: 'Профиль',
-          user: 'Пользователь',
-          userSub: 'ФИО, телефон, email',
-          subscription: 'Подписка',
-          subscriptionSub: 'Статус / дата окончания',
-          payments: 'История оплат',
-          paymentsSub: 'Список оплат (заглушка)',
-          subscribeBtn: 'Оформить подписку',
-          logout: 'Выйти',
-        );
-    }
-  }
 
   Widget _card(String title, String subtitle, VoidCallback onTap) {
     return InkWell(
@@ -120,17 +94,13 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 }
 
-class _LanguageSwitcher extends StatelessWidget {
-  final AppLang value;
-  final ValueChanged<AppLang> onChanged;
-
-  const _LanguageSwitcher({
-    required this.value,
-    required this.onChanged,
-  });
+class LanguageSwitcher extends StatelessWidget {
+  const LanguageSwitcher({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.watch<LanguageCubit>().state;
+
     return DropdownButtonHideUnderline(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -139,21 +109,30 @@ class _LanguageSwitcher extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.border),
         ),
-        child: DropdownButton<AppLang>(
-          value: value,
+        child: DropdownButton<Locale>(
+          value: locale,
           icon: const Icon(Icons.expand_more_rounded),
           items: const [
             DropdownMenuItem(
-              value: AppLang.ru,
+              value: Locale('ru'),
               child: Text('RU'),
             ),
             DropdownMenuItem(
-              value: AppLang.tm,
+              value: Locale('tr'),
               child: Text('TM'),
             ),
           ],
-          onChanged: (v) {
-            if (v != null) onChanged(v);
+          onChanged: (locale) {
+            if (locale == null) return;
+
+            final cubit = context.read<LanguageCubit>();
+
+            if (locale.languageCode == 'ru') {
+              cubit.setLanguage(AppLanguage.russian);
+            } else {
+              cubit.setLanguage(AppLanguage.turkmen);
+            }
+            context.go(AppRoutes.splash1);
           },
         ),
       ),
@@ -161,26 +140,3 @@ class _LanguageSwitcher extends StatelessWidget {
   }
 }
 
-class _ProfileTexts {
-  final String profile;
-  final String user;
-  final String userSub;
-  final String subscription;
-  final String subscriptionSub;
-  final String payments;
-  final String paymentsSub;
-  final String subscribeBtn;
-  final String logout;
-
-  const _ProfileTexts({
-    required this.profile,
-    required this.user,
-    required this.userSub,
-    required this.subscription,
-    required this.subscriptionSub,
-    required this.payments,
-    required this.paymentsSub,
-    required this.subscribeBtn,
-    required this.logout,
-  });
-}

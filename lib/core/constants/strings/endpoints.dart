@@ -9,6 +9,6 @@ class ApiEndpoints {
   static const rootCategories = '/article-categories/roots';
 
 
-  static String getCompanies(int page) => '/companies?page=$page';
+  static String articleSubCategories(int id) => '/article-categories/$id/children';
 
 }
