@@ -1,4 +1,5 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -81,20 +82,20 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
                     ),
                     child: Row(
                       children: [
-                        Container(
-                          width: 140,
-                          height: double.infinity,
-                          decoration: BoxDecoration(
-                            color: AppColors.bannerBackground,
+                        AspectRatio(
+                          aspectRatio: 12 / 9,
+                          child: ClipRRect(
                             borderRadius: const BorderRadius.horizontal(
                               left: Radius.circular(16),
                             ),
-                          ),
-                          child: Center(
-                            child: Text((//a.isVideo ??
-                                false) ? 'video' : 'surat'),
+                            child: ImageWithShimmer(
+                              imageUrl: a.image,
+                              width: double.infinity,
+                              height: double.infinity,
+                            ),
                           ),
                         ),
+
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
@@ -124,6 +125,7 @@ class _ArticleItem {
   final String id;
   final String title;
   final bool isVideo;
+
   const _ArticleItem(this.id, this.title, {this.isVideo = false});
 }
 

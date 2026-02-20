@@ -14,14 +14,14 @@ class ImageWithShimmer extends StatelessWidget {
     required this.height,
   });
 
-  final String imageUrl;
+  final String? imageUrl;
   final double height;
   final double width;
 
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
-      imageUrl: imageUrl, //imageUrl.isNotEmpty ? imageUrl: img2,
+      imageUrl: imageUrl ?? img2,
       height: height,
       width: width,
       fit: BoxFit.cover,

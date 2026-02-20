@@ -5,6 +5,7 @@ import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/features/articles/data/articles_api.dart';
 import 'package:baby_care/features/articles/data/articles_repository.dart';
+import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
 import 'package:baby_care/features/auth/data/auth_datasource.dart';
@@ -99,4 +100,7 @@ Future<void> initLocator() async {
   locator.registerSingleton<ArticlesCubit>(ArticlesCubit(locator()));
   locator.registerSingleton<ProfileCubit>(ProfileCubit(locator()));
   locator.registerLazySingleton<BannerCubit>(() => BannerCubit(locator()));
+  locator.registerFactory<ArticleDetailsCubit>(
+        () => ArticleDetailsCubit(locator()),
+  );
 }

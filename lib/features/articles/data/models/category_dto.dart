@@ -22,8 +22,8 @@ class CategoriesResponse {
 class ArticleCategoryModel {
   final int id;
   final String title;
-  final String titleTm;
-  final String titleRu;
+  // final String titleTm;
+  // final String titleRu;
   final String image;
   final int order;
   final int? categoryId;
@@ -31,8 +31,8 @@ class ArticleCategoryModel {
   ArticleCategoryModel({
     required this.id,
     required this.title,
-    required this.titleTm,
-    required this.titleRu,
+    // required this.titleTm,
+    // required this.titleRu,
     required this.image,
     required this.order,
     this.categoryId,
@@ -42,8 +42,8 @@ class ArticleCategoryModel {
     return ArticleCategoryModel(
       id: json['id'],
       title: json['title'] ?? '',
-      titleTm: json['title_tm'] ?? '',
-      titleRu: json['title_ru'] ?? '',
+      // titleTm: json['title_tm'] ?? '',
+      // titleRu: json['title_ru'] ?? '',
       image: json['image'] ?? '',
       order: json['order'] ?? 0,
       categoryId: json['category_id'],
@@ -54,8 +54,8 @@ class ArticleCategoryModel {
     return {
       "id": id,
       "title": title,
-      "title_tm": titleTm,
-      "title_ru": titleRu,
+      // "title_tm": titleTm,
+      // "title_ru": titleRu,
       "image": image,
       "order": order,
       "category_id": categoryId,
