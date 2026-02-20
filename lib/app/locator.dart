@@ -1,20 +1,26 @@
 import 'package:baby_care/core/constants/strings/endpoints.dart';
 import 'package:baby_care/core/network/dio_client.dart';
 import 'package:baby_care/core/states/language_cubit.dart';
+import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
-import 'package:baby_care/feautures/articles/data/articles_api.dart';
-import 'package:baby_care/feautures/articles/data/articles_repository.dart';
-import 'package:baby_care/feautures/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
-import 'package:baby_care/feautures/auth/data/auth_datasource.dart';
-import 'package:baby_care/feautures/auth/data/auth_repository.dart';
-import 'package:baby_care/feautures/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/articles/data/articles_api.dart';
+import 'package:baby_care/features/articles/data/articles_repository.dart';
+import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
+import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
+import 'package:baby_care/features/auth/data/auth_datasource.dart';
+import 'package:baby_care/features/auth/data/auth_repository.dart';
+import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
+import 'package:baby_care/features/banner/data/banner_datasource.dart';
+import 'package:baby_care/features/banner/data/banner_repo.dart';
+import 'package:baby_care/features/profile/data/profile_api.dart';
+import 'package:baby_care/features/profile/data/profile_repository.dart';
+import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
-import 'package:hydrated_bloc/hydrated_bloc.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../feautures/articles/presentation/state/article_category/article_category_cubit.dart';
+import '../features/articles/presentation/state/article_category/article_category_cubit.dart';
 
 final locator = GetIt.instance;
 String documentsDir = '';
@@ -31,15 +37,15 @@ Future<void> initLocator() async {
   locator.registerLazySingleton<SecureStorage>(() => SecureStorage(secureStorage));
 
 
-  // final sharedPrefs = await SharedPreferences.getInstance();
-  //
-  // locator.registerLazySingleton<SharedPreferences>(() => sharedPrefs);
 
-  // final database = await $FloorAppDataBase
-  //     .databaseBuilder("app_db.db")
-  //     .build();
+  final sharedPrefs = await SharedPreferences.getInstance();
 
-  // locator.registerSingleton<AppDataBase>(database);
+  locator.registerLazySingleton<SharedPreferences>(() => sharedPrefs);
+
+  locator.registerLazySingleton<AppPreferences>(
+        () => AppPreferences(locator()),
+  );
+
 
   locator.registerLazySingleton<DioClient>(
     () => DioClient(
@@ -48,13 +54,7 @@ Future<void> initLocator() async {
     ),
   );
 
-  // locator.registerLazySingleton<AppPreferences>(
-  //       () => AppPreferences(locator()),
-  // );
 
-  // locator.registerLazySingleton<GetFcmToken>(
-  //       () => GetFcmToken(),
-  // );
 
   ///datasource
   locator.registerLazySingleton<AuthRemoteDataSource>(
@@ -64,6 +64,12 @@ Future<void> initLocator() async {
   locator.registerLazySingleton<ArticlesApi>(
     () => ArticlesApi(locator()),
   );
+  locator.registerLazySingleton<ProfileApi>(
+    () => ProfileApi(locator()),
+  );
+  locator.registerLazySingleton<BannerRemoteDataSource>(
+        () => BannerRemoteDataSource(locator<DioClient>().dio),
+  );
 
   ///repository
   locator.registerLazySingleton<AuthRepository>(
@@ -72,6 +78,16 @@ Future<void> initLocator() async {
   locator.registerLazySingleton<ArticlesRepository>(
     () => ArticlesRepository(locator()),
   );
+  locator.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepository(locator()),
+  );
+
+
+
+  locator.registerLazySingleton<BannerRepository>(
+        () => BannerRepository(locator()),
+  );
+
 
   ///blocs
   locator.registerSingleton<LanguageCubit>(LanguageCubit());
@@ -80,5 +96,7 @@ Future<void> initLocator() async {
 
   locator.registerSingleton<ArticleCategoriesCubit>(ArticleCategoriesCubit(locator()));
   locator.registerSingleton<ArticleSubCategoryCubit>(ArticleSubCategoryCubit(locator()));
-
+  locator.registerSingleton<ArticlesCubit>(ArticlesCubit(locator()));
+  locator.registerSingleton<ProfileCubit>(ProfileCubit(locator()));
+  locator.registerLazySingleton<BannerCubit>(() => BannerCubit(locator()));
 }

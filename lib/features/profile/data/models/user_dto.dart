@@ -1,0 +1,113 @@
+class UserModel {
+  final int? id;
+  final String? fullName;
+  final String? phone;
+  final String? email;
+  final int? age;
+  final String? gender;
+  final String? location;
+  final int? childrenCount;
+  final int? youngestChildAgeMonths;
+  final bool? isPregnant;
+  final bool? status;
+  final DateTime? subscriptionEndsAt;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+
+  const UserModel({
+    this.id,
+    this.fullName,
+    this.phone,
+    this.email,
+    this.age,
+    this.gender,
+    this.location,
+    this.childrenCount,
+    this.youngestChildAgeMonths,
+    this.isPregnant,
+    this.status,
+    this.subscriptionEndsAt,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(
+      id: json['id'] as int?,
+      fullName: json['full_name'] as String?,
+      phone: json['phone'] as String?,
+      email: json['email'] as String?,
+      age: json['age'] as int?,
+      gender: json['gender'] as String?,
+      location: json['location'] as String?,
+      childrenCount: json['children_count'] as int?,
+      youngestChildAgeMonths: json['youngest_child_age_months'] as int?,
+      isPregnant: json['is_pregnant'] as bool?,
+      status: json['status'] as bool?,
+      subscriptionEndsAt: json['subscription_ends_at'] != null
+          ? DateTime.tryParse(json['subscription_ends_at'])
+          : null,
+      createdAt: json['created_at'] != null
+          ? DateTime.tryParse(json['created_at'])
+          : null,
+      updatedAt: json['updated_at'] != null
+          ? DateTime.tryParse(json['updated_at'])
+          : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'full_name': fullName,
+      'phone': phone,
+      'email': email,
+      'age': age,
+      'gender': gender,
+      'location': location,
+      'children_count': childrenCount,
+      'youngest_child_age_months': youngestChildAgeMonths,
+      'is_pregnant': isPregnant,
+      'status': status,
+      'subscription_ends_at': subscriptionEndsAt?.toIso8601String(),
+      'created_at': createdAt?.toIso8601String(),
+      'updated_at': updatedAt?.toIso8601String(),
+    };
+  }
+
+  UserModel copyWith({
+    int? id,
+    String? fullName,
+    String? phone,
+    String? email,
+    int? age,
+    String? gender,
+    String? location,
+    int? childrenCount,
+    int? youngestChildAgeMonths,
+    bool? isPregnant,
+    bool? status,
+    DateTime? subscriptionEndsAt,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) {
+    return UserModel(
+      id: id ?? this.id,
+      fullName: fullName ?? this.fullName,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      age: age ?? this.age,
+      gender: gender ?? this.gender,
+      location: location ?? this.location,
+      childrenCount: childrenCount ?? this.childrenCount,
+      youngestChildAgeMonths:
+      youngestChildAgeMonths ?? this.youngestChildAgeMonths,
+      isPregnant: isPregnant ?? this.isPregnant,
+      status: status ?? this.status,
+      subscriptionEndsAt:
+      subscriptionEndsAt ?? this.subscriptionEndsAt,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+}

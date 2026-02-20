@@ -1,0 +1,297 @@
+import 'package:baby_care/app/locator.dart';
+import 'package:baby_care/core/ui/app_scaffold.dart';
+import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/search_widget.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
+import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import 'home_banner.dart';
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final TextEditingController searchCtrl = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    searchCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppScaffold(
+      title: 'Bäbejigmiň idegi',
+      child: RefreshIndicator(
+        onRefresh: () async {
+          await context.read<BannerCubit>().loadAll(['first', 'second', 'third']);
+
+        },
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 16),
+              HomePageSearchWidget(
+                searchCtrl: searchCtrl,
+                onSearch: () {
+                  // если нужен поиск — добавим в cubit отдельный метод
+                },
+                onClear: () => searchCtrl.clear(),
+              ),
+              SizedBox(height: 10),
+              SizedBox(height: 50, child: _QuickFiltersSection()),
+              SizedBox(height: 20),
+              _AdviceBanner(),
+              SizedBox(height: 24),
+              _PopularArticlesSection(),
+              SizedBox(height: 20),
+              _QuickTilesSection(),
+              SizedBox(height: 20),
+              // _MiniAdBanner(),
+              BottomSliderWidget(),
+
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuickFiltersSection extends StatelessWidget {
+  const _QuickFiltersSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final filters = ['Беременность', 'Новорожденный', '0-1 год', '1-3 года'];
+
+    return ListView.builder(
+      scrollDirection: Axis.horizontal,
+      itemCount: filters.length,
+      padding: EdgeInsets.all(3.0),
+      itemBuilder: (context, index) {
+        final e = filters[index];
+        return Padding(
+          padding: const EdgeInsets.all(2.0),
+          child: ActionChip(
+            padding: EdgeInsets.zero,
+            label: Text(e, style: Theme.of(context).textTheme.bodySmall),
+            onPressed: () {
+              // context.push(
+              //   '/sections/${item.id}?title=${Uri.encodeComponent(item.title)}',
+              // );
+            },
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _AdviceBanner extends StatelessWidget {
+  const _AdviceBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.bannerBackground,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Совет дня', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 12),
+          ImageSliderWidget(),
+          // ClipRRect(
+          //     borderRadius: BorderRadius.circular(12),
+          //     child: ImageWithShimmer(imageUrl: '', width: double.infinity, height: 150)),
+          // Container(
+          //   height: 120,
+          //   decoration: BoxDecoration(
+          //     color: AppColors.card,
+          //     borderRadius: BorderRadius.circular(12),
+          //   ),
+          //   child: const Center(child: Text('Баннер из админки')),
+          // ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PopularArticlesSection extends StatelessWidget {
+  const _PopularArticlesSection();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Новые  статьи', style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+        Row(
+          children: const [
+            Expanded(child: _ArticleCard()),
+            SizedBox(width: 12),
+            Expanded(child: _ArticleCard()),
+            SizedBox(width: 12),
+            Expanded(child: _ArticleCard()),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _ArticleCard extends StatelessWidget {
+  const _ArticleCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        // context.push(
+        //   '/articles/${a.id}?title=${Uri.encodeComponent(a.title ?? '')}',
+        // );
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: 90)),
+          const SizedBox(height: 8),
+          const Text(
+            'Название статьи',
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 6),
+          SizedBox(
+            width: double.infinity,
+            child: InkWell(
+              onTap: () {},
+              child: Container(
+                padding: EdgeInsets.all(8),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.rectangle,
+                  color: AppColors.accentGreen,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Text(
+                  'Читать',
+                  style: TextStyle(color: AppColors.textOnPrimary),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuickTilesSection extends StatelessWidget {
+  const _QuickTilesSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final tiles = ['Alamatlar', 'Prikorm', 'Kalkulyator', 'Keseller'];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minWidth: constraints.maxWidth, // центрирование
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: tiles.map((e) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () {
+                      // context.push(
+                      //   '/sections/${item.id}?title=${Uri.encodeComponent(item.title)}',
+                      // );
+                    },
+                    child: Container(
+                      width: 90, // фиксированная ширина → нет сжатия
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      decoration: BoxDecoration(
+                        color: AppColors.card,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: 40)),
+                          const SizedBox(height: 6),
+                          Text(
+                            e,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodyMedium,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _MiniAdBanner extends StatelessWidget {
+  const _MiniAdBanner();
+
+  @override
+  Widget build(BuildContext context) {
+    return  ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: 120));
+
+    // return Container(
+    //   height: 100,
+    //   width: double.infinity,
+    //   decoration: BoxDecoration(
+    //     color: AppColors.card,
+    //     borderRadius: BorderRadius.circular(16),
+    //     border: Border.all(color: AppColors.border),
+    //   ),
+    //   child: const Center(child: Text('Мини рекламный баннер')),
+    // );
+  }
+}

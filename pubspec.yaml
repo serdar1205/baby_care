@@ -50,6 +50,8 @@ dependencies:
   intl: ^0.20.2
   hydrated_bloc: ^10.1.1
   path_provider: ^2.1.5
+  carousel_slider: ^5.1.2
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:

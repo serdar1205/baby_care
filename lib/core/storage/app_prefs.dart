@@ -5,13 +5,14 @@ class AppPreferences {
 
   AppPreferences(this._sharedPreferences);
 
-  Future<String> getLanguage() async {
-    return (_sharedPreferences.getString('Lang')) ?? 'ru';
+  final _boardingScreen = "_boardingScreen";
+
+  Future<void> setOnBoardingScreenViewed() async {
+    _sharedPreferences.setBool(_boardingScreen, true);
   }
 
-  Future<void> setLanguage(String lang) async {
-    await _sharedPreferences.setString('Lang', lang);
+  Future<bool> isOnBoardingScreenViewed() async {
+    return _sharedPreferences.getBool(_boardingScreen) ?? false;
   }
-
 
 }

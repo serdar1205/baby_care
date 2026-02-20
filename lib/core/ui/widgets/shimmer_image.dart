@@ -1,5 +1,4 @@
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
-import 'package:baby_care/core/constants/strings/endpoints.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +33,7 @@ class ImageWithShimmer extends StatelessWidget {
           width: width,
           child: Image.asset(
             ImageAssets.noImage,
-            fit: BoxFit.cover,
+            fit: BoxFit.contain,
           ),
         ),
       ),
@@ -43,7 +42,7 @@ class ImageWithShimmer extends StatelessWidget {
         width: width,
         child: Image.asset(
           ImageAssets.noImage,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
         ),
       ),
     );

@@ -14,7 +14,7 @@ abstract final class AppRoutes {
   static const String section = '/sections/:sectionId';
 
   static const String articles = '/articles';
-  static const String article = '/article/:id';
+  static const String article = '/articles/:id';
 
   // Остальное
   static const String media = '/media';
@@ -26,4 +26,5 @@ abstract final class AppRoutes {
   static const String user = '/user';
   static const String payments = '/payments';
   static const String additionalDataPage = '/additionalDataPage';
+  static const String language = '/language';
 }

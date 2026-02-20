@@ -2,15 +2,18 @@ import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/app_router.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/theme/app_theme.dart';
-import 'package:baby_care/feautures/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
-import 'package:baby_care/feautures/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
+import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
+import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
+import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:go_router/go_router.dart';
 
-import '../feautures/articles/presentation/state/article_category/article_category_cubit.dart';
+import '../features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'locator.dart';
 
 class App extends StatelessWidget {
@@ -29,6 +32,15 @@ class App extends StatelessWidget {
         ),
         BlocProvider<ArticleSubCategoryCubit>(
           create: (context) => locator<ArticleSubCategoryCubit>(),
+        ),
+        BlocProvider<ArticlesCubit>(
+          create: (context) => locator<ArticlesCubit>(),
+        ),
+        BlocProvider<ProfileCubit>(
+          create: (context) => locator<ProfileCubit>(),
+        ),
+        BlocProvider<BannerCubit>(
+          create: (context) => locator<BannerCubit>(),
         ),
       ],
       child: Builder(

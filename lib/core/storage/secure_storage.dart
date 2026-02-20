@@ -48,6 +48,11 @@ class SecureStorage {
     await storage.delete(key: _langKey);
   }
 
+  Future<void> setLanguageSelected(bool value) =>
+      storage.write(key: 'lang_selected', value: value.toString());
+
+  Future<bool> isLanguageSelected() async =>
+      (await storage.read(key: 'lang_selected')) == 'true';
 
 
 }

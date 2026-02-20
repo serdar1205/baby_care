@@ -1,28 +1,42 @@
 import 'package:baby_care/app/app.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
-import 'package:baby_care/feautures/articles/presentation/pages/article_page.dart';
-import 'package:baby_care/feautures/articles/presentation/pages/articles_category_page.dart';
-import 'package:baby_care/feautures/articles/presentation/pages/subcategory_page.dart';
-import 'package:baby_care/feautures/auth/presentation/pages/aditional_data_page.dart';
-import 'package:baby_care/feautures/auth/presentation/pages/login_page.dart';
-import 'package:baby_care/feautures/auth/presentation/pages/register.dart';
-import 'package:baby_care/feautures/auth/presentation/pages/splash2.dart';
-import 'package:baby_care/feautures/auth/presentation/pages/splash_screen.dart';
-import 'package:baby_care/feautures/home/presentation/pages/home_page.dart';
-import 'package:baby_care/feautures/media/presentation/pages/audio_page.dart';
-import 'package:baby_care/feautures/media/presentation/pages/media_page.dart';
-import 'package:baby_care/feautures/subscriprion/presentation/pages/payment_result_page.dart';
-import 'package:baby_care/feautures/subscriprion/presentation/pages/subscription_page.dart';
-import 'package:baby_care/feautures/user/presentation/page/user_page.dart';
+import 'package:baby_care/features/articles/presentation/pages/article_list_page.dart';
+import 'package:baby_care/features/articles/presentation/pages/articles_category_page.dart';
+import 'package:baby_care/features/articles/presentation/pages/subcategory_page.dart';
+import 'package:baby_care/features/auth/presentation/pages/aditional_data_page.dart';
+import 'package:baby_care/features/auth/presentation/pages/language_selection_page.dart';
+import 'package:baby_care/features/auth/presentation/pages/login_page.dart';
+import 'package:baby_care/features/auth/presentation/pages/register.dart';
+import 'package:baby_care/features/auth/presentation/pages/splash2.dart';
+import 'package:baby_care/features/auth/presentation/pages/splash_screen.dart';
+import 'package:baby_care/features/home/presentation/pages/home_page.dart';
+import 'package:baby_care/features/media/presentation/pages/audio_page.dart';
+import 'package:baby_care/features/media/presentation/pages/media_page.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/payment_result_page.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/subscription_page.dart';
+import 'package:baby_care/features/user/presentation/page/user_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import '../../../feautures/articles/presentation/pages/article_detail_page.dart';
-import '../../../feautures/media/presentation/pages/video_page.dart';
-import '../../../feautures/profile/presentation/pages/profile_page.dart';
+import '../../../features/articles/presentation/pages/article_detail_page.dart';
+import '../../../features/media/presentation/pages/video_page.dart';
+import '../../../features/profile/presentation/pages/profile_page.dart';
+
+final GlobalKey<NavigatorState> rootNavKey = GlobalKey<NavigatorState>();
 
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: AppRoutes.splash1,
+    navigatorKey: rootNavKey,
+    // redirect: (context, state) async {
+    //   final isSelected =
+    //   await locator<SecureStorage>().isLanguageSelected();
+    //
+    //   if (!isSelected && state.uri.path != AppRoutes.language) {
+    //     return AppRoutes.language;
+    //   }
+    //
+    //   return null;
+    // },
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -57,7 +71,7 @@ class AppRouter {
                       int id = int.parse(sectionId);
 
                       return MaterialPage(
-                        child: SectionGridPage(
+                        child: SubcategoryPage(
                           sectionId: id,
                           title: title,
                         ),
@@ -163,6 +177,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.payments,
         builder: (context, state) => PaymentsHistoryPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.language,
+        builder: (_, __) => const LanguageSelectionPage(),
       ),
     ],
   );
