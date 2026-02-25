@@ -20,8 +20,11 @@ class ArticlesRepository {
     return remote.getArticles(id);
   }
 
-  Future<ApiResult<ArticleModel>>  getArticleDetails(int id) {
+  Future<ApiResult<ArticleModel>> getArticleDetails(int id) {
     return remote.getArticleDetails(id);
   }
 
+  Future<ApiResult<({int likeCount, bool recorded})>> toggleLike(int id) {
+    return remote.toggleLike(id);
+  }
 }

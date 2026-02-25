@@ -27,8 +27,38 @@ class ArticleDetailsCubit extends Cubit<ArticleDetailsState> {
     }
 
     final err = result.error;
-
-
     emit(ArticleDetailsError(err?.message ?? 'Error'));
+  }
+
+  Future<void> toggleLike() async {
+    final current = state;
+    if (current is! ArticleDetailsLoaded) return;
+
+    final article = current.article;
+    final articleId = article.id;
+    if (articleId == null) return;
+
+    // Optimistic update
+    final optimistic = article.copyWith(
+      isLiked: !article.isLiked,
+      likeCount: article.isLiked
+          ? (article.likeCount ?? 1) - 1
+          : (article.likeCount ?? 0) + 1,
+    );
+    emit(ArticleDetailsLoaded(optimistic));
+
+    final result = await repository.toggleLike(articleId);
+
+    if (result.isSuccess && result.data != null) {
+      final (:likeCount, :recorded) = result.data!;
+      final synced = article.copyWith(
+        likeCount: likeCount,
+        isLiked: recorded,
+      );
+      emit(ArticleDetailsLoaded(synced));
+    } else {
+      // Revert on failure
+      emit(ArticleDetailsLoaded(article));
+    }
   }
 }

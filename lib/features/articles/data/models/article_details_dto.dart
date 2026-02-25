@@ -1,3 +1,5 @@
+import 'package:baby_care/core/constants/strings/endpoints.dart';
+
 class ArticleModel {
   final int? id;
   final String? title;
@@ -10,6 +12,7 @@ class ArticleModel {
   final int? readCount;
   final int? viewCount;
   final int? likeCount;
+  final bool isLiked;
 
   const ArticleModel({
     this.id,
@@ -23,6 +26,7 @@ class ArticleModel {
     this.readCount,
     this.viewCount,
     this.likeCount,
+    this.isLiked = false,
   });
 
   factory ArticleModel.fromJson(Map<String, dynamic> json) {
@@ -38,6 +42,7 @@ class ArticleModel {
       readCount: json['read_count'] as int?,
       viewCount: json['view_count'] as int?,
       likeCount: json['like_count'] as int?,
+      isLiked: json['is_liked'] as bool? ?? false,
     );
   }
 
@@ -54,6 +59,7 @@ class ArticleModel {
       'read_count': readCount,
       'view_count': viewCount,
       'like_count': likeCount,
+      'is_liked': isLiked,
     };
   }
 
@@ -69,6 +75,7 @@ class ArticleModel {
     int? readCount,
     int? viewCount,
     int? likeCount,
+    bool? isLiked,
   }) {
     return ArticleModel(
       id: id ?? this.id,
@@ -82,11 +89,22 @@ class ArticleModel {
       readCount: readCount ?? this.readCount,
       viewCount: viewCount ?? this.viewCount,
       likeCount: likeCount ?? this.likeCount,
+      isLiked: isLiked ?? this.isLiked,
     );
   }
 
-  /// helpers
   bool get hasVideo => video != null && video!.isNotEmpty;
   bool get hasAudioTm => audioTm != null && audioTm!.isNotEmpty;
   bool get hasAudioRu => audioRu != null && audioRu!.isNotEmpty;
+
+  /// Returns an absolute video URL. If [video] is a relative path,
+  /// the server origin from [ApiEndpoints.baseUrl] is prepended.
+  String get fullVideoUrl {
+    if (video == null || video!.isEmpty) return '';
+    final uri = Uri.tryParse(video!);
+    if (uri != null && uri.hasScheme) return video!;
+    final baseUri = Uri.parse(ApiEndpoints.baseUrl);
+    final origin = '${baseUri.scheme}://${baseUri.host}:${baseUri.port}';
+    return '$origin$video';
+  }
 }

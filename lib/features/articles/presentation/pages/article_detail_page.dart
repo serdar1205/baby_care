@@ -1,15 +1,17 @@
 import 'dart:async';
+
 import 'package:baby_care/app/locator.dart';
+import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
+import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/ui/app_scaffold.dart';
 import 'package:video_player/video_player.dart';
 
-import 'package:chewie/chewie.dart';
+import '../../../../core/ui/app_scaffold.dart';
 
 class ArticlePage extends StatelessWidget {
   final String articleId;
@@ -90,8 +92,8 @@ class _Content extends StatelessWidget {
               ),
               child: article.hasVideo
                   ? ArticleVideoPlayer(
-                videoUrl: article.video!,
-              )
+                      videoUrl: article.fullVideoUrl,
+                    )
                   : ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: ImageWithShimmer(
@@ -102,27 +104,6 @@ class _Content extends StatelessWidget {
               ),
             ),
           ),
-          // AspectRatio(
-          //   aspectRatio: 16 / 9,
-          //   child: Container(
-          //     decoration: BoxDecoration(
-          //       color: AppColors.bannerBackground,
-          //       borderRadius: BorderRadius.circular(16),
-          //       border: Border.all(color: AppColors.border),
-          //     ),
-          //     child: article.hasVideo
-          //         ? Center(child: Text('video'))
-          //         : ClipRRect(
-          //       borderRadius: BorderRadius.circular(16),
-          //
-          //       child: ImageWithShimmer(
-          //               imageUrl: article.image,
-          //               width: double.infinity,
-          //               height: double.infinity,
-          //             ),
-          //         ),
-          //   ),
-          // ),
           const SizedBox(height: 16),
 
           // Title
@@ -135,13 +116,15 @@ class _Content extends StatelessWidget {
             ),
             child: Text(title, style: Theme.of(context).textTheme.titleLarge),
           ),
-// после Title container
           const SizedBox(height: 12),
 
           ArticleStatsRow(
             readCount: article.readCount ?? 0,
             viewCount: article.viewCount ?? 0,
             likeCount: article.likeCount ?? 0,
+            isLiked: article.isLiked,
+            onLikeTap: () =>
+                context.read<ArticleDetailsCubit>().toggleLike(),
           ),
 
           const SizedBox(height: 12),
@@ -197,7 +180,6 @@ class _Content extends StatelessWidget {
   }
 }
 
-
 class ArticleVideoPlayer extends StatefulWidget {
   final String videoUrl;
 
@@ -247,7 +229,16 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
     });
 
     try {
-      final vc = VideoPlayerController.networkUrl(Uri.parse(widget.videoUrl));
+      final token = await locator<SecureStorage>().getAccessToken();
+      final headers = <String, String>{
+        if (token != null) 'Authorization': 'Bearer $token',
+      };
+
+      final vc = VideoPlayerController.networkUrl(
+        Uri.parse(widget.videoUrl),
+        httpHeaders: headers,
+        formatHint: VideoFormat.other,
+      );
       await vc.initialize();
 
       if (!mounted) {
@@ -263,7 +254,6 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
         allowMuting: true,
       );
 
-      // dispose old controllers (if any)
       _chewieController?.dispose();
       _videoController?.dispose();
 
@@ -278,9 +268,9 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
           _showError = false;
         });
       }
-    } catch (_) {
+    } catch (e, st) {
+      debugPrint('Video init failed: $e\n$st');
       _timeoutTimer?.cancel();
-      // clean up on failure
       _chewieController?.dispose();
       _videoController?.dispose();
       _chewieController = null;
@@ -363,23 +353,25 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
   }
 }
 
-
-
 class ArticleStatsRow extends StatelessWidget {
   final int readCount;
   final int viewCount;
   final int likeCount;
+  final bool isLiked;
+  final VoidCallback? onLikeTap;
 
   const ArticleStatsRow({
     super.key,
     required this.readCount,
     required this.viewCount,
     required this.likeCount,
+    this.isLiked = false,
+    this.onLikeTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    Widget item(IconData icon, String label, int value) {
+    Widget stat(IconData icon, String label, int value) {
       return Expanded(
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -421,106 +413,58 @@ class ArticleStatsRow extends StatelessWidget {
 
     return Row(
       children: [
-        item(Icons.menu_book_rounded, 'Read', readCount),
+        stat(Icons.menu_book_rounded, 'Read', readCount),
         const SizedBox(width: 10),
-        item(Icons.remove_red_eye_rounded, 'Views', viewCount),
+        stat(Icons.remove_red_eye_rounded, 'Views', viewCount),
         const SizedBox(width: 10),
-        item(Icons.favorite_rounded, 'Likes', likeCount),
+        Expanded(
+          child: GestureDetector(
+            onTap: onLikeTap,
+            child: Container(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    isLiked
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    size: 18,
+                    color: isLiked ? Colors.red : AppColors.textSecondary,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    '$likeCount',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  const Flexible(
+                    child: Text(
+                      'Likes',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }
 }
-// class ArticlePage extends StatelessWidget {
-//   final String articleId;
-//   final String title;
-//
-//   const ArticlePage({
-//     super.key,
-//     required this.articleId,
-//     required this.title,
-//   });
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return AppScaffold(
-//       title: 'makala',
-//       child: ListView(
-//         padding: const EdgeInsets.all(16),
-//         children: [
-//           // Media (image/video)
-//           AspectRatio(
-//             aspectRatio: 16 / 9,
-//
-//             child: Container(
-//               height: 210,
-//               decoration: BoxDecoration(
-//                 color: AppColors.bannerBackground,
-//                 borderRadius: BorderRadius.circular(16),
-//                 border: Border.all(color: AppColors.border),
-//               ),
-//               child: const Center(child: Text('makala degişli surat / gysga wideo')),
-//             ),
-//           ),
-//           const SizedBox(height: 16),
-//
-//           // Title
-//           Container(
-//             padding: const EdgeInsets.all(14),
-//             decoration: BoxDecoration(
-//               color: AppColors.card,
-//               borderRadius: BorderRadius.circular(16),
-//               border: Border.all(color: AppColors.border),
-//             ),
-//             child: Text(
-//               title,
-//               style: Theme.of(context).textTheme.titleLarge,
-//             ),
-//           ),
-//           const SizedBox(height: 12),
-//
-//           // Audio listen block (optional)
-//           Container(
-//             padding: const EdgeInsets.all(14),
-//             decoration: BoxDecoration(
-//               color: AppColors.card,
-//               borderRadius: BorderRadius.circular(16),
-//               border: Border.all(color: AppColors.border),
-//             ),
-//             child: Row(
-//               children: [
-//                 const Icon(Icons.play_circle_fill, color: AppColors.primary),
-//                 const SizedBox(width: 10),
-//                 Expanded(
-//                   child: Text(
-//                     'makalany sesi diňlemek (naушnik)',
-//                     style: Theme.of(context).textTheme.bodyMedium,
-//                   ),
-//                 ),
-//                 TextButton(
-//                   onPressed: () {},
-//                   child: const Text('Play'),
-//                 ),
-//               ],
-//             ),
-//           ),
-//           const SizedBox(height: 12),
-//
-//           // Text
-//           Container(
-//             padding: const EdgeInsets.all(14),
-//             decoration: BoxDecoration(
-//               color: AppColors.card,
-//               borderRadius: BorderRadius.circular(16),
-//               border: Border.all(color: AppColors.border),
-//             ),
-//             child: Text(
-//               'makalanyň teksti\n\n'
-//                   'Bu ýerde makalanyň doly teksti görkeziler. Häzir bu diňe UI-zaglushka.',
-//               style: Theme.of(context).textTheme.bodyMedium,
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }

@@ -1,10 +1,8 @@
-import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/constants/strings/endpoints.dart';
 import 'package:baby_care/core/network/dio_client.dart';
 import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/core/result/api_result.dart';
 import 'package:baby_care/core/result/dio_error_mapper.dart';
-import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:dio/dio.dart';
 
 import 'models/article_details_dto.dart';
@@ -66,6 +64,26 @@ class ArticlesApi {
       final model = ArticleModel.fromJson(response.data['data']);
 
       return ApiResult.success(model);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
+  /// Toggles like for the article. Returns `({int likeCount, bool recorded})`.
+  Future<ApiResult<({int likeCount, bool recorded})>> toggleLike(
+    int id,
+  ) async {
+    try {
+      final response = await client.dio.post(ApiEndpoints.articleLike(id));
+      final json = response.data as Map<String, dynamic>;
+      final data = json['data'] as Map<String, dynamic>;
+      final likeCount = data['like_count'] as int;
+      final recorded = json['recorded'] as bool;
+      return ApiResult.success((likeCount: likeCount, recorded: recorded));
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (e) {
