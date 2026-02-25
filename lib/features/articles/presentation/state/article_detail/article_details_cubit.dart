@@ -1,10 +1,11 @@
+import 'dart:async';
+
 import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'article_details_state.dart';
-
 
 class ArticleDetailsCubit extends Cubit<ArticleDetailsState> {
   final ArticlesRepository repository;
@@ -23,11 +24,20 @@ class ArticleDetailsCubit extends Cubit<ArticleDetailsState> {
         return;
       }
       emit(ArticleDetailsLoaded(article));
+      unawaited(repository.recordRead(id));
       return;
     }
 
     final err = result.error;
     emit(ArticleDetailsError(err?.message ?? 'Error'));
+  }
+
+  Future<void> recordRead() async {
+    final current = state;
+    if (current is! ArticleDetailsLoaded) return;
+    final articleId = current.article.id;
+    if (articleId == null) return;
+    await repository.recordRead(articleId);
   }
 
   Future<void> toggleLike() async {

@@ -159,22 +159,87 @@ class _Content extends StatelessWidget {
           if (article.hasAudioTm || article.hasAudioRu)
             const SizedBox(height: 12),
 
-          // Text
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.card,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Text(
-              (article.description?.trim().isNotEmpty ?? false)
-                  ? article.description!.trim()
-                  : '',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-          ),
+          // Description (with optional "Read more" and read-count API)
+          _ArticleDescription(article: article),
         ],
+      ),
+    );
+  }
+}
+
+/// Description text: if more than 5 lines, show 5 lines + "Read more" button.
+/// On "Read more" tap: expand and POST read API.
+class _ArticleDescription extends StatefulWidget {
+  final ArticleModel article;
+
+  const _ArticleDescription({required this.article});
+
+  @override
+  State<_ArticleDescription> createState() => _ArticleDescriptionState();
+}
+
+class _ArticleDescriptionState extends State<_ArticleDescription> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final description =
+        (widget.article.description?.trim().isNotEmpty ?? false)
+            ? widget.article.description!.trim()
+            : '';
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          if (description.isEmpty) {
+            return Text(
+              description,
+              style: Theme.of(context).textTheme.bodyMedium,
+            );
+          }
+
+          final style = Theme.of(context).textTheme.bodyMedium ?? const TextStyle();
+          final span = TextSpan(text: description, style: style);
+          final painter = TextPainter(
+            text: span,
+            maxLines: 5,
+            textDirection: TextDirection.ltr,
+          );
+          painter.layout(maxWidth: constraints.maxWidth);
+          final hasMoreThanFiveLines = painter.didExceedMaxLines;
+          final showReadMore =
+              !_expanded && hasMoreThanFiveLines;
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                description,
+                style: style,
+                maxLines: showReadMore ? 5 : null,
+                overflow: showReadMore ? TextOverflow.ellipsis : null,
+              ),
+              if (showReadMore)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {
+                      setState(() => _expanded = true);
+                      context.read<ArticleDetailsCubit>().recordRead();
+                    },
+                    child: const Text('Read more'),
+                  ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }

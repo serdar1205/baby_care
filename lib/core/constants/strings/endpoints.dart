@@ -14,6 +14,7 @@ class ApiEndpoints {
   static String articles(int id) => '/articles?category_id=$id';
   static String articleDetail(int id) => '/articles/$id';
   static String articleLike(int id) => '/articles/$id/like';
+  static String articleRead(int id) => '/articles/$id/read';
   static String banners(String type) => '/slides?type=$type';
 
 }

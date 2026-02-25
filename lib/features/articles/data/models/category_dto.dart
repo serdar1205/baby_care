@@ -27,6 +27,7 @@ class ArticleCategoryModel {
   final String image;
   final int order;
   final int? categoryId;
+  final bool hasSubCat;
 
   ArticleCategoryModel({
     required this.id,
@@ -36,6 +37,7 @@ class ArticleCategoryModel {
     required this.image,
     required this.order,
     this.categoryId,
+    this.hasSubCat = false,
   });
 
   factory ArticleCategoryModel.fromJson(Map<String, dynamic> json) {
@@ -47,6 +49,7 @@ class ArticleCategoryModel {
       image: json['image'] ?? '',
       order: json['order'] ?? 0,
       categoryId: json['category_id'],
+      hasSubCat: (json['subcategory']) != null ? true : false,
     );
   }
 

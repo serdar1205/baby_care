@@ -7,19 +7,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/ui/app_scaffold.dart';
 
-
 //todo 1
 class ArticlesCategoryPage extends StatefulWidget {
   const ArticlesCategoryPage({super.key});
 
   @override
-  State<ArticlesCategoryPage> createState() =>
-      _ArticlesCategoryPageState();
+  State<ArticlesCategoryPage> createState() => _ArticlesCategoryPageState();
 }
 
-class _ArticlesCategoryPageState
-    extends State<ArticlesCategoryPage> {
-
+class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
   @override
   void initState() {
     super.initState();
@@ -29,24 +25,19 @@ class _ArticlesCategoryPageState
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
-      onRefresh: () async{
+      onRefresh: () async {
         context.read<ArticleCategoriesCubit>().loadArticleCategories();
-
       },
       child: AppScaffold(
         title: 'Makalalar',
         child: BlocBuilder<ArticleCategoriesCubit, ArticleCategoriesState>(
           builder: (context, state) {
             if (state is ArticleCategoriesLoading) {
-              return const Center(
-                child: CircularProgressIndicator(),
-              );
+              return const Center(child: CircularProgressIndicator());
             }
 
             if (state is ArticleCategoriesError) {
-              return Center(
-                child: Text(state.message),
-              );
+              return Center(child: Text(state.message));
             }
 
             if (state is ArticleCategoriesLoaded) {
@@ -55,8 +46,7 @@ class _ArticlesCategoryPageState
               return GridView.builder(
                 padding: const EdgeInsets.all(16),
                 itemCount: items.length,
-                gridDelegate:
-                const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
@@ -68,10 +58,22 @@ class _ArticlesCategoryPageState
                   return InkWell(
                     borderRadius: BorderRadius.circular(16),
                     onTap: () {
-                      context.push(
-                        '/sections/${item.id}?title=${Uri.encodeComponent(item.title)}',
-                      );
+                      if (item.hasSubCat) {
+                        print('111111111111111');
 
+                        context.push(
+                          '/sections/${item.id}?title=${Uri.encodeComponent(item.title)}',
+                        );
+
+
+                      } else {
+                        print('2222222222222222');
+
+                        context.push(
+                          '/articles?categoryId=${item.id}&title=${Uri.encodeComponent(item.title ?? '')}',
+                        );
+
+                      }
                     },
                     child: Container(
                       decoration: BoxDecoration(
@@ -85,21 +87,18 @@ class _ArticlesCategoryPageState
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(12),
                               child: ImageWithShimmer(
-                                imageUrl: item.image ,
+                                imageUrl: item.image,
                                 width: double.infinity,
                                 height: 80,
                               ),
                             ),
                           ),
                           Padding(
-                            padding:
-                            const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
                             child: Text(
                               item.title,
                               textAlign: TextAlign.center,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium,
+                              style: Theme.of(context).textTheme.titleMedium,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -119,5 +118,3 @@ class _ArticlesCategoryPageState
     );
   }
 }
-
-

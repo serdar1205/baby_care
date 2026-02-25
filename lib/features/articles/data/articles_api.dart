@@ -73,6 +73,20 @@ class ArticlesApi {
     }
   }
 
+  /// Records a read for the article (POST articles/{id}/read).
+  Future<ApiResult<void>> recordRead(int id) async {
+    try {
+      await client.dio.post(ApiEndpoints.articleRead(id));
+      return ApiResult.success();
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
   /// Toggles like for the article. Returns `({int likeCount, bool recorded})`.
   Future<ApiResult<({int likeCount, bool recorded})>> toggleLike(
     int id,
