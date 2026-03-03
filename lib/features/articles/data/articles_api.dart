@@ -13,6 +13,25 @@ class ArticlesApi {
 
   ArticlesApi(this.client);
 
+  Future<ApiResult<List<ArticleModel>>> getNewArticles() async {
+    try {
+      final response = await client.dio.get(ApiEndpoints.newArticles);
+      final data = response.data as Map<String, dynamic>?;
+      final list = data?['data'] as List<dynamic>?;
+      final items = (list ?? [])
+          .whereType<Map<String, dynamic>>()
+          .map(ArticleModel.fromJson)
+          .toList();
+      return ApiResult.success(items);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
   Future<ApiResult<List<ArticleCategoryModel>>> getArticleCategories() async {
     try {
       final response = await client.dio.get(ApiEndpoints.rootCategories);
@@ -27,9 +46,14 @@ class ArticlesApi {
       );
     }
   }
-  Future<ApiResult<List<ArticleCategoryModel>>> getArticleSubCategories(int id) async {
+
+  Future<ApiResult<List<ArticleCategoryModel>>> getArticleSubCategories(
+    int id,
+  ) async {
     try {
-      final response = await client.dio.get(ApiEndpoints.articleSubCategories(id));
+      final response = await client.dio.get(
+        ApiEndpoints.articleSubCategories(id),
+      );
 
       final model = CategoriesResponse.fromJson(response.data);
 
@@ -42,6 +66,7 @@ class ArticlesApi {
       );
     }
   }
+
   Future<ApiResult<List<ArticleCategoryModel>>> getArticles(int id) async {
     try {
       final response = await client.dio.get(ApiEndpoints.articles(id));
@@ -57,6 +82,7 @@ class ArticlesApi {
       );
     }
   }
+
   Future<ApiResult<ArticleModel>> getArticleDetails(int id) async {
     try {
       final response = await client.dio.get(ApiEndpoints.articleDetail(id));
@@ -88,9 +114,7 @@ class ArticlesApi {
   }
 
   /// Toggles like for the article. Returns `({int likeCount, bool recorded})`.
-  Future<ApiResult<({int likeCount, bool recorded})>> toggleLike(
-    int id,
-  ) async {
+  Future<ApiResult<({int likeCount, bool recorded})>> toggleLike(int id) async {
     try {
       final response = await client.dio.post(ApiEndpoints.articleLike(id));
       final json = response.data as Map<String, dynamic>;

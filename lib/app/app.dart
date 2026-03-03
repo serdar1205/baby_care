@@ -6,6 +6,7 @@ import 'package:baby_care/features/articles/presentation/state/article_subcatego
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
+import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
@@ -41,6 +42,7 @@ class App extends StatelessWidget {
           create: (context) => locator<ProfileCubit>(),
         ),
         BlocProvider<BannerCubit>(create: (context) => locator<BannerCubit>()),
+        BlocProvider<HomeCubit>(create: (context) => locator<HomeCubit>()),
         BlocProvider<MediaCubit>(create: (context) => locator<MediaCubit>()),
       ],
       child: Builder(

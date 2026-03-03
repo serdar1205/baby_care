@@ -14,6 +14,7 @@ import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/banner/data/banner_datasource.dart';
 import 'package:baby_care/features/banner/data/banner_repo.dart';
+import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/features/media/data/media_datasource.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
@@ -102,6 +103,7 @@ Future<void> initLocator() async {
   locator.registerSingleton<ArticlesCubit>(ArticlesCubit(locator()));
   locator.registerSingleton<ProfileCubit>(ProfileCubit(locator()));
   locator.registerLazySingleton<BannerCubit>(() => BannerCubit(locator()));
+  locator.registerLazySingleton<HomeCubit>(() => HomeCubit(locator()));
   locator.registerLazySingleton<MediaCubit>(() => MediaCubit(locator()));
   locator.registerFactory<MediaFilesCubit>(() => MediaFilesCubit(locator()));
   locator.registerFactory<ArticleDetailsCubit>(

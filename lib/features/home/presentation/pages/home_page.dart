@@ -1,9 +1,11 @@
-import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
+import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/search_widget.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
+import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
+import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -37,8 +39,10 @@ class _HomePageState extends State<HomePage> {
       title: 'Bäbejigmiň idegi',
       child: RefreshIndicator(
         onRefresh: () async {
-          await context.read<BannerCubit>().loadAll(['first', 'second', 'third']);
-
+          final bannerCubit = context.read<BannerCubit>();
+          final homeCubit = context.read<HomeCubit>();
+          await bannerCubit.loadAll(['first', 'second', 'third']);
+          await homeCubit.loadNewArticles();
         },
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -65,7 +69,6 @@ class _HomePageState extends State<HomePage> {
               SizedBox(height: 20),
               // _MiniAdBanner(),
               BottomSliderWidget(),
-
             ],
           ),
         ),
@@ -139,24 +142,62 @@ class _AdviceBanner extends StatelessWidget {
   }
 }
 
-class _PopularArticlesSection extends StatelessWidget {
+class _PopularArticlesSection extends StatefulWidget {
   const _PopularArticlesSection();
+
+  @override
+  State<_PopularArticlesSection> createState() =>
+      _PopularArticlesSectionState();
+}
+
+class _PopularArticlesSectionState extends State<_PopularArticlesSection> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<HomeCubit>().loadNewArticles();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Новые  статьи', style: Theme.of(context).textTheme.titleMedium),
+        Text('Новые статьи', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
-        Row(
-          children: const [
-            Expanded(child: _ArticleCard()),
-            SizedBox(width: 12),
-            Expanded(child: _ArticleCard()),
-            SizedBox(width: 12),
-            Expanded(child: _ArticleCard()),
-          ],
+        BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) {
+            if (state.newArticlesStatus == NewArticlesStatus.loading &&
+                state.newArticles.isEmpty) {
+              return const SizedBox(
+                height: 140,
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            if (state.newArticlesStatus == NewArticlesStatus.failure &&
+                state.newArticles.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  state.newArticlesError ?? 'Error',
+                  style: const TextStyle(color: AppColors.textSecondary),
+                ),
+              );
+            }
+            if (state.newArticles.isEmpty) {
+              return const SizedBox(height: 0);
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (int i = 0; i < state.newArticles.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 12),
+                  Expanded(
+                    child: _ArticleCard(article: state.newArticles[i]),
+                  ),
+                ],
+              ],
+            );
+          },
         ),
       ],
     );
@@ -164,39 +205,57 @@ class _PopularArticlesSection extends StatelessWidget {
 }
 
 class _ArticleCard extends StatelessWidget {
-  const _ArticleCard();
+  const _ArticleCard({required this.article});
+
+  final ArticleModel article;
 
   @override
   Widget build(BuildContext context) {
+    final id = article.id;
+    final title = article.title ?? '';
+    final imageUrl = article.image ?? '';
+
     return InkWell(
-      onTap: () {
-        // context.push(
-        //   '/articles/${a.id}?title=${Uri.encodeComponent(a.title ?? '')}',
-        // );
-      },
+      onTap: id != null
+          ? () {
+              context.push(
+                '${AppRoutes.articles}/$id?title=${Uri.encodeComponent(title)}',
+              );
+            }
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: 90)),
+            borderRadius: BorderRadius.circular(12),
+            child: ImageWithShimmer(
+              imageUrl: imageUrl,
+              width: double.infinity,
+              height: 90,
+            ),
+          ),
           const SizedBox(height: 8),
-          const Text(
-            'Название статьи',
+          Text(
+            title,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 6),
           SizedBox(
             width: double.infinity,
             child: InkWell(
-              onTap: () {},
+              onTap: id != null
+                  ? () {
+                      context.push(
+                        '${AppRoutes.articles}/$id?title=${Uri.encodeComponent(title)}',
+                      );
+                    }
+                  : null,
               child: Container(
-                padding: EdgeInsets.all(8),
+                padding: const EdgeInsets.all(8),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  shape: BoxShape.rectangle,
                   color: AppColors.accentGreen,
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -252,8 +311,13 @@ class _QuickTilesSection extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: 40)),
+                            borderRadius: BorderRadius.circular(12),
+                            child: ImageWithShimmer(
+                              imageUrl: img2,
+                              width: double.infinity,
+                              height: 40,
+                            ),
+                          ),
                           const SizedBox(height: 6),
                           Text(
                             e,
@@ -279,9 +343,14 @@ class _MiniAdBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: 120));
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: ImageWithShimmer(
+        imageUrl: img2,
+        width: double.infinity,
+        height: 120,
+      ),
+    );
 
     // return Container(
     //   height: 100,

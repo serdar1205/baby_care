@@ -1,6 +1,31 @@
 part of 'home_cubit.dart';
 
-@immutable
-sealed class HomeState {}
+enum NewArticlesStatus { initial, loading, success, failure }
 
-final class HomeInitial extends HomeState {}
+@immutable
+class HomeState extends Equatable {
+  const HomeState({
+    this.newArticlesStatus = NewArticlesStatus.initial,
+    this.newArticles = const [],
+    this.newArticlesError,
+  });
+
+  final NewArticlesStatus newArticlesStatus;
+  final List<ArticleModel> newArticles;
+  final String? newArticlesError;
+
+  HomeState copyWith({
+    NewArticlesStatus? newArticlesStatus,
+    List<ArticleModel>? newArticles,
+    String? newArticlesError,
+  }) {
+    return HomeState(
+      newArticlesStatus: newArticlesStatus ?? this.newArticlesStatus,
+      newArticles: newArticles ?? this.newArticles,
+      newArticlesError: newArticlesError,
+    );
+  }
+
+  @override
+  List<Object?> get props => [newArticlesStatus, newArticles, newArticlesError];
+}

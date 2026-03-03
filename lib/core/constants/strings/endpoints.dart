@@ -6,6 +6,7 @@ class ApiEndpoints {
   static const logout = '/logout';
   static const profile = '/profile';
   static const rootCategories = '/article-categories/roots';
+  static const newArticles = '/new-articles';
 
   static String articleSubCategories(int id) =>
       '/article-categories/$id/children';

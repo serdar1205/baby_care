@@ -2,10 +2,7 @@ class CategoriesResponse {
   final bool success;
   final List<ArticleCategoryModel> data;
 
-  CategoriesResponse({
-    required this.success,
-    required this.data,
-  });
+  CategoriesResponse({required this.success, required this.data});
 
   factory CategoriesResponse.fromJson(Map<String, dynamic> json) {
     return CategoriesResponse(
@@ -16,8 +13,6 @@ class CategoriesResponse {
     );
   }
 }
-
-
 
 class ArticleCategoryModel {
   final int id;
