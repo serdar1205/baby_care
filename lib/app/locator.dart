@@ -14,6 +14,9 @@ import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/banner/data/banner_datasource.dart';
 import 'package:baby_care/features/banner/data/banner_repo.dart';
+import 'package:baby_care/features/media/data/media_datasource.dart';
+import 'package:baby_care/features/media/data/media_repository.dart';
+import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
 import 'package:baby_care/features/profile/data/profile_api.dart';
 import 'package:baby_care/features/profile/data/profile_repository.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
@@ -31,22 +34,19 @@ Future<void> initLocator() async {
     aOptions: AndroidOptions(encryptedSharedPreferences: true),
   );
 
-
-
   locator.registerLazySingleton<FlutterSecureStorage>(() => secureStorage);
 
-  locator.registerLazySingleton<SecureStorage>(() => SecureStorage(secureStorage));
-
-
+  locator.registerLazySingleton<SecureStorage>(
+    () => SecureStorage(secureStorage),
+  );
 
   final sharedPrefs = await SharedPreferences.getInstance();
 
   locator.registerLazySingleton<SharedPreferences>(() => sharedPrefs);
 
   locator.registerLazySingleton<AppPreferences>(
-        () => AppPreferences(locator()),
+    () => AppPreferences(locator()),
   );
-
 
   locator.registerLazySingleton<DioClient>(
     () => DioClient(
@@ -55,21 +55,18 @@ Future<void> initLocator() async {
     ),
   );
 
-
-
   ///datasource
   locator.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSource(locator()),
   );
 
-  locator.registerLazySingleton<ArticlesApi>(
-    () => ArticlesApi(locator()),
-  );
-  locator.registerLazySingleton<ProfileApi>(
-    () => ProfileApi(locator()),
-  );
+  locator.registerLazySingleton<ArticlesApi>(() => ArticlesApi(locator()));
+  locator.registerLazySingleton<ProfileApi>(() => ProfileApi(locator()));
   locator.registerLazySingleton<BannerRemoteDataSource>(
-        () => BannerRemoteDataSource(locator<DioClient>().dio),
+    () => BannerRemoteDataSource(locator<DioClient>().dio),
+  );
+  locator.registerLazySingleton<MediaRemoteDataSource>(
+    () => MediaRemoteDataSource(locator<DioClient>().dio),
   );
 
   ///repository
@@ -83,24 +80,29 @@ Future<void> initLocator() async {
     () => ProfileRepository(locator()),
   );
 
-
-
   locator.registerLazySingleton<BannerRepository>(
-        () => BannerRepository(locator()),
+    () => BannerRepository(locator()),
   );
-
+  locator.registerLazySingleton<MediaRepository>(
+    () => MediaRepository(locator()),
+  );
 
   ///blocs
   locator.registerSingleton<LanguageCubit>(LanguageCubit());
   locator.registerSingleton<AuthBloc>(AuthBloc(locator()));
   locator<AuthBloc>().add(CheckAuthEvent());
 
-  locator.registerSingleton<ArticleCategoriesCubit>(ArticleCategoriesCubit(locator()));
-  locator.registerSingleton<ArticleSubCategoryCubit>(ArticleSubCategoryCubit(locator()));
+  locator.registerSingleton<ArticleCategoriesCubit>(
+    ArticleCategoriesCubit(locator()),
+  );
+  locator.registerSingleton<ArticleSubCategoryCubit>(
+    ArticleSubCategoryCubit(locator()),
+  );
   locator.registerSingleton<ArticlesCubit>(ArticlesCubit(locator()));
   locator.registerSingleton<ProfileCubit>(ProfileCubit(locator()));
   locator.registerLazySingleton<BannerCubit>(() => BannerCubit(locator()));
+  locator.registerLazySingleton<MediaCubit>(() => MediaCubit(locator()));
   locator.registerFactory<ArticleDetailsCubit>(
-        () => ArticleDetailsCubit(locator()),
+    () => ArticleDetailsCubit(locator()),
   );
 }

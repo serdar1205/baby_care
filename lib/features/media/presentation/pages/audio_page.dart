@@ -1,52 +1,114 @@
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/features/media/data/models/media_category_model.dart';
+import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class AudioPage extends StatelessWidget {
+class AudioPage extends StatefulWidget {
   const AudioPage({super.key});
+
+  @override
+  State<AudioPage> createState() => _AudioPageState();
+}
+
+class _AudioPageState extends State<AudioPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<MediaCubit>().loadAudioCategories();
+  }
 
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
       title: 'audio bölümi',
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Expanded(child: _AudioTile(title: 'sesli makala')),
-            const SizedBox(height: 16),
-            Expanded(child: _AudioTile(title: 'çagalar üçin aýdymlar')),
-            const SizedBox(height: 16),
-            Expanded(child: _AudioTile(title: 'hüwdüler')),
-          ],
-        ),
+      child: BlocBuilder<MediaCubit, MediaState>(
+        builder: (context, state) {
+          if (state.status == MediaStatus.loading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (state.status == MediaStatus.failure) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  state.errorMessage ?? 'Error',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
+          }
+          if (state.status == MediaStatus.success && state.categories.isEmpty) {
+            return const Center(child: Text('No audio categories'));
+          }
+          return GridView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: state.categories.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1,
+            ),
+            itemBuilder: (_, index) {
+              final category = state.categories[index];
+              return _AudioCategoryCard(category: category);
+            },
+          );
+        },
       ),
     );
   }
 }
 
-class _AudioTile extends StatelessWidget {
-  final String title;
+class _AudioCategoryCard extends StatelessWidget {
+  const _AudioCategoryCard({required this.category});
 
-  const _AudioTile({required this.title});
+  final MediaCategoryModel category;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: (){
-        // context.push(
-        //   '/articles/${a.id}?title=${Uri.encodeComponent(a.title ?? '')}',
-        // );
+      onTap: () {
+        // TODO: navigate to category media files
       },
       borderRadius: BorderRadius.circular(16),
-
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.card,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppColors.border),
         ),
-        child: Center(child: Text(title, textAlign: TextAlign.center)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(15),
+                ),
+                child: category.cover.isNotEmpty
+                    ? Image.network(
+                        category.cover,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) =>
+                            const Icon(Icons.audiotrack_outlined, size: 48),
+                      )
+                    : const Icon(Icons.audiotrack_outlined, size: 48),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                category.title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

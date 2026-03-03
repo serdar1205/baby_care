@@ -1,56 +1,114 @@
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/features/media/data/models/media_category_model.dart';
+import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class VideoPage extends StatelessWidget {
+class VideoPage extends StatefulWidget {
   const VideoPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final items = [
-      'massaj / gimnastika',
-      'goldaý oýunlar',
-      'kämligiňi mukitler',
-      '0-3 aýlyk çaga üçin suratlar',
-      'çaga naharlarynyň taýýarlanyşy',
-      'kategoriýa',
-    ];
+  State<VideoPage> createState() => _VideoPageState();
+}
 
+class _VideoPageState extends State<VideoPage> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<MediaCubit>().loadVideoCategories();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return AppScaffold(
       title: 'video bölümi',
-      child: GridView.builder(
-        padding: const EdgeInsets.all(16),
-        itemCount: items.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 1,
-        ),
-        itemBuilder: (_, index) {
-          return InkWell(
-            onTap: (){
-              // context.push(
-              //   '/articles/${a.id}?title=${Uri.encodeComponent(a.title ?? '')}',
-              // );
-            },
-            borderRadius: BorderRadius.circular(16),
-
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Center(
+      child: BlocBuilder<MediaCubit, MediaState>(
+        builder: (context, state) {
+          if (state.status == MediaStatus.loading) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (state.status == MediaStatus.failure) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
                 child: Text(
-                  items[index],
+                  state.errorMessage ?? 'Error',
                   textAlign: TextAlign.center,
                 ),
               ),
+            );
+          }
+          if (state.status == MediaStatus.success && state.categories.isEmpty) {
+            return const Center(child: Text('No video categories'));
+          }
+          return GridView.builder(
+            padding: const EdgeInsets.all(16),
+            itemCount: state.categories.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1,
             ),
+            itemBuilder: (_, index) {
+              final category = state.categories[index];
+              return _VideoCategoryCard(category: category);
+            },
           );
         },
+      ),
+    );
+  }
+}
+
+class _VideoCategoryCard extends StatelessWidget {
+  const _VideoCategoryCard({required this.category});
+
+  final MediaCategoryModel category;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        // TODO: navigate to category media files
+      },
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(15),
+                ),
+                child: category.cover.isNotEmpty
+                    ? Image.network(
+                        category.cover,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) =>
+                            const Icon(Icons.video_library_outlined, size: 48),
+                      )
+                    : const Icon(Icons.video_library_outlined, size: 48),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                category.title,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

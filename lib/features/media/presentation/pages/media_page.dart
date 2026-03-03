@@ -11,13 +11,13 @@ class MediaPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.of(context).size.height;
     final flierHeight = height / 2 - 50;
-    return  AppScaffold(
+    return AppScaffold(
       title: 'Media',
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-           MediaSliderWidget(),
+            MediaSliderWidget(),
             const SizedBox(height: 20),
 
             Expanded(
@@ -50,10 +50,7 @@ class _MediaTile extends StatelessWidget {
   final String title;
   final VoidCallback onTap;
 
-  const _MediaTile({
-    required this.title,
-    required this.onTap,
-  });
+  const _MediaTile({required this.title, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -64,14 +61,14 @@ class _MediaTile extends StatelessWidget {
       child: Stack(
         children: [
           ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: double.infinity)),
-      Center(
-        child: Text(
-          title,
-          textAlign: TextAlign.center,
-        ),
-      ),
+            borderRadius: BorderRadius.circular(16),
+            child: ImageWithShimmer(
+              imageUrl: img2,
+              width: double.infinity,
+              height: double.infinity,
+            ),
+          ),
+          Center(child: Text(title, textAlign: TextAlign.center)),
         ],
       ),
     );
