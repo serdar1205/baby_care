@@ -153,8 +153,9 @@ class _MediaItemTile extends StatelessWidget {
                 '${AppRoutes.media}/play-audio/${item.id}',
                 extra: audioListArgs,
               );
+            } else {
+              context.push('${AppRoutes.media}/play-video/${item.id}');
             }
-            // TODO: open video player for video type
           },
           borderRadius: BorderRadius.circular(16),
           child: Padding(
