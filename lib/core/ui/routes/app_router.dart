@@ -152,7 +152,12 @@ class AppRouter {
                     path: AppRoutes.audioPlayer,
                     pageBuilder: (context, state) {
                       final id = int.parse(state.pathParameters['id']!);
-                      return MaterialPage(child: AudioPlayerPage(mediaId: id));
+                      final listArgs = state.extra is AudioPlayerListArgs
+                          ? state.extra! as AudioPlayerListArgs
+                          : null;
+                      return MaterialPage(
+                        child: AudioPlayerPage(mediaId: id, listArgs: listArgs),
+                      );
                     },
                   ),
                 ],

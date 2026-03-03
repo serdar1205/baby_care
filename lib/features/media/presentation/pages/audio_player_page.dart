@@ -10,10 +10,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 
+/// Extra data for next/previous navigation. Pass when opening from a list.
+class AudioPlayerListArgs {
+  const AudioPlayerListArgs({
+    required this.mediaIds,
+    required this.currentIndex,
+  });
+
+  final List<int> mediaIds;
+  final int currentIndex;
+}
+
 class AudioPlayerPage extends StatefulWidget {
-  const AudioPlayerPage({super.key, required this.mediaId});
+  const AudioPlayerPage({super.key, required this.mediaId, this.listArgs});
 
   final int mediaId;
+  final AudioPlayerListArgs? listArgs;
 
   @override
   State<AudioPlayerPage> createState() => _AudioPlayerPageState();
@@ -28,22 +40,50 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   StreamSubscription<PlayerException>? _errorSubscription;
 
   MediaFileModel? _media;
+  late int _currentIndex;
   Duration _position = Duration.zero;
   Duration? _duration;
   bool _isLoading = true;
   String? _errorMessage;
 
+  List<int>? get _mediaIds => widget.listArgs?.mediaIds;
+
+  bool get _hasPrevious => _mediaIds != null && _currentIndex > 0;
+
+  bool get _hasNext =>
+      _mediaIds != null && _currentIndex < _mediaIds!.length - 1;
+
   @override
   void initState() {
     super.initState();
+    _currentIndex = widget.listArgs?.currentIndex ?? 0;
     _listenToPlayer();
     _fetchAndPlay();
   }
 
-  Future<void> _fetchAndPlay() async {
-    final result =
-    await locator<MediaRepository>().getMediaItem(widget.mediaId);
+  int get _currentMediaId =>
+      _mediaIds != null &&
+          _currentIndex >= 0 &&
+          _currentIndex < _mediaIds!.length
+      ? _mediaIds![_currentIndex]
+      : widget.mediaId;
 
+  Future<void> _fetchAndPlay() async {
+    await _loadMediaById(_currentMediaId);
+  }
+
+  Future<void> _loadMediaById(int id) async {
+    setState(() {
+      _errorMessage = null;
+      _isLoading = true;
+      _media = null;
+    });
+
+    try {
+      await _player.stop();
+    } catch (_) {}
+
+    final result = await locator<MediaRepository>().getMediaItem(id);
     if (!mounted) return;
 
     if (result.isFailure) {
@@ -55,7 +95,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     }
 
     final media = result.data;
-
     if (media == null) {
       setState(() {
         _errorMessage = 'Media not found';
@@ -66,6 +105,18 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
 
     setState(() => _media = media);
     await _initAudio();
+  }
+
+  Future<void> _goToPrevious() async {
+    if (!_hasPrevious) return;
+    setState(() => _currentIndex--);
+    await _loadMediaById(_currentMediaId);
+  }
+
+  Future<void> _goToNext() async {
+    if (!_hasNext) return;
+    setState(() => _currentIndex++);
+    await _loadMediaById(_currentMediaId);
   }
 
   Future<void> _initAudio() async {
@@ -93,8 +144,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
       setState(() => _isLoading = false);
     } on MissingPluginException {
       setState(() {
-        _errorMessage =
-        'Audio plugin not loaded. Stop the app and run again.';
+        _errorMessage = 'Audio plugin not loaded. Stop the app and run again.';
         _isLoading = false;
       });
     } on PlayerException catch (e) {
@@ -111,19 +161,23 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   }
 
   void _listenToPlayer() {
-    _positionSubscription =
-        _player.positionStream.listen((p) => setState(() => _position = p));
+    _positionSubscription = _player.positionStream.listen(
+      (p) => setState(() => _position = p),
+    );
 
-    _durationSubscription =
-        _player.durationStream.listen((d) => setState(() => _duration = d));
+    _durationSubscription = _player.durationStream.listen(
+      (d) => setState(() => _duration = d),
+    );
 
-    _playerStateSubscription =
-        _player.playerStateStream.listen((_) => setState(() {}));
+    _playerStateSubscription = _player.playerStateStream.listen(
+      (_) => setState(() {}),
+    );
 
-    _errorSubscription =
-        _player.errorStream.listen((e) => setState(() {
-          _errorMessage = e?.message;
-        }));
+    _errorSubscription = _player.errorStream.listen(
+      (e) => setState(() {
+        _errorMessage = e.message;
+      }),
+    );
   }
 
   @override
@@ -178,10 +232,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFF8F9FF),
-              Color(0xFFEFF1FF),
-            ],
+            colors: [Color(0xFFF8F9FF), Color(0xFFEFF1FF)],
           ),
         ),
         child: SafeArea(
@@ -202,8 +253,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline_rounded,
-                size: 64, color: AppColors.error),
+            Icon(Icons.error_outline_rounded, size: 64, color: AppColors.error),
             const SizedBox(height: 16),
             Text(
               _errorMessage ?? 'Error',
@@ -222,8 +272,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   Widget _buildPlayer() {
     final duration = _duration ?? Duration.zero;
     final totalSec = duration.inSeconds;
-    final positionSec =
-    totalSec > 0 ? _position.inSeconds / totalSec : 0.0;
+    final positionSec = totalSec > 0 ? _position.inSeconds / totalSec : 0.0;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -249,8 +298,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           const SizedBox(height: 8),
           if (_media!.category != null)
             Container(
-              padding:
-              const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               decoration: BoxDecoration(
                 color: AppColors.primary.withOpacity(0.08),
                 borderRadius: BorderRadius.circular(30),
@@ -273,8 +321,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
               trackHeight: 6,
-              thumbShape:
-              const RoundSliderThumbShape(enabledThumbRadius: 8),
+              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
               overlayShape: SliderComponentShape.noOverlay,
               activeTrackColor: AppColors.primary,
               inactiveTrackColor: AppColors.border,
@@ -283,8 +330,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
             child: Slider(
               value: positionSec.clamp(0.0, 1.0),
               onChanged: totalSec > 0
-                  ? (v) => _seekTo(
-                  Duration(seconds: (v * totalSec).round()))
+                  ? (v) => _seekTo(Duration(seconds: (v * totalSec).round()))
                   : null,
             ),
           ),
@@ -292,19 +338,48 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(_formatDuration(_position),
-                  style: const TextStyle(
-                      fontSize: 12, color: AppColors.textHint)),
-              Text(_formatDuration(_duration),
-                  style: const TextStyle(
-                      fontSize: 12, color: AppColors.textHint)),
+              Text(
+                _formatDuration(_position),
+                style: const TextStyle(fontSize: 12, color: AppColors.textHint),
+              ),
+              Text(
+                _formatDuration(_duration),
+                style: const TextStyle(fontSize: 12, color: AppColors.textHint),
+              ),
             ],
           ),
 
           const SizedBox(height: 36),
-          _buildPlayPauseButton(),
+          _buildPlaybackControls(),
         ],
       ),
+    );
+  }
+
+  Widget _buildPlaybackControls() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton(
+          onPressed: _hasPrevious ? _goToPrevious : null,
+          icon: Icon(
+            Icons.skip_previous_rounded,
+            size: 40,
+            color: _hasPrevious ? AppColors.primary : AppColors.textHint,
+          ),
+        ),
+        const SizedBox(width: 16),
+        _buildPlayPauseButton(),
+        const SizedBox(width: 16),
+        IconButton(
+          onPressed: _hasNext ? _goToNext : null,
+          icon: Icon(
+            Icons.skip_next_rounded,
+            size: 40,
+            color: _hasNext ? AppColors.primary : AppColors.textHint,
+          ),
+        ),
+      ],
     );
   }
 
@@ -331,8 +406,11 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
         ],
       ),
       child: Center(
-        child: Icon(Icons.graphic_eq_rounded,
-            size: 64, color: AppColors.primary),
+        child: Icon(
+          Icons.graphic_eq_rounded,
+          size: 64,
+          color: AppColors.primary,
+        ),
       ),
     );
   }
@@ -343,12 +421,14 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _StatChip(
-            icon: Icons.visibility_outlined,
-            value: media.viewCount.toString()),
+          icon: Icons.visibility_outlined,
+          value: media.viewCount.toString(),
+        ),
         const SizedBox(width: 16),
         _StatChip(
-            icon: Icons.favorite_border_rounded,
-            value: media.likeCount.toString()),
+          icon: Icons.favorite_border_rounded,
+          value: media.likeCount.toString(),
+        ),
       ],
     );
   }
@@ -357,16 +437,13 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     final processingState = _player.processingState;
     final isLoading =
         processingState == ProcessingState.loading ||
-            processingState == ProcessingState.buffering;
+        processingState == ProcessingState.buffering;
 
     return Container(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(
-          colors: [
-            AppColors.primary,
-            AppColors.primary.withOpacity(0.85),
-          ],
+          colors: [AppColors.primary, AppColors.primary.withOpacity(0.85)],
         ),
         boxShadow: [
           BoxShadow(
@@ -387,20 +464,20 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
             child: Center(
               child: isLoading
                   ? const SizedBox(
-                width: 28,
-                height: 28,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              )
+                      width: 28,
+                      height: 28,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
                   : Icon(
-                _player.playing
-                    ? Icons.pause_rounded
-                    : Icons.play_arrow_rounded,
-                size: 44,
-                color: Colors.white,
-              ),
+                      _player.playing
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded,
+                      size: 44,
+                      color: Colors.white,
+                    ),
             ),
           ),
         ),
@@ -418,8 +495,7 @@ class _StatChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding:
-      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(30),
@@ -438,10 +514,7 @@ class _StatChip extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
         ],
       ),

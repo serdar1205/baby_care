@@ -2,6 +2,7 @@ import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
+import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart';
 import 'package:baby_care/features/media/presentation/state/media_files_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -89,13 +90,30 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
             }
             final itemCount =
                 state.items.length + (state.isLoadingMore ? 1 : 0);
+            final audioItems = state.items
+                .where((e) => e.category?.type == 'audio')
+                .toList();
+            final audioIds = audioItems.map((e) => e.id).toList();
+
             return ListView.builder(
               controller: _scrollController,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               itemCount: itemCount,
               itemBuilder: (context, index) {
                 if (index < state.items.length) {
-                  return _MediaItemTile(item: state.items[index]);
+                  final item = state.items[index];
+                  final audioIndex = item.category?.type == 'audio'
+                      ? audioItems.indexWhere((e) => e.id == item.id)
+                      : -1;
+                  return _MediaItemTile(
+                    item: item,
+                    audioListArgs: audioIds.isEmpty
+                        ? null
+                        : AudioPlayerListArgs(
+                            mediaIds: audioIds,
+                            currentIndex: audioIndex >= 0 ? audioIndex : 0,
+                          ),
+                  );
                 }
                 return const Padding(
                   padding: EdgeInsets.symmetric(vertical: 16),
@@ -111,9 +129,10 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
 }
 
 class _MediaItemTile extends StatelessWidget {
-  const _MediaItemTile({required this.item});
+  const _MediaItemTile({required this.item, this.audioListArgs});
 
   final MediaFileModel item;
+  final AudioPlayerListArgs? audioListArgs;
 
   @override
   Widget build(BuildContext context) {
@@ -129,9 +148,11 @@ class _MediaItemTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           onTap: () {
-            final isAudio = item.category?.type == 'audio';
             if (isAudio) {
-              context.push('${AppRoutes.media}/play-audio/${item.id}');
+              context.push(
+                '${AppRoutes.media}/play-audio/${item.id}',
+                extra: audioListArgs,
+              );
             }
             // TODO: open video player for video type
           },
