@@ -17,21 +17,7 @@ class MediaPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            // Верхний баннер
-            // Container(
-            //   height: flierHeight,
-            //   width: double.infinity,
-            //   decoration: BoxDecoration(
-            //     color: AppColors.bannerBackground,
-            //     borderRadius: BorderRadius.circular(16),
-            //     border: Border.all(color: AppColors.border),
-            //   ),
-            //   child: const Center(child: Text('flayer 5 sahypa')),
-            // ),
-            // ClipRRect(
-            //     borderRadius: BorderRadius.circular(16),
-            //     child: ImageWithShimmer(imageUrl: img2, width: double.infinity, height: flierHeight)),
-            MediaSliderWidget(),
+           MediaSliderWidget(),
             const SizedBox(height: 20),
 
             Expanded(

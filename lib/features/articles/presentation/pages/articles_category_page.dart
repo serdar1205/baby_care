@@ -59,20 +59,13 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
                     borderRadius: BorderRadius.circular(16),
                     onTap: () {
                       if (item.hasSubCat) {
-                        print('111111111111111');
-
                         context.push(
                           '/sections/${item.id}?title=${Uri.encodeComponent(item.title)}',
                         );
-
-
                       } else {
-                        print('2222222222222222');
-
                         context.push(
                           '/articles?categoryId=${item.id}&title=${Uri.encodeComponent(item.title ?? '')}',
                         );
-
                       }
                     },
                     child: Container(
