@@ -1,9 +1,11 @@
+import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/features/media/presentation/state/media_files_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class MediaItemsPage extends StatefulWidget {
   const MediaItemsPage({
@@ -127,7 +129,11 @@ class _MediaItemTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           onTap: () {
-            // TODO: open player with item.streamUrl
+            final isAudio = item.category?.type == 'audio';
+            if (isAudio) {
+              context.push('${AppRoutes.media}/play-audio/${item.id}');
+            }
+            // TODO: open video player for video type
           },
           borderRadius: BorderRadius.circular(16),
           child: Padding(

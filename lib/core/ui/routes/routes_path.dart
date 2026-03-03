@@ -19,6 +19,7 @@ abstract final class AppRoutes {
   // Остальное
   static const String media = '/media';
   static const String mediaFiles = 'files/:categoryId';
+  static const String audioPlayer = 'play-audio/:id';
   static const String subscription = '/subscription';
   static const String profile = '/profile';
   static const String contacts = '/contacts';

@@ -12,6 +12,7 @@ import 'package:baby_care/features/auth/presentation/pages/splash_screen.dart';
 import 'package:baby_care/features/home/presentation/pages/home_page.dart';
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_page.dart';
+import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart';
 import 'package:baby_care/features/media/presentation/pages/media_items_page.dart';
 import 'package:baby_care/features/media/presentation/pages/media_page.dart';
 import 'package:baby_care/features/media/presentation/state/media_files_cubit.dart';
@@ -145,6 +146,13 @@ class AppRouter {
                           ),
                         ),
                       );
+                    },
+                  ),
+                  GoRoute(
+                    path: AppRoutes.audioPlayer,
+                    pageBuilder: (context, state) {
+                      final id = int.parse(state.pathParameters['id']!);
+                      return MaterialPage(child: AudioPlayerPage(mediaId: id));
                     },
                   ),
                 ],

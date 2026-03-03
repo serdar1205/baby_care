@@ -14,6 +14,9 @@ class ApiEndpoints {
   static String articleLike(int id) => '/articles/$id/like';
   static String articleRead(int id) => '/articles/$id/read';
   static String banners(String type) => '/slides?type=$type';
+
+  static String mediaItem(int id) => '/media-files/$id';
+
   static String mediaCategories(String type) => '/media/categories?type=$type';
   static String mediaFiles(
     int categoryMediaId, {
@@ -22,3 +25,13 @@ class ApiEndpoints {
   }) =>
       '/media-files?category_media_id=$categoryMediaId&page=$page&per_page=$perPage';
 }
+/**
+  {"success":true,
+  "data":{"id":4,
+  "title":"fff",
+  "stream_url":"http:\/\/192.168.50.72:8000\/api\/stream\/media-files\/iY8RKevzbTf4GHBy7D3n6UFskwLfybIO17K0x09z.mp3",
+  "category_media_id":2,
+  "category":{"id":2,"title":"test tm","type":"video"},
+  "view_count":0,
+  "like_count":0}}
+ */

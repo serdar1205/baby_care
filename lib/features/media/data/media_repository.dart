@@ -20,4 +20,8 @@ class MediaRepository {
   }) {
     return remote.getMediaFiles(categoryMediaId, page: page, perPage: perPage);
   }
+
+  Future<ApiResult<MediaFileModel>> getMediaItem(int id) {
+    return remote.getMediaItem(id);
+  }
 }
