@@ -3,21 +3,22 @@ class ApiEndpoints {
   static const register = '/register';
   static const login = '/login';
 
-
-
   static const logout = '/logout';
   static const profile = '/profile';
   static const rootCategories = '/article-categories/roots';
 
-
-  static String articleSubCategories(int id) => '/article-categories/$id/children';
+  static String articleSubCategories(int id) =>
+      '/article-categories/$id/children';
   static String articles(int id) => '/articles?category_id=$id';
   static String articleDetail(int id) => '/articles/$id';
   static String articleLike(int id) => '/articles/$id/like';
   static String articleRead(int id) => '/articles/$id/read';
   static String banners(String type) => '/slides?type=$type';
   static String mediaCategories(String type) => '/media/categories?type=$type';
-  static String mediaFiles = '/media-files';
-  // static String mediaFiles(int categoryId) => '/media-files/$categoryId';
-
+  static String mediaFiles(
+    int categoryMediaId, {
+    int page = 1,
+    int perPage = 15,
+  }) =>
+      '/media-files?category_media_id=$categoryMediaId&page=$page&per_page=$perPage';
 }

@@ -1,0 +1,87 @@
+class MediaFileCategoryInfo {
+  final int id;
+  final String title;
+  final String type;
+
+  const MediaFileCategoryInfo({
+    required this.id,
+    required this.title,
+    required this.type,
+  });
+
+  factory MediaFileCategoryInfo.fromJson(Map<String, dynamic> json) {
+    return MediaFileCategoryInfo(
+      id: json['id'] as int,
+      title: json['title'] as String? ?? '',
+      type: json['type'] as String? ?? '',
+    );
+  }
+}
+
+class MediaFileModel {
+  final int id;
+  final String title;
+  final String streamUrl;
+  final int categoryMediaId;
+  final MediaFileCategoryInfo? category;
+  final int viewCount;
+  final int likeCount;
+
+  const MediaFileModel({
+    required this.id,
+    required this.title,
+    required this.streamUrl,
+    required this.categoryMediaId,
+    this.category,
+    this.viewCount = 0,
+    this.likeCount = 0,
+  });
+
+  factory MediaFileModel.fromJson(Map<String, dynamic> json) {
+    return MediaFileModel(
+      id: json['id'] as int,
+      title: json['title'] as String? ?? '',
+      streamUrl: json['stream_url'] as String? ?? '',
+      categoryMediaId: json['category_media_id'] as int,
+      category: json['category'] != null
+          ? MediaFileCategoryInfo.fromJson(
+              json['category'] as Map<String, dynamic>,
+            )
+          : null,
+      viewCount: json['view_count'] as int? ?? 0,
+      likeCount: json['like_count'] as int? ?? 0,
+    );
+  }
+}
+
+class MediaFilesMeta {
+  final int currentPage;
+  final int lastPage;
+  final int perPage;
+  final int total;
+
+  const MediaFilesMeta({
+    required this.currentPage,
+    required this.lastPage,
+    required this.perPage,
+    required this.total,
+  });
+
+  factory MediaFilesMeta.fromJson(Map<String, dynamic> json) {
+    return MediaFilesMeta(
+      currentPage: json['current_page'] as int? ?? 1,
+      lastPage: json['last_page'] as int? ?? 1,
+      perPage: json['per_page'] as int? ?? 15,
+      total: json['total'] as int? ?? 0,
+    );
+  }
+
+  bool get hasMore => currentPage < lastPage;
+}
+
+class MediaFilesResponse {
+  final List<MediaFileModel> data;
+  final MediaFilesMeta meta;
+
+  const MediaFilesResponse({required this.data, required this.meta});
+}

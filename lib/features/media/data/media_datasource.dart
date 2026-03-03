@@ -5,6 +5,7 @@ import 'package:baby_care/core/result/dio_error_mapper.dart';
 import 'package:dio/dio.dart';
 
 import 'models/media_category_model.dart';
+import 'models/media_file_model.dart';
 
 class MediaRemoteDataSource {
   final Dio dio;
@@ -25,6 +26,42 @@ class MediaRemoteDataSource {
           .toList();
 
       return ApiResult.success(categories);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (_) {
+      return ApiResult.failure(
+        const ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
+  Future<ApiResult<MediaFilesResponse>> getMediaFiles(
+    int categoryMediaId, {
+    int page = 1,
+    int perPage = 15,
+  }) async {
+    try {
+      final res = await dio.get(
+        ApiEndpoints.mediaFiles(categoryMediaId, page: page, perPage: perPage),
+      );
+      final data = res.data as Map<String, dynamic>?;
+      final list = data?['data'] as List<dynamic>?;
+      final metaJson = data?['meta'] as Map<String, dynamic>?;
+
+      final items = (list ?? [])
+          .whereType<Map<String, dynamic>>()
+          .map(MediaFileModel.fromJson)
+          .toList();
+      final meta = metaJson != null
+          ? MediaFilesMeta.fromJson(metaJson)
+          : const MediaFilesMeta(
+              currentPage: 1,
+              lastPage: 1,
+              perPage: 15,
+              total: 0,
+            );
+
+      return ApiResult.success(MediaFilesResponse(data: items, meta: meta));
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (_) {

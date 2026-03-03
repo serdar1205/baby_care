@@ -10,12 +10,16 @@ import 'package:baby_care/features/auth/presentation/pages/register.dart';
 import 'package:baby_care/features/auth/presentation/pages/splash2.dart';
 import 'package:baby_care/features/auth/presentation/pages/splash_screen.dart';
 import 'package:baby_care/features/home/presentation/pages/home_page.dart';
+import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_page.dart';
+import 'package:baby_care/features/media/presentation/pages/media_items_page.dart';
 import 'package:baby_care/features/media/presentation/pages/media_page.dart';
+import 'package:baby_care/features/media/presentation/state/media_files_cubit.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/payment_result_page.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/subscription_page.dart';
 import 'package:baby_care/features/user/presentation/page/user_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../features/articles/presentation/pages/article_detail_page.dart';
 import '../../../features/media/presentation/pages/video_page.dart';
@@ -71,10 +75,7 @@ class AppRouter {
                       int id = int.parse(sectionId);
 
                       return MaterialPage(
-                        child: SubcategoryPage(
-                          sectionId: id,
-                          title: title,
-                        ),
+                        child: SubcategoryPage(sectionId: id, title: title),
                       );
                     },
                   ),
@@ -127,6 +128,25 @@ class AppRouter {
                     pageBuilder: (context, state) =>
                         const MaterialPage(child: AudioPage()),
                   ),
+                  GoRoute(
+                    path: AppRoutes.mediaFiles,
+                    pageBuilder: (context, state) {
+                      final categoryId = int.parse(
+                        state.pathParameters['categoryId']!,
+                      );
+                      final title =
+                          state.uri.queryParameters['title'] ?? 'Media';
+                      return MaterialPage(
+                        child: BlocProvider(
+                          create: (_) => locator<MediaFilesCubit>(),
+                          child: MediaItemsPage(
+                            categoryId: categoryId,
+                            title: title,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
                 ],
               ),
             ],
@@ -164,7 +184,6 @@ class AppRouter {
           return AdditionalDataPage(draft: draft);
         },
       ),
-
 
       GoRoute(
         path: AppRoutes.user,

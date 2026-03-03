@@ -1,9 +1,11 @@
 import 'package:baby_care/core/ui/app_scaffold.dart';
+import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/media/data/models/media_category_model.dart';
 import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class AudioPage extends StatefulWidget {
   const AudioPage({super.key});
@@ -71,7 +73,9 @@ class _AudioCategoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        // TODO: navigate to category media files
+        context.push(
+          '${AppRoutes.media}/files/${category.id}?title=${Uri.encodeComponent(category.title)}',
+        );
       },
       borderRadius: BorderRadius.circular(16),
       child: Container(
