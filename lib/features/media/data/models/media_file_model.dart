@@ -26,6 +26,7 @@ class MediaFileModel {
   final MediaFileCategoryInfo? category;
   final int viewCount;
   final int likeCount;
+  final bool isLiked;
 
   const MediaFileModel({
     required this.id,
@@ -35,6 +36,7 @@ class MediaFileModel {
     this.category,
     this.viewCount = 0,
     this.likeCount = 0,
+    this.isLiked = false,
   });
 
   factory MediaFileModel.fromJson(Map<String, dynamic> json) {
@@ -50,6 +52,36 @@ class MediaFileModel {
           : null,
       viewCount: json['view_count'] as int? ?? 0,
       likeCount: json['like_count'] as int? ?? 0,
+      isLiked: json['is_liked'] as bool? ?? false,
+    );
+  }
+
+  MediaFileModel copyWith({int? likeCount, bool? isLiked}) {
+    return MediaFileModel(
+      id: id,
+      title: title,
+      streamUrl: streamUrl,
+      categoryMediaId: categoryMediaId,
+      category: category,
+      viewCount: viewCount,
+      likeCount: likeCount ?? this.likeCount,
+      isLiked: isLiked ?? this.isLiked,
+    );
+  }
+}
+
+/// Response from POST media-files/{id}/like
+class MediaLikeResponse {
+  const MediaLikeResponse({required this.likeCount, required this.isLiked});
+
+  final int likeCount;
+  final bool isLiked;
+
+  factory MediaLikeResponse.fromJson(Map<String, dynamic> json) {
+    final data = json['data'] as Map<String, dynamic>? ?? json;
+    return MediaLikeResponse(
+      likeCount: data['like_count'] as int? ?? 0,
+      isLiked: data['is_liked'] as bool? ?? false,
     );
   }
 }

@@ -94,4 +94,27 @@ class MediaRemoteDataSource {
       );
     }
   }
+
+  Future<ApiResult<MediaLikeResponse>> toggleLike(int id) async {
+    try {
+      final res = await dio.post(ApiEndpoints.mediaFileLike(id));
+      final data = res.data as Map<String, dynamic>?;
+      if (data == null) {
+        return ApiResult.failure(
+          const ApiError(
+            message: 'Invalid response',
+            type: ApiErrorType.unknown,
+          ),
+        );
+      }
+      final response = MediaLikeResponse.fromJson(data);
+      return ApiResult.success(response);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (_) {
+      return ApiResult.failure(
+        const ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
 }

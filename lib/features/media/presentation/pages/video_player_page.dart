@@ -40,8 +40,9 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
       _media = null;
     });
 
-    final result =
-    await locator<MediaRepository>().getMediaItem(widget.mediaId);
+    final result = await locator<MediaRepository>().getMediaItem(
+      widget.mediaId,
+    );
 
     if (!mounted) return;
 
@@ -115,6 +116,25 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     }
   }
 
+  bool _isLiking = false;
+
+  Future<void> _toggleLike() async {
+    final media = _media;
+    if (media == null || _isLiking) return;
+    setState(() => _isLiking = true);
+    final result = await locator<MediaRepository>().toggleLike(media.id);
+    if (!mounted) return;
+    setState(() => _isLiking = false);
+    if (result.isSuccess && result.data != null) {
+      setState(() {
+        _media = media.copyWith(
+          likeCount: result.data!.likeCount,
+          isLiked: result.data!.isLiked,
+        );
+      });
+    }
+  }
+
   @override
   void dispose() {
     _timeoutTimer?.cancel();
@@ -152,10 +172,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFF8F9FF),
-              Color(0xFFEFF1FF),
-            ],
+            colors: [Color(0xFFF8F9FF), Color(0xFFEFF1FF)],
           ),
         ),
         child: SafeArea(child: _buildBody()),
@@ -184,7 +201,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                   color: Colors.black.withOpacity(0.15),
                   blurRadius: 30,
                   offset: const Offset(0, 15),
-                )
+                ),
               ],
             ),
             child: ClipRRect(
@@ -226,8 +243,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
             padding: const EdgeInsets.all(24),
             decoration: const BoxDecoration(
               color: Colors.white,
-              borderRadius:
-              BorderRadius.vertical(top: Radius.circular(32)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
             ),
             child: SingleChildScrollView(
               child: Column(
@@ -245,10 +261,11 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                   if (_media!.category != null)
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 6),
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
-                        color:
-                        AppColors.primary.withOpacity(0.08),
+                        color: AppColors.primary.withOpacity(0.08),
                         borderRadius: BorderRadius.circular(30),
                       ),
                       child: Text(
@@ -269,9 +286,46 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                         value: _media!.viewCount.toString(),
                       ),
                       const SizedBox(width: 16),
-                      _StatChip(
-                        icon: Icons.favorite_border_rounded,
-                        value: _media!.likeCount.toString(),
+                      InkWell(
+                        onTap: _isLiking ? null : _toggleLike,
+                        borderRadius: BorderRadius.circular(20),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                _media!.isLiked
+                                    ? Icons.favorite_rounded
+                                    : Icons.favorite_border_rounded,
+                                size: 18,
+                                color: _media!.isLiked
+                                    ? AppColors.accentPink
+                                    : AppColors.textHint,
+                              ),
+                              const SizedBox(width: 6),
+                              if (_isLiking)
+                                const SizedBox(
+                                  width: 14,
+                                  height: 14,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                )
+                              else
+                                Text(
+                                  _media!.likeCount.toString(),
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -291,8 +345,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline_rounded,
-                size: 64, color: AppColors.error),
+            Icon(Icons.error_outline_rounded, size: 64, color: AppColors.error),
             const SizedBox(height: 16),
             Text(
               _errorMessage ?? 'Error',
@@ -303,10 +356,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
               ),
             ),
             const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _fetchAndPlay,
-              child: const Text('Retry'),
-            ),
+            FilledButton(onPressed: _fetchAndPlay, child: const Text('Retry')),
           ],
         ),
       ),
@@ -323,8 +373,7 @@ class _StatChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding:
-      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.grey.shade50,
         borderRadius: BorderRadius.circular(30),
@@ -343,10 +392,7 @@ class _StatChip extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
         ],
       ),

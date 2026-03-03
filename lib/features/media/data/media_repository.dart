@@ -24,4 +24,8 @@ class MediaRepository {
   Future<ApiResult<MediaFileModel>> getMediaItem(int id) {
     return remote.getMediaItem(id);
   }
+
+  Future<ApiResult<MediaLikeResponse>> toggleLike(int id) {
+    return remote.toggleLike(id);
+  }
 }

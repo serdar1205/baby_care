@@ -16,6 +16,7 @@ class ApiEndpoints {
   static String banners(String type) => '/slides?type=$type';
 
   static String mediaItem(int id) => '/media-files/$id';
+  static String mediaFileLike(int id) => '/media-files/$id/like';
 
   static String mediaCategories(String type) => '/media/categories?type=$type';
   static String mediaFiles(
@@ -25,6 +26,7 @@ class ApiEndpoints {
   }) =>
       '/media-files?category_media_id=$categoryMediaId&page=$page&per_page=$perPage';
 }
+
 /**
   {"success":true,
   "data":{"id":4,

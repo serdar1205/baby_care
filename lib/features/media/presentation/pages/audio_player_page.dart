@@ -119,6 +119,25 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     await _loadMediaById(_currentMediaId);
   }
 
+  bool _isLiking = false;
+
+  Future<void> _toggleLike() async {
+    final media = _media;
+    if (media == null || _isLiking) return;
+    setState(() => _isLiking = true);
+    final result = await locator<MediaRepository>().toggleLike(media.id);
+    if (!mounted) return;
+    setState(() => _isLiking = false);
+    if (result.isSuccess && result.data != null) {
+      setState(() {
+        _media = media.copyWith(
+          likeCount: result.data!.likeCount,
+          isLiked: result.data!.isLiked,
+        );
+      });
+    }
+  }
+
   Future<void> _initAudio() async {
     try {
       final session = await AudioSession.instance;
@@ -425,9 +444,41 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           value: media.viewCount.toString(),
         ),
         const SizedBox(width: 16),
-        _StatChip(
-          icon: Icons.favorite_border_rounded,
-          value: media.likeCount.toString(),
+        InkWell(
+          onTap: _isLiking ? null : _toggleLike,
+          borderRadius: BorderRadius.circular(20),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  media.isLiked
+                      ? Icons.favorite_rounded
+                      : Icons.favorite_border_rounded,
+                  size: 18,
+                  color: media.isLiked
+                      ? AppColors.accentPink
+                      : AppColors.textHint,
+                ),
+                const SizedBox(width: 6),
+                if (_isLiking)
+                  const SizedBox(
+                    width: 14,
+                    height: 14,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                else
+                  Text(
+                    media.likeCount.toString(),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
       ],
     );
