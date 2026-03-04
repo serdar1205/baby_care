@@ -6,6 +6,7 @@ class ApiEndpoints {
   static const logout = '/logout';
   static const profile = '/profile';
   static const rootCategories = '/article-categories/roots';
+  static const  mainCategories = '/article-categories/main';
   static const newArticles = '/new-articles';
 
   static String articleSubCategories(int id) =>
@@ -28,13 +29,4 @@ class ApiEndpoints {
       '/media-files?category_media_id=$categoryMediaId&page=$page&per_page=$perPage';
 }
 
-/**
-  {"success":true,
-  "data":{"id":4,
-  "title":"fff",
-  "stream_url":"http:\/\/192.168.50.72:8000\/api\/stream\/media-files\/iY8RKevzbTf4GHBy7D3n6UFskwLfybIO17K0x09z.mp3",
-  "category_media_id":2,
-  "category":{"id":2,"title":"test tm","type":"video"},
-  "view_count":0,
-  "like_count":0}}
- */
+

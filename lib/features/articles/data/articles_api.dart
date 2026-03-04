@@ -32,6 +32,20 @@ class ArticlesApi {
     }
   }
 
+  Future<ApiResult<List<ArticleCategoryModel>>> getMainCategories() async {
+    try {
+      final response = await client.dio.get(ApiEndpoints.mainCategories);
+      final model = CategoriesResponse.fromJson(response.data);
+      return ApiResult.success(model.data);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
   Future<ApiResult<List<ArticleCategoryModel>>> getArticleCategories() async {
     try {
       final response = await client.dio.get(ApiEndpoints.rootCategories);
