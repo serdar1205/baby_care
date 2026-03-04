@@ -6,8 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/ui/routes/app_router.dart';
 
 class AuthInterceptor extends Interceptor {
-  final Dio _dio;                 // основной dio
-  final Dio _refreshDio;          // отдельный dio для refresh
+  final Dio _dio; // основной dio
+  final Dio _refreshDio; // отдельный dio для refresh
   final SecureStorage _storage;
   final RefreshCoordinator _lock;
 
@@ -16,22 +16,23 @@ class AuthInterceptor extends Interceptor {
     required SecureStorage secureStorage,
     required String baseUrl,
     RefreshCoordinator? coordinator,
-  })  : _dio = dio,
-        _storage = secureStorage,
-        _lock = coordinator ?? RefreshCoordinator(),
-        _refreshDio = Dio(BaseOptions(
-          baseUrl: baseUrl,
-          connectTimeout: const Duration(seconds: 20),
-          receiveTimeout: const Duration(seconds: 20),
-          sendTimeout: const Duration(seconds: 20),
-          headers: const {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-        ));
+  }) : _dio = dio,
+       _storage = secureStorage,
+       _lock = coordinator ?? RefreshCoordinator(),
+       _refreshDio = Dio(
+         BaseOptions(
+           baseUrl: baseUrl,
+           connectTimeout: const Duration(seconds: 20),
+           receiveTimeout: const Duration(seconds: 20),
+           sendTimeout: const Duration(seconds: 20),
+           headers: const {
+             'Content-Type': 'application/json',
+             'Accept': 'application/json',
+           },
+         ),
+       );
 
-  bool _isRefreshRequest(RequestOptions o) =>
-      o.path.contains('/auth/refresh');
+  bool _isRefreshRequest(RequestOptions o) => o.path.contains('/auth/refresh');
 
   bool _requiresAuth(RequestOptions o) {
     // если есть публичные эндпоинты — исключи их тут
@@ -48,7 +49,10 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+  void onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     // Language header
     String lang = (await _storage.getLanguage()) ?? 'tr';
     if (lang == 'tr') lang = 'tk';
@@ -160,7 +164,6 @@ class AuthInterceptor extends Interceptor {
     }
   }
 }
-
 
 // class AuthInterceptor extends Interceptor {
 //   final Dio dio;

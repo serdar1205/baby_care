@@ -8,8 +8,7 @@ class ProfileRepository {
 
   ProfileRepository(this.remote);
 
-  Future<ApiResult<UserModel>>  getProfile() {
+  Future<ApiResult<UserModel>> getProfile() {
     return remote.getProfile();
   }
-
 }

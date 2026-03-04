@@ -3,6 +3,7 @@ import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/home/presentation/pages/home_banner.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -12,7 +13,7 @@ class MediaPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'Media',
+      title: AppLocalizations.of(context)!.media_title,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -68,7 +69,7 @@ class _MediaTile extends StatelessWidget {
               height: double.infinity,
             ),
           ),
-          Center(child: Icon(icon,size: 28,color: AppColors.primary,)),
+          Center(child: Icon(icon, size: 28, color: AppColors.primary)),
         ],
       ),
     );

@@ -4,5 +4,4 @@ class TextFonts {
   static const nunito = 'Nunito';
   static const inter = 'Inter';
   static const roboto = 'Roboto';
-
 }

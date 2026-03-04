@@ -16,7 +16,9 @@ class BannerRemoteDataSource {
       final res = await dio.get(ApiEndpoints.banners(type));
 
       final data = res.data;
-      final list = (data is Map<String, dynamic> ? data['data'] : null) as List<dynamic>?;
+      final list =
+          (data is Map<String, dynamic> ? data['data'] : null)
+              as List<dynamic>?;
 
       final banners = (list ?? [])
           .whereType<Map<String, dynamic>>()

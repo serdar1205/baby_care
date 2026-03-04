@@ -1,5 +1,6 @@
 class AppStrings {
-  static const String img = 'https://static.vecteezy.com/system/resources/thumbnails/053/857/306/small/baby-is-lying-on-a-blanket-with-a-white-headband-on-the-baby-is-smiling-and-looking-at-the-camera-the-scene-is-warm-and-inviting-with-the-baby-s-innocence-and-joy-shining-through-free-photo.jpg';
+  static const String img =
+      'https://static.vecteezy.com/system/resources/thumbnails/053/857/306/small/baby-is-lying-on-a-blanket-with-a-white-headband-on-the-baby-is-smiling-and-looking-at-the-camera-the-scene-is-warm-and-inviting-with-the-baby-s-innocence-and-joy-shining-through-free-photo.jpg';
 
   static const String appName = "Hasap";
 
@@ -28,8 +29,8 @@ class AppStrings {
   static const String confirmLogout = 'Вы уверены, что хотите выйти?';
   static const String confirmedDelete = 'Вы уверены, что хотите удалить?';
   static const String logout = 'Выйти';
-  static const String remember =  'Запомнить меня';
-  static const String loggedSuccessfully ="Вы успешно вошли в систему";
+  static const String remember = 'Запомнить меня';
+  static const String loggedSuccessfully = "Вы успешно вошли в систему";
 
   static const String login = "Войти";
   static const String chat = "Чаты";
@@ -38,19 +39,4 @@ class AppStrings {
   static const String loadingProducts = 'Загрузка товаров...';
 
   static const String notLoaded = 'Не удалось загрузить';
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }

@@ -1,9 +1,9 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -32,14 +32,22 @@ class _RegisterPageState extends State<RegisterPage> {
 
     _setCountryTM();
 
-    for (final c in [_fullNameController, _phoneController, _passwordController]) {
+    for (final c in [
+      _fullNameController,
+      _phoneController,
+      _passwordController,
+    ]) {
       c.addListener(_onTextChanged);
     }
   }
 
   @override
   void dispose() {
-    for (final c in [_fullNameController, _phoneController, _passwordController]) {
+    for (final c in [
+      _fullNameController,
+      _phoneController,
+      _passwordController,
+    ]) {
       c.removeListener(_onTextChanged);
       c.dispose();
     }
@@ -56,20 +64,17 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   bool get _isButtonDisabled {
-    final phoneDigits =
-    _phoneController.text.replaceAll(RegExp(r'\D'), '');
+    final phoneDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
 
     return _fullNameController.text.trim().isEmpty ||
         phoneDigits.length != 11 ||
         _passwordController.text.trim().length < 6;
   }
 
-
   void _submit() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
 
-    final digits =
-    _phoneController.text.replaceAll(RegExp(r'\D'), '');
+    final digits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
 
     final draft = RegisterDraft(
       fullName: _fullNameController.text.trim(),
@@ -77,46 +82,40 @@ class _RegisterPageState extends State<RegisterPage> {
       password: _passwordController.text.trim(),
     );
 
-    context.push(
-      AppRoutes.additionalDataPage,
-      extra: draft,
-    );
+    context.push(AppRoutes.additionalDataPage, extra: draft);
   }
 
-
-
-  // Validators
-  String? _fullNameValidator(String? v) {
-    if (v == null || v.trim().isEmpty) return 'Введите имя и фамилию';
-    if (v.trim().length < 3) return 'Слишком короткое имя';
+  String? _fullNameValidator(String? v, AppLocalizations l10n) {
+    if (v == null || v.trim().isEmpty) return l10n.auth_enter_full_name;
+    if (v.trim().length < 3) return l10n.validation_name_too_short;
     return null;
   }
 
-  String? _phoneValidator(String? value) {
-    if (value == null) return 'Введите номер телефона';
+  String? _phoneValidator(String? value, AppLocalizations l10n) {
+    if (value == null) return l10n.auth_enter_phone;
 
     final digits = value.replaceAll(RegExp(r'\D'), '');
 
     if (digits.length != 11) {
-      return 'Введите полный номер';
+      return l10n.auth_enter_full_phone;
     }
 
     if (!digits.startsWith('993')) {
-      return 'Неверный код страны';
+      return l10n.auth_invalid_country_code;
     }
 
     return null;
   }
 
-
-  String? _passwordValidator(String? v) {
-    if (v == null || v.trim().isEmpty) return 'Введите пароль';
-    if (v.trim().length < 6) return 'Минимум 6 символов';
+  String? _passwordValidator(String? v, AppLocalizations l10n) {
+    if (v == null || v.trim().isEmpty) return l10n.auth_enter_password;
+    if (v.trim().length < 6) return l10n.auth_min_password;
     return null;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -133,17 +132,17 @@ class _RegisterPageState extends State<RegisterPage> {
                     height: 62,
                     child: Center(
                       child: Text(
-                        'Bäbejigmiň idegi',
+                        l10n.app_name,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ),
                   ),
                 ),
-                const Align(
+                Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Регистрация',
-                    style: TextStyle(
+                    l10n.auth_register,
+                    style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 32,
                       fontWeight: FontWeight.w800,
@@ -151,11 +150,11 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Align(
+                Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Заполните данные, чтобы продолжить',
-                    style: TextStyle(
+                    l10n.additional_data_subtitle,
+                    style: const TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 16,
                     ),
@@ -163,28 +162,30 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
                 const SizedBox(height: 28),
 
-                // ФИО
                 CustomTextField(
                   controller: _fullNameController,
-                  label: 'Имя и фамилия',
+                  label: l10n.field_full_name,
                   prefixIcon: Icons.person,
-                  validator: _fullNameValidator,
+                  validator: (v) => _fullNameValidator(v, l10n),
                 ),
                 const SizedBox(height: 16),
 
-                // Телефон TM
                 TextFormField(
                   controller: _phoneController,
                   keyboardType: TextInputType.phone,
                   inputFormatters: [_phoneFormatter],
-                  decoration: const InputDecoration(
-                    labelText: 'Телефон',
-                    prefixIcon: Icon(Icons.phone, color: AppColors.primary),
+                  decoration: InputDecoration(
+                    labelText: l10n.field_phone,
+                    prefixIcon: const Icon(
+                      Icons.phone,
+                      color: AppColors.primary,
+                    ),
                   ),
-                  validator: _phoneValidator,
+                  validator: (v) => _phoneValidator(v, l10n),
                   onTap: () {
                     // защищаем "+993 " от удаления
-                    if (_phoneController.text.trim().isEmpty || _phoneController.text == '+993') {
+                    if (_phoneController.text.trim().isEmpty ||
+                        _phoneController.text == '+993') {
                       _setCountryTM();
                     }
                     if (_phoneController.selection.baseOffset < 5) {
@@ -199,7 +200,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 // Пароль (show/hide)
                 PasswordField(
                   controller: _passwordController,
-                  validator: _passwordValidator,
+                  validator: (v) => _passwordValidator(v, l10n),
                 ),
 
                 const SizedBox(height: 22),
@@ -216,9 +217,9 @@ class _RegisterPageState extends State<RegisterPage> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text(
-                      'Продолжить',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.auth_continue,
+                      style: const TextStyle(
                         color: AppColors.textOnPrimary,
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -228,7 +229,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 ),
                 const SizedBox(height: 16),
 
-                const _SignInPrompt(),
+                _SignInPrompt(l10n: l10n),
                 const SizedBox(height: 18),
               ],
             ),
@@ -238,7 +239,6 @@ class _RegisterPageState extends State<RegisterPage> {
     );
   }
 }
-
 
 class RegisterDraft {
   final String fullName;
@@ -252,15 +252,11 @@ class RegisterDraft {
   });
 }
 
-
 class PasswordField extends StatefulWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
 
-  const PasswordField({super.key,
-    required this.controller,
-    this.validator,
-  });
+  const PasswordField({super.key, required this.controller, this.validator});
 
   @override
   State<PasswordField> createState() => _PasswordFieldState();
@@ -271,12 +267,13 @@ class _PasswordFieldState extends State<PasswordField> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return TextFormField(
       controller: widget.controller,
       keyboardType: TextInputType.text,
       obscureText: _obscured,
       decoration: InputDecoration(
-        labelText: 'Пароль',
+        labelText: l10n.field_password,
         prefixIcon: const Icon(Icons.lock, color: AppColors.primary),
         suffixIcon: IconButton(
           onPressed: () => setState(() => _obscured = !_obscured),
@@ -292,22 +289,24 @@ class _PasswordFieldState extends State<PasswordField> {
 }
 
 class _SignInPrompt extends StatelessWidget {
-  const _SignInPrompt();
+  const _SignInPrompt({required this.l10n});
+
+  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text(
-          'У вас уже есть аккаунт? ',
-          style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+        Text(
+          l10n.auth_already_have_account,
+          style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
         ),
         GestureDetector(
           onTap: () => context.go(AppRoutes.login),
-          child: const Text(
-            'Войти',
-            style: TextStyle(
+          child: Text(
+            l10n.auth_login,
+            style: const TextStyle(
               color: AppColors.primary,
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -318,7 +317,6 @@ class _SignInPrompt extends StatelessWidget {
     );
   }
 }
-
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -351,5 +349,3 @@ class CustomTextField extends StatelessWidget {
     );
   }
 }
-
-

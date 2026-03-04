@@ -3,7 +3,7 @@ import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
-enum AppLanguage {turkmen, russian }
+enum AppLanguage { turkmen, russian }
 
 class LanguageCubit extends HydratedCubit<Locale> {
   LanguageCubit() : super(const Locale('tr'));
@@ -20,8 +20,7 @@ class LanguageCubit extends HydratedCubit<Locale> {
         break;
     }
 
-    await locator<SecureStorage>()
-        .setLanguage(locale.languageCode);
+    await locator<SecureStorage>().setLanguage(locale.languageCode);
 
     emit(locale);
   }
@@ -37,7 +36,6 @@ class LanguageCubit extends HydratedCubit<Locale> {
     return {'code': state.languageCode};
   }
 }
-
 
 // class LanguageCubit extends HydratedCubit<Locale> {
 //   LanguageCubit() : super(const Locale('tr'));
@@ -68,7 +66,6 @@ class LanguageCubit extends HydratedCubit<Locale> {
 //     return {'code': state.languageCode};
 //   }
 // }
-
 
 // class LanguageCubit extends HydratedCubit<Locale> {
 //   LanguageCubit() : super(_getLocale(AppLanguage.turkmen));

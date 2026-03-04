@@ -139,4 +139,271 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paymentsSub => 'Список оплат';
+
+  @override
+  String get auth_login_subtitle => 'Войдите, чтобы продолжить';
+
+  @override
+  String get field_phone => 'Телефон';
+
+  @override
+  String get auth_enter_full_phone => 'Введите полный номер';
+
+  @override
+  String get auth_invalid_country_code => 'Неверный код страны';
+
+  @override
+  String get field_full_name => 'Имя и фамилия';
+
+  @override
+  String get field_password => 'Пароль';
+
+  @override
+  String get field_age_empty_message => 'Введите возраст';
+
+  @override
+  String get validation_enter_number => 'Введите число';
+
+  @override
+  String validation_min_value(Object min) {
+    return 'Минимум $min';
+  }
+
+  @override
+  String validation_max_value(Object max) {
+    return 'Максимум $max';
+  }
+
+  @override
+  String get validation_name_too_short => 'Слишком короткое имя';
+
+  @override
+  String get validation_phone_required => 'Введите номер телефона';
+
+  @override
+  String get validation_phone_full => 'Введите полный номер';
+
+  @override
+  String get language_choose => 'Выберите язык';
+
+  @override
+  String get language_turkmen => 'Туркменский';
+
+  @override
+  String get language_turkmen_subtitle => 'Туркменский язык';
+
+  @override
+  String get language_russian => 'Русский';
+
+  @override
+  String get language_russian_subtitle => 'Русский язык';
+
+  @override
+  String get language_change_later => 'Язык можно изменить позже в настройках';
+
+  @override
+  String get splash_welcome_message => 'Добро пожаловать на современную онлайн-платформу по консультированию и уходу за ребёнком!';
+
+  @override
+  String get splash_disclaimer => 'Онлайн-платформа «Уход за малышом» предназначена для женщин во время беременности и для мам, у которых есть дети до 3 лет.\nВ программе размещены полезные советы о беременности по месяцам, о периоде младенчества, а также рекомендации для здорового, спокойного и правильного развития детей до 3 лет. Информация подготовлена на основе медицинских знаний, практического опыта педиатров и с учётом самых частых вопросов и трудностей, с которыми сталкиваются родители.\nСоветы и материалы в программе не предназначены для лечения. Это только источник информации и социальная поддержка для молодых мам.\nЕсли у вас или у вашего ребёнка появится какое-либо недомогание, обязательно и без промедления обратитесь к врачу.';
+
+  @override
+  String get new_articles => 'Новые статьи';
+
+  @override
+  String get read_article => 'Читать';
+
+  @override
+  String get error_generic => 'Ошибка';
+
+  @override
+  String get error_load_categories => 'Не удалось загрузить категории';
+
+  @override
+  String get error_load_new_articles => 'Не удалось загрузить новые статьи';
+
+  @override
+  String get articles_category_title => 'Статьи';
+
+  @override
+  String get articles_empty => 'Пока нет статей';
+
+  @override
+  String get no_data => 'Нет данных';
+
+  @override
+  String get article_listen_audio_hint => 'Слушать аудио статьи (наушники)';
+
+  @override
+  String get play => 'Играть';
+
+  @override
+  String get read_more => 'Подробнее';
+
+  @override
+  String get stat_read => 'Прочитано';
+
+  @override
+  String get stat_views => 'Просмотры';
+
+  @override
+  String get stat_likes => 'Нравится';
+
+  @override
+  String get search_title => 'Поиск';
+
+  @override
+  String search_title_with_query(Object query) {
+    return 'Поиск: $query';
+  }
+
+  @override
+  String get search_no_results => 'Ничего не найдено';
+
+  @override
+  String get search_hint => 'Поиск...';
+
+  @override
+  String get section_fallback_title => 'Раздел';
+
+  @override
+  String get article_fallback_title => 'Статья';
+
+  @override
+  String get media_title => 'Медиа';
+
+  @override
+  String get media_video_section => 'Видео';
+
+  @override
+  String get media_audio_section => 'Аудио';
+
+  @override
+  String get media_no_video_categories => 'Нет видео категорий';
+
+  @override
+  String get media_no_audio_categories => 'Нет аудио категорий';
+
+  @override
+  String get media_no_media_files => 'Нет медиафайлов';
+
+  @override
+  String get media_video => 'Видео';
+
+  @override
+  String get media_audio => 'Аудио';
+
+  @override
+  String get retry => 'Повторить';
+
+  @override
+  String get error_load_media => 'Не удалось загрузить медиа';
+
+  @override
+  String get error_media_not_found => 'Медиа не найдено';
+
+  @override
+  String get error_no_stream_url => 'Нет ссылки на поток';
+
+  @override
+  String get error_load_video => 'Не удалось загрузить видео';
+
+  @override
+  String get error_load_audio => 'Не удалось загрузить аудио';
+
+  @override
+  String get error_load_media_files => 'Не удалось загрузить медиафайлы';
+
+  @override
+  String get error_load_video_categories => 'Не удалось загрузить видео категории';
+
+  @override
+  String get error_load_audio_categories => 'Не удалось загрузить аудио категории';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get locale_ru => 'RU';
+
+  @override
+  String get locale_tm => 'TM';
+
+  @override
+  String get error_load_profile => 'Не удалось загрузить профиль';
+
+  @override
+  String get subscription_renew => 'Продлить подписку';
+
+  @override
+  String get subscription_active => 'Активна';
+
+  @override
+  String get subscription_plan => 'Тариф';
+
+  @override
+  String get subscription_plan_price => '10 TMT / месяц';
+
+  @override
+  String get subscription_activation_method => 'Способ активации';
+
+  @override
+  String get subscription_activation_online => 'Онлайн-оплата';
+
+  @override
+  String get payment_status_success => 'Успешно';
+
+  @override
+  String get user_page_title => 'Пользователь';
+
+  @override
+  String get user_full_name => 'ФИО';
+
+  @override
+  String get user_phone => 'Телефон';
+
+  @override
+  String get user_email => 'Email';
+
+  @override
+  String get user_address => 'Адрес';
+
+  @override
+  String get user_children => 'Дети';
+
+  @override
+  String get user_youngest_age => 'Возраст младшего';
+
+  @override
+  String get user_gender => 'Пол';
+
+  @override
+  String get user_pregnant => 'Беременна';
+
+  @override
+  String get user_dash => '—';
+
+  @override
+  String get checklists_placeholder => 'Заглушка: чек-листы';
+
+  @override
+  String get error_validation => 'Ошибка ввода';
+
+  @override
+  String get error_auth => 'Ошибка авторизации';
+
+  @override
+  String get error_forbidden => 'Доступ запрещён';
+
+  @override
+  String get error_not_found => 'Не найдено';
+
+  @override
+  String get error_empty_response => 'Пустой ответ';
+
+  @override
+  String get confirm_logout => 'Вы уверены, что хотите выйти?';
+
+  @override
+  String get not_loaded => 'Не удалось загрузить';
 }

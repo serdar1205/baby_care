@@ -77,6 +77,7 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: BottomNavigationBar(
@@ -86,22 +87,22 @@ class AppShell extends StatelessWidget {
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textHint,
         type: BottomNavigationBarType.fixed,
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home_rounded),
-            label: 'Главная',
+            icon: const Icon(Icons.home_rounded),
+            label: l10n.home_title,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.article_rounded),
-            label: 'Статьи',
+            icon: const Icon(Icons.article_rounded),
+            label: l10n.articles_title,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.music_note_sharp),
-            label: 'Media',
+            icon: const Icon(Icons.music_note_sharp),
+            label: l10n.media_title,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person_rounded),
-            label: 'Профиль',
+            icon: const Icon(Icons.person_rounded),
+            label: l10n.profile,
           ),
         ],
       ),

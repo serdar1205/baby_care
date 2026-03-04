@@ -1,6 +1,7 @@
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -52,7 +53,9 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
               final categories = state.categories;
 
               if (categories.isEmpty) {
-                return const Center(child: Text('Нет данных'));
+                return Center(
+                  child: Text(AppLocalizations.of(context)!.no_data),
+                );
               }
 
               return GridView.builder(

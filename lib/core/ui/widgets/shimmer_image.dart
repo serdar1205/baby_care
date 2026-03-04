@@ -1,11 +1,9 @@
-
 import 'package:baby_care/core/constants/strings/app_strings.dart';
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-
 
 class ImageWithShimmer extends StatelessWidget {
   const ImageWithShimmer({
@@ -22,7 +20,7 @@ class ImageWithShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
-      imageUrl: imageUrl ??AppStrings.img,
+      imageUrl: imageUrl ?? AppStrings.img,
       height: height,
       width: width,
       fit: BoxFit.cover,
@@ -32,19 +30,13 @@ class ImageWithShimmer extends StatelessWidget {
         child: SizedBox(
           height: height,
           width: width,
-          child: Image.asset(
-            ImageAssets.noImage,
-            fit: BoxFit.contain,
-          ),
+          child: Image.asset(ImageAssets.noImage, fit: BoxFit.contain),
         ),
       ),
       errorWidget: (_, __, ___) => SizedBox(
         height: height,
         width: width,
-        child: Image.asset(
-          ImageAssets.noImage,
-          fit: BoxFit.contain,
-        ),
+        child: Image.asset(ImageAssets.noImage, fit: BoxFit.contain),
       ),
     );
   }

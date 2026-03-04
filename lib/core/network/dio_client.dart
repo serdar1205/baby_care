@@ -5,29 +5,24 @@ import 'interceptors.dart';
 class DioClient {
   final Dio dio;
 
-  DioClient({
-    required SecureStorage secureStorage,
-    required String baseUrl,
-  }) : dio = Dio(BaseOptions(
-    baseUrl: baseUrl,
-    connectTimeout: const Duration(seconds: 20),
-    receiveTimeout: const Duration(seconds: 20),
-    sendTimeout: const Duration(seconds: 20),
-    headers: const {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json',
-    },
-  )) {
+  DioClient({required SecureStorage secureStorage, required String baseUrl})
+    : dio = Dio(
+        BaseOptions(
+          baseUrl: baseUrl,
+          connectTimeout: const Duration(seconds: 20),
+          receiveTimeout: const Duration(seconds: 20),
+          sendTimeout: const Duration(seconds: 20),
+          headers: const {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+        ),
+      ) {
     dio.interceptors.add(
-      AuthInterceptor(
-        dio: dio,
-        secureStorage: secureStorage,
-        baseUrl: baseUrl,
-      ),
+      AuthInterceptor(dio: dio, secureStorage: secureStorage, baseUrl: baseUrl),
     );
   }
 }
-
 
 // class DioClient {
 //   final Dio dio;

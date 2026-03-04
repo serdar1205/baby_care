@@ -8,7 +8,8 @@ part 'article_sub_category_state.dart';
 class ArticleSubCategoryCubit extends Cubit<ArticleSubCategoryState> {
   final ArticlesRepository repository;
 
-  ArticleSubCategoryCubit(this.repository) : super(ArticleSubCategoriesLoading());
+  ArticleSubCategoryCubit(this.repository)
+    : super(ArticleSubCategoriesLoading());
 
   Future<void> loadArticleCategories(int id) async {
     emit(ArticleSubCategoriesLoading());

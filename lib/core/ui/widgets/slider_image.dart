@@ -69,7 +69,7 @@ class SliderImage extends StatelessWidget {
                   ],
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),

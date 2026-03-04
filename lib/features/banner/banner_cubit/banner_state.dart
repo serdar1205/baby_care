@@ -79,4 +79,3 @@ class BannerState extends Equatable {
 // final class BannerUnauthorized extends BannerState {
 //   const BannerUnauthorized();
 // }
-

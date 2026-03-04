@@ -139,4 +139,271 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paymentsSub => 'List of payments';
+
+  @override
+  String get auth_login_subtitle => 'Sign in to continue';
+
+  @override
+  String get field_phone => 'Phone';
+
+  @override
+  String get auth_enter_full_phone => 'Enter full number';
+
+  @override
+  String get auth_invalid_country_code => 'Invalid country code';
+
+  @override
+  String get field_full_name => 'Full name';
+
+  @override
+  String get field_password => 'Password';
+
+  @override
+  String get field_age_empty_message => 'Enter age';
+
+  @override
+  String get validation_enter_number => 'Enter a number';
+
+  @override
+  String validation_min_value(Object min) {
+    return 'Minimum $min';
+  }
+
+  @override
+  String validation_max_value(Object max) {
+    return 'Maximum $max';
+  }
+
+  @override
+  String get validation_name_too_short => 'Name too short';
+
+  @override
+  String get validation_phone_required => 'Enter phone number';
+
+  @override
+  String get validation_phone_full => 'Enter full number';
+
+  @override
+  String get language_choose => 'Choose your language';
+
+  @override
+  String get language_turkmen => 'Turkmen';
+
+  @override
+  String get language_turkmen_subtitle => 'Turkmen language';
+
+  @override
+  String get language_russian => 'Russian';
+
+  @override
+  String get language_russian_subtitle => 'Russian language';
+
+  @override
+  String get language_change_later => 'You can change language later in settings';
+
+  @override
+  String get splash_welcome_message => 'Welcome to the baby care advice platform!';
+
+  @override
+  String get splash_disclaimer => 'This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.';
+
+  @override
+  String get new_articles => 'New articles';
+
+  @override
+  String get read_article => 'Read';
+
+  @override
+  String get error_generic => 'Error';
+
+  @override
+  String get error_load_categories => 'Failed to load categories';
+
+  @override
+  String get error_load_new_articles => 'Failed to load new articles';
+
+  @override
+  String get articles_category_title => 'Articles';
+
+  @override
+  String get articles_empty => 'No articles yet';
+
+  @override
+  String get no_data => 'No data';
+
+  @override
+  String get article_listen_audio_hint => 'Listen to article audio (headphones)';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get read_more => 'Read more';
+
+  @override
+  String get stat_read => 'Read';
+
+  @override
+  String get stat_views => 'Views';
+
+  @override
+  String get stat_likes => 'Likes';
+
+  @override
+  String get search_title => 'Search';
+
+  @override
+  String search_title_with_query(Object query) {
+    return 'Search: $query';
+  }
+
+  @override
+  String get search_no_results => 'No results found';
+
+  @override
+  String get search_hint => 'Search...';
+
+  @override
+  String get section_fallback_title => 'Section';
+
+  @override
+  String get article_fallback_title => 'Article';
+
+  @override
+  String get media_title => 'Media';
+
+  @override
+  String get media_video_section => 'Video section';
+
+  @override
+  String get media_audio_section => 'Audio section';
+
+  @override
+  String get media_no_video_categories => 'No video categories';
+
+  @override
+  String get media_no_audio_categories => 'No audio categories';
+
+  @override
+  String get media_no_media_files => 'No media files';
+
+  @override
+  String get media_video => 'Video';
+
+  @override
+  String get media_audio => 'Audio';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get error_load_media => 'Failed to load media';
+
+  @override
+  String get error_media_not_found => 'Media not found';
+
+  @override
+  String get error_no_stream_url => 'No stream URL';
+
+  @override
+  String get error_load_video => 'Failed to load video';
+
+  @override
+  String get error_load_audio => 'Failed to load audio';
+
+  @override
+  String get error_load_media_files => 'Failed to load media files';
+
+  @override
+  String get error_load_video_categories => 'Failed to load video categories';
+
+  @override
+  String get error_load_audio_categories => 'Failed to load audio categories';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get locale_ru => 'RU';
+
+  @override
+  String get locale_tm => 'TM';
+
+  @override
+  String get error_load_profile => 'Failed to load profile';
+
+  @override
+  String get subscription_renew => 'Renew subscription';
+
+  @override
+  String get subscription_active => 'Active';
+
+  @override
+  String get subscription_plan => 'Plan';
+
+  @override
+  String get subscription_plan_price => '10 TMT / month';
+
+  @override
+  String get subscription_activation_method => 'Activation method';
+
+  @override
+  String get subscription_activation_online => 'Online payment';
+
+  @override
+  String get payment_status_success => 'Success';
+
+  @override
+  String get user_page_title => 'User';
+
+  @override
+  String get user_full_name => 'Full name';
+
+  @override
+  String get user_phone => 'Phone';
+
+  @override
+  String get user_email => 'Email';
+
+  @override
+  String get user_address => 'Address';
+
+  @override
+  String get user_children => 'Children';
+
+  @override
+  String get user_youngest_age => 'Youngest child age';
+
+  @override
+  String get user_gender => 'Gender';
+
+  @override
+  String get user_pregnant => 'Pregnant';
+
+  @override
+  String get user_dash => '—';
+
+  @override
+  String get checklists_placeholder => 'Checklists: coming soon';
+
+  @override
+  String get error_validation => 'Validation error';
+
+  @override
+  String get error_auth => 'Auth error';
+
+  @override
+  String get error_forbidden => 'Forbidden';
+
+  @override
+  String get error_not_found => 'Not found';
+
+  @override
+  String get error_empty_response => 'Empty response';
+
+  @override
+  String get confirm_logout => 'Are you sure you want to logout?';
+
+  @override
+  String get not_loaded => 'Failed to load';
 }

@@ -17,7 +17,6 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-
   @override
   void initState() {
     super.initState();
@@ -31,10 +30,7 @@ class _ProfilePageState extends State<ProfilePage> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(l10n.profile),
-        actions: [
-          const LanguageSwitcher(),
-          const SizedBox(width: 8),
-        ],
+        actions: [const LanguageSwitcher(), const SizedBox(width: 8)],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -52,33 +48,29 @@ class _ProfilePageState extends State<ProfilePage> {
           }),
           const SizedBox(height: 12),
 
-          ElevatedButton(
-            onPressed: () {},
-            child: Text(l10n.subscription_buy),
-          ),
+          ElevatedButton(onPressed: () {}, child: Text(l10n.subscription_buy)),
 
           const SizedBox(height: 8),
 
-      OutlinedButton(
-        onPressed: () async {
-          final confirmed = await showDialog<bool>(
-            context: context,
-            barrierDismissible: false,
-            builder: (_) => const _LogoutDialog(),
-          );
+          OutlinedButton(
+            onPressed: () async {
+              final confirmed = await showDialog<bool>(
+                context: context,
+                barrierDismissible: false,
+                builder: (_) => const _LogoutDialog(),
+              );
 
-          if (confirmed == true) {
-            context.read<AuthBloc>().add(LogOutEvent());
-            context.go(AppRoutes.splash1);
-          }
-        },
-        child: Text(l10n.logout),
-      )
+              if (confirmed == true) {
+                context.read<AuthBloc>().add(LogOutEvent());
+                context.go(AppRoutes.splash1);
+              }
+            },
+            child: Text(l10n.logout),
+          ),
         ],
       ),
     );
   }
-
 
   Widget _card(String title, String subtitle, VoidCallback onTap) {
     return InkWell(
@@ -106,11 +98,13 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 }
+
 class _LogoutDialog extends StatelessWidget {
   const _LogoutDialog();
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Dialog(
       backgroundColor: Colors.transparent,
       child: Container(
@@ -128,9 +122,9 @@ class _LogoutDialog extends StatelessWidget {
               color: AppColors.primary,
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Выйти из аккаунта?',
-              style: TextStyle(
+            Text(
+              l10n.logout,
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
@@ -138,16 +132,15 @@ class _LogoutDialog extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Вы уверены, что хотите выйти?',
-              style: TextStyle(
+            Text(
+              l10n.confirm_logout,
+              style: const TextStyle(
                 fontSize: 14,
                 color: AppColors.textSecondary,
               ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
-
             Row(
               children: [
                 Expanded(
@@ -159,7 +152,7 @@ class _LogoutDialog extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text('Отмена'),
+                    child: Text(l10n.cancel),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -172,9 +165,9 @@ class _LogoutDialog extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
-                    child: const Text(
-                      'Выйти',
-                      style: TextStyle(color: AppColors.textOnPrimary),
+                    child: Text(
+                      l10n.logout,
+                      style: const TextStyle(color: AppColors.textOnPrimary),
                     ),
                   ),
                 ),
@@ -186,6 +179,7 @@ class _LogoutDialog extends StatelessWidget {
     );
   }
 }
+
 class LanguageSwitcher extends StatelessWidget {
   const LanguageSwitcher({super.key});
 
@@ -204,14 +198,14 @@ class LanguageSwitcher extends StatelessWidget {
         child: DropdownButton<Locale>(
           value: locale,
           icon: const Icon(Icons.expand_more_rounded),
-          items: const [
+          items: [
             DropdownMenuItem(
-              value: Locale('ru'),
-              child: Text('RU'),
+              value: const Locale('ru'),
+              child: Text(AppLocalizations.of(context)!.locale_ru),
             ),
             DropdownMenuItem(
-              value: Locale('tr'),
-              child: Text('TM'),
+              value: const Locale('tr'),
+              child: Text(AppLocalizations.of(context)!.locale_tm),
             ),
           ],
           onChanged: (locale) {
@@ -231,4 +225,3 @@ class LanguageSwitcher extends StatelessWidget {
     );
   }
 }
-

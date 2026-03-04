@@ -61,10 +61,7 @@ class ArticleDetailsCubit extends Cubit<ArticleDetailsState> {
 
     if (result.isSuccess && result.data != null) {
       final (:likeCount, :recorded) = result.data!;
-      final synced = article.copyWith(
-        likeCount: likeCount,
-        isLiked: recorded,
-      );
+      final synced = article.copyWith(likeCount: likeCount, isLiked: recorded);
       emit(ArticleDetailsLoaded(synced));
     } else {
       // Revert on failure

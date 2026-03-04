@@ -4,9 +4,7 @@ import 'package:baby_care/features/banner/data/banner_repo.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-
 part 'banner_state.dart';
-
 
 class BannerCubit extends Cubit<BannerState> {
   final BannerRepository repository;
@@ -14,7 +12,12 @@ class BannerCubit extends Cubit<BannerState> {
   BannerCubit(this.repository) : super(const BannerState());
 
   Future<void> load(String type) async {
-    emit(state.copyWithType(type, state.slice(type).copyWith(status: LoadStatus.loading, error: null)));
+    emit(
+      state.copyWithType(
+        type,
+        state.slice(type).copyWith(status: LoadStatus.loading, error: null),
+      ),
+    );
 
     final result = await repository.getBanners(type);
 
@@ -22,7 +25,10 @@ class BannerCubit extends Cubit<BannerState> {
       emit(
         state.copyWithType(
           type,
-          BannerSlice(status: LoadStatus.success, items: result.data ?? const []),
+          BannerSlice(
+            status: LoadStatus.success,
+            items: result.data ?? const [],
+          ),
         ),
       );
       return;
@@ -32,10 +38,15 @@ class BannerCubit extends Cubit<BannerState> {
     emit(
       state.copyWithType(
         type,
-        BannerSlice(status: LoadStatus.failure, items: const [], error: err?.message ?? 'Error'),
+        BannerSlice(
+          status: LoadStatus.failure,
+          items: const [],
+          error: err?.message ?? 'Error',
+        ),
       ),
     );
   }
+
   Future<void> loadAll(List<String> types) async {
     await Future.wait(types.map(load));
   }

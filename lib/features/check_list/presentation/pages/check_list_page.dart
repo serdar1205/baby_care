@@ -1,4 +1,5 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class ChecklistsPage extends StatelessWidget {
@@ -6,10 +7,11 @@ class ChecklistsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(title: const Text('Чек-листы')),
-      body: const Center(child: Text('Заглушка: чек-листы')),
+      appBar: AppBar(title: Text(l10n.checklists_title)),
+      body: Center(child: Text(l10n.checklists_placeholder)),
     );
   }
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
@@ -145,7 +146,8 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
 
   @override
   Widget build(BuildContext context) {
-    final title = _media?.title ?? 'Video';
+    final l10n = AppLocalizations.of(context)!;
+    final title = _media?.title ?? l10n.media_video;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -181,7 +183,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   }
 
   Widget _buildBody() {
-    if (_errorMessage != null) return _buildError();
+    if (_errorMessage != null) return _buildError(context);
     if (_isLoading || _media == null) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -338,7 +340,22 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     );
   }
 
-  Widget _buildError() {
+  Widget _buildError(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    String display;
+    if (_errorMessage == null || _errorMessage == 'Error') {
+      display = l10n.error_generic;
+    } else if (_errorMessage == 'Failed to load media') {
+      display = l10n.error_load_media;
+    } else if (_errorMessage == 'Media not found') {
+      display = l10n.error_media_not_found;
+    } else if (_errorMessage == 'No stream URL') {
+      display = l10n.error_no_stream_url;
+    } else if (_errorMessage == 'Failed to load video') {
+      display = l10n.error_load_video;
+    } else {
+      display = _errorMessage!;
+    }
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -348,7 +365,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
             Icon(Icons.error_outline_rounded, size: 64, color: AppColors.error),
             const SizedBox(height: 16),
             Text(
-              _errorMessage ?? 'Error',
+              display,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 16,
@@ -356,7 +373,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
               ),
             ),
             const SizedBox(height: 24),
-            FilledButton(onPressed: _fetchAndPlay, child: const Text('Retry')),
+            FilledButton(onPressed: _fetchAndPlay, child: Text(l10n.retry)),
           ],
         ),
       ),

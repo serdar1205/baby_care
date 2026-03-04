@@ -16,55 +16,48 @@ class AuthRemoteDataSource {
 
   Future<ApiResult<void>> register(RegisterRequest request) async {
     try {
-  final response =    await client.dio.post(
-       ApiEndpoints.register,
-        data: request.toJson(),
-      );
-
-  final token = response.data['data']['token'];
-
-
-  await locator<SecureStorage>().saveTokens(
-    accessToken: token,
-    refreshToken: '',
-  );
-
-  return ApiResult.success(response.data);
-    } on DioException catch (e) {
-      return ApiResult.failure(DioErrorMapper.map(e));
-    } catch (e) {
-      return  ApiResult.failure(
-        ApiError(
-          message: 'Unknown error',
-          type: ApiErrorType.unknown,
-        ),
-      );
-    }
-  }
-  Future<ApiResult<void>> login(LoginRequest request) async {
-    try {
-      final response =   await client.dio.post(
-        ApiEndpoints.login,
+      final response = await client.dio.post(
+        ApiEndpoints.register,
         data: request.toJson(),
       );
 
       final token = response.data['data']['token'];
-
 
       await locator<SecureStorage>().saveTokens(
         accessToken: token,
         refreshToken: '',
       );
 
-      return  ApiResult.success(null);
+      return ApiResult.success(response.data);
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (e) {
-      return  ApiResult.failure(
-        ApiError(
-          message: 'Unknown error',
-          type: ApiErrorType.unknown,
-        ),
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
+  Future<ApiResult<void>> login(LoginRequest request) async {
+    try {
+      final response = await client.dio.post(
+        ApiEndpoints.login,
+        data: request.toJson(),
+      );
+
+      final token = response.data['data']['token'];
+
+      await locator<SecureStorage>().saveTokens(
+        accessToken: token,
+        refreshToken: '',
+      );
+
+      return ApiResult.success(null);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
       );
     }
   }

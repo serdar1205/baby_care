@@ -1,6 +1,7 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/auth/data/models/register_request.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/features/auth/presentation/pages/register.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:flutter/material.dart';
@@ -65,26 +66,25 @@ class _LoginPageState extends State<LoginPage> {
   //
   //   return null;
   // }
-  String? _phoneValidator(String? value) {
-    if (value == null) return 'Введите номер телефона';
+  String? _phoneValidator(String? value, AppLocalizations l10n) {
+    if (value == null) return l10n.auth_enter_phone;
 
     final digits = value.replaceAll(RegExp(r'\D'), '');
 
     if (digits.length != 11) {
-      return 'Введите полный номер';
+      return l10n.auth_enter_full_phone;
     }
 
     if (!digits.startsWith('993')) {
-      return 'Неверный код страны';
+      return l10n.auth_invalid_country_code;
     }
 
     return null;
   }
 
-
-  String? _passwordValidator(String? v) {
-    if (v == null || v.trim().isEmpty) return 'Введите пароль';
-    if (v.trim().length < 6) return 'Минимум 6 символов';
+  String? _passwordValidator(String? v, AppLocalizations l10n) {
+    if (v == null || v.trim().isEmpty) return l10n.auth_enter_password;
+    if (v.trim().length < 6) return l10n.auth_min_password;
     return null;
   }
 
@@ -103,14 +103,12 @@ class _LoginPageState extends State<LoginPage> {
       password: _passwordController.text.trim(),
     );
 
-    context.read<AuthBloc>().add(
-      LogInEvent(req),
-    );
+    context.read<AuthBloc>().add(LogInEvent(req));
   }
-
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -122,20 +120,11 @@ class _LoginPageState extends State<LoginPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // Padding(
-                    //   padding: const EdgeInsets.symmetric(vertical: 30.0),
-                    //   child: SvgPicture.asset(
-                    //     ImageAssets.appIcon,
-                    //     width: 170,
-                    //     fit: BoxFit.contain,
-                    //     alignment: Alignment.center,
-                    //   ),
-                    // ),
-                    const Align(
+                    Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        'Войти',
-                        style: TextStyle(
+                        l10n.auth_login,
+                        style: const TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 32,
                           fontWeight: FontWeight.w800,
@@ -143,11 +132,11 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Align(
+                    Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        'Войдите в систему, чтобы продолжить работу',
-                        style: TextStyle(
+                        l10n.auth_login_subtitle,
+                        style: const TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 16,
                         ),
@@ -159,11 +148,14 @@ class _LoginPageState extends State<LoginPage> {
                       controller: _phoneController,
                       keyboardType: TextInputType.phone,
                       inputFormatters: [_phoneFormatter],
-                      decoration: const InputDecoration(
-                        labelText: 'Телефон',
-                        prefixIcon: Icon(Icons.phone, color: AppColors.primary),
+                      decoration: InputDecoration(
+                        labelText: l10n.field_phone,
+                        prefixIcon: const Icon(
+                          Icons.phone,
+                          color: AppColors.primary,
+                        ),
                       ),
-                      validator: _phoneValidator,
+                      validator: (v) => _phoneValidator(v, l10n),
                       onTap: () {
                         if (_phoneController.text.trim().isEmpty ||
                             _phoneController.text == '+993') {
@@ -181,7 +173,7 @@ class _LoginPageState extends State<LoginPage> {
 
                     PasswordField(
                       controller: _passwordController,
-                      validator: _passwordValidator,
+                      validator: (v) => _passwordValidator(v, l10n),
                     ),
 
                     const SizedBox(height: 22),
@@ -193,14 +185,18 @@ class _LoginPageState extends State<LoginPage> {
                         }
 
                         if (state is AuthFailure) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(state.error)),
-                          );
+                          ScaffoldMessenger.of(
+                            context,
+                          ).showSnackBar(SnackBar(content: Text(state.error)));
                         }
 
                         if (state is AuthConnectionError) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Нет подключения к интернету')),
+                            SnackBar(
+                              content: Text(
+                                AppLocalizations.of(context)!.error_connection,
+                              ),
+                            ),
                           );
                         }
                       },
@@ -211,7 +207,9 @@ class _LoginPageState extends State<LoginPage> {
                           width: double.infinity,
                           height: 48,
                           child: ElevatedButton(
-                            onPressed: (_isButtonDisabled || isLoading) ? null : _submit,
+                            onPressed: (_isButtonDisabled || isLoading)
+                                ? null
+                                : _submit,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primary,
                               disabledBackgroundColor: AppColors.buttonDisabled,
@@ -221,34 +219,33 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                             child: isLoading
                                 ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                                : const Text(
-                              'Войти',
-                              style: TextStyle(
-                                color: AppColors.textOnPrimary,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : Text(
+                                    l10n.auth_login,
+                                    style: const TextStyle(
+                                      color: AppColors.textOnPrimary,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
                           ),
                         );
                       },
                     ),
 
-
                     const SizedBox(height: 16),
 
                     GestureDetector(
                       onTap: () => context.go(AppRoutes.register),
-                      child: const Text(
-                        'Регистрация',
-                        style: TextStyle(
+                      child: Text(
+                        l10n.auth_register,
+                        style: const TextStyle(
                           color: AppColors.primary,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -265,6 +262,3 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 }
-
-
-

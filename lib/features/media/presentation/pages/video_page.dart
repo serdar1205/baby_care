@@ -3,6 +3,7 @@ import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/media/data/models/media_category_model.dart';
 import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -23,26 +24,28 @@ class _VideoPageState extends State<VideoPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AppScaffold(
-      title: 'video bölümi',
+      title: l10n.media_video_section,
       child: BlocBuilder<MediaCubit, MediaState>(
         builder: (context, state) {
           if (state.status == MediaStatus.loading) {
             return const Center(child: CircularProgressIndicator());
           }
           if (state.status == MediaStatus.failure) {
+            final text =
+                (state.errorMessage == null || state.errorMessage == 'Error')
+                ? l10n.error_load_video_categories
+                : state.errorMessage!;
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),
-                child: Text(
-                  state.errorMessage ?? 'Error',
-                  textAlign: TextAlign.center,
-                ),
+                child: Text(text, textAlign: TextAlign.center),
               ),
             );
           }
           if (state.status == MediaStatus.success && state.categories.isEmpty) {
-            return const Center(child: Text('No video categories'));
+            return Center(child: Text(l10n.media_no_video_categories));
           }
           return GridView.builder(
             padding: const EdgeInsets.all(16),

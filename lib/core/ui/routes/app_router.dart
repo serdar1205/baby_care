@@ -1,6 +1,7 @@
 import 'package:baby_care/app/app.dart';
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/presentation/pages/article_list_page.dart';
 import 'package:baby_care/features/articles/presentation/pages/articles_category_page.dart';
@@ -92,7 +93,8 @@ class AppRouter {
                     pageBuilder: (context, state) {
                       final sectionId = state.pathParameters['sectionId']!;
                       final title =
-                          state.uri.queryParameters['title'] ?? 'Bölüm';
+                          state.uri.queryParameters['title'] ??
+                          AppLocalizations.of(context)!.section_fallback_title;
                       int id = int.parse(sectionId);
 
                       return MaterialPage(
@@ -108,7 +110,9 @@ class AppRouter {
                 pageBuilder: (context, state) {
                   final categoryId =
                       state.uri.queryParameters['categoryId'] ?? '';
-                  final title = state.uri.queryParameters['title'] ?? 'Makala';
+                  final title =
+                      state.uri.queryParameters['title'] ??
+                      AppLocalizations.of(context)!.article_fallback_title;
                   return MaterialPage(
                     child: ArticlesListPage(
                       categoryId: categoryId,
@@ -122,7 +126,9 @@ class AppRouter {
                 path: AppRoutes.article,
                 pageBuilder: (context, state) {
                   final id = state.pathParameters['id']!;
-                  final title = state.uri.queryParameters['title'] ?? 'Makala';
+                  final title =
+                      state.uri.queryParameters['title'] ??
+                      AppLocalizations.of(context)!.article_fallback_title;
                   return MaterialPage(
                     child: ArticlePage(articleId: id, title: title),
                   );
@@ -156,7 +162,8 @@ class AppRouter {
                         state.pathParameters['categoryId']!,
                       );
                       final title =
-                          state.uri.queryParameters['title'] ?? 'Media';
+                          state.uri.queryParameters['title'] ??
+                          AppLocalizations.of(context)!.media_title;
                       return MaterialPage(
                         child: BlocProvider(
                           create: (_) => locator<MediaFilesCubit>(),

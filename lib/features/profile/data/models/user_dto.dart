@@ -101,11 +101,10 @@ class UserModel {
       location: location ?? this.location,
       childrenCount: childrenCount ?? this.childrenCount,
       youngestChildAgeMonths:
-      youngestChildAgeMonths ?? this.youngestChildAgeMonths,
+          youngestChildAgeMonths ?? this.youngestChildAgeMonths,
       isPregnant: isPregnant ?? this.isPregnant,
       status: status ?? this.status,
-      subscriptionEndsAt:
-      subscriptionEndsAt ?? this.subscriptionEndsAt,
+      subscriptionEndsAt: subscriptionEndsAt ?? this.subscriptionEndsAt,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );

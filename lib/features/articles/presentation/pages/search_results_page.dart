@@ -3,6 +3,7 @@ import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/presentation/state/search/search_cubit.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -14,8 +15,11 @@ class SearchResultsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AppScaffold(
-      title: query.isEmpty ? 'Gözleg' : 'Gözleg: $query',
+      title: query.isEmpty
+          ? l10n.search_title
+          : l10n.search_title_with_query(query),
       child: BlocBuilder<SearchCubit, SearchState>(
         builder: (context, state) {
           if (state.status == SearchStatus.loading) {
@@ -23,19 +27,20 @@ class SearchResultsPage extends StatelessWidget {
           }
 
           if (state.status == SearchStatus.failure) {
+            final text =
+                (state.errorMessage == null || state.errorMessage == 'Error')
+                ? l10n.error_generic
+                : state.errorMessage!;
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text(
-                  state.errorMessage ?? 'Error',
-                  textAlign: TextAlign.center,
-                ),
+                child: Text(text, textAlign: TextAlign.center),
               ),
             );
           }
 
           if (state.status == SearchStatus.empty) {
-            return const Center(child: Text('Netije tapylmady'));
+            return Center(child: Text(l10n.search_no_results));
           }
 
           if (state.status == SearchStatus.success && state.items.isNotEmpty) {

@@ -4,6 +4,7 @@ import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart';
 import 'package:baby_care/features/media/presentation/state/media_files_cubit.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -75,18 +76,22 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
             }
             if (state.status == MediaFilesStatus.failure &&
                 state.items.isEmpty) {
+              final l10n = AppLocalizations.of(context)!;
+              final text =
+                  (state.errorMessage == null || state.errorMessage == 'Error')
+                  ? l10n.error_load_media_files
+                  : state.errorMessage!;
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Text(
-                    state.errorMessage ?? 'Error',
-                    textAlign: TextAlign.center,
-                  ),
+                  child: Text(text, textAlign: TextAlign.center),
                 ),
               );
             }
             if (state.items.isEmpty) {
-              return const Center(child: Text('No media files'));
+              return Center(
+                child: Text(AppLocalizations.of(context)!.media_no_media_files),
+              );
             }
             final itemCount =
                 state.items.length + (state.isLoadingMore ? 1 : 0);

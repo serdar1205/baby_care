@@ -1,6 +1,7 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/auth/data/models/register_request.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/features/auth/presentation/pages/register.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,6 @@ class AdditionalDataPage extends StatefulWidget {
   const AdditionalDataPage({super.key, required this.draft});
   final RegisterDraft draft;
 
-
   @override
   State<AdditionalDataPage> createState() => _AdditionalDataPageState();
 }
@@ -28,9 +28,9 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _childrenCountController =
-  TextEditingController();
+      TextEditingController();
   final TextEditingController _youngestChildAgeController =
-  TextEditingController();
+      TextEditingController();
 
   Gender? _gender = Gender.female;
   Pregnant? _pregnant = Pregnant.no;
@@ -71,17 +71,20 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
     return false;
   }
 
-
-  String? _intValidator(String? v, {String? emptyMsg, int? min, int? max}) {
-    if (v == null || v.trim().isEmpty)
-      return emptyMsg; // allow optional if emptyMsg == null
+  String? _intValidator(
+    String? v, {
+    String? emptyMsg,
+    int? min,
+    int? max,
+    required AppLocalizations l10n,
+  }) {
+    if (v == null || v.trim().isEmpty) return emptyMsg;
     final n = int.tryParse(v.trim());
-    if (n == null) return 'Введите число';
-    if (min != null && n < min) return 'Минимум $min';
-    if (max != null && n > max) return 'Максимум $max';
+    if (n == null) return l10n.validation_enter_number;
+    if (min != null && n < min) return l10n.validation_min_value(min);
+    if (max != null && n > max) return l10n.validation_max_value(max);
     return null;
   }
-
 
   void _submit() {
     if (!_validate()) return;
@@ -93,21 +96,18 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
       age: int.parse(_ageController.text.trim()),
       gender: _gender == Gender.male ? "male" : "female",
       location: _addressController.text.trim(),
-      childrenCount:
-      int.tryParse(_childrenCountController.text.trim()) ?? 0,
+      childrenCount: int.tryParse(_childrenCountController.text.trim()) ?? 0,
       youngestChildAgeMonths:
-      int.tryParse(_youngestChildAgeController.text.trim()) ?? 0,
+          int.tryParse(_youngestChildAgeController.text.trim()) ?? 0,
       isPregnant: _pregnant == Pregnant.yes,
     );
 
-    context.read<AuthBloc>().add(
-      RegisterEvent( request: request),
-    );
+    context.read<AuthBloc>().add(RegisterEvent(request: request));
   }
 
   @override
   Widget build(BuildContext context) {
-
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -125,7 +125,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         height: 62,
                         child: Center(
                           child: Text(
-                            'Bäbejigmiň idegi',
+                            l10n.app_name,
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                         ),
@@ -134,19 +134,18 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
 
                     Align(
                       alignment: Alignment.centerLeft,
-                      child:  Text(
-                        'Дополнительные данные',
+                      child: Text(
+                        l10n.additional_data_title,
                         style: Theme.of(context).textTheme.titleLarge,
                         textAlign: TextAlign.center,
-
                       ),
                     ),
                     const SizedBox(height: 8),
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: const Text(
-                        'Заполните данные, чтобы продолжить',
-                        style: TextStyle(
+                      child: Text(
+                        l10n.additional_data_subtitle,
+                        style: const TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 16,
                         ),
@@ -156,27 +155,28 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
 
                     _TextField(
                       controller: _ageController,
-                      label: 'Возраст',
+                      label: l10n.field_age,
                       prefixIcon: Icons.cake,
                       keyboardType: TextInputType.number,
                       validator: (v) => _intValidator(
                         v,
-                        emptyMsg: 'Введите возраст',
+                        emptyMsg: l10n.field_age_empty_message,
                         min: 10,
                         max: 70,
+                        l10n: l10n,
                       ),
                     ),
 
                     const SizedBox(height: 16),
                     _CardBlock(
-                      title: 'Пол',
+                      title: l10n.field_gender,
                       child: Row(
                         children: [
                           Expanded(
                             child: _RadioTile<Gender>(
                               value: Gender.female,
                               groupValue: _gender,
-                              title: 'Женский',
+                              title: l10n.field_female,
                               onChanged: (v) => setState(() => _gender = v),
                             ),
                           ),
@@ -184,7 +184,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                             child: _RadioTile<Gender>(
                               value: Gender.male,
                               groupValue: _gender,
-                              title: 'Мужской',
+                              title: l10n.field_male,
                               onChanged: (v) => setState(() => _gender = v),
                             ),
                           ),
@@ -194,14 +194,14 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                     if (_gender == Gender.female) const SizedBox(height: 12),
                     if (_gender == Gender.female)
                       _CardBlock(
-                        title: 'Вы беременны?',
+                        title: l10n.field_pregnant,
                         child: Row(
                           children: [
                             Expanded(
                               child: _RadioTile<Pregnant>(
                                 value: Pregnant.yes,
                                 groupValue: _pregnant,
-                                title: 'Да',
+                                title: l10n.field_yes,
                                 onChanged: (v) => setState(() => _pregnant = v),
                               ),
                             ),
@@ -209,7 +209,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                               child: _RadioTile<Pregnant>(
                                 value: Pregnant.no,
                                 groupValue: _pregnant,
-                                title: 'Нет',
+                                title: l10n.field_no,
                                 onChanged: (v) => setState(() => _pregnant = v),
                               ),
                             ),
@@ -220,27 +220,36 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                     const SizedBox(height: 16),
                     _TextField(
                       controller: _childrenCountController,
-                      label: 'Сколько детей',
+                      label: l10n.field_children_count,
                       prefixIcon: Icons.family_restroom,
                       keyboardType: TextInputType.number,
-                      validator: (v) =>
-                          _intValidator(v, emptyMsg: null, min: 0, max: 10),
+                      validator: (v) => _intValidator(
+                        v,
+                        emptyMsg: null,
+                        min: 0,
+                        max: 10,
+                        l10n: l10n,
+                      ),
                     ),
                     const SizedBox(height: 18),
 
                     _TextField(
                       controller: _youngestChildAgeController,
-                      label: 'Возраст младшего',
+                      label: l10n.field_youngest_child_age,
                       prefixIcon: Icons.child_care,
                       keyboardType: TextInputType.number,
-                      validator: (v) =>
-                          _intValidator(v, emptyMsg: null, min: 0, max: 216),
-                      //  helperText: 'в месяцах (0–216)',
+                      validator: (v) => _intValidator(
+                        v,
+                        emptyMsg: null,
+                        min: 0,
+                        max: 216,
+                        l10n: l10n,
+                      ),
                     ),
                     const SizedBox(height: 16),
                     _TextField(
                       controller: _addressController,
-                      label: 'Адрес',
+                      label: l10n.field_address,
                       prefixIcon: Icons.location_on,
                       validator: (v) {
                         // можно сделать обязательным — если нужно, замените на required
@@ -257,25 +266,31 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         }
 
                         if (state is AuthFailure) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(state.error)),
-                          );
+                          ScaffoldMessenger.of(
+                            context,
+                          ).showSnackBar(SnackBar(content: Text(state.error)));
                         }
 
                         if (state is AuthConnectionError) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Нет подключения к интернету')),
+                            SnackBar(
+                              content: Text(
+                                AppLocalizations.of(context)!.error_connection,
+                              ),
+                            ),
                           );
                         }
                       },
                       builder: (context, state) {
                         final isLoading = state is AuthLoading;
 
-                        return  SizedBox(
+                        return SizedBox(
                           width: double.infinity,
                           height: 48,
                           child: ElevatedButton(
-                            onPressed: (_isDisableBtn() || isLoading) ? null : _submit,
+                            onPressed: (_isDisableBtn() || isLoading)
+                                ? null
+                                : _submit,
 
                             style: ElevatedButton.styleFrom(
                               backgroundColor: AppColors.primary,
@@ -286,29 +301,27 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                             ),
                             child: isLoading
                                 ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                                : const Text(
-                              'Создать аккаунт',
-                              style: TextStyle(
-                                color: AppColors.textOnPrimary,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : Text(
+                                    l10n.auth_create_account,
+                                    style: const TextStyle(
+                                      color: AppColors.textOnPrimary,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
                           ),
                         );
                       },
                     ),
 
                     const SizedBox(height: 16),
-
                   ],
                 ),
               ),
@@ -422,4 +435,3 @@ class _RadioTile<T> extends StatelessWidget {
     );
   }
 }
-

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
@@ -140,7 +141,7 @@ class _Content extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'makalany sesi diňlemek (naушnik)',
+                      AppLocalizations.of(context)!.article_listen_audio_hint,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
@@ -148,7 +149,7 @@ class _Content extends StatelessWidget {
                     onPressed: () {
                       // TODO: play audio link based on locale
                     },
-                    child: const Text('Play'),
+                    child: Text(AppLocalizations.of(context)!.play),
                   ),
                 ],
               ),
@@ -230,7 +231,7 @@ class _ArticleDescriptionState extends State<_ArticleDescription> {
                       setState(() => _expanded = true);
                       context.read<ArticleDetailsCubit>().recordRead();
                     },
-                    child: const Text('Read more'),
+                    child: Text(AppLocalizations.of(context)!.read_more),
                   ),
                 ),
             ],
@@ -429,6 +430,7 @@ class ArticleStatsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     Widget stat(IconData icon, String label, int value) {
       return Expanded(
         child: Container(
@@ -471,9 +473,9 @@ class ArticleStatsRow extends StatelessWidget {
 
     return Row(
       children: [
-        stat(Icons.menu_book_rounded, 'Read', readCount),
+        stat(Icons.menu_book_rounded, l10n.stat_read, readCount),
         const SizedBox(width: 10),
-        stat(Icons.remove_red_eye_rounded, 'Views', viewCount),
+        stat(Icons.remove_red_eye_rounded, l10n.stat_views, viewCount),
         const SizedBox(width: 10),
         Expanded(
           child: GestureDetector(
@@ -504,9 +506,9 @@ class ArticleStatsRow extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  const Flexible(
+                  Flexible(
                     child: Text(
-                      'Likes',
+                      l10n.stat_likes,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

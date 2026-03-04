@@ -6,27 +6,20 @@ class AppScaffold extends StatelessWidget {
   final String title;
   final Widget child;
 
-  const AppScaffold({
-    super.key,
-    required this.title,
-    required this.child,
-  });
+  const AppScaffold({super.key, required this.title, required this.child});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text(title,style:TextStyle(
-          fontSize: 26,color: AppColors.primary
-        ) ,),
-        actions: const [
-          AppLogo(),
-          SizedBox(width: 12),
-        ],
+        title: Text(
+          title,
+          style: TextStyle(fontSize: 26, color: AppColors.primary),
+        ),
+        actions: const [AppLogo(), SizedBox(width: 12)],
       ),
-      body: SafeArea(child: child),//71 03 80 48
+      body: SafeArea(child: child), //71 03 80 48
     );
   }
 }
-

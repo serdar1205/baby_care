@@ -1,4 +1,3 @@
-
 import 'package:baby_care/core/constants/strings/endpoints.dart';
 import 'package:baby_care/core/network/dio_client.dart';
 import 'package:baby_care/core/result/api_error.dart';
@@ -26,5 +25,4 @@ class ProfileApi {
       );
     }
   }
-
 }

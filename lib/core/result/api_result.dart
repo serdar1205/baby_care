@@ -4,10 +4,7 @@ class ApiResult<T> {
   final T? data;
   final ApiError? error;
 
-  const ApiResult._({
-    this.data,
-    this.error,
-  });
+  const ApiResult._({this.data, this.error});
 
   factory ApiResult.success([T? data]) {
     return ApiResult._(data: data);

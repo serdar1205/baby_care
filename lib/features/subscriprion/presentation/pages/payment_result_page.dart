@@ -1,4 +1,5 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 class PaymentsHistoryPage extends StatelessWidget {
@@ -6,15 +7,28 @@ class PaymentsHistoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = const [
-      _PaymentItem(date: '2026-02-10', amount: '10 TMT', status: 'Успешно'),
-      _PaymentItem(date: '2026-01-10', amount: '10 TMT', status: 'Успешно'),
-      _PaymentItem(date: '2025-12-10', amount: '10 TMT', status: 'Успешно'),
+    final l10n = AppLocalizations.of(context)!;
+    final items = [
+      _PaymentItem(
+        date: '2026-02-10',
+        amount: '10 TMT',
+        status: l10n.payment_status_success,
+      ),
+      _PaymentItem(
+        date: '2026-01-10',
+        amount: '10 TMT',
+        status: l10n.payment_status_success,
+      ),
+      _PaymentItem(
+        date: '2025-12-10',
+        amount: '10 TMT',
+        status: l10n.payment_status_success,
+      ),
     ];
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(title: const Text('История оплат')),
+      appBar: AppBar(title: Text(l10n.payment_history)),
       body: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: items.length,
@@ -35,13 +49,22 @@ class PaymentsHistoryPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(p.date, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      Text(
+                        p.date,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
                       const SizedBox(height: 4),
-                      Text(p.status, style: const TextStyle(color: AppColors.textSecondary)),
+                      Text(
+                        p.status,
+                        style: const TextStyle(color: AppColors.textSecondary),
+                      ),
                     ],
                   ),
                 ),
-                Text(p.amount, style: const TextStyle(fontWeight: FontWeight.w800)),
+                Text(
+                  p.amount,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
               ],
             ),
           );

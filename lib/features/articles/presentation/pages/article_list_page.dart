@@ -1,6 +1,7 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/ui/app_scaffold.dart';
@@ -42,16 +43,22 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
           }
 
           if (state is ArticlesError) {
+            final l10n = AppLocalizations.of(context)!;
+            final text = state.message == 'Error'
+                ? l10n.error_generic
+                : state.message;
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text(state.message, textAlign: TextAlign.center),
+                child: Text(text, textAlign: TextAlign.center),
               ),
             );
           }
 
           if (state is ArticlesEmpty) {
-            return const Center(child: Text('Пока нет статей'));
+            return Center(
+              child: Text(AppLocalizations.of(context)!.articles_empty),
+            );
           }
 
           if (state is ArticlesLoaded) {

@@ -4,6 +4,7 @@ import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -37,19 +38,13 @@ class _SplashScreenState extends State<SplashScreen> {
     } else {
       _appPreferences.isOnBoardingScreenViewed().then((isNotFirstTime) {
         if (isNotFirstTime) {
-
-            context.go(AppRoutes.register);
-
+          context.go(AppRoutes.register);
         } else {
-
-            context.go(AppRoutes.language);
-
+          context.go(AppRoutes.language);
         }
       });
-
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +72,7 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
               SizedBox(height: 30),
               Text(
-                'Bäbejigmiň idegi döwrebap maslahat beriş onlaýn platformasyna hoş geldiňiz!',
+                AppLocalizations.of(context)!.splash_welcome_message,
                 style: Theme.of(context).textTheme.bodyLarge,
                 textAlign: TextAlign.center,
               ),

@@ -1,6 +1,7 @@
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -9,30 +10,29 @@ class UserDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return BlocProvider(
       create: (_) => locator<ProfileCubit>()..load(),
       child: BlocConsumer<ProfileCubit, ProfileState>(
         listener: (context, state) {
-
           if (state is ProfileError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.message)),
-            );
+            final msg = state.message == 'Error'
+                ? AppLocalizations.of(context)!.error_load_profile
+                : state.message;
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(msg)));
           }
         },
         builder: (context, state) {
           return RefreshIndicator(
-            onRefresh: () async{
-
+            onRefresh: () async {
               context.read<ProfileCubit>().load();
-
             },
             child: Scaffold(
               backgroundColor: AppColors.background,
-              appBar: AppBar(
-                title: const Text('Пользователь'),
-              ),
-              body: _body(state),
+              appBar: AppBar(title: Text(l10n.user_page_title)),
+              body: _body(context, state),
             ),
           );
         },
@@ -40,31 +40,42 @@ class UserDetailsPage extends StatelessWidget {
     );
   }
 
-  Widget _body(ProfileState state) {
+  Widget _body(BuildContext context, ProfileState state) {
     if (state is ProfileLoading || state is ProfileInitial) {
       return const Center(child: CircularProgressIndicator());
     }
 
     if (state is ProfileLoaded) {
       final u = state.user;
+      final l10n = AppLocalizations.of(context)!;
 
       return ListView(
         padding: const EdgeInsets.all(16),
         children: [
           _card(
             children: [
-              _InfoRow('ФИО', u.fullName ?? '—'),
-              _InfoRow('Телефон', u.phone ?? '—'),
-              _InfoRow('Email', u.email ?? '—'),
-              _InfoRow('Адрес', u.location ?? '—'),
-              _InfoRow('Возраст', u.age?.toString() ?? '—'),
-              _InfoRow('Дети', u.childrenCount?.toString() ?? '—'),
+              _InfoRow(l10n.user_full_name, u.fullName ?? l10n.user_dash),
+              _InfoRow(l10n.user_phone, u.phone ?? l10n.user_dash),
+              _InfoRow(l10n.user_email, u.email ?? l10n.user_dash),
+              _InfoRow(l10n.user_address, u.location ?? l10n.user_dash),
+              _InfoRow(l10n.field_age, u.age?.toString() ?? l10n.user_dash),
               _InfoRow(
-                'Возраст младшего',
-                u.youngestChildAgeMonths != null ? '${u.youngestChildAgeMonths} мес.' : '—',
+                l10n.user_children,
+                u.childrenCount?.toString() ?? l10n.user_dash,
               ),
-              _InfoRow('Пол', _genderText(u.gender)),
-              _InfoRow('Беременна', u.isPregnant == null ? '—' : (u.isPregnant! ? 'Да' : 'Нет')),
+              _InfoRow(
+                l10n.user_youngest_age,
+                u.youngestChildAgeMonths != null
+                    ? '${u.youngestChildAgeMonths}'
+                    : l10n.user_dash,
+              ),
+              _InfoRow(l10n.user_gender, _genderText(l10n, u.gender)),
+              _InfoRow(
+                l10n.user_pregnant,
+                u.isPregnant == null
+                    ? l10n.user_dash
+                    : (u.isPregnant! ? l10n.field_yes : l10n.field_no),
+              ),
             ],
           ),
           const SizedBox(height: 12),
@@ -83,20 +94,24 @@ class UserDetailsPage extends StatelessWidget {
     }
 
     if (state is ProfileError) {
-      return Center(child: Text(state.message));
+      final l10n = AppLocalizations.of(context)!;
+      final text = state.message == 'Error'
+          ? l10n.error_load_profile
+          : state.message;
+      return Center(child: Text(text));
     }
 
     return const SizedBox.shrink();
   }
 
-  static String _genderText(String? gender) {
+  static String _genderText(AppLocalizations l10n, String? gender) {
     switch (gender) {
       case 'male':
-        return 'Мужской';
+        return l10n.field_male;
       case 'female':
-        return 'Женский';
+        return l10n.field_female;
       default:
-        return '—';
+        return l10n.user_dash;
     }
   }
 
@@ -150,4 +165,3 @@ class _InfoRow extends StatelessWidget {
     );
   }
 }
-

@@ -6,19 +6,19 @@ class AppColors {
   // =========================
   // Brand
   // =========================
-  static const Color primary = Color(0xFF4A90E2);       // основной синий
+  static const Color primary = Color(0xFF4A90E2); // основной синий
   static const Color primaryLight = Color(0xFF6FB1F5);
   static const Color primaryDark = Color(0xFF2F6FB2);
 
-  static const Color accentPink = Color(0xFFF36C8D);    // розовый акцент
-  static const Color accentOrange = Color(0xFFFFA726);  // оранжевый
-  static const Color accentGreen = Color(0xFF66BB6A);   // зелёный
-  static const Color accentBlue = Color(0xFF42A5F5);    // голубой
+  static const Color accentPink = Color(0xFFF36C8D); // розовый акцент
+  static const Color accentOrange = Color(0xFFFFA726); // оранжевый
+  static const Color accentGreen = Color(0xFF66BB6A); // зелёный
+  static const Color accentBlue = Color(0xFF42A5F5); // голубой
 
   // =========================
   // Backgrounds
   // =========================
-  static const Color background = Color(0xFFF6F8FB);    // общий фон
+  static const Color background = Color(0xFFF6F8FB); // общий фон
   static const Color card = Colors.white;
   static const Color bannerBackground = Color(0xFFEAF4FF);
 

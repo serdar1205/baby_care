@@ -360,6 +360,528 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'List of payments'**
   String get paymentsSub;
+
+  /// No description provided for @auth_login_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get auth_login_subtitle;
+
+  /// No description provided for @field_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get field_phone;
+
+  /// No description provided for @auth_enter_full_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter full number'**
+  String get auth_enter_full_phone;
+
+  /// No description provided for @auth_invalid_country_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid country code'**
+  String get auth_invalid_country_code;
+
+  /// No description provided for @field_full_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get field_full_name;
+
+  /// No description provided for @field_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get field_password;
+
+  /// No description provided for @field_age_empty_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter age'**
+  String get field_age_empty_message;
+
+  /// No description provided for @validation_enter_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get validation_enter_number;
+
+  /// No description provided for @validation_min_value.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum {min}'**
+  String validation_min_value(Object min);
+
+  /// No description provided for @validation_max_value.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum {max}'**
+  String validation_max_value(Object max);
+
+  /// No description provided for @validation_name_too_short.
+  ///
+  /// In en, this message translates to:
+  /// **'Name too short'**
+  String get validation_name_too_short;
+
+  /// No description provided for @validation_phone_required.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter phone number'**
+  String get validation_phone_required;
+
+  /// No description provided for @validation_phone_full.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter full number'**
+  String get validation_phone_full;
+
+  /// No description provided for @language_choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get language_choose;
+
+  /// No description provided for @language_turkmen.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkmen'**
+  String get language_turkmen;
+
+  /// No description provided for @language_turkmen_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turkmen language'**
+  String get language_turkmen_subtitle;
+
+  /// No description provided for @language_russian.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian'**
+  String get language_russian;
+
+  /// No description provided for @language_russian_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian language'**
+  String get language_russian_subtitle;
+
+  /// No description provided for @language_change_later.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change language later in settings'**
+  String get language_change_later;
+
+  /// No description provided for @splash_welcome_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to the baby care advice platform!'**
+  String get splash_welcome_message;
+
+  /// No description provided for @splash_disclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.'**
+  String get splash_disclaimer;
+
+  /// No description provided for @new_articles.
+  ///
+  /// In en, this message translates to:
+  /// **'New articles'**
+  String get new_articles;
+
+  /// No description provided for @read_article.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get read_article;
+
+  /// No description provided for @error_generic.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error_generic;
+
+  /// No description provided for @error_load_categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load categories'**
+  String get error_load_categories;
+
+  /// No description provided for @error_load_new_articles.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load new articles'**
+  String get error_load_new_articles;
+
+  /// No description provided for @articles_category_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles'**
+  String get articles_category_title;
+
+  /// No description provided for @articles_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles yet'**
+  String get articles_empty;
+
+  /// No description provided for @no_data.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get no_data;
+
+  /// No description provided for @article_listen_audio_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to article audio (headphones)'**
+  String get article_listen_audio_hint;
+
+  /// No description provided for @play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get play;
+
+  /// No description provided for @read_more.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get read_more;
+
+  /// No description provided for @stat_read.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get stat_read;
+
+  /// No description provided for @stat_views.
+  ///
+  /// In en, this message translates to:
+  /// **'Views'**
+  String get stat_views;
+
+  /// No description provided for @stat_likes.
+  ///
+  /// In en, this message translates to:
+  /// **'Likes'**
+  String get stat_likes;
+
+  /// No description provided for @search_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search_title;
+
+  /// No description provided for @search_title_with_query.
+  ///
+  /// In en, this message translates to:
+  /// **'Search: {query}'**
+  String search_title_with_query(Object query);
+
+  /// No description provided for @search_no_results.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get search_no_results;
+
+  /// No description provided for @search_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search...'**
+  String get search_hint;
+
+  /// No description provided for @section_fallback_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Section'**
+  String get section_fallback_title;
+
+  /// No description provided for @article_fallback_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Article'**
+  String get article_fallback_title;
+
+  /// No description provided for @media_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Media'**
+  String get media_title;
+
+  /// No description provided for @media_video_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Video section'**
+  String get media_video_section;
+
+  /// No description provided for @media_audio_section.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio section'**
+  String get media_audio_section;
+
+  /// No description provided for @media_no_video_categories.
+  ///
+  /// In en, this message translates to:
+  /// **'No video categories'**
+  String get media_no_video_categories;
+
+  /// No description provided for @media_no_audio_categories.
+  ///
+  /// In en, this message translates to:
+  /// **'No audio categories'**
+  String get media_no_audio_categories;
+
+  /// No description provided for @media_no_media_files.
+  ///
+  /// In en, this message translates to:
+  /// **'No media files'**
+  String get media_no_media_files;
+
+  /// No description provided for @media_video.
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get media_video;
+
+  /// No description provided for @media_audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get media_audio;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @error_load_media.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load media'**
+  String get error_load_media;
+
+  /// No description provided for @error_media_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Media not found'**
+  String get error_media_not_found;
+
+  /// No description provided for @error_no_stream_url.
+  ///
+  /// In en, this message translates to:
+  /// **'No stream URL'**
+  String get error_no_stream_url;
+
+  /// No description provided for @error_load_video.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load video'**
+  String get error_load_video;
+
+  /// No description provided for @error_load_audio.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load audio'**
+  String get error_load_audio;
+
+  /// No description provided for @error_load_media_files.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load media files'**
+  String get error_load_media_files;
+
+  /// No description provided for @error_load_video_categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load video categories'**
+  String get error_load_video_categories;
+
+  /// No description provided for @error_load_audio_categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load audio categories'**
+  String get error_load_audio_categories;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @locale_ru.
+  ///
+  /// In en, this message translates to:
+  /// **'RU'**
+  String get locale_ru;
+
+  /// No description provided for @locale_tm.
+  ///
+  /// In en, this message translates to:
+  /// **'TM'**
+  String get locale_tm;
+
+  /// No description provided for @error_load_profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load profile'**
+  String get error_load_profile;
+
+  /// No description provided for @subscription_renew.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew subscription'**
+  String get subscription_renew;
+
+  /// No description provided for @subscription_active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get subscription_active;
+
+  /// No description provided for @subscription_plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get subscription_plan;
+
+  /// No description provided for @subscription_plan_price.
+  ///
+  /// In en, this message translates to:
+  /// **'10 TMT / month'**
+  String get subscription_plan_price;
+
+  /// No description provided for @subscription_activation_method.
+  ///
+  /// In en, this message translates to:
+  /// **'Activation method'**
+  String get subscription_activation_method;
+
+  /// No description provided for @subscription_activation_online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online payment'**
+  String get subscription_activation_online;
+
+  /// No description provided for @payment_status_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get payment_status_success;
+
+  /// No description provided for @user_page_title.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get user_page_title;
+
+  /// No description provided for @user_full_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get user_full_name;
+
+  /// No description provided for @user_phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get user_phone;
+
+  /// No description provided for @user_email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get user_email;
+
+  /// No description provided for @user_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get user_address;
+
+  /// No description provided for @user_children.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get user_children;
+
+  /// No description provided for @user_youngest_age.
+  ///
+  /// In en, this message translates to:
+  /// **'Youngest child age'**
+  String get user_youngest_age;
+
+  /// No description provided for @user_gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get user_gender;
+
+  /// No description provided for @user_pregnant.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnant'**
+  String get user_pregnant;
+
+  /// No description provided for @user_dash.
+  ///
+  /// In en, this message translates to:
+  /// **'—'**
+  String get user_dash;
+
+  /// No description provided for @checklists_placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklists: coming soon'**
+  String get checklists_placeholder;
+
+  /// No description provided for @error_validation.
+  ///
+  /// In en, this message translates to:
+  /// **'Validation error'**
+  String get error_validation;
+
+  /// No description provided for @error_auth.
+  ///
+  /// In en, this message translates to:
+  /// **'Auth error'**
+  String get error_auth;
+
+  /// No description provided for @error_forbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Forbidden'**
+  String get error_forbidden;
+
+  /// No description provided for @error_not_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get error_not_found;
+
+  /// No description provided for @error_empty_response.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty response'**
+  String get error_empty_response;
+
+  /// No description provided for @confirm_logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to logout?'**
+  String get confirm_logout;
+
+  /// No description provided for @not_loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load'**
+  String get not_loaded;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

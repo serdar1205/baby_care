@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'profile_state.dart';
 
-
 class ProfileCubit extends Cubit<ProfileState> {
   final ProfileRepository repository;
 
@@ -19,11 +18,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     if (result.isSuccess && result.data != null) {
       emit(ProfileLoaded(result.data!));
     } else {
-      emit(
-        ProfileError(
-          result.error?.message ?? 'Failed to load profile',
-        ),
-      );
+      emit(ProfileError(result.error?.message ?? 'Failed to load profile'));
     }
   }
 
@@ -31,4 +26,3 @@ class ProfileCubit extends Cubit<ProfileState> {
     await load();
   }
 }
-

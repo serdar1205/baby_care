@@ -1,8 +1,5 @@
 part of 'article_category_cubit.dart';
 
-
-
-
 sealed class ArticleCategoriesState extends Equatable {
   @override
   List<Object?> get props => [];

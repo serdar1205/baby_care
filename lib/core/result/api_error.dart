@@ -3,11 +3,7 @@ class ApiError {
   final int? statusCode;
   final ApiErrorType type;
 
-  const ApiError({
-    required this.message,
-    required this.type,
-    this.statusCode,
-  });
+  const ApiError({required this.message, required this.type, this.statusCode});
 
   @override
   String toString() {

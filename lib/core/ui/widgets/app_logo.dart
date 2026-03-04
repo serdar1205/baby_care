@@ -7,8 +7,14 @@ class AppLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-        borderRadius: BorderRadius.circular(100),
-        child: Image.asset(ImageAssets.logo,height: 65,width: 65,fit: BoxFit.cover,));
+      borderRadius: BorderRadius.circular(100),
+      child: Image.asset(
+        ImageAssets.logo,
+        height: 65,
+        width: 65,
+        fit: BoxFit.cover,
+      ),
+    );
   }
 }
 
@@ -23,13 +29,7 @@ class LogoSection extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(
-              title,
-              style: Theme
-                  .of(context)
-                  .textTheme
-                  .titleLarge,
-            ),
+            child: Text(title, style: Theme.of(context).textTheme.titleLarge),
           ),
           AppLogo(),
         ],

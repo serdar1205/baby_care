@@ -139,4 +139,271 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paymentsSub => 'Tölegleriň sanawy';
+
+  @override
+  String get auth_login_subtitle => 'Ulgama girmek üçin giriň';
+
+  @override
+  String get field_phone => 'Telefon';
+
+  @override
+  String get auth_enter_full_phone => 'Doly belgini giriziň';
+
+  @override
+  String get auth_invalid_country_code => 'Ýalňyş ýurt kody';
+
+  @override
+  String get field_full_name => 'Ady we familiýasy';
+
+  @override
+  String get field_password => 'Parol';
+
+  @override
+  String get field_age_empty_message => 'Ýaşy giriziň';
+
+  @override
+  String get validation_enter_number => 'San giriziň';
+
+  @override
+  String validation_min_value(Object min) {
+    return 'Iň az $min';
+  }
+
+  @override
+  String validation_max_value(Object max) {
+    return 'Iň köp $max';
+  }
+
+  @override
+  String get validation_name_too_short => 'Ad gaty gysga';
+
+  @override
+  String get validation_phone_required => 'Telefon belgisi zerur';
+
+  @override
+  String get validation_phone_full => 'Doly belgini giriziň';
+
+  @override
+  String get language_choose => 'Diliňizi saýlaň';
+
+  @override
+  String get language_turkmen => 'Türkmen';
+
+  @override
+  String get language_turkmen_subtitle => 'Türkmen dili';
+
+  @override
+  String get language_russian => 'Rusça';
+
+  @override
+  String get language_russian_subtitle => 'Rus dili';
+
+  @override
+  String get language_change_later => 'Dili soňra sazlamalardan üýtgedip bilersiňiz';
+
+  @override
+  String get splash_welcome_message => 'Bäbejigmiň idegi döwrebap maslahat beriş onlaýn platformasyna hoş geldiňiz!';
+
+  @override
+  String get splash_disclaimer => 'Bäbejigmiň idegi göwrelilik döwründe bolan aýallar we 3 ýaşa çenli çagalary bolan eneler üçin niýetlenen. Programmadaky maslahatlar BEJERGI MAKSATLY DÄL. Diňe maglumat çeşmesi. Lukmana ýüz tutmaly.';
+
+  @override
+  String get new_articles => 'Täze makalalar';
+
+  @override
+  String get read_article => 'Okamak';
+
+  @override
+  String get error_generic => 'Ýalňyşlyk';
+
+  @override
+  String get error_load_categories => 'Kategoriýalar ýüklenmedi';
+
+  @override
+  String get error_load_new_articles => 'Täze makalalar ýüklenmedi';
+
+  @override
+  String get articles_category_title => 'Makalalar';
+
+  @override
+  String get articles_empty => 'Häzir makala ýok';
+
+  @override
+  String get no_data => 'Maglumat ýok';
+
+  @override
+  String get article_listen_audio_hint => 'Makalany sesi diňlemek (naşnik)';
+
+  @override
+  String get play => 'Oýnat';
+
+  @override
+  String get read_more => 'Dowamy';
+
+  @override
+  String get stat_read => 'Okalan';
+
+  @override
+  String get stat_views => 'Görülen';
+
+  @override
+  String get stat_likes => 'Halanan';
+
+  @override
+  String get search_title => 'Gözleg';
+
+  @override
+  String search_title_with_query(Object query) {
+    return 'Gözleg: $query';
+  }
+
+  @override
+  String get search_no_results => 'Netije tapylmady';
+
+  @override
+  String get search_hint => 'Gözleg...';
+
+  @override
+  String get section_fallback_title => 'Bölüm';
+
+  @override
+  String get article_fallback_title => 'Makala';
+
+  @override
+  String get media_title => 'Media';
+
+  @override
+  String get media_video_section => 'Wideo bölümi';
+
+  @override
+  String get media_audio_section => 'Audio bölümi';
+
+  @override
+  String get media_no_video_categories => 'Wideo kategoriýasy ýok';
+
+  @override
+  String get media_no_audio_categories => 'Audio kategoriýasy ýok';
+
+  @override
+  String get media_no_media_files => 'Media faýly ýok';
+
+  @override
+  String get media_video => 'Wideo';
+
+  @override
+  String get media_audio => 'Audio';
+
+  @override
+  String get retry => 'Täzeden synan';
+
+  @override
+  String get error_load_media => 'Media ýüklenmedi';
+
+  @override
+  String get error_media_not_found => 'Media tapylmady';
+
+  @override
+  String get error_no_stream_url => 'Azyk URL tapylmady';
+
+  @override
+  String get error_load_video => 'Wideo ýüklenmedi';
+
+  @override
+  String get error_load_audio => 'Audio ýüklenmedi';
+
+  @override
+  String get error_load_media_files => 'Media faýllary ýüklenmedi';
+
+  @override
+  String get error_load_video_categories => 'Wideo kategoriýalary ýüklenmedi';
+
+  @override
+  String get error_load_audio_categories => 'Audio kategoriýalary ýüklenmedi';
+
+  @override
+  String get cancel => 'Ýatyrmak';
+
+  @override
+  String get locale_ru => 'RU';
+
+  @override
+  String get locale_tm => 'TM';
+
+  @override
+  String get error_load_profile => 'Profil ýüklenmedi';
+
+  @override
+  String get subscription_renew => 'Ýazylyşygy uzalt';
+
+  @override
+  String get subscription_active => 'Aktiw';
+
+  @override
+  String get subscription_plan => 'Tarif';
+
+  @override
+  String get subscription_plan_price => '10 TMT / aý';
+
+  @override
+  String get subscription_activation_method => 'Aktiwleşdiriliş usuly';
+
+  @override
+  String get subscription_activation_online => 'Onlaýn töleg';
+
+  @override
+  String get payment_status_success => 'Üstünlikli';
+
+  @override
+  String get user_page_title => 'Ulanyjy';
+
+  @override
+  String get user_full_name => 'Ady we familiýasy';
+
+  @override
+  String get user_phone => 'Telefon';
+
+  @override
+  String get user_email => 'Email';
+
+  @override
+  String get user_address => 'Salgy';
+
+  @override
+  String get user_children => 'Çagalar';
+
+  @override
+  String get user_youngest_age => 'Iň kiçi çaganyň ýaşy';
+
+  @override
+  String get user_gender => 'Jyns';
+
+  @override
+  String get user_pregnant => 'Göwreli';
+
+  @override
+  String get user_dash => '—';
+
+  @override
+  String get checklists_placeholder => 'Barlag sanawlary: ýakyn wagtda';
+
+  @override
+  String get error_validation => 'Giriziş säwligi';
+
+  @override
+  String get error_auth => 'Rugsat säwligi';
+
+  @override
+  String get error_forbidden => 'Rugsat ýok';
+
+  @override
+  String get error_not_found => 'Tapylmady';
+
+  @override
+  String get error_empty_response => 'Boş jogap';
+
+  @override
+  String get confirm_logout => 'Çykmak isleýärsiňizmi?';
+
+  @override
+  String get not_loaded => 'Ýüklenmedi';
 }

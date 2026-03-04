@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audio_session/audio_session.dart';
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
@@ -224,7 +225,8 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
 
   @override
   Widget build(BuildContext context) {
-    final title = _media?.title ?? 'Audio';
+    final l10n = AppLocalizations.of(context)!;
+    final title = _media?.title ?? l10n.media_audio;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -256,7 +258,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
         ),
         child: SafeArea(
           child: _errorMessage != null
-              ? _buildError()
+              ? _buildError(context)
               : _isLoading || _media == null
               ? const Center(child: CircularProgressIndicator())
               : _buildPlayer(),
@@ -265,7 +267,22 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     );
   }
 
-  Widget _buildError() {
+  Widget _buildError(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    String display;
+    if (_errorMessage == null || _errorMessage == 'Error') {
+      display = l10n.error_generic;
+    } else if (_errorMessage == 'Failed to load media') {
+      display = l10n.error_load_media;
+    } else if (_errorMessage == 'Media not found') {
+      display = l10n.error_media_not_found;
+    } else if (_errorMessage == 'No stream URL') {
+      display = l10n.error_no_stream_url;
+    } else if (_errorMessage == 'Failed to load audio') {
+      display = l10n.error_load_audio;
+    } else {
+      display = _errorMessage!;
+    }
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -275,7 +292,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
             Icon(Icons.error_outline_rounded, size: 64, color: AppColors.error),
             const SizedBox(height: 16),
             Text(
-              _errorMessage ?? 'Error',
+              display,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 16,

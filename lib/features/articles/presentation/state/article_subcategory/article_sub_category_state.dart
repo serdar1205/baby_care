@@ -5,7 +5,6 @@ sealed class ArticleSubCategoryState extends Equatable {
   List<Object?> get props => [];
 }
 
-
 final class ArticleSubCategoriesLoading extends ArticleSubCategoryState {}
 
 final class ArticleSubCategoriesLoaded extends ArticleSubCategoryState {

@@ -5,7 +5,6 @@ import 'package:heroicons_flutter/heroicons_flutter.dart';
 
 import 'gray_loading_indicator.dart';
 
-
 class HomePageSearchWidget extends StatefulWidget {
   final TextEditingController searchCtrl;
   final Function onSearch;
@@ -18,7 +17,8 @@ class HomePageSearchWidget extends StatefulWidget {
     required this.searchCtrl,
     required this.onSearch,
     this.hint,
-    this.onClear, this.filled,
+    this.onClear,
+    this.filled,
   });
 
   @override
@@ -73,12 +73,13 @@ class _HomePageSearchWidgetState extends State<HomePageSearchWidget> {
         ),
         errorText: null,
         hintText: widget.hint,
-        hintStyle: Theme.of(context)
-            .textTheme
-            .bodyMedium!
-            .copyWith(color:AppColors.textSecondary),
-        contentPadding:
-        const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
+        hintStyle: Theme.of(
+          context,
+        ).textTheme.bodyMedium!.copyWith(color: AppColors.textSecondary),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 15,
+        ),
         fillColor: AppColors.overlayLight,
         filled: widget.filled ?? false,
         border: OutlineInputBorder(
@@ -87,7 +88,7 @@ class _HomePageSearchWidgetState extends State<HomePageSearchWidget> {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color:  AppColors.textSecondary),
+          borderSide: const BorderSide(color: AppColors.textSecondary),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
@@ -99,25 +100,23 @@ class _HomePageSearchWidgetState extends State<HomePageSearchWidget> {
         ),
         suffixIcon: isloading
             ? Container(
-          width: 22,
-          alignment: Alignment.center,
-          child:  SizedBox(
-            height: 22,
-            width: 22,
-            child:  GrayLoadingIndicator(
-              size: 22,
-            ),
-          ),
-        )
+                width: 22,
+                alignment: Alignment.center,
+                child: SizedBox(
+                  height: 22,
+                  width: 22,
+                  child: GrayLoadingIndicator(size: 22),
+                ),
+              )
             : widget.searchCtrl.text.isNotEmpty
             ? InkWell(
-          borderRadius: BorderRadius.circular(10),
-          onTap: clear,
-          child: Icon(
-            Icons.clear,
-            color: Theme.of(context).appBarTheme.iconTheme!.color,
-          ),
-        )
+                borderRadius: BorderRadius.circular(10),
+                onTap: clear,
+                child: Icon(
+                  Icons.clear,
+                  color: Theme.of(context).appBarTheme.iconTheme!.color,
+                ),
+              )
             : null,
       ),
     );

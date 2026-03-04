@@ -10,7 +10,6 @@ part 'auth_event.dart';
 
 part 'auth_state.dart';
 
-
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository repository;
 
@@ -25,7 +24,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> _onLogIn(LogInEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
 
-    final result = await repository.login(event.params); // если у вас так же ApiResult
+    final result = await repository.login(
+      event.params,
+    ); // если у вас так же ApiResult
 
     if (!emit.isDone) {
       if (result.isSuccess) {
@@ -63,7 +64,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  Future<void> _onCheckUser(CheckAuthEvent event, Emitter<AuthState> emit) async {
+  Future<void> _onCheckUser(
+    CheckAuthEvent event,
+    Emitter<AuthState> emit,
+  ) async {
     final store = locator<SecureStorage>();
 
     final isTokenStored = await store.isTokenAvailable();
@@ -75,12 +79,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  Future<void> _onInitialUser(InitialEvent event, Emitter<AuthState> emit) async {
+  Future<void> _onInitialUser(
+    InitialEvent event,
+    Emitter<AuthState> emit,
+  ) async {
     emit(AuthInitial());
   }
 
   Future<void> _logOut(LogOutEvent event, Emitter<AuthState> emit) async {
-
     final result = await repository.logout(); // если тоже ApiResult
 
     if (!emit.isDone) {

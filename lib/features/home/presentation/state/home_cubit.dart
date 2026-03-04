@@ -36,8 +36,7 @@ class HomeCubit extends Cubit<HomeState> {
       state.copyWith(
         mainCategoriesStatus: MainCategoriesStatus.failure,
         mainCategories: const [],
-        mainCategoriesError:
-            result.error?.message ?? 'Failed to load categories',
+        mainCategoriesError: result.error?.message ?? 'error_load_categories',
       ),
     );
   }
@@ -66,8 +65,7 @@ class HomeCubit extends Cubit<HomeState> {
       state.copyWith(
         newArticlesStatus: NewArticlesStatus.failure,
         newArticles: const [],
-        newArticlesError:
-            result.error?.message ?? 'Failed to load new articles',
+        newArticlesError: result.error?.message ?? 'error_load_new_articles',
       ),
     );
   }

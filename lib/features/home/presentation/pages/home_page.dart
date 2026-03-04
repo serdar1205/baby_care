@@ -8,6 +8,7 @@ import 'package:baby_care/features/articles/data/models/category_dto.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -37,8 +38,9 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AppScaffold(
-      title: 'Bäbejigmiň idegi',
+      title: l10n.app_name,
       child: RefreshIndicator(
         onRefresh: () async {
           final bannerCubit = context.read<BannerCubit>();
@@ -56,6 +58,7 @@ class _HomePageState extends State<HomePage> {
               SizedBox(height: 16),
               HomePageSearchWidget(
                 searchCtrl: searchCtrl,
+                hint: l10n.search_hint,
                 onSearch: () {
                   final q = searchCtrl.text.trim();
                   if (q.isEmpty) return;
@@ -174,7 +177,10 @@ class _AdviceBanner extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Совет дня', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            AppLocalizations.of(context)!.daily_tip,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 12),
           ImageSliderWidget(),
           // ClipRRect(
@@ -214,7 +220,10 @@ class _PopularArticlesSectionState extends State<_PopularArticlesSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Новые статьи', style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          AppLocalizations.of(context)!.new_articles,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         const SizedBox(height: 12),
         BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
@@ -227,10 +236,15 @@ class _PopularArticlesSectionState extends State<_PopularArticlesSection> {
             }
             if (state.newArticlesStatus == NewArticlesStatus.failure &&
                 state.newArticles.isEmpty) {
+              final l10n = AppLocalizations.of(context)!;
+              final err = state.newArticlesError;
+              final text = err == 'error_load_new_articles'
+                  ? l10n.error_load_new_articles
+                  : (err ?? l10n.error_generic);
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
-                  state.newArticlesError ?? 'Error',
+                  text,
                   style: const TextStyle(color: AppColors.textSecondary),
                 ),
               );
@@ -309,9 +323,9 @@ class _ArticleCard extends StatelessWidget {
                   color: AppColors.accentGreen,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text(
-                  'Читать',
-                  style: TextStyle(color: AppColors.textOnPrimary),
+                child: Text(
+                  AppLocalizations.of(context)!.read_article,
+                  style: const TextStyle(color: AppColors.textOnPrimary),
                 ),
               ),
             ),
@@ -351,11 +365,16 @@ class _QuickTilesSectionState extends State<_QuickTilesSection> {
             }
             if (state.mainCategoriesStatus == MainCategoriesStatus.failure &&
                 state.mainCategories.isEmpty) {
+              final l10n = AppLocalizations.of(context)!;
+              final err = state.mainCategoriesError;
+              final text = err == 'error_load_categories'
+                  ? l10n.error_load_categories
+                  : (err ?? l10n.error_generic);
               return SizedBox(
                 height: 90,
                 child: Center(
                   child: Text(
-                    state.mainCategoriesError ?? 'Error',
+                    text,
                     style: const TextStyle(color: AppColors.textSecondary),
                   ),
                 ),

@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'article_category_state.dart';
 
-
 class ArticleCategoriesCubit extends Cubit<ArticleCategoriesState> {
   final ArticlesRepository repository;
 
@@ -26,4 +25,3 @@ class ArticleCategoriesCubit extends Cubit<ArticleCategoriesState> {
     }
   }
 }
-

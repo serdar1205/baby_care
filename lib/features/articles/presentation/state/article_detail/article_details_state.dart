@@ -1,6 +1,5 @@
 part of 'article_details_cubit.dart';
 
-
 sealed class ArticleDetailsState extends Equatable {
   const ArticleDetailsState();
 
