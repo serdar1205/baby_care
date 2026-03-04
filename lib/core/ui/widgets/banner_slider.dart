@@ -1,4 +1,4 @@
-import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
+import 'package:baby_care/core/constants/strings/app_strings.dart';
 import 'package:baby_care/core/ui/widgets/slider_image.dart';
 import 'package:baby_care/core/utils/open_url.dart';
 import 'package:baby_care/features/banner/data/banner_model.dart';
@@ -58,7 +58,7 @@ class CarouselSliderImage extends StatelessWidget {
                       }
                     },
                     child: SliderImage(
-                      image: bannerData[itemIndex].image ?? img2,
+                      image: bannerData[itemIndex].image ?? AppStrings.img,
                       bookTitle: '',
                       description: '',
                     ),

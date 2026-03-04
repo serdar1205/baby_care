@@ -5,9 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/ui/app_scaffold.dart';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 class ArticlesListPage extends StatefulWidget {
   final String categoryId;
@@ -70,7 +68,7 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
                   borderRadius: BorderRadius.circular(16),
                   onTap: () {
                     context.push(
-                      '/articles/${a.id}?title=${Uri.encodeComponent(a.title ?? '')}',
+                      '/articles/${a.id}?title=${Uri.encodeComponent(a.title)}',
                     );
                   },
                   child: Container(
@@ -99,7 +97,7 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            a.title ?? '',
+                            a.title,
                             style: Theme.of(context).textTheme.titleMedium,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
@@ -119,21 +117,4 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
       ),
     );
   }
-}
-
-class _ArticleItem {
-  final String id;
-  final String title;
-  final bool isVideo;
-
-  const _ArticleItem(this.id, this.title, {this.isVideo = false});
-}
-
-List<_ArticleItem> _mockArticles(String categoryId) {
-  return const [
-    _ArticleItem('a1', 'makalanyň ady', isVideo: true),
-    _ArticleItem('a2', 'makalanyň ady'),
-    _ArticleItem('a3', 'makalanyň ady'),
-    _ArticleItem('a4', 'makalanyň ady'),
-  ];
 }

@@ -1,4 +1,3 @@
-import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:flutter/material.dart';

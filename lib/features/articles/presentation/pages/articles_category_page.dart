@@ -1,4 +1,3 @@
-import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
@@ -64,7 +63,7 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
                         );
                       } else {
                         context.push(
-                          '/articles?categoryId=${item.id}&title=${Uri.encodeComponent(item.title ?? '')}',
+                          '/articles?categoryId=${item.id}&title=${Uri.encodeComponent(item.title)}',
                         );
                       }
                     },

@@ -4,7 +4,6 @@ import 'package:baby_care/core/network/dio_client.dart';
 import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/core/result/api_result.dart';
 import 'package:baby_care/core/result/dio_error_mapper.dart';
-import 'package:baby_care/features/articles/data/models/category_dto.dart';
 import 'package:baby_care/features/profile/data/models/user_dto.dart';
 import 'package:dio/dio.dart';
 

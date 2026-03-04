@@ -1,4 +1,6 @@
+import 'package:baby_care/core/constants/strings/app_strings.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
+import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/home/presentation/pages/home_banner.dart';
 import 'package:flutter/material.dart';
@@ -9,8 +11,6 @@ class MediaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    final flierHeight = height / 2 - 50;
     return AppScaffold(
       title: 'Media',
       child: Padding(
@@ -25,14 +25,14 @@ class MediaPage extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _MediaTile(
-                      title: 'video (znaçok video)',
+                      icon: Icons.video_collection,
                       onTap: () => context.push('/media/video'),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: _MediaTile(
-                      title: 'audio (znaçok audio)',
+                      icon: Icons.audiotrack_outlined,
                       onTap: () => context.push('/media/audio'),
                     ),
                   ),
@@ -47,10 +47,10 @@ class MediaPage extends StatelessWidget {
 }
 
 class _MediaTile extends StatelessWidget {
-  final String title;
+  final IconData icon;
   final VoidCallback onTap;
 
-  const _MediaTile({required this.title, required this.onTap});
+  const _MediaTile({required this.icon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -63,12 +63,12 @@ class _MediaTile extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: ImageWithShimmer(
-              imageUrl: img2,
+              imageUrl: AppStrings.img,
               width: double.infinity,
               height: double.infinity,
             ),
           ),
-          Center(child: Text(title, textAlign: TextAlign.center)),
+          Center(child: Icon(icon,size: 28,color: AppColors.primary,)),
         ],
       ),
     );

@@ -8,7 +8,7 @@ class ImageSliderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const BannerByTypeWidget(type: 'first', aspectRatio: 12 / 6);
+    return const BannerByTypeWidget(type: 'first', aspectRatio: 2 / 1);
   }
 }
 
@@ -17,7 +17,7 @@ class BottomSliderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const BannerByTypeWidget(type: 'second', aspectRatio: 12 / 6);
+    return const BannerByTypeWidget(type: 'second', aspectRatio: 2 / 1);
   }
 }
 
@@ -26,7 +26,7 @@ class MediaSliderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const BannerByTypeWidget(type: 'second', aspectRatio: 9 / 9);
+    return const BannerByTypeWidget(type: 'second', aspectRatio: 1 / 1);
   }
 }
 

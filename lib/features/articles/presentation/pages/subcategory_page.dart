@@ -1,5 +1,4 @@
 import 'package:baby_care/app/locator.dart';
-import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
@@ -72,7 +71,7 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
                     borderRadius: BorderRadius.circular(16),
                     onTap: () {
                       context.push(
-                        '/articles?categoryId=${c.id}&title=${Uri.encodeComponent(c.title ?? '')}',
+                        '/articles?categoryId=${c.id}&title=${Uri.encodeComponent(c.title)}',
                       );
                     },
                     child: Container(
@@ -98,7 +97,7 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
                             child: Padding(
                               padding: const EdgeInsets.all(12),
                               child: Text(
-                                c.title ?? '',
+                                c.title,
                                 textAlign: TextAlign.center,
                                 style: Theme.of(context).textTheme.titleMedium,
                                 maxLines: 2,

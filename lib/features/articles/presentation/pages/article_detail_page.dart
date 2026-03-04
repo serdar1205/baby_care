@@ -91,17 +91,15 @@ class _Content extends StatelessWidget {
                 border: Border.all(color: AppColors.border),
               ),
               child: article.hasVideo
-                  ? ArticleVideoPlayer(
-                      videoUrl: article.fullVideoUrl,
-                    )
+                  ? ArticleVideoPlayer(videoUrl: article.fullVideoUrl)
                   : ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: ImageWithShimmer(
-                  imageUrl: article.image,
-                  width: double.infinity,
-                  height: double.infinity,
-                ),
-              ),
+                      borderRadius: BorderRadius.circular(16),
+                      child: ImageWithShimmer(
+                        imageUrl: article.image,
+                        width: double.infinity,
+                        height: double.infinity,
+                      ),
+                    ),
             ),
           ),
           const SizedBox(height: 16),
@@ -123,8 +121,7 @@ class _Content extends StatelessWidget {
             viewCount: article.viewCount ?? 0,
             likeCount: article.likeCount ?? 0,
             isLiked: article.isLiked,
-            onLikeTap: () =>
-                context.read<ArticleDetailsCubit>().toggleLike(),
+            onLikeTap: () => context.read<ArticleDetailsCubit>().toggleLike(),
           ),
 
           const SizedBox(height: 12),
@@ -183,10 +180,9 @@ class _ArticleDescriptionState extends State<_ArticleDescription> {
 
   @override
   Widget build(BuildContext context) {
-    final description =
-        (widget.article.description?.trim().isNotEmpty ?? false)
-            ? widget.article.description!.trim()
-            : '';
+    final description = (widget.article.description?.trim().isNotEmpty ?? false)
+        ? widget.article.description!.trim()
+        : '';
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -204,7 +200,8 @@ class _ArticleDescriptionState extends State<_ArticleDescription> {
             );
           }
 
-          final style = Theme.of(context).textTheme.bodyMedium ?? const TextStyle();
+          final style =
+              Theme.of(context).textTheme.bodyMedium ?? const TextStyle();
           final span = TextSpan(text: description, style: style);
           final painter = TextPainter(
             text: span,
@@ -213,8 +210,7 @@ class _ArticleDescriptionState extends State<_ArticleDescription> {
           );
           painter.layout(maxWidth: constraints.maxWidth);
           final hasMoreThanFiveLines = painter.didExceedMaxLines;
-          final showReadMore =
-              !_expanded && hasMoreThanFiveLines;
+          final showReadMore = !_expanded && hasMoreThanFiveLines;
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -248,10 +244,7 @@ class _ArticleDescriptionState extends State<_ArticleDescription> {
 class ArticleVideoPlayer extends StatefulWidget {
   final String videoUrl;
 
-  const ArticleVideoPlayer({
-    super.key,
-    required this.videoUrl,
-  });
+  const ArticleVideoPlayer({super.key, required this.videoUrl});
 
   @override
   State<ArticleVideoPlayer> createState() => _ArticleVideoPlayerState();
@@ -486,8 +479,7 @@ class ArticleStatsRow extends StatelessWidget {
           child: GestureDetector(
             onTap: onLikeTap,
             child: Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
                 color: AppColors.card,
                 borderRadius: BorderRadius.circular(14),
