@@ -5,6 +5,7 @@ import 'package:baby_care/core/ui/widgets/search_widget.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
+import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:flutter/material.dart';
@@ -79,28 +80,73 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-class _QuickFiltersSection extends StatelessWidget {
+class _QuickFiltersSection extends StatefulWidget {
   const _QuickFiltersSection();
 
   @override
-  Widget build(BuildContext context) {
-    final filters = ['Беременность', 'Новорожденный', '0-1 год', '1-3 года'];
+  State<_QuickFiltersSection> createState() => _QuickFiltersSectionState();
+}
 
-    return ListView.builder(
-      scrollDirection: Axis.horizontal,
-      itemCount: filters.length,
-      padding: EdgeInsets.all(3.0),
-      itemBuilder: (context, index) {
-        final e = filters[index];
-        return Padding(
-          padding: const EdgeInsets.all(2.0),
-          child: ActionChip(
-            padding: EdgeInsets.zero,
-            label: Text(e, style: Theme.of(context).textTheme.bodySmall),
-            onPressed: () {
-              // context.push(
-              //   '/sections/${item.id}?title=${Uri.encodeComponent(item.title)}',
-              // );
+class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<ArticleCategoriesCubit>().loadArticleCategories();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ArticleCategoriesCubit, ArticleCategoriesState>(
+      builder: (context, state) {
+        if (state is ArticleCategoriesLoading) {
+          return const SizedBox(
+            height: 50,
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (state is ArticleCategoriesError) {
+          return SizedBox(
+            height: 50,
+            child: Center(
+              child: Text(
+                state.message,
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
+          );
+        }
+        final categories = state is ArticleCategoriesLoaded
+            ? state.categories
+            : <ArticleCategoryModel>[];
+        if (categories.isEmpty) {
+          return const SizedBox(height: 50);
+        }
+        return SizedBox(
+          height: 50,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: categories.length,
+            padding: const EdgeInsets.all(3),
+            itemBuilder: (context, index) {
+              final category = categories[index];
+              return Padding(
+                padding: const EdgeInsets.all(2),
+                child: ActionChip(
+                  padding: EdgeInsets.zero,
+                  label: Text(
+                    category.title,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  onPressed: () {
+                    context.push(
+                      '${AppRoutes.sections}/${category.id}?title=${Uri.encodeComponent(category.title)}',
+                    );
+                  },
+                ),
+              );
             },
           ),
         );
