@@ -57,7 +57,11 @@ class _HomePageState extends State<HomePage> {
               HomePageSearchWidget(
                 searchCtrl: searchCtrl,
                 onSearch: () {
-                  // если нужен поиск — добавим в cubit отдельный метод
+                  final q = searchCtrl.text.trim();
+                  if (q.isEmpty) return;
+                  context.push(
+                    '${AppRoutes.home}/${AppRoutes.search}?q=${Uri.encodeComponent(q)}',
+                  );
                 },
                 onClear: () => searchCtrl.clear(),
               ),

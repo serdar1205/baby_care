@@ -1,8 +1,12 @@
 import 'package:baby_care/app/app.dart';
+import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
+import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/presentation/pages/article_list_page.dart';
 import 'package:baby_care/features/articles/presentation/pages/articles_category_page.dart';
+import 'package:baby_care/features/articles/presentation/pages/search_results_page.dart';
 import 'package:baby_care/features/articles/presentation/pages/subcategory_page.dart';
+import 'package:baby_care/features/articles/presentation/state/search/search_cubit.dart';
 import 'package:baby_care/features/auth/presentation/pages/aditional_data_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/language_selection_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/login_page.dart';
@@ -10,7 +14,6 @@ import 'package:baby_care/features/auth/presentation/pages/register.dart';
 import 'package:baby_care/features/auth/presentation/pages/splash2.dart';
 import 'package:baby_care/features/auth/presentation/pages/splash_screen.dart';
 import 'package:baby_care/features/home/presentation/pages/home_page.dart';
-import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_page.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart';
 import 'package:baby_care/features/media/presentation/pages/video_player_page.dart';
@@ -56,6 +59,22 @@ class AppRouter {
                 path: AppRoutes.home,
                 pageBuilder: (context, state) =>
                     const MaterialPage(child: HomePage()),
+                routes: [
+                  GoRoute(
+                    path: 'search',
+                    pageBuilder: (context, state) {
+                      final q = state.uri.queryParameters['q'] ?? '';
+                      return MaterialPage(
+                        child: BlocProvider(
+                          create: (_) =>
+                              SearchCubit(locator<ArticlesRepository>())
+                                ..search(q),
+                          child: SearchResultsPage(query: q),
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),

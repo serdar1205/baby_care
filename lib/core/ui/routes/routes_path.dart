@@ -8,6 +8,7 @@ abstract final class AppRoutes {
   static const String register = '/register';
 
   static const String home = '/home';
+  static const String search = 'search';
 
   // Статьи (ваш поток)
   static const String sections = '/sections';

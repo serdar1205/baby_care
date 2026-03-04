@@ -32,6 +32,27 @@ class ArticlesApi {
     }
   }
 
+  Future<ApiResult<List<ArticleModel>>> searchArticles(String query) async {
+    try {
+      final response = await client.dio.get(
+        ApiEndpoints.articleSearch(query.trim()),
+      );
+      final data = response.data as Map<String, dynamic>?;
+      final list = data?['data'] as List<dynamic>?;
+      final items = (list ?? [])
+          .whereType<Map<String, dynamic>>()
+          .map(ArticleModel.fromJson)
+          .toList();
+      return ApiResult.success(items);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
   Future<ApiResult<List<ArticleCategoryModel>>> getMainCategories() async {
     try {
       final response = await client.dio.get(ApiEndpoints.mainCategories);

@@ -6,7 +6,7 @@ class ApiEndpoints {
   static const logout = '/logout';
   static const profile = '/profile';
   static const rootCategories = '/article-categories/roots';
-  static const  mainCategories = '/article-categories/main';
+  static const mainCategories = '/article-categories/main';
   static const newArticles = '/new-articles';
 
   static String articleSubCategories(int id) =>
@@ -15,6 +15,8 @@ class ApiEndpoints {
   static String articleDetail(int id) => '/articles/$id';
   static String articleLike(int id) => '/articles/$id/like';
   static String articleRead(int id) => '/articles/$id/read';
+  static String articleSearch(String q) =>
+      '/articles/search?q=${Uri.encodeQueryComponent(q)}';
   static String banners(String type) => '/slides?type=$type';
 
   static String mediaItem(int id) => '/media-files/$id';
@@ -28,5 +30,3 @@ class ApiEndpoints {
   }) =>
       '/media-files?category_media_id=$categoryMediaId&page=$page&per_page=$perPage';
 }
-
-
