@@ -43,7 +43,13 @@ class _ArticlePageView extends StatelessWidget {
         if (state is ArticleDetailsError) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
+          ).showSnackBar(
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context)!.error_message,
+              ),
+            ),
+          );
         }
       },
       builder: (context, state) {

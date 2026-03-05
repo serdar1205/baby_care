@@ -47,6 +47,7 @@
   "error_connection": "Нет подключения к интернету",
   "error_server": "Ошибка сервера",
   "error_unknown": "Произошла ошибка",
+  "error_message": "Произошла ошибка",
 
   "profile": "Профиль",
   "user": "Пользователь",

@@ -126,6 +126,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get error_unknown => 'Произошла ошибка';
 
   @override
+  String get error_message => 'Произошла ошибка';
+
+  @override
   String get profile => 'Профиль';
 
   @override

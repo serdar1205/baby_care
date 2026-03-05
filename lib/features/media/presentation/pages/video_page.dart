@@ -36,7 +36,7 @@ class _VideoPageState extends State<VideoPage> {
             final text =
                 (state.errorMessage == null || state.errorMessage == 'Error')
                 ? l10n.error_load_video_categories
-                : state.errorMessage!;
+                : l10n.error_message;
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),

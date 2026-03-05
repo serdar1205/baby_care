@@ -2,6 +2,7 @@ import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -38,9 +39,7 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
 
             if (state is ArticleCategoriesError) {
               final l10n = AppLocalizations.of(context)!;
-              final text = state.message == 'Error'
-                  ? l10n.error_generic
-                  : state.message;
+              final text = l10n.errorForType(state.errorType);
               return Center(child: Text(text));
             }
 

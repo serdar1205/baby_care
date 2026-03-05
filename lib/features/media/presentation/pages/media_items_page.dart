@@ -80,7 +80,7 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
               final text =
                   (state.errorMessage == null || state.errorMessage == 'Error')
                   ? l10n.error_load_media_files
-                  : state.errorMessage!;
+                  : l10n.error_message;
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),

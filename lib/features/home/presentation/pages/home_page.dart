@@ -9,6 +9,7 @@ import 'package:baby_care/features/articles/presentation/state/article_category/
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -112,11 +113,13 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
           );
         }
         if (state is ArticleCategoriesError) {
+          final l10n = AppLocalizations.of(context)!;
+          final text = l10n.errorForType(state.errorType);
           return SizedBox(
             height: 50,
             child: Center(
               child: Text(
-                state.message,
+                text,
                 style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.textSecondary,
@@ -237,10 +240,9 @@ class _PopularArticlesSectionState extends State<_PopularArticlesSection> {
             if (state.newArticlesStatus == NewArticlesStatus.failure &&
                 state.newArticles.isEmpty) {
               final l10n = AppLocalizations.of(context)!;
-              final err = state.newArticlesError;
-              final text = err == 'error_load_new_articles'
-                  ? l10n.error_load_new_articles
-                  : (err ?? l10n.error_generic);
+              final text = state.newArticlesErrorType != null
+                  ? l10n.errorForType(state.newArticlesErrorType)
+                  : l10n.error_load_new_articles;
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: Text(
@@ -366,10 +368,9 @@ class _QuickTilesSectionState extends State<_QuickTilesSection> {
             if (state.mainCategoriesStatus == MainCategoriesStatus.failure &&
                 state.mainCategories.isEmpty) {
               final l10n = AppLocalizations.of(context)!;
-              final err = state.mainCategoriesError;
-              final text = err == 'error_load_categories'
-                  ? l10n.error_load_categories
-                  : (err ?? l10n.error_generic);
+              final text = state.mainCategoriesErrorType != null
+                  ? l10n.errorForType(state.mainCategoriesErrorType)
+                  : l10n.error_load_categories;
               return SizedBox(
                 height: 90,
                 child: Center(

@@ -126,6 +126,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get error_unknown => 'Something went wrong';
 
   @override
+  String get error_message => 'An error occurred';
+
+  @override
   String get profile => 'Profile';
 
   @override

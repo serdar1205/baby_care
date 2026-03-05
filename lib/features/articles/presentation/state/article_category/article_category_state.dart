@@ -19,10 +19,10 @@ final class ArticleCategoriesLoaded extends ArticleCategoriesState {
 }
 
 final class ArticleCategoriesError extends ArticleCategoriesState {
-  final String message;
+  final ApiErrorType? errorType;
 
-  ArticleCategoriesError(this.message);
+  ArticleCategoriesError(this.errorType);
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [errorType];
 }

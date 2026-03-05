@@ -344,7 +344,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     final l10n = AppLocalizations.of(context)!;
     String display;
     if (_errorMessage == null || _errorMessage == 'Error') {
-      display = l10n.error_generic;
+      display = l10n.error_message;
     } else if (_errorMessage == 'Failed to load media') {
       display = l10n.error_load_media;
     } else if (_errorMessage == 'Media not found') {
@@ -354,7 +354,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     } else if (_errorMessage == 'Failed to load video') {
       display = l10n.error_load_video;
     } else {
-      display = _errorMessage!;
+      display = l10n.error_message;
     }
     return Center(
       child: Padding(

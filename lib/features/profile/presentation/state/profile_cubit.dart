@@ -1,3 +1,4 @@
+import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/features/profile/data/models/user_dto.dart';
 import 'package:baby_care/features/profile/data/profile_repository.dart';
 import 'package:equatable/equatable.dart';
@@ -18,7 +19,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     if (result.isSuccess && result.data != null) {
       emit(ProfileLoaded(result.data!));
     } else {
-      emit(ProfileError(result.error?.message ?? 'Failed to load profile'));
+      emit(ProfileError(result.error?.type));
     }
   }
 

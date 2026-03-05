@@ -331,6 +331,12 @@ abstract class AppLocalizations {
   /// **'Something went wrong'**
   String get error_unknown;
 
+  /// No description provided for @error_message.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred'**
+  String get error_message;
+
   /// No description provided for @profile.
   ///
   /// In en, this message translates to:

@@ -27,10 +27,7 @@ class SearchResultsPage extends StatelessWidget {
           }
 
           if (state.status == SearchStatus.failure) {
-            final text =
-                (state.errorMessage == null || state.errorMessage == 'Error')
-                ? l10n.error_generic
-                : state.errorMessage!;
+            final text = l10n.error_message;
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(16),

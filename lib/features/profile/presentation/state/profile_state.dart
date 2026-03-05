@@ -25,10 +25,10 @@ final class ProfileLoaded extends ProfileState {
 }
 
 final class ProfileError extends ProfileState {
-  final String message;
+  final ApiErrorType? errorType;
 
-  const ProfileError(this.message);
+  const ProfileError(this.errorType);
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [errorType];
 }

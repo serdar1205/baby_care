@@ -2,6 +2,7 @@ import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -46,7 +47,9 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
             }
 
             if (state is ArticleSubCategoriesError) {
-              return Center(child: Text(state.message));
+              final l10n = AppLocalizations.of(context)!;
+              final text = l10n.errorForType(state.errorType);
+              return Center(child: Text(text));
             }
 
             if (state is ArticleSubCategoriesLoaded) {

@@ -187,7 +187,13 @@ class _LoginPageState extends State<LoginPage> {
                         if (state is AuthFailure) {
                           ScaffoldMessenger.of(
                             context,
-                          ).showSnackBar(SnackBar(content: Text(state.error)));
+                          ).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                AppLocalizations.of(context)!.error_message,
+                              ),
+                            ),
+                          );
                         }
 
                         if (state is AuthConnectionError) {

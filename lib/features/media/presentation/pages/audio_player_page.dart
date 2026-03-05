@@ -271,7 +271,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     final l10n = AppLocalizations.of(context)!;
     String display;
     if (_errorMessage == null || _errorMessage == 'Error') {
-      display = l10n.error_generic;
+      display = l10n.error_message;
     } else if (_errorMessage == 'Failed to load media') {
       display = l10n.error_load_media;
     } else if (_errorMessage == 'Media not found') {
@@ -281,7 +281,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     } else if (_errorMessage == 'Failed to load audio') {
       display = l10n.error_load_audio;
     } else {
-      display = _errorMessage!;
+      display = l10n.error_message;
     }
     return Center(
       child: Padding(

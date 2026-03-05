@@ -36,7 +36,7 @@ class _AudioPageState extends State<AudioPage> {
             final text =
                 (state.errorMessage == null || state.errorMessage == 'Error')
                 ? l10n.error_load_audio_categories
-                : state.errorMessage!;
+                : l10n.error_message;
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(24),

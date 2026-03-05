@@ -1,3 +1,4 @@
+import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
 import 'package:equatable/equatable.dart';
@@ -22,7 +23,7 @@ class ArticleSubCategoryCubit extends Cubit<ArticleSubCategoryState> {
 
       emit(ArticleSubCategoriesLoaded(categories));
     } else {
-      emit(ArticleSubCategoriesError(result.error?.message ?? 'Error'));
+      emit(ArticleSubCategoriesError(result.error?.type));
     }
   }
 }

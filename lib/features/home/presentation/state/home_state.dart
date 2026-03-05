@@ -9,34 +9,34 @@ class HomeState extends Equatable {
   const HomeState({
     this.newArticlesStatus = NewArticlesStatus.initial,
     this.newArticles = const [],
-    this.newArticlesError,
+    this.newArticlesErrorType,
     this.mainCategoriesStatus = MainCategoriesStatus.initial,
     this.mainCategories = const [],
-    this.mainCategoriesError,
+    this.mainCategoriesErrorType,
   });
 
   final NewArticlesStatus newArticlesStatus;
   final List<ArticleModel> newArticles;
-  final String? newArticlesError;
+  final ApiErrorType? newArticlesErrorType;
   final MainCategoriesStatus mainCategoriesStatus;
   final List<ArticleCategoryModel> mainCategories;
-  final String? mainCategoriesError;
+  final ApiErrorType? mainCategoriesErrorType;
 
   HomeState copyWith({
     NewArticlesStatus? newArticlesStatus,
     List<ArticleModel>? newArticles,
-    String? newArticlesError,
+    ApiErrorType? newArticlesErrorType,
     MainCategoriesStatus? mainCategoriesStatus,
     List<ArticleCategoryModel>? mainCategories,
-    String? mainCategoriesError,
+    ApiErrorType? mainCategoriesErrorType,
   }) {
     return HomeState(
       newArticlesStatus: newArticlesStatus ?? this.newArticlesStatus,
       newArticles: newArticles ?? this.newArticles,
-      newArticlesError: newArticlesError,
+      newArticlesErrorType: newArticlesErrorType,
       mainCategoriesStatus: mainCategoriesStatus ?? this.mainCategoriesStatus,
       mainCategories: mainCategories ?? this.mainCategories,
-      mainCategoriesError: mainCategoriesError,
+      mainCategoriesErrorType: mainCategoriesErrorType,
     );
   }
 
@@ -44,9 +44,9 @@ class HomeState extends Equatable {
   List<Object?> get props => [
     newArticlesStatus,
     newArticles,
-    newArticlesError,
+    newArticlesErrorType,
     mainCategoriesStatus,
     mainCategories,
-    mainCategoriesError,
+    mainCategoriesErrorType,
   ];
 }

@@ -268,7 +268,13 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         if (state is AuthFailure) {
                           ScaffoldMessenger.of(
                             context,
-                          ).showSnackBar(SnackBar(content: Text(state.error)));
+                          ).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                AppLocalizations.of(context)!.error_message,
+                              ),
+                            ),
+                          );
                         }
 
                         if (state is AuthConnectionError) {

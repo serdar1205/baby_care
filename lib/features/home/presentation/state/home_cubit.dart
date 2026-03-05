@@ -1,3 +1,4 @@
+import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
@@ -16,7 +17,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(
       state.copyWith(
         mainCategoriesStatus: MainCategoriesStatus.loading,
-        mainCategoriesError: null,
+        mainCategoriesErrorType: null,
       ),
     );
 
@@ -36,7 +37,7 @@ class HomeCubit extends Cubit<HomeState> {
       state.copyWith(
         mainCategoriesStatus: MainCategoriesStatus.failure,
         mainCategories: const [],
-        mainCategoriesError: result.error?.message ?? 'error_load_categories',
+        mainCategoriesErrorType: result.error?.type,
       ),
     );
   }
@@ -45,7 +46,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(
       state.copyWith(
         newArticlesStatus: NewArticlesStatus.loading,
-        newArticlesError: null,
+        newArticlesErrorType: null,
       ),
     );
 
@@ -65,7 +66,7 @@ class HomeCubit extends Cubit<HomeState> {
       state.copyWith(
         newArticlesStatus: NewArticlesStatus.failure,
         newArticles: const [],
-        newArticlesError: result.error?.message ?? 'error_load_new_articles',
+        newArticlesErrorType: result.error?.type,
       ),
     );
   }

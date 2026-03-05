@@ -44,9 +44,7 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
 
           if (state is ArticlesError) {
             final l10n = AppLocalizations.of(context)!;
-            final text = state.message == 'Error'
-                ? l10n.error_generic
-                : state.message;
+            final text = l10n.error_message;
             return Center(
               child: Padding(
                 padding: const EdgeInsets.all(16),

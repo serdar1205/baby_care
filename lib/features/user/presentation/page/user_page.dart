@@ -2,6 +2,7 @@ import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -16,9 +17,10 @@ class UserDetailsPage extends StatelessWidget {
       child: BlocConsumer<ProfileCubit, ProfileState>(
         listener: (context, state) {
           if (state is ProfileError) {
-            final msg = state.message == 'Error'
-                ? AppLocalizations.of(context)!.error_load_profile
-                : state.message;
+            final l10n = AppLocalizations.of(context)!;
+            final msg = state.errorType != null
+                ? l10n.errorForType(state.errorType)
+                : l10n.error_load_profile;
             ScaffoldMessenger.of(
               context,
             ).showSnackBar(SnackBar(content: Text(msg)));
@@ -95,9 +97,9 @@ class UserDetailsPage extends StatelessWidget {
 
     if (state is ProfileError) {
       final l10n = AppLocalizations.of(context)!;
-      final text = state.message == 'Error'
-          ? l10n.error_load_profile
-          : state.message;
+      final text = state.errorType != null
+          ? l10n.errorForType(state.errorType)
+          : l10n.error_load_profile;
       return Center(child: Text(text));
     }
 

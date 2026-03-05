@@ -126,6 +126,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get error_unknown => 'Ýalňyşlyk ýüze çykdy';
 
   @override
+  String get error_message => 'Ýalňyşlyk ýüze çykdy';
+
+  @override
   String get profile => 'Profil';
 
   @override
