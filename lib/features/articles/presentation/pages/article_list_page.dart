@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -39,7 +40,7 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
       child: BlocBuilder<ArticlesCubit, ArticlesState>(
         builder: (context, state) {
           if (state is ArticlesLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return const ShimmerArticleListPlaceholder();
           }
 
           if (state is ArticlesError) {

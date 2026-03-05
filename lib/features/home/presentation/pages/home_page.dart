@@ -3,6 +3,7 @@ import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/search_widget.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
@@ -107,10 +108,7 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
     return BlocBuilder<ArticleCategoriesCubit, ArticleCategoriesState>(
       builder: (context, state) {
         if (state is ArticleCategoriesLoading) {
-          return const SizedBox(
-            height: 50,
-            child: Center(child: CircularProgressIndicator()),
-          );
+          return const ShimmerHorizontalStripPlaceholder(height: 50);
         }
         if (state is ArticleCategoriesError) {
           final l10n = AppLocalizations.of(context)!;
@@ -232,10 +230,7 @@ class _PopularArticlesSectionState extends State<_PopularArticlesSection> {
           builder: (context, state) {
             if (state.newArticlesStatus == NewArticlesStatus.loading &&
                 state.newArticles.isEmpty) {
-              return const SizedBox(
-                height: 140,
-                child: Center(child: CircularProgressIndicator()),
-              );
+              return const ShimmerArticleRowPlaceholder(height: 140);
             }
             if (state.newArticlesStatus == NewArticlesStatus.failure &&
                 state.newArticles.isEmpty) {
@@ -360,10 +355,7 @@ class _QuickTilesSectionState extends State<_QuickTilesSection> {
           builder: (context, state) {
             if (state.mainCategoriesStatus == MainCategoriesStatus.loading &&
                 state.mainCategories.isEmpty) {
-              return const SizedBox(
-                height: 90,
-                child: Center(child: CircularProgressIndicator()),
-              );
+              return const ShimmerMainCategoriesPlaceholder(height: 90);
             }
             if (state.mainCategoriesStatus == MainCategoriesStatus.failure &&
                 state.mainCategories.isEmpty) {

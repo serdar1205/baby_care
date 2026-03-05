@@ -1,6 +1,7 @@
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +45,7 @@ class UserDetailsPage extends StatelessWidget {
 
   Widget _body(BuildContext context, ProfileState state) {
     if (state is ProfileLoading || state is ProfileInitial) {
-      return const Center(child: CircularProgressIndicator());
+      return const ShimmerProfilePlaceholder();
     }
 
     if (state is ProfileLoaded) {

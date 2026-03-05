@@ -41,13 +41,9 @@ class _ArticlePageView extends StatelessWidget {
     return BlocConsumer<ArticleDetailsCubit, ArticleDetailsState>(
       listener: (context, state) {
         if (state is ArticleDetailsError) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(
+          ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(
-                AppLocalizations.of(context)!.error_message,
-              ),
+              content: Text(AppLocalizations.of(context)!.error_message),
             ),
           );
         }

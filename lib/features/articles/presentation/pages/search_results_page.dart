@@ -1,6 +1,7 @@
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/presentation/state/search/search_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
@@ -23,7 +24,7 @@ class SearchResultsPage extends StatelessWidget {
       child: BlocBuilder<SearchCubit, SearchState>(
         builder: (context, state) {
           if (state.status == SearchStatus.loading) {
-            return const Center(child: CircularProgressIndicator());
+            return const ShimmerArticleListPlaceholder();
           }
 
           if (state.status == SearchStatus.failure) {

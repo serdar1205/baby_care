@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
@@ -34,7 +35,7 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
         child: BlocBuilder<ArticleCategoriesCubit, ArticleCategoriesState>(
           builder: (context, state) {
             if (state is ArticleCategoriesLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return const ShimmerGridPlaceholder(childAspectRatio: 1.05);
             }
 
             if (state is ArticleCategoriesError) {

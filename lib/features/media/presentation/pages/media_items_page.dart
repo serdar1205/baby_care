@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart';
@@ -72,7 +73,10 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
           builder: (context, state) {
             if (state.status == MediaFilesStatus.loading &&
                 state.items.isEmpty) {
-              return const Center(child: CircularProgressIndicator());
+              return const ShimmerArticleListPlaceholder(
+                itemCount: 6,
+                itemHeight: 80,
+              );
             }
             if (state.status == MediaFilesStatus.failure &&
                 state.items.isEmpty) {

@@ -1,4 +1,5 @@
 import 'package:baby_care/core/ui/widgets/banner_slider.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -58,22 +59,32 @@ class _BannerByTypeWidgetState extends State<BannerByTypeWidget> {
       selector: (state) => state.slice(widget.type),
       builder: (context, slice) {
         if (slice.status == LoadStatus.loading) {
-          return const Center(child: CircularProgressIndicator());
+          return ShimmerSliderPlaceholder(
+            aspectRatio: widget.aspectRatio,
+          );
         }
 
         if (slice.status == LoadStatus.failure) {
-          return const SizedBox(); // или ошибка
+          return ShimmerSliderPlaceholder(
+            aspectRatio: widget.aspectRatio,
+          );
         }
 
         if (slice.status == LoadStatus.success) {
-          if (slice.items.isEmpty) return const SizedBox();
+          if (slice.items.isEmpty) {
+            return ShimmerSliderPlaceholder(
+            aspectRatio: widget.aspectRatio,
+          );
+          }
           return CarouselSliderImage(
             bannerData: slice.items,
             aspectRatio: widget.aspectRatio,
           );
         }
 
-        return const SizedBox();
+        return ShimmerSliderPlaceholder(
+          aspectRatio: widget.aspectRatio,
+        );
       },
     );
   }
