@@ -27,7 +27,7 @@ class MediaSliderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const BannerByTypeWidget(type: 'second', aspectRatio: 1 / 1);
+    return const BannerByTypeWidget(type: 'third', aspectRatio: 1 / 1);
   }
 }
 

@@ -249,14 +249,19 @@ class _PopularArticlesSectionState extends State<_PopularArticlesSection> {
             if (state.newArticles.isEmpty) {
               return const SizedBox(height: 0);
             }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (int i = 0; i < state.newArticles.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 12),
-                  Expanded(child: _ArticleCard(article: state.newArticles[i])),
-                ],
-              ],
+            return SizedBox(
+              height: 170,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: state.newArticles.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 12),
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    width: 90, // reduce width
+                    child: _ArticleCard(article: state.newArticles[index]),
+                  );
+                },
+              ),
             );
           },
         ),
@@ -364,7 +369,7 @@ class _QuickTilesSectionState extends State<_QuickTilesSection> {
                   ? l10n.errorForType(state.mainCategoriesErrorType)
                   : l10n.error_load_categories;
               return SizedBox(
-                height: 90,
+              //  height: 90,
                 child: Center(
                   child: Text(
                     text,
@@ -414,7 +419,7 @@ class _MainCategoryTile extends StatelessWidget {
       },
       child: Container(
         width: 90,
-        padding: const EdgeInsets.symmetric(vertical: 12),
+       padding: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
           color: AppColors.card,
           borderRadius: BorderRadius.circular(12),
@@ -428,7 +433,7 @@ class _MainCategoryTile extends StatelessWidget {
               child: ImageWithShimmer(
                 imageUrl: category.image,
                 width: double.infinity,
-                height: 40,
+                height: 90,
               ),
             ),
             const SizedBox(height: 6),
