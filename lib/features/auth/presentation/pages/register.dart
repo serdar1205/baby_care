@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class RegisterPage extends StatefulWidget {
-  const RegisterPage({super.key});
+  const RegisterPage({super.key, this.navigateToSubscriptionOnSuccess = false});
+
+  final bool navigateToSubscriptionOnSuccess;
 
   @override
   State<RegisterPage> createState() => _RegisterPageState();
@@ -82,7 +84,11 @@ class _RegisterPageState extends State<RegisterPage> {
       password: _passwordController.text.trim(),
     );
 
-    context.push(AppRoutes.additionalDataPage, extra: draft);
+    final extra = AdditionalDataRouteExtra(
+      draft: draft,
+      navigateToSubscriptionOnSuccess: widget.navigateToSubscriptionOnSuccess,
+    );
+    context.push(AppRoutes.additionalDataPage, extra: extra);
   }
 
   String? _fullNameValidator(String? v, AppLocalizations l10n) {
@@ -250,6 +256,16 @@ class RegisterDraft {
     required this.phone,
     required this.password,
   });
+}
+
+/// Extra for the additional data route. Carries draft and optional redirect flag.
+class AdditionalDataRouteExtra {
+  const AdditionalDataRouteExtra({
+    required this.draft,
+    this.navigateToSubscriptionOnSuccess = false,
+  });
+  final RegisterDraft draft;
+  final bool navigateToSubscriptionOnSuccess;
 }
 
 class PasswordField extends StatefulWidget {

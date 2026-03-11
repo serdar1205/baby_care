@@ -13,8 +13,13 @@ enum Gender { male, female }
 enum Pregnant { yes, no }
 
 class AdditionalDataPage extends StatefulWidget {
-  const AdditionalDataPage({super.key, required this.draft});
+  const AdditionalDataPage({
+    super.key,
+    required this.draft,
+    this.navigateToSubscriptionOnSuccess = false,
+  });
   final RegisterDraft draft;
+  final bool navigateToSubscriptionOnSuccess;
 
   @override
   State<AdditionalDataPage> createState() => _AdditionalDataPageState();
@@ -262,13 +267,15 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                     BlocConsumer<AuthBloc, AuthState>(
                       listener: (context, state) {
                         if (state is Authenticated) {
-                          context.go(AppRoutes.home);
+                          if (widget.navigateToSubscriptionOnSuccess) {
+                            context.go(AppRoutes.subscription);
+                          } else {
+                            context.go(AppRoutes.home);
+                          }
                         }
 
                         if (state is AuthFailure) {
-                          ScaffoldMessenger.of(
-                            context,
-                          ).showSnackBar(
+                          ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
                                 AppLocalizations.of(context)!.error_message,

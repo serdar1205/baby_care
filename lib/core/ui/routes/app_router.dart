@@ -50,7 +50,7 @@ class AppRouter {
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
-          return AppShell(navigationShell: navigationShell);
+          return ShellWithProfileLoad(navigationShell: navigationShell);
         },
         branches: [
           // 0) Главная
@@ -222,13 +222,22 @@ class AppRouter {
       GoRoute(path: AppRoutes.login, builder: (context, state) => LoginPage()),
       GoRoute(
         path: AppRoutes.register,
-        builder: (context, state) => const RegisterPage(),
+        builder: (context, state) {
+          final navigateToSubscription = state.extra == true;
+          return RegisterPage(
+            navigateToSubscriptionOnSuccess: navigateToSubscription,
+          );
+        },
       ),
       GoRoute(
         path: AppRoutes.additionalDataPage,
         builder: (context, state) {
-          final draft = state.extra as RegisterDraft;
-          return AdditionalDataPage(draft: draft);
+          final extra = state.extra as AdditionalDataRouteExtra;
+          return AdditionalDataPage(
+            draft: extra.draft,
+            navigateToSubscriptionOnSuccess:
+                extra.navigateToSubscriptionOnSuccess,
+          );
         },
       ),
 

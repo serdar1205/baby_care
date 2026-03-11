@@ -42,8 +42,7 @@ class ShimmerSliderPlaceholder extends StatelessWidget {
             height: height,
             decoration: BoxDecoration(
               color: AppColors.card,
-              borderRadius:
-                  borderRadius ?? BorderRadius.circular(12),
+              borderRadius: borderRadius ?? BorderRadius.circular(12),
             ),
           );
         },

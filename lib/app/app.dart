@@ -1,6 +1,7 @@
 import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/app_router.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/core/ui/theme/app_theme.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
@@ -63,12 +64,55 @@ class App extends StatelessWidget {
   }
 }
 
+/// Wraps [AppShell] and ensures profile is loaded when user is authenticated,
+/// so subscription status is available for gating.
+class ShellWithProfileLoad extends StatefulWidget {
+  const ShellWithProfileLoad({super.key, required this.navigationShell});
+
+  final StatefulNavigationShell navigationShell;
+
+  @override
+  State<ShellWithProfileLoad> createState() => _ShellWithProfileLoadState();
+}
+
+class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
+  bool _profileLoadTriggered = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_profileLoadTriggered) return;
+    final authState = context.read<AuthBloc>().state;
+    if (authState is Authenticated) {
+      _profileLoadTriggered = true;
+      context.read<ProfileCubit>().load();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppShell(navigationShell: widget.navigationShell);
+  }
+}
+
 class AppShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
   const AppShell({super.key, required this.navigationShell});
 
-  void _onTap(int index) {
+  bool _isSubscribed(BuildContext context) {
+    final authState = context.read<AuthBloc>().state;
+    if (authState is! Authenticated) return false;
+    final profileState = context.read<ProfileCubit>().state;
+    if (profileState is! ProfileLoaded) return false;
+    return profileState.user.isSubscribed;
+  }
+
+  void _onTap(BuildContext context, int index) {
+    if (index != 0 && !_isSubscribed(context)) {
+      showPaywallBottomSheet(context);
+      return;
+    }
     navigationShell.goBranch(
       index,
       initialLocation: index == navigationShell.currentIndex,
@@ -82,7 +126,7 @@ class AppShell extends StatelessWidget {
       body: navigationShell,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: navigationShell.currentIndex,
-        onTap: _onTap,
+        onTap: (index) => _onTap(context, index),
         backgroundColor: AppColors.card,
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textHint,

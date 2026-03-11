@@ -59,22 +59,16 @@ class _BannerByTypeWidgetState extends State<BannerByTypeWidget> {
       selector: (state) => state.slice(widget.type),
       builder: (context, slice) {
         if (slice.status == LoadStatus.loading) {
-          return ShimmerSliderPlaceholder(
-            aspectRatio: widget.aspectRatio,
-          );
+          return ShimmerSliderPlaceholder(aspectRatio: widget.aspectRatio);
         }
 
         if (slice.status == LoadStatus.failure) {
-          return ShimmerSliderPlaceholder(
-            aspectRatio: widget.aspectRatio,
-          );
+          return ShimmerSliderPlaceholder(aspectRatio: widget.aspectRatio);
         }
 
         if (slice.status == LoadStatus.success) {
           if (slice.items.isEmpty) {
-            return ShimmerSliderPlaceholder(
-            aspectRatio: widget.aspectRatio,
-          );
+            return ShimmerSliderPlaceholder(aspectRatio: widget.aspectRatio);
           }
           return CarouselSliderImage(
             bannerData: slice.items,
@@ -82,9 +76,7 @@ class _BannerByTypeWidgetState extends State<BannerByTypeWidget> {
           );
         }
 
-        return ShimmerSliderPlaceholder(
-          aspectRatio: widget.aspectRatio,
-        );
+        return ShimmerSliderPlaceholder(aspectRatio: widget.aspectRatio);
       },
     );
   }

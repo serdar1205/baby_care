@@ -1,3 +1,5 @@
+import 'package:baby_care/core/constants/strings/app_strings.dart';
+import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
@@ -14,10 +16,9 @@ class Splash2Page extends StatelessWidget {
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Colors.white, AppColors.primary],
+          image: DecorationImage(
+            image: AssetImage(ImageAssets.splashBackground),
+            fit: BoxFit.cover,
           ),
         ),
         child: Center(
@@ -30,7 +31,7 @@ class Splash2Page extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10),
                   child: ImageWithShimmer(
-                    imageUrl: '',
+                    imageUrl: AppStrings.img,
                     width: 300,
                     height: 300,
                   ),
@@ -47,7 +48,7 @@ class Splash2Page extends StatelessWidget {
               ),
               ElevatedButton(
                 onPressed: () {
-                  context.go(AppRoutes.register);
+                  context.go(AppRoutes.home);
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
@@ -57,7 +58,7 @@ class Splash2Page extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  l10n.auth_continue,
+                  l10n.agreement,
                   style: TextStyle(
                     color: AppColors.textOnPrimary,
                     fontSize: 16,

@@ -1,3 +1,4 @@
+import 'package:baby_care/core/constants/strings/text_fonts.dart';
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
@@ -20,7 +21,7 @@ class AppTheme {
       scaffoldBackgroundColor: AppColors.background,
 
       // Typography
-      fontFamily: 'Inter',
+      fontFamily: TextFonts.philosopher,
       textTheme: const TextTheme(
         titleLarge: TextStyle(
           fontSize: 20,

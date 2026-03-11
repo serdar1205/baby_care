@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/search_widget.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
@@ -7,8 +8,10 @@ import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
+import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
+import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +19,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'home_banner.dart';
+
+bool _isSubscribed(BuildContext context) {
+  final authState = context.read<AuthBloc>().state;
+  if (authState is! Authenticated) return false;
+  final profileState = context.read<ProfileCubit>().state;
+  if (profileState is! ProfileLoaded) return false;
+  return profileState.user.isSubscribed;
+}
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -149,6 +160,10 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   onPressed: () {
+                    if (!_isSubscribed(context)) {
+                      showPaywallBottomSheet(context);
+                      return;
+                    }
                     context.push(
                       '${AppRoutes.sections}/${category.id}?title=${Uri.encodeComponent(category.title)}',
                     );
@@ -284,6 +299,10 @@ class _ArticleCard extends StatelessWidget {
     return InkWell(
       onTap: id != null
           ? () {
+              if (!_isSubscribed(context)) {
+                showPaywallBottomSheet(context);
+                return;
+              }
               context.push(
                 '${AppRoutes.articles}/$id?title=${Uri.encodeComponent(title)}',
               );
@@ -313,6 +332,10 @@ class _ArticleCard extends StatelessWidget {
             child: InkWell(
               onTap: id != null
                   ? () {
+                      if (!_isSubscribed(context)) {
+                        showPaywallBottomSheet(context);
+                        return;
+                      }
                       context.push(
                         '${AppRoutes.articles}/$id?title=${Uri.encodeComponent(title)}',
                       );
@@ -369,7 +392,7 @@ class _QuickTilesSectionState extends State<_QuickTilesSection> {
                   ? l10n.errorForType(state.mainCategoriesErrorType)
                   : l10n.error_load_categories;
               return SizedBox(
-              //  height: 90,
+                //  height: 90,
                 child: Center(
                   child: Text(
                     text,
@@ -413,13 +436,17 @@ class _MainCategoryTile extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: () {
+        if (!_isSubscribed(context)) {
+          showPaywallBottomSheet(context);
+          return;
+        }
         context.push(
           '${AppRoutes.sections}/${category.id}?title=${Uri.encodeComponent(category.title)}',
         );
       },
       child: Container(
         width: 90,
-       padding: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
           color: AppColors.card,
           borderRadius: BorderRadius.circular(12),

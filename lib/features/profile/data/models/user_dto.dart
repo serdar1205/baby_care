@@ -14,6 +14,10 @@ class UserModel {
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
+  /// True when the user has an active subscription (ends in the future).
+  bool get isSubscribed =>
+      subscriptionEndsAt != null && subscriptionEndsAt!.isAfter(DateTime.now());
+
   const UserModel({
     this.id,
     this.fullName,
