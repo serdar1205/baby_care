@@ -107,6 +107,16 @@ class _Content extends StatelessWidget {
           ),
           const SizedBox(height: 16),
 
+          ArticleStatsRow(
+            readCount: article.readCount ?? 0,
+            viewCount: article.viewCount ?? 0,
+            likeCount: article.likeCount ?? 0,
+            isLiked: article.isLiked,
+            onLikeTap: () => context.read<ArticleDetailsCubit>().toggleLike(),
+          ),
+
+          const SizedBox(height: 12),
+
           // Title
           Container(
             padding: const EdgeInsets.all(14),
@@ -117,15 +127,9 @@ class _Content extends StatelessWidget {
             ),
             child: Text(title, style: Theme.of(context).textTheme.titleLarge),
           ),
-          const SizedBox(height: 12),
 
-          ArticleStatsRow(
-            readCount: article.readCount ?? 0,
-            viewCount: article.viewCount ?? 0,
-            likeCount: article.likeCount ?? 0,
-            isLiked: article.isLiked,
-            onLikeTap: () => context.read<ArticleDetailsCubit>().toggleLike(),
-          ),
+
+
 
           const SizedBox(height: 12),
           // Audio block (optional)

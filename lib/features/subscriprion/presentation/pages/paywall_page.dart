@@ -1,7 +1,10 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 /// Shows the paywall as a modal bottom sheet when a non-subscribed user
@@ -22,6 +25,28 @@ class _PaywallBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final authState = context.read<AuthBloc>().state;
+    final profileState = context.read<ProfileCubit>().state;
+    final isExpired =
+        authState is Authenticated &&
+        profileState is ProfileLoaded &&
+        !profileState.user.isSubscribed;
+
+    final String title = isExpired
+        ? l10n.paywall_title_subscription_expired
+        : l10n.subscription_title;
+    final String buttonText = isExpired
+        ? l10n.paywall_button_subscribe
+        : l10n.auth_register;
+    final VoidCallback onPressed = isExpired
+        ? () {
+            Navigator.of(context).pop();
+            context.push(AppRoutes.subscription);
+          }
+        : () {
+            context.push(AppRoutes.register, extra: true);
+          };
+
     return Container(
       padding: EdgeInsets.only(
         left: 24,
@@ -51,7 +76,7 @@ class _PaywallBottomSheet extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              l10n.subscription_title,
+              title,
               style: Theme.of(context).textTheme.titleLarge,
               textAlign: TextAlign.center,
             ),
@@ -65,10 +90,7 @@ class _PaywallBottomSheet extends StatelessWidget {
             SizedBox(
               height: 48,
               child: ElevatedButton(
-                onPressed: () {
-                  //Navigator.of(context).pop();
-                  context.push(AppRoutes.register, extra: true);
-                },
+                onPressed: onPressed,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   disabledBackgroundColor: AppColors.buttonDisabled,
@@ -77,7 +99,7 @@ class _PaywallBottomSheet extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  l10n.auth_register,
+                  buttonText,
                   style: const TextStyle(
                     color: AppColors.textOnPrimary,
                     fontSize: 16,

@@ -82,6 +82,8 @@
   "splash_disclaimer": "This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.",
   "agreement": "Agree to the terms",
   "paywall_message": "To see other contents you need to pay for a subscription.",
+  "paywall_title_subscription_expired": "Your subscription is expired",
+  "paywall_button_subscribe": "Subscribe",
 
   "new_articles": "New articles",
   "read_article": "Read",

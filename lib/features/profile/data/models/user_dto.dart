@@ -10,13 +10,13 @@ class UserModel {
   final int? youngestChildAgeMonths;
   final bool? isPregnant;
   final bool? status;
+  final String? subscriptionStatus;
   final DateTime? subscriptionEndsAt;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
-  /// True when the user has an active subscription (ends in the future).
-  bool get isSubscribed =>
-      subscriptionEndsAt != null && subscriptionEndsAt!.isAfter(DateTime.now());
+  /// True when the user has an active subscription (from API subscription_status).
+  bool get isSubscribed => subscriptionStatus == 'active';
 
   const UserModel({
     this.id,
@@ -30,6 +30,7 @@ class UserModel {
     this.youngestChildAgeMonths,
     this.isPregnant,
     this.status,
+    this.subscriptionStatus,
     this.subscriptionEndsAt,
     this.createdAt,
     this.updatedAt,
@@ -48,6 +49,7 @@ class UserModel {
       youngestChildAgeMonths: json['youngest_child_age_months'] as int?,
       isPregnant: json['is_pregnant'] as bool?,
       status: json['status'] as bool?,
+      subscriptionStatus: json['subscription_status'] as String?,
       subscriptionEndsAt: json['subscription_ends_at'] != null
           ? DateTime.tryParse(json['subscription_ends_at'])
           : null,
@@ -73,6 +75,7 @@ class UserModel {
       'youngest_child_age_months': youngestChildAgeMonths,
       'is_pregnant': isPregnant,
       'status': status,
+      'subscription_status': subscriptionStatus,
       'subscription_ends_at': subscriptionEndsAt?.toIso8601String(),
       'created_at': createdAt?.toIso8601String(),
       'updated_at': updatedAt?.toIso8601String(),
@@ -91,6 +94,7 @@ class UserModel {
     int? youngestChildAgeMonths,
     bool? isPregnant,
     bool? status,
+    String? subscriptionStatus,
     DateTime? subscriptionEndsAt,
     DateTime? createdAt,
     DateTime? updatedAt,
@@ -108,6 +112,7 @@ class UserModel {
           youngestChildAgeMonths ?? this.youngestChildAgeMonths,
       isPregnant: isPregnant ?? this.isPregnant,
       status: status ?? this.status,
+      subscriptionStatus: subscriptionStatus ?? this.subscriptionStatus,
       subscriptionEndsAt: subscriptionEndsAt ?? this.subscriptionEndsAt,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
