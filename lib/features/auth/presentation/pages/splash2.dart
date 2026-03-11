@@ -22,49 +22,52 @@ class Splash2Page extends StatelessWidget {
           ),
         ),
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          child: ListView(
             children: [
-              Opacity(
-                opacity: 0.2,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: ImageWithShimmer(
-                    imageUrl: AppStrings.img,
-                    width: 300,
-                    height: 300,
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Opacity(
+                    opacity: 0.2,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(10),
+                      child: ImageWithShimmer(
+                        imageUrl: AppStrings.img,
+                        width: 300,
+                        height: 300,
+                      ),
+                    ),
                   ),
-                ),
-              ),
-              SizedBox(height: 20),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Text(
-                  l10n.splash_disclaimer,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                  textAlign: TextAlign.start,
-                ),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  context.go(AppRoutes.home);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  disabledBackgroundColor: AppColors.buttonDisabled,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Text(
+                      l10n.splash_disclaimer,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                      textAlign: TextAlign.start,
+                    ),
                   ),
-                ),
-                child: Text(
-                  l10n.agreement,
-                  style: TextStyle(
-                    color: AppColors.textOnPrimary,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                  ElevatedButton(
+                    onPressed: () {
+                      context.go(AppRoutes.home);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      disabledBackgroundColor: AppColors.buttonDisabled,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(
+                      l10n.agreement,
+                      style: TextStyle(
+                        color: AppColors.textOnPrimary,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
             ],
           ),

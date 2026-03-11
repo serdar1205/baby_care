@@ -73,6 +73,7 @@ class UserDetailsPage extends StatelessWidget {
                     : l10n.user_dash,
               ),
               _InfoRow(l10n.user_gender, _genderText(l10n, u.gender)),
+              if( u.gender == 'female')
               _InfoRow(
                 l10n.user_pregnant,
                 u.isPregnant == null

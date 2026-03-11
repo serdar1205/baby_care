@@ -66,7 +66,7 @@ class _PaywallBottomSheet extends StatelessWidget {
               height: 48,
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.of(context).pop();
+                  //Navigator.of(context).pop();
                   context.push(AppRoutes.register, extra: true);
                 },
                 style: ElevatedButton.styleFrom(

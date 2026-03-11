@@ -68,10 +68,13 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
               ),
               SizedBox(height: 80),
-              Text(
-                AppLocalizations.of(context)!.splash_welcome_message,
-                style: Theme.of(context).textTheme.titleLarge,
-                textAlign: TextAlign.center,
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Text(
+                  AppLocalizations.of(context)!.splash_welcome_message,
+                  style: Theme.of(context).textTheme.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ],
           ),

@@ -265,14 +265,14 @@ class _PopularArticlesSectionState extends State<_PopularArticlesSection> {
               return const SizedBox(height: 0);
             }
             return SizedBox(
-              height: 170,
+              height: 180,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: state.newArticles.length,
                 separatorBuilder: (_, __) => const SizedBox(width: 12),
                 itemBuilder: (context, index) {
                   return SizedBox(
-                    width: 90, // reduce width
+                    width: 100, // reduce width
                     child: _ArticleCard(article: state.newArticles[index]),
                   );
                 },
