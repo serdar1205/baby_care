@@ -1,12 +1,15 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/auth/data/models/register_request.dart';
-import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/features/auth/presentation/pages/register.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:flutter/cupertino.dart'
+    show CupertinoDatePicker, CupertinoDatePickerMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 enum Gender { male, female }
 
@@ -29,26 +32,27 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _ageController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
-  final TextEditingController _childrenCountController =
-      TextEditingController();
   final TextEditingController _youngestChildAgeController =
       TextEditingController();
 
   Gender? _gender = Gender.female;
   Pregnant? _pregnant = Pregnant.no;
 
+  /// 0 = no children, 1..4 = count, 5 = 5+
+  int? _selectedChildrenCount;
+
+  /// User's date of birth; age is derived from this on submit.
+  DateTime? _selectedBirthday;
+
   @override
   void initState() {
     super.initState();
     for (final c in [
       _fullNameController,
-      _ageController,
       _addressController,
       _phoneController,
-      _childrenCountController,
       _youngestChildAgeController,
     ]) {
       c.addListener(_onTextChanged);
@@ -60,10 +64,8 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
   @override
   void dispose() {
     _fullNameController.dispose();
-    _ageController.dispose();
     _addressController.dispose();
     _phoneController.dispose();
-    _childrenCountController.dispose();
     _youngestChildAgeController.dispose();
     super.dispose();
   }
@@ -71,9 +73,34 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
   bool _validate() => _formKey.currentState?.validate() ?? false;
 
   bool _isDisableBtn() {
-    // обязательные (минимум): ФИО + телефон + возраст
-    if (_ageController.text.trim().isEmpty) return true;
+    if (_selectedBirthday == null) return true;
     return false;
+  }
+
+  static int _ageFromBirthday(DateTime birthday) {
+    final now = DateTime.now();
+    int age = now.year - birthday.year;
+    if (now.month < birthday.month ||
+        (now.month == birthday.month && now.day < birthday.day)) {
+      age--;
+    }
+    return age;
+  }
+
+  Future<void> _pickBirthday() async {
+    final now = DateTime.now();
+    final initial =
+        _selectedBirthday ?? now.subtract(const Duration(days: 365 * 25));
+    final picked = await showModalBottomSheet<DateTime>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) => _BirthdayPickerSheet(
+        initial: initial,
+        minimumDate: DateTime(now.year - 70, 1, 1),
+        maximumDate: now,
+      ),
+    );
+    if (picked != null && mounted) setState(() => _selectedBirthday = picked);
   }
 
   String? _intValidator(
@@ -98,12 +125,14 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
       fullName: widget.draft.fullName,
       phone: widget.draft.phone,
       password: widget.draft.password,
-      age: int.parse(_ageController.text.trim()),
+      age: _ageFromBirthday(_selectedBirthday!),
       gender: _gender == Gender.male ? "male" : "female",
       location: _addressController.text.trim(),
-      childrenCount: int.tryParse(_childrenCountController.text.trim()) ?? 0,
+      childrenCount: _selectedChildrenCount ?? 0,
       youngestChildAgeMonths:
-          int.tryParse(_youngestChildAgeController.text.trim()) ?? 0,
+          (_selectedChildrenCount != null && _selectedChildrenCount! > 0)
+          ? (int.tryParse(_youngestChildAgeController.text.trim()) ?? 0)
+          : 0,
       isPregnant: _pregnant == Pregnant.yes,
     );
 
@@ -158,18 +187,45 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                     ),
                     const SizedBox(height: 28),
 
-                    _TextField(
-                      controller: _ageController,
-                      label: l10n.field_age,
-                      prefixIcon: Icons.cake,
-                      keyboardType: TextInputType.number,
-                      validator: (v) => _intValidator(
-                        v,
-                        emptyMsg: l10n.field_age_empty_message,
-                        min: 10,
-                        max: 70,
-                        l10n: l10n,
-                      ),
+                    FormField<DateTime>(
+                      initialValue: _selectedBirthday,
+                      validator: (v) {
+                        if (v == null) return l10n.field_age_empty_message;
+                        final age = _ageFromBirthday(v);
+                        if (age < 10) return l10n.validation_min_value(10);
+                        if (age > 70) return l10n.validation_max_value(70);
+                        return null;
+                      },
+                      builder: (field) {
+                        return InkWell(
+                          onTap: () async {
+                            await _pickBirthday();
+                            field.didChange(_selectedBirthday);
+                          },
+                          child: InputDecorator(
+                            decoration: InputDecoration(
+                              labelText: l10n.field_age,
+                              prefixIcon: Icon(
+                                Icons.cake,
+                                color: AppColors.primary,
+                              ),
+                              errorText: field.errorText,
+                            ),
+                            child: Text(
+                              _selectedBirthday != null
+                                  ? DateFormat.yMMMd('ru').format(
+                                      _selectedBirthday!,
+                                    )
+                                  : l10n.field_birthday_hint,
+                              style: TextStyle(
+                                color: _selectedBirthday != null
+                                    ? null
+                                    : Theme.of(context).hintColor,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
 
                     const SizedBox(height: 16),
@@ -223,34 +279,57 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                       ),
 
                     const SizedBox(height: 16),
-                    _TextField(
-                      controller: _childrenCountController,
-                      label: l10n.field_children_count,
-                      prefixIcon: Icons.family_restroom,
-                      keyboardType: TextInputType.number,
-                      validator: (v) => _intValidator(
-                        v,
-                        emptyMsg: null,
-                        min: 0,
-                        max: 10,
-                        l10n: l10n,
+                    DropdownButtonFormField<int>(
+                      value: _selectedChildrenCount,
+                      decoration: InputDecoration(
+                        labelText: l10n.field_children_count,
+                        prefixIcon: Icon(
+                          Icons.family_restroom,
+                          color: AppColors.primary,
+                        ),
                       ),
+                      hint: Text(l10n.field_children_count),
+                      items: [
+                        DropdownMenuItem(
+                          value: 0,
+                          child: Text(l10n.children_count_none),
+                        ),
+                        const DropdownMenuItem(value: 1, child: Text('1')),
+                        const DropdownMenuItem(value: 2, child: Text('2')),
+                        const DropdownMenuItem(value: 3, child: Text('3')),
+                        const DropdownMenuItem(value: 4, child: Text('4')),
+                        DropdownMenuItem(
+                          value: 5,
+                          child: Text(l10n.children_count_5_plus),
+                        ),
+                      ],
+                      onChanged: (v) {
+                        setState(() {
+                          _selectedChildrenCount = v;
+                          if (v == null || v == 0) {
+                            _youngestChildAgeController.clear();
+                          }
+                        });
+                      },
+                      validator: (v) => v == null ? null : null,
                     ),
-                    const SizedBox(height: 18),
-
-                    _TextField(
-                      controller: _youngestChildAgeController,
-                      label: l10n.field_youngest_child_age,
-                      prefixIcon: Icons.child_care,
-                      keyboardType: TextInputType.number,
-                      validator: (v) => _intValidator(
-                        v,
-                        emptyMsg: null,
-                        min: 0,
-                        max: 216,
-                        l10n: l10n,
+                    if (_selectedChildrenCount != null &&
+                        _selectedChildrenCount! > 0) ...[
+                      const SizedBox(height: 18),
+                      _TextField(
+                        controller: _youngestChildAgeController,
+                        label: l10n.field_youngest_child_age,
+                        prefixIcon: Icons.child_care,
+                        keyboardType: TextInputType.number,
+                        validator: (v) => _intValidator(
+                          v,
+                          emptyMsg: null,
+                          min: 0,
+                          max: 216,
+                          l10n: l10n,
+                        ),
                       ),
-                    ),
+                    ],
                     const SizedBox(height: 16),
                     _TextField(
                       controller: _addressController,
@@ -444,6 +523,86 @@ class _RadioTile<T> extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _BirthdayPickerSheet extends StatefulWidget {
+  const _BirthdayPickerSheet({
+    required this.initial,
+    required this.minimumDate,
+    required this.maximumDate,
+  });
+
+  final DateTime initial;
+  final DateTime minimumDate;
+  final DateTime maximumDate;
+
+  @override
+  State<_BirthdayPickerSheet> createState() => _BirthdayPickerSheetState();
+}
+
+class _BirthdayPickerSheetState extends State<_BirthdayPickerSheet> {
+  late DateTime _current;
+
+  @override
+  void initState() {
+    super.initState();
+    _current = widget.initial;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              height: 220,
+              child: Localizations.override(
+                context: context,
+                locale: const Locale('ru'),
+                child: CupertinoDatePicker(
+                  mode: CupertinoDatePickerMode.date,
+                  initialDateTime: widget.initial,
+                  minimumDate: widget.minimumDate,
+                  maximumDate: widget.maximumDate,
+                  onDateTimeChanged: (d) => setState(() => _current = d),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              child: SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.of(context).pop(_current),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: Text(
+                    AppLocalizations.of(context)!.auth_continue,
+                    style: const TextStyle(
+                      color: AppColors.textOnPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

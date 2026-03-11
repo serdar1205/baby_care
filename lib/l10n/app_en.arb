@@ -19,6 +19,7 @@
   "additional_data_subtitle": "Fill in the details to continue",
 
   "field_age": "Age",
+  "field_birthday_hint": "Select date of birth",
   "field_gender": "Gender",
   "field_male": "Male",
   "field_female": "Female",
@@ -26,6 +27,8 @@
   "field_yes": "Yes",
   "field_no": "No",
   "field_children_count": "Number of children",
+  "children_count_none": "No children",
+  "children_count_5_plus": "5+",
   "field_youngest_child_age": "Youngest child's age",
   "field_address": "Address",
 

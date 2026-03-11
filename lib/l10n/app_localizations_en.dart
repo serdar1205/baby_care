@@ -54,6 +54,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get field_age => 'Age';
 
   @override
+  String get field_birthday_hint => 'Select date of birth';
+
+  @override
   String get field_gender => 'Gender';
 
   @override
@@ -73,6 +76,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get field_children_count => 'Number of children';
+
+  @override
+  String get children_count_none => 'No children';
+
+  @override
+  String get children_count_5_plus => '5+';
 
   @override
   String get field_youngest_child_age => 'Youngest child\'s age';
@@ -202,23 +211,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language_russian_subtitle => 'Russian language';
 
   @override
-  String get language_change_later =>
-      'You can change language later in settings';
+  String get language_change_later => 'You can change language later in settings';
 
   @override
-  String get splash_welcome_message =>
-      'Welcome to the baby care advice platform!';
+  String get splash_welcome_message => 'Welcome to the baby care advice platform!';
 
   @override
-  String get splash_disclaimer =>
-      'This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.';
+  String get splash_disclaimer => 'This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.';
 
   @override
   String get agreement => 'Agree to the terms';
 
   @override
-  String get paywall_message =>
-      'To see other contents you need to pay for a subscription.';
+  String get paywall_message => 'To see other contents you need to pay for a subscription.';
 
   @override
   String get new_articles => 'New articles';
@@ -245,8 +250,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no_data => 'No data';
 
   @override
-  String get article_listen_audio_hint =>
-      'Listen to article audio (headphones)';
+  String get article_listen_audio_hint => 'Listen to article audio (headphones)';
 
   @override
   String get play => 'Play';

@@ -18,6 +18,7 @@
   "additional_data_subtitle": "Dowam etmek üçin maglumatlary dolduryň",
 
   "field_age": "Ýaşy",
+  "field_birthday_hint": "Doglanan senäni saýlaň",
   "field_gender": "Jynsy",
   "field_male": "Erkek",
   "field_female": "Zenan",
@@ -25,6 +26,8 @@
   "field_yes": "Hawa",
   "field_no": "Ýok",
   "field_children_count": "Çagalaryň sany",
+  "children_count_none": "Çaga ýok",
+  "children_count_5_plus": "5+",
   "field_youngest_child_age": "Iň kiçi çaganyň ýaşy",
   "field_address": "Salgysy",
 

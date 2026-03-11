@@ -18,6 +18,7 @@
   "additional_data_subtitle": "Заполните данные, чтобы продолжить",
 
   "field_age": "Возраст",
+  "field_birthday_hint": "Выберите дату рождения",
   "field_gender": "Пол",
   "field_male": "Мужской",
   "field_female": "Женский",
@@ -25,6 +26,8 @@
   "field_yes": "Да",
   "field_no": "Нет",
   "field_children_count": "Сколько детей",
+  "children_count_none": "Нет детей",
+  "children_count_5_plus": "5+",
   "field_youngest_child_age": "Возраст младшего",
   "field_address": "Адрес",
 
