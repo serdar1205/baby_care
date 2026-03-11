@@ -17,7 +17,7 @@
   "additional_data_title": "Дополнительные данные",
   "additional_data_subtitle": "Заполните данные, чтобы продолжить",
 
-  "field_age": "Возраст",
+  "field_age": "Дата рождения",
   "field_birthday_hint": "Выберите дату рождения",
   "field_gender": "Пол",
   "field_male": "Мужской",

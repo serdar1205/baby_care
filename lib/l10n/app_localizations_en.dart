@@ -51,7 +51,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get additional_data_subtitle => 'Fill in the details to continue';
 
   @override
-  String get field_age => 'Age';
+  String get field_age => 'Date of birth';
 
   @override
   String get field_birthday_hint => 'Select date of birth';

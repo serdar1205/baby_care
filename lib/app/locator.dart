@@ -1,6 +1,8 @@
+import 'package:baby_care/core/connectivity/connectivity_cubit.dart';
 import 'package:baby_care/core/constants/strings/endpoints.dart';
 import 'package:baby_care/core/network/dio_client.dart';
 import 'package:baby_care/core/states/language_cubit.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/features/articles/data/articles_api.dart';
@@ -90,6 +92,9 @@ Future<void> initLocator() async {
   );
 
   ///blocs
+  locator.registerLazySingleton<ConnectivityCubit>(
+    () => ConnectivityCubit(Connectivity()),
+  );
   locator.registerSingleton<LanguageCubit>(LanguageCubit());
   locator.registerSingleton<AuthBloc>(AuthBloc(locator()));
   locator<AuthBloc>().add(CheckAuthEvent());

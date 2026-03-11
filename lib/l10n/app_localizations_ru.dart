@@ -51,7 +51,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get additional_data_subtitle => 'Заполните данные, чтобы продолжить';
 
   @override
-  String get field_age => 'Возраст';
+  String get field_age => 'Дата рождения';
 
   @override
   String get field_birthday_hint => 'Выберите дату рождения';

@@ -190,7 +190,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                     FormField<DateTime>(
                       initialValue: _selectedBirthday,
                       validator: (v) {
-                        if (v == null) return l10n.field_age_empty_message;
+                        if (v == null) return l10n.field_birthday_hint;
                         final age = _ageFromBirthday(v);
                         if (age < 10) return l10n.validation_min_value(10);
                         if (age > 70) return l10n.validation_max_value(70);

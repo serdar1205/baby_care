@@ -1,3 +1,4 @@
+import 'package:baby_care/core/connectivity/connectivity_cubit.dart';
 import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/app_router.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
@@ -45,6 +46,9 @@ class App extends StatelessWidget {
         BlocProvider<BannerCubit>(create: (context) => locator<BannerCubit>()),
         BlocProvider<HomeCubit>(create: (context) => locator<HomeCubit>()),
         BlocProvider<MediaCubit>(create: (context) => locator<MediaCubit>()),
+        BlocProvider<ConnectivityCubit>(
+          create: (context) => locator<ConnectivityCubit>(),
+        ),
       ],
       child: Builder(
         builder: (context) {
@@ -57,8 +61,63 @@ class App extends StatelessWidget {
             locale: locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
+            builder: (context, child) {
+              return BlocBuilder<ConnectivityCubit, bool>(
+                builder: (context, isConnected) {
+                  return Stack(
+                    children: [
+                      if (child != null) child,
+                      if (!isConnected) _OfflineBanner(overlayContext: context),
+                    ],
+                  );
+                },
+              );
+            },
           );
         },
+      ),
+    );
+  }
+}
+
+class _OfflineBanner extends StatelessWidget {
+  const _OfflineBanner({required this.overlayContext});
+
+  final BuildContext overlayContext;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(overlayContext);
+    final message = l10n?.error_connection ?? 'No internet connection';
+    return Positioned(
+      top: 0,
+      left: 0,
+      right: 0,
+      child: Material(
+        elevation: 4,
+        color: AppColors.error,
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              children: [
+                Icon(Icons.wifi_off, color: Colors.white, size: 22),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    message,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

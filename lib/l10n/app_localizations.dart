@@ -184,7 +184,7 @@ abstract class AppLocalizations {
   /// No description provided for @field_age.
   ///
   /// In en, this message translates to:
-  /// **'Age'**
+  /// **'Date of birth'**
   String get field_age;
 
   /// No description provided for @field_birthday_hint.

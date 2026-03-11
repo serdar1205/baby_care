@@ -51,7 +51,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get additional_data_subtitle => 'Dowam etmek üçin maglumatlary dolduryň';
 
   @override
-  String get field_age => 'Ýaşy';
+  String get field_age => 'Doglanan senesi';
 
   @override
   String get field_birthday_hint => 'Doglanan senäni saýlaň';
