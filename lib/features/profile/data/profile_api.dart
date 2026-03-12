@@ -25,4 +25,25 @@ class ProfileApi {
       );
     }
   }
+
+  Future<ApiResult<UserModel>> updateProfile(Map<String, dynamic> body) async {
+    try {
+      final response = await client.dio.patch(ApiEndpoints.profile, data: body);
+
+      final data = response.data;
+      if (data != null &&
+          data is Map<String, dynamic> &&
+          data['data'] != null) {
+        final model = UserModel.fromJson(data['data'] as Map<String, dynamic>);
+        return ApiResult.success(model);
+      }
+      return ApiResult.success();
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
 }

@@ -17,7 +17,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     final result = await repository.getProfile();
 
     if (result.isSuccess && result.data != null) {
-      emit(ProfileLoaded(result.data!));
+      emit(ProfileLoaded(result.data!, isUpdating: false));
     } else {
       emit(ProfileError(result.error?.type));
     }
@@ -25,5 +25,25 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   Future<void> refresh() async {
     await load();
+  }
+
+  Future<void> updateProfile(UserModel user) async {
+    final current = state;
+    if (current is! ProfileLoaded) return;
+
+    emit(ProfileLoaded(current.user, isUpdating: true));
+
+    final result = await repository.updateProfile(user);
+
+    if (result.isSuccess) {
+      final updatedUser = result.data;
+      if (updatedUser != null) {
+        emit(ProfileLoaded(updatedUser, isUpdating: false));
+      } else {
+        await load();
+      }
+    } else {
+      emit(ProfileError(result.error?.type));
+    }
   }
 }

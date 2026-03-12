@@ -82,6 +82,22 @@ class UserModel {
     };
   }
 
+  /// Payload for PATCH /profile: only editable fields in snake_case.
+  Map<String, dynamic> toPatchJson() {
+    return {
+      if (fullName != null) 'full_name': fullName,
+      if (phone != null) 'phone': phone,
+      if (email != null) 'email': email,
+      if (age != null) 'age': age,
+      if (gender != null) 'gender': gender,
+      if (location != null) 'location': location,
+      if (childrenCount != null) 'children_count': childrenCount,
+      if (youngestChildAgeMonths != null)
+        'youngest_child_age_months': youngestChildAgeMonths,
+      if (isPregnant != null) 'is_pregnant': isPregnant,
+    };
+  }
+
   UserModel copyWith({
     int? id,
     String? fullName,

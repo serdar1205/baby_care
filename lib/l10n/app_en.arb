@@ -126,6 +126,9 @@
   "error_load_audio_categories": "Failed to load audio categories",
 
   "cancel": "Cancel",
+  "save": "Save",
+  "edit": "Edit",
+  "profile_updated": "Profile updated",
   "locale_ru": "RU",
   "locale_tm": "TM",
   "error_load_profile": "Failed to load profile",

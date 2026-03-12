@@ -17,11 +17,12 @@ final class ProfileLoading extends ProfileState {
 
 final class ProfileLoaded extends ProfileState {
   final UserModel user;
+  final bool isUpdating;
 
-  const ProfileLoaded(this.user);
+  const ProfileLoaded(this.user, {this.isUpdating = false});
 
   @override
-  List<Object?> get props => [user];
+  List<Object?> get props => [user, isUpdating];
 }
 
 final class ProfileError extends ProfileState {

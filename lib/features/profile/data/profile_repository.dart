@@ -11,4 +11,8 @@ class ProfileRepository {
   Future<ApiResult<UserModel>> getProfile() {
     return remote.getProfile();
   }
+
+  Future<ApiResult<UserModel>> updateProfile(UserModel user) {
+    return remote.updateProfile(user.toPatchJson());
+  }
 }

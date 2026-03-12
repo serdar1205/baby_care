@@ -132,6 +132,9 @@
   "error_load_audio_categories": "Audio kategoriýalary ýüklenmedi",
 
   "cancel": "Ýatyrmak",
+  "save": "Ýatda saklamak",
+  "edit": "Üýtgetmek",
+  "profile_updated": "Profil täzelendi",
   "locale_ru": "RU",
   "locale_tm": "TM",
   "error_load_profile": "Profil ýüklenmedi",

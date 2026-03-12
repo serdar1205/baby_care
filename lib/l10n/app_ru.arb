@@ -125,6 +125,9 @@
   "error_load_audio_categories": "Не удалось загрузить аудио категории",
 
   "cancel": "Отмена",
+  "save": "Сохранить",
+  "edit": "Изменить",
+  "profile_updated": "Профиль обновлён",
   "locale_ru": "RU",
   "locale_tm": "TM",
   "error_load_profile": "Не удалось загрузить профиль",
