@@ -27,7 +27,8 @@ import 'package:baby_care/features/user/presentation/page/user_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import '../../../features/articles/presentation/pages/article_detail_page.dart';
+import 'package:baby_care/features/articles/presentation/pages/article_audio_player_page.dart';
+import 'package:baby_care/features/articles/presentation/pages/article_detail_page.dart';
 import '../../../features/media/presentation/pages/video_page.dart';
 import '../../../features/profile/presentation/pages/profile_page.dart';
 
@@ -131,6 +132,18 @@ class AppRouter {
                       AppLocalizations.of(context)!.article_fallback_title;
                   return MaterialPage(
                     child: ArticlePage(articleId: id, title: title),
+                  );
+                },
+              ),
+              GoRoute(
+                path: AppRoutes.articleAudioPlayer,
+                pageBuilder: (context, state) {
+                  final args = state.extra! as ArticleAudioPlayerArgs;
+                  return MaterialPage(
+                    child: ArticleAudioPlayerPage(
+                      audioUrl: args.audioUrl,
+                      title: args.title,
+                    ),
                   );
                 },
               ),

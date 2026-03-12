@@ -16,6 +16,7 @@ abstract final class AppRoutes {
 
   static const String articles = '/articles';
   static const String article = '/articles/:id';
+  static const String articleAudioPlayer = '/play-article-audio';
 
   // Остальное
   static const String media = '/media';

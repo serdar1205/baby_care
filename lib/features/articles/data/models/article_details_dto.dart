@@ -107,4 +107,29 @@ class ArticleModel {
     final origin = '${baseUri.scheme}://${baseUri.host}:${baseUri.port}';
     return '$origin$video';
   }
+
+  /// Returns an absolute audio URL for TM. If [audioTm] is a relative path,
+  /// the server origin from [ApiEndpoints.baseUrl] is prepended.
+  String get fullAudioTmUrl => _fullAudioUrl(audioTm);
+
+  /// Returns an absolute audio URL for RU. If [audioRu] is a relative path,
+  /// the server origin from [ApiEndpoints.baseUrl] is prepended.
+  String get fullAudioRuUrl => _fullAudioUrl(audioRu);
+
+  /// Returns the audio URL for the given locale: Ru for [locale].languageCode == 'ru', else Tm.
+  /// Empty string if no audio is available for that locale.
+  String fullAudioUrlForLocale(dynamic locale) {
+    final code = locale?.languageCode?.toString() ?? '';
+    if (code == 'ru') return fullAudioRuUrl;
+    return fullAudioTmUrl;
+  }
+
+  static String _fullAudioUrl(String? path) {
+    if (path == null || path.isEmpty) return '';
+    final uri = Uri.tryParse(path);
+    if (uri != null && uri.hasScheme) return path;
+    final baseUri = Uri.parse(ApiEndpoints.baseUrl);
+    final origin = '${baseUri.scheme}://${baseUri.host}:${baseUri.port}';
+    return '$origin$path';
+  }
 }

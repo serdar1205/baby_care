@@ -1,15 +1,19 @@
 import 'dart:async';
 
 import 'package:baby_care/app/locator.dart';
+import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
+import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
-import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
+import 'package:baby_care/features/articles/presentation/pages/article_audio_player_page.dart';
 import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
+import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../../core/ui/app_scaffold.dart';
@@ -128,9 +132,6 @@ class _Content extends StatelessWidget {
             child: Text(title, style: Theme.of(context).textTheme.titleLarge),
           ),
 
-
-
-
           const SizedBox(height: 12),
           // Audio block (optional)
           if (article.hasAudioTm || article.hasAudioRu)
@@ -143,7 +144,7 @@ class _Content extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.play_circle_fill, color: AppColors.primary),
+                  const Icon(Icons.headphones, color: AppColors.primary),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -151,11 +152,37 @@ class _Content extends StatelessWidget {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
-                  TextButton(
+                  IconButton(
                     onPressed: () {
-                      // TODO: play audio link based on locale
+                      final locale = context.read<LanguageCubit>().state;
+                      String audioUrl = article.fullAudioUrlForLocale(locale);
+                      if (audioUrl.isEmpty) {
+                        audioUrl = locale.languageCode == 'ru'
+                            ? article.fullAudioTmUrl
+                            : article.fullAudioRuUrl;
+                      }
+                      if (audioUrl.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              AppLocalizations.of(context)!.error_load_audio,
+                            ),
+                          ),
+                        );
+                        return;
+                      }
+                      context.push(
+                        AppRoutes.articleAudioPlayer,
+                        extra: ArticleAudioPlayerArgs(
+                          audioUrl: audioUrl,
+                          title: title,
+                        ),
+                      );
                     },
-                    child: Text(AppLocalizations.of(context)!.play),
+                    icon: const Icon(
+                      Icons.play_circle_fill,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ],
               ),
