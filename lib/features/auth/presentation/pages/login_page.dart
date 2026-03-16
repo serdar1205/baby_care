@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/auth/data/models/register_request.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/features/auth/presentation/pages/register.dart';
@@ -110,156 +111,164 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        l10n.auth_login,
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 32,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        l10n.auth_login_subtitle,
-                        style: const TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-
-                    TextFormField(
-                      controller: _phoneController,
-                      keyboardType: TextInputType.phone,
-                      inputFormatters: [_phoneFormatter],
-                      decoration: InputDecoration(
-                        labelText: l10n.field_phone,
-                        prefixIcon: const Icon(
-                          Icons.phone,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                      validator: (v) => _phoneValidator(v, l10n),
-                      onTap: () {
-                        if (_phoneController.text.trim().isEmpty ||
-                            _phoneController.text == '+993') {
-                          _setCountryTM();
-                        }
-                        if (_phoneController.selection.baseOffset < 5) {
-                          _phoneController.selection = TextSelection.collapsed(
-                            offset: _phoneController.text.length,
-                          );
-                        }
-                      },
-                    ),
-
-                    const SizedBox(height: 16),
-
-                    PasswordField(
-                      controller: _passwordController,
-                      validator: (v) => _passwordValidator(v, l10n),
-                    ),
-
-                    const SizedBox(height: 22),
-
-                    BlocConsumer<AuthBloc, AuthState>(
-                      listener: (context, state) {
-                        if (state is Authenticated) {
-                          context.go(AppRoutes.home);
-                        }
-
-                        if (state is AuthFailure) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                AppLocalizations.of(context)!.error_message,
+      backgroundColor: Colors.transparent,
+      body: SplashBackground(
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                l10n.auth_login,
+                                style: const TextStyle(
+                                  color: AppColors.textPrimary,
+                                  fontSize: 32,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
-                          );
-                        }
-
-                        if (state is AuthConnectionError) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                AppLocalizations.of(context)!.error_connection,
+                            const SizedBox(height: 8),
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                l10n.auth_login_subtitle,
+                                style: const TextStyle(
+                                  color: AppColors.textSecondary,
+                                  fontSize: 16,
+                                ),
                               ),
                             ),
-                          );
-                        }
-                      },
-                      builder: (context, state) {
-                        final isLoading = state is AuthLoading;
-
-                        return SizedBox(
-                          width: double.infinity,
-                          height: 48,
-                          child: ElevatedButton(
-                            onPressed: (_isButtonDisabled || isLoading)
-                                ? null
-                                : _submit,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
-                              disabledBackgroundColor: AppColors.buttonDisabled,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                            const SizedBox(height: 40),
+                            TextFormField(
+                              controller: _phoneController,
+                              keyboardType: TextInputType.phone,
+                              inputFormatters: [_phoneFormatter],
+                              decoration: InputDecoration(
+                                labelText: l10n.field_phone,
+                                prefixIcon: const Icon(
+                                  Icons.phone,
+                                  color: AppColors.primary,
+                                ),
                               ),
+                              validator: (v) => _phoneValidator(v, l10n),
+                              onTap: () {
+                                if (_phoneController.text.trim().isEmpty ||
+                                    _phoneController.text == '+993') {
+                                  _setCountryTM();
+                                }
+                                if (_phoneController.selection.baseOffset < 5) {
+                                  _phoneController.selection =
+                                      TextSelection.collapsed(
+                                        offset: _phoneController.text.length,
+                                      );
+                                }
+                              },
                             ),
-                            child: isLoading
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: Colors.white,
+                            const SizedBox(height: 16),
+                            PasswordField(
+                              controller: _passwordController,
+                              validator: (v) => _passwordValidator(v, l10n),
+                            ),
+                            const SizedBox(height: 22),
+                            BlocConsumer<AuthBloc, AuthState>(
+                              listener: (context, state) {
+                                if (state is Authenticated) {
+                                  context.go(AppRoutes.home);
+                                }
+                                if (state is AuthFailure) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        AppLocalizations.of(
+                                          context,
+                                        )!.error_message,
+                                      ),
                                     ),
-                                  )
-                                : Text(
-                                    l10n.auth_login,
-                                    style: const TextStyle(
-                                      color: AppColors.textOnPrimary,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
+                                  );
+                                }
+                                if (state is AuthConnectionError) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        AppLocalizations.of(
+                                          context,
+                                        )!.error_connection,
+                                      ),
                                     ),
+                                  );
+                                }
+                              },
+                              builder: (context, state) {
+                                final isLoading = state is AuthLoading;
+                                return SizedBox(
+                                  width: double.infinity,
+                                  height: 48,
+                                  child: ElevatedButton(
+                                    onPressed: (_isButtonDisabled || isLoading)
+                                        ? null
+                                        : _submit,
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppColors.primary,
+                                      disabledBackgroundColor:
+                                          AppColors.buttonDisabled,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                    ),
+                                    child: isLoading
+                                        ? const SizedBox(
+                                            width: 20,
+                                            height: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: Colors.white,
+                                            ),
+                                          )
+                                        : Text(
+                                            l10n.auth_login,
+                                            style: const TextStyle(
+                                              color: AppColors.textOnPrimary,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
                                   ),
-                          ),
-                        );
-                      },
-                    ),
-
-                    const SizedBox(height: 16),
-
-                    GestureDetector(
-                      onTap: () => context.go(AppRoutes.register),
-                      child: Text(
-                        l10n.auth_register,
-                        style: const TextStyle(
-                          color: AppColors.primary,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
+                                );
+                              },
+                            ),
+                            const SizedBox(height: 16),
+                            GestureDetector(
+                              onTap: () => context.go(AppRoutes.register),
+                              child: Text(
+                                l10n.auth_register,
+                                style: const TextStyle(
+                                  color: AppColors.primary,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ),

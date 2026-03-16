@@ -1,4 +1,5 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/profile/data/models/user_dto.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
@@ -123,18 +124,18 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
           final msg = state.errorType != null
               ? l10n.errorForType(state.errorType)
               : l10n.error_load_profile;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(msg)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(msg)));
         }
         if (state is ProfileLoaded &&
             !state.isUpdating &&
             _isSaving &&
             mounted) {
           _isSaving = false;
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l10n.profile_updated)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l10n.profile_updated)));
           setState(() => _isEditing = false);
         }
       },
@@ -143,19 +144,21 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
           onRefresh: () async {
             context.read<ProfileCubit>().load();
           },
-          child: Scaffold(
-            backgroundColor: AppColors.background,
-            appBar: AppBar(
-              title: Text(l10n.user_page_title),
-              actions: [
-                if (state is ProfileLoaded && !_isEditing)
-                  TextButton(
-                    onPressed: () => _startEditing(state.user),
-                    child: Text(l10n.edit),
-                  ),
-              ],
+          child: SplashBackground(
+            child: Scaffold(
+              backgroundColor: Colors.transparent,
+              appBar: AppBar(
+                title: Text(l10n.user_page_title),
+                actions: [
+                  if (state is ProfileLoaded && !_isEditing)
+                    TextButton(
+                      onPressed: () => _startEditing(state.user),
+                      child: Text(l10n.edit),
+                    ),
+                ],
+              ),
+              body: _body(context, state),
             ),
-            body: _body(context, state),
           ),
         );
       },

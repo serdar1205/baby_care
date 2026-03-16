@@ -1,4 +1,5 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -8,35 +9,39 @@ class SubscriptionDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(title: Text(l10n.subscription_title)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _card(
-            children: [
-              _InfoRow(l10n.subscription_status, l10n.subscription_active),
-              _InfoRow(l10n.subscription_expiry, '2026-03-17'),
-              _InfoRow(l10n.subscription_plan, l10n.subscription_plan_price),
-              _InfoRow(
-                l10n.subscription_activation_method,
-                l10n.subscription_activation_online,
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            height: 48,
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () {
-                // TODO: open subscription/payment page
-              },
-              child: Text(l10n.subscription_renew),
+    return SplashBackground(
+      child: Scaffold(
+          backgroundColor: Colors.transparent,
+
+        appBar: AppBar(title: Text(l10n.subscription_title)),
+
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            _card(
+              children: [
+                _InfoRow(l10n.subscription_status, l10n.subscription_active),
+                _InfoRow(l10n.subscription_expiry, '2026-03-17'),
+                _InfoRow(l10n.subscription_plan, l10n.subscription_plan_price),
+                _InfoRow(
+                  l10n.subscription_activation_method,
+                  l10n.subscription_activation_online,
+                ),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 48,
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  // TODO: open subscription/payment page
+                },
+                child: Text(l10n.subscription_renew),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

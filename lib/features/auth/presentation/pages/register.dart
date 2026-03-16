@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -123,121 +124,144 @@ class _RegisterPageState extends State<RegisterPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 30),
-                  child: SizedBox(
-                    height: 62,
-                    child: Center(
-                      child: Text(
-                        l10n.app_name,
-                        style: Theme.of(context).textTheme.titleLarge,
+      backgroundColor: Colors.transparent,
+      body: SplashBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // Padding(
+                  //   padding: const EdgeInsets.symmetric(vertical: 30),
+                  //   child: SizedBox(
+                  //     height: 62,
+                  //     child: Center(
+                  //       child: Text(
+                  //         l10n.app_name,
+                  //         style: Theme.of(context).textTheme.titleLarge,
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 35),
+                    child: Text.rich(
+                      TextSpan(
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: 'Bäbejigmiň ',
+                            style: TextStyle(color: AppColors.primaryDark),
+                          ),
+                          TextSpan(
+                            text: 'idegi',
+                            style: TextStyle(color: AppColors.accentPink),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    l10n.auth_register,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 32,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    l10n.additional_data_subtitle,
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 16,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 28),
-
-                CustomTextField(
-                  controller: _fullNameController,
-                  label: l10n.field_full_name,
-                  prefixIcon: Icons.person,
-                  validator: (v) => _fullNameValidator(v, l10n),
-                ),
-                const SizedBox(height: 16),
-
-                TextFormField(
-                  controller: _phoneController,
-                  keyboardType: TextInputType.phone,
-                  inputFormatters: [_phoneFormatter],
-                  decoration: InputDecoration(
-                    labelText: l10n.field_phone,
-                    prefixIcon: const Icon(
-                      Icons.phone,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                  validator: (v) => _phoneValidator(v, l10n),
-                  onTap: () {
-                    // защищаем "+993 " от удаления
-                    if (_phoneController.text.trim().isEmpty ||
-                        _phoneController.text == '+993') {
-                      _setCountryTM();
-                    }
-                    if (_phoneController.selection.baseOffset < 5) {
-                      _phoneController.selection = TextSelection.collapsed(
-                        offset: _phoneController.text.length,
-                      );
-                    }
-                  },
-                ),
-                const SizedBox(height: 16),
-
-                // Пароль (show/hide)
-                PasswordField(
-                  controller: _passwordController,
-                  validator: (v) => _passwordValidator(v, l10n),
-                ),
-
-                const SizedBox(height: 22),
-
-                SizedBox(
-                  width: double.infinity,
-                  height: 48,
-                  child: ElevatedButton(
-                    onPressed: _isButtonDisabled ? null : _submit,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      disabledBackgroundColor: AppColors.buttonDisabled,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
+                  Align(
+                    alignment: Alignment.centerLeft,
                     child: Text(
-                      l10n.auth_continue,
+                      l10n.auth_register,
                       style: const TextStyle(
-                        color: AppColors.textOnPrimary,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                        fontSize: 32,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 16),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      l10n.additional_data_subtitle,
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 28),
 
-                _SignInPrompt(l10n: l10n),
-                const SizedBox(height: 18),
-              ],
+                  CustomTextField(
+                    controller: _fullNameController,
+                    label: l10n.field_full_name,
+                    prefixIcon: Icons.person,
+                    validator: (v) => _fullNameValidator(v, l10n),
+                  ),
+                  const SizedBox(height: 16),
+
+                  TextFormField(
+                    controller: _phoneController,
+                    keyboardType: TextInputType.phone,
+                    inputFormatters: [_phoneFormatter],
+                    decoration: InputDecoration(
+                      labelText: l10n.field_phone,
+                      prefixIcon: const Icon(
+                        Icons.phone,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                    validator: (v) => _phoneValidator(v, l10n),
+                    onTap: () {
+                      // защищаем "+993 " от удаления
+                      if (_phoneController.text.trim().isEmpty ||
+                          _phoneController.text == '+993') {
+                        _setCountryTM();
+                      }
+                      if (_phoneController.selection.baseOffset < 5) {
+                        _phoneController.selection = TextSelection.collapsed(
+                          offset: _phoneController.text.length,
+                        );
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Пароль (show/hide)
+                  PasswordField(
+                    controller: _passwordController,
+                    validator: (v) => _passwordValidator(v, l10n),
+                  ),
+
+                  const SizedBox(height: 22),
+
+                  SizedBox(
+                    width: double.infinity,
+                    height: 48,
+                    child: ElevatedButton(
+                      onPressed: _isButtonDisabled ? null : _submit,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        disabledBackgroundColor: AppColors.buttonDisabled,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: Text(
+                        l10n.auth_continue,
+                        style: const TextStyle(
+                          color: AppColors.textOnPrimary,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  _SignInPrompt(l10n: l10n),
+                  const SizedBox(height: 18),
+                ],
+              ),
             ),
           ),
         ),

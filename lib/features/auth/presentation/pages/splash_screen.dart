@@ -28,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   void _goNext() async {
-     // final authState = context.read<AuthBloc>().state;
+    // final authState = context.read<AuthBloc>().state;
 
     if (!mounted) return;
 
@@ -64,7 +64,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   fit: BoxFit.fill,
                 ),
               ),
-             // SizedBox(height: 80),
+              // SizedBox(height: 80),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text.rich(

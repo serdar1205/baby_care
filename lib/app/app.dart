@@ -1,6 +1,7 @@
 import 'package:baby_care/core/connectivity/connectivity_cubit.dart';
 import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/app_router.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/core/ui/theme/app_theme.dart';
@@ -182,11 +183,11 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      body: navigationShell,
+      body: SplashBackground(child: navigationShell),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: navigationShell.currentIndex,
         onTap: (index) => _onTap(context, index),
-        backgroundColor: AppColors.card,
+        backgroundColor:  AppColors.bannerBackground,
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textHint,
         type: BottomNavigationBarType.fixed,

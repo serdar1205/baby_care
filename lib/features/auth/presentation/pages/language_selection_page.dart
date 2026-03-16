@@ -4,6 +4,7 @@ import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,58 +17,60 @@ class LanguageSelectionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            children: [
-              const Spacer(),
+      backgroundColor: Colors.transparent,
+      body: SplashBackground(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              children: [
+                const Spacer(),
 
-              Text(
-                l10n.app_name,
-                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
+                Text(
+                  l10n.app_name,
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-              Text(
-                l10n.language_choose,
-                textAlign: TextAlign.center,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyLarge?.copyWith(color: AppColors.textSecondary),
-              ),
+                Text(
+                  l10n.language_choose,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
 
-              const SizedBox(height: 40),
+                const SizedBox(height: 40),
 
-              _LanguageCard(
-                title: l10n.language_turkmen,
-                subtitle: l10n.language_turkmen_subtitle,
-                onTap: () => _select(context, AppLanguage.turkmen),
-              ),
+                _LanguageCard(
+                  title: l10n.language_turkmen,
+                  subtitle: l10n.language_turkmen_subtitle,
+                  onTap: () => _select(context, AppLanguage.turkmen),
+                ),
 
-              const SizedBox(height: 16),
+                const SizedBox(height: 16),
 
-              _LanguageCard(
-                title: l10n.language_russian,
-                subtitle: l10n.language_russian_subtitle,
-                onTap: () => _select(context, AppLanguage.russian),
-              ),
+                _LanguageCard(
+                  title: l10n.language_russian,
+                  subtitle: l10n.language_russian_subtitle,
+                  onTap: () => _select(context, AppLanguage.russian),
+                ),
 
-              const Spacer(),
+                const Spacer(),
 
-              Text(
-                l10n.language_change_later,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
-              ),
+                Text(
+                  l10n.language_change_later,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
 
-              const SizedBox(height: 24),
-            ],
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),

@@ -404,7 +404,6 @@ class _QuickTilesSectionState extends State<_QuickTilesSection> {
               return const SizedBox(height: 90);
             }
 
-
             final itemWidth = (constraints.maxWidth - (5 * 7)) / 4;
 
             return IntrinsicHeight(
@@ -599,4 +598,3 @@ class _MainCategoryTile extends StatelessWidget {
 //     );
 //   }
 // }
-

@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/auth/data/models/register_request.dart';
 import 'package:baby_care/features/auth/presentation/pages/register.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
@@ -143,278 +144,295 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 30.0),
-                      child: SizedBox(
-                        height: 62,
-                        child: Center(
-                          child: Text(
-                            l10n.app_name,
-                            style: Theme.of(context).textTheme.titleLarge,
+      backgroundColor: Colors.transparent,
+      body: SplashBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 35),
+                        child: Text.rich(
+                          TextSpan(
+                            style: const TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: 'Bäbejigmiň ',
+                                style: TextStyle(color: AppColors.primaryDark),
+                              ),
+                              TextSpan(
+                                text: 'idegi',
+                                style: TextStyle(color: AppColors.accentPink),
+                              ),
+                            ],
                           ),
                         ),
                       ),
-                    ),
 
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        l10n.additional_data_title,
-                        style: Theme.of(context).textTheme.titleLarge,
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        l10n.additional_data_subtitle,
-                        style: const TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 16,
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          l10n.additional_data_title,
+                          style: Theme.of(context).textTheme.titleLarge,
+                          textAlign: TextAlign.center,
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 28),
-
-                    FormField<DateTime>(
-                      initialValue: _selectedBirthday,
-                      validator: (v) {
-                        if (v == null) return l10n.field_birthday_hint;
-                        final age = _ageFromBirthday(v);
-                        if (age < 10) return l10n.validation_min_value(10);
-                        if (age > 70) return l10n.validation_max_value(70);
-                        return null;
-                      },
-                      builder: (field) {
-                        return InkWell(
-                          onTap: () async {
-                            await _pickBirthday();
-                            field.didChange(_selectedBirthday);
-                          },
-                          child: InputDecorator(
-                            decoration: InputDecoration(
-                              labelText: l10n.field_age,
-                              prefixIcon: Icon(
-                                Icons.cake,
-                                color: AppColors.primary,
-                              ),
-                              errorText: field.errorText,
-                            ),
-                            child: Text(
-                              _selectedBirthday != null
-                                  ? DateFormat.yMMMd('ru').format(
-                                      _selectedBirthday!,
-                                    )
-                                  : l10n.field_birthday_hint,
-                              style: TextStyle(
-                                color: _selectedBirthday != null
-                                    ? null
-                                    : Theme.of(context).hintColor,
-                              ),
-                            ),
+                      const SizedBox(height: 8),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          l10n.additional_data_subtitle,
+                          style: const TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 16,
                           ),
-                        );
-                      },
-                    ),
-
-                    const SizedBox(height: 16),
-                    _CardBlock(
-                      title: l10n.field_gender,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: _RadioTile<Gender>(
-                              value: Gender.female,
-                              groupValue: _gender,
-                              title: l10n.field_female,
-                              onChanged: (v) => setState(() => _gender = v),
-                            ),
-                          ),
-                          Expanded(
-                            child: _RadioTile<Gender>(
-                              value: Gender.male,
-                              groupValue: _gender,
-                              title: l10n.field_male,
-                              onChanged: (v) => setState(() => _gender = v),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                    if (_gender == Gender.female) const SizedBox(height: 12),
-                    if (_gender == Gender.female)
+                      const SizedBox(height: 28),
+
+                      FormField<DateTime>(
+                        initialValue: _selectedBirthday,
+                        validator: (v) {
+                          if (v == null) return l10n.field_birthday_hint;
+                          final age = _ageFromBirthday(v);
+                          if (age < 10) return l10n.validation_min_value(10);
+                          if (age > 70) return l10n.validation_max_value(70);
+                          return null;
+                        },
+                        builder: (field) {
+                          return InkWell(
+                            onTap: () async {
+                              await _pickBirthday();
+                              field.didChange(_selectedBirthday);
+                            },
+                            child: InputDecorator(
+                              decoration: InputDecoration(
+                                labelText: l10n.field_age,
+                                prefixIcon: Icon(
+                                  Icons.cake,
+                                  color: AppColors.primary,
+                                ),
+                                errorText: field.errorText,
+                              ),
+                              child: Text(
+                                _selectedBirthday != null
+                                    ? DateFormat.yMMMd(
+                                        'ru',
+                                      ).format(_selectedBirthday!)
+                                    : l10n.field_birthday_hint,
+                                style: TextStyle(
+                                  color: _selectedBirthday != null
+                                      ? null
+                                      : Theme.of(context).hintColor,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+
+                      const SizedBox(height: 16),
                       _CardBlock(
-                        title: l10n.field_pregnant,
+                        title: l10n.field_gender,
                         child: Row(
                           children: [
                             Expanded(
-                              child: _RadioTile<Pregnant>(
-                                value: Pregnant.yes,
-                                groupValue: _pregnant,
-                                title: l10n.field_yes,
-                                onChanged: (v) => setState(() => _pregnant = v),
+                              child: _RadioTile<Gender>(
+                                value: Gender.female,
+                                groupValue: _gender,
+                                title: l10n.field_female,
+                                onChanged: (v) => setState(() => _gender = v),
                               ),
                             ),
                             Expanded(
-                              child: _RadioTile<Pregnant>(
-                                value: Pregnant.no,
-                                groupValue: _pregnant,
-                                title: l10n.field_no,
-                                onChanged: (v) => setState(() => _pregnant = v),
+                              child: _RadioTile<Gender>(
+                                value: Gender.male,
+                                groupValue: _gender,
+                                title: l10n.field_male,
+                                onChanged: (v) => setState(() => _gender = v),
                               ),
                             ),
                           ],
                         ),
                       ),
+                      if (_gender == Gender.female) const SizedBox(height: 12),
+                      if (_gender == Gender.female)
+                        _CardBlock(
+                          title: l10n.field_pregnant,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: _RadioTile<Pregnant>(
+                                  value: Pregnant.yes,
+                                  groupValue: _pregnant,
+                                  title: l10n.field_yes,
+                                  onChanged: (v) =>
+                                      setState(() => _pregnant = v),
+                                ),
+                              ),
+                              Expanded(
+                                child: _RadioTile<Pregnant>(
+                                  value: Pregnant.no,
+                                  groupValue: _pregnant,
+                                  title: l10n.field_no,
+                                  onChanged: (v) =>
+                                      setState(() => _pregnant = v),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
 
-                    const SizedBox(height: 16),
-                    DropdownButtonFormField<int>(
-                      value: _selectedChildrenCount,
-                      decoration: InputDecoration(
-                        labelText: l10n.field_children_count,
-                        prefixIcon: Icon(
-                          Icons.family_restroom,
-                          color: AppColors.primary,
+                      const SizedBox(height: 16),
+                      DropdownButtonFormField<int>(
+                        value: _selectedChildrenCount,
+                        decoration: InputDecoration(
+                          labelText: l10n.field_children_count,
+                          prefixIcon: Icon(
+                            Icons.family_restroom,
+                            color: AppColors.primary,
+                          ),
                         ),
+                        hint: Text(l10n.field_children_count),
+                        items: [
+                          DropdownMenuItem(
+                            value: 0,
+                            child: Text(l10n.children_count_none),
+                          ),
+                          const DropdownMenuItem(value: 1, child: Text('1')),
+                          const DropdownMenuItem(value: 2, child: Text('2')),
+                          const DropdownMenuItem(value: 3, child: Text('3')),
+                          const DropdownMenuItem(value: 4, child: Text('4')),
+                          DropdownMenuItem(
+                            value: 5,
+                            child: Text(l10n.children_count_5_plus),
+                          ),
+                        ],
+                        onChanged: (v) {
+                          setState(() {
+                            _selectedChildrenCount = v;
+                            if (v == null || v == 0) {
+                              _youngestChildAgeController.clear();
+                            }
+                          });
+                        },
+                        validator: (v) => v == null ? null : null,
                       ),
-                      hint: Text(l10n.field_children_count),
-                      items: [
-                        DropdownMenuItem(
-                          value: 0,
-                          child: Text(l10n.children_count_none),
-                        ),
-                        const DropdownMenuItem(value: 1, child: Text('1')),
-                        const DropdownMenuItem(value: 2, child: Text('2')),
-                        const DropdownMenuItem(value: 3, child: Text('3')),
-                        const DropdownMenuItem(value: 4, child: Text('4')),
-                        DropdownMenuItem(
-                          value: 5,
-                          child: Text(l10n.children_count_5_plus),
+                      if (_selectedChildrenCount != null &&
+                          _selectedChildrenCount! > 0) ...[
+                        const SizedBox(height: 18),
+                        _TextField(
+                          controller: _youngestChildAgeController,
+                          label: l10n.field_youngest_child_age,
+                          prefixIcon: Icons.child_care,
+                          keyboardType: TextInputType.number,
+                          validator: (v) => _intValidator(
+                            v,
+                            emptyMsg: null,
+                            min: 0,
+                            max: 216,
+                            l10n: l10n,
+                          ),
                         ),
                       ],
-                      onChanged: (v) {
-                        setState(() {
-                          _selectedChildrenCount = v;
-                          if (v == null || v == 0) {
-                            _youngestChildAgeController.clear();
-                          }
-                        });
-                      },
-                      validator: (v) => v == null ? null : null,
-                    ),
-                    if (_selectedChildrenCount != null &&
-                        _selectedChildrenCount! > 0) ...[
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 16),
                       _TextField(
-                        controller: _youngestChildAgeController,
-                        label: l10n.field_youngest_child_age,
-                        prefixIcon: Icons.child_care,
-                        keyboardType: TextInputType.number,
-                        validator: (v) => _intValidator(
-                          v,
-                          emptyMsg: null,
-                          min: 0,
-                          max: 216,
-                          l10n: l10n,
-                        ),
+                        controller: _addressController,
+                        label: l10n.field_address,
+                        prefixIcon: Icons.location_on,
+                        validator: (v) {
+                          // можно сделать обязательным — если нужно, замените на required
+                          return null;
+                        },
                       ),
-                    ],
-                    const SizedBox(height: 16),
-                    _TextField(
-                      controller: _addressController,
-                      label: l10n.field_address,
-                      prefixIcon: Icons.location_on,
-                      validator: (v) {
-                        // можно сделать обязательным — если нужно, замените на required
-                        return null;
-                      },
-                    ),
 
-                    const SizedBox(height: 22),
+                      const SizedBox(height: 22),
 
-                    BlocConsumer<AuthBloc, AuthState>(
-                      listener: (context, state) {
-                        if (state is Authenticated) {
-                          if (widget.navigateToSubscriptionOnSuccess) {
-                            context.go(AppRoutes.subscription);
-                          } else {
-                            context.go(AppRoutes.home);
+                      BlocConsumer<AuthBloc, AuthState>(
+                        listener: (context, state) {
+                          if (state is Authenticated) {
+                            if (widget.navigateToSubscriptionOnSuccess) {
+                              context.go(AppRoutes.subscription);
+                            } else {
+                              context.go(AppRoutes.home);
+                            }
                           }
-                        }
 
-                        if (state is AuthFailure) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                AppLocalizations.of(context)!.error_message,
+                          if (state is AuthFailure) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  AppLocalizations.of(context)!.error_message,
+                                ),
                               ),
+                            );
+                          }
+
+                          if (state is AuthConnectionError) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  AppLocalizations.of(
+                                    context,
+                                  )!.error_connection,
+                                ),
+                              ),
+                            );
+                          }
+                        },
+                        builder: (context, state) {
+                          final isLoading = state is AuthLoading;
+
+                          return SizedBox(
+                            width: double.infinity,
+                            height: 48,
+                            child: ElevatedButton(
+                              onPressed: (_isDisableBtn() || isLoading)
+                                  ? null
+                                  : _submit,
+
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                disabledBackgroundColor:
+                                    AppColors.buttonDisabled,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                              ),
+                              child: isLoading
+                                  ? const SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : Text(
+                                      l10n.auth_create_account,
+                                      style: const TextStyle(
+                                        color: AppColors.textOnPrimary,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
                             ),
                           );
-                        }
+                        },
+                      ),
 
-                        if (state is AuthConnectionError) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                AppLocalizations.of(context)!.error_connection,
-                              ),
-                            ),
-                          );
-                        }
-                      },
-                      builder: (context, state) {
-                        final isLoading = state is AuthLoading;
-
-                        return SizedBox(
-                          width: double.infinity,
-                          height: 48,
-                          child: ElevatedButton(
-                            onPressed: (_isDisableBtn() || isLoading)
-                                ? null
-                                : _submit,
-
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
-                              disabledBackgroundColor: AppColors.buttonDisabled,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: isLoading
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                : Text(
-                                    l10n.auth_create_account,
-                                    style: const TextStyle(
-                                      color: AppColors.textOnPrimary,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                          ),
-                        );
-                      },
-                    ),
-
-                    const SizedBox(height: 16),
-                  ],
+                      const SizedBox(height: 16),
+                    ],
+                  ),
                 ),
               ),
             ),

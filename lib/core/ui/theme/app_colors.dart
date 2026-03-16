@@ -6,14 +6,14 @@ class AppColors {
   // =========================
   // Brand
   // =========================
-  static const Color primary = Color(0xFF2E6DAE);      // темно-синий из лого
+  static const Color primary = Color(0xFF2E6DAE); // темно-синий из лого
   static const Color primaryLight = Color(0xFF6A9DB4); // мягкий голубой
-  static const Color primaryDark = Color(0xFF194673);  // затемнённый вариант
+  static const Color primaryDark = Color(0xFF194673); // затемнённый вариант
 
-  static const Color accentPink = Color(0xFFE32217);   // малыш
+  static const Color accentPink = Color(0xFFE32217); // малыш
   static const Color accentOrange = Color(0xFFF39C4A); // 0-1 год
-  static const Color accentGreen = Color(0xFF6BCF8A);  // 1-3 года
-  static const Color accentBlue = Color(0xFF6EC1E4);   // новорожденный
+  static const Color accentGreen = Color(0xFF6BCF8A); // 1-3 года
+  static const Color accentBlue = Color(0xFF6EC1E4); // новорожденный
 
   // =========================
   // Backgrounds
