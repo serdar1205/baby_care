@@ -61,6 +61,8 @@ class _HomePageState extends State<HomePage> {
           await homeCubit.loadNewArticles();
           await homeCubit.loadMainCategories();
           context.read<ArticleCategoriesCubit>().loadArticleCategories();
+         context.read<ProfileCubit>().refresh();
+
         },
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),

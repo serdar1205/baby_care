@@ -63,15 +63,24 @@ class App extends StatelessWidget {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             builder: (context, child) {
-              return BlocBuilder<ConnectivityCubit, bool>(
-                builder: (context, isConnected) {
-                  return Stack(
-                    children: [
-                      if (child != null) child,
-                      if (!isConnected) _OfflineBanner(overlayContext: context),
-                    ],
-                  );
-                },
+              final mediaQuery = MediaQuery.of(context);
+              // фиксируем масштаб текста = 1.0, игнорируя настройки телефона
+              final fixedMediaQuery = mediaQuery.copyWith(
+                textScaler: const TextScaler.linear(1.0),
+              );
+
+              return MediaQuery(
+                data: fixedMediaQuery,
+                child: BlocBuilder<ConnectivityCubit, bool>(
+                  builder: (context, isConnected) {
+                    return Stack(
+                      children: [
+                        if (child != null) child,
+                        if (!isConnected) _OfflineBanner(overlayContext: context),
+                      ],
+                    );
+                  },
+                ),
               );
             },
           );

@@ -1,4 +1,5 @@
 import 'package:baby_care/core/constants/strings/app_strings.dart';
+import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
@@ -26,14 +27,15 @@ class MediaPage extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _MediaTile(
-                      icon: Icons.video_collection,
+                      image: ImageAssets.video,
                       onTap: () => context.push('/media/video'),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: _MediaTile(
-                      icon: Icons.audiotrack_outlined,
+                      image: ImageAssets.audio,
+
                       onTap: () => context.push('/media/audio'),
                     ),
                   ),
@@ -48,10 +50,10 @@ class MediaPage extends StatelessWidget {
 }
 
 class _MediaTile extends StatelessWidget {
-  final IconData icon;
   final VoidCallback onTap;
+  final String image;
 
-  const _MediaTile({required this.icon, required this.onTap});
+  const _MediaTile({ required this.image,required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -59,18 +61,9 @@ class _MediaTile extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
 
-      child: Stack(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: ImageWithShimmer(
-              imageUrl: AppStrings.img,
-              width: double.infinity,
-              height: double.infinity,
-            ),
-          ),
-          Center(child: Icon(icon, size: 28, color: AppColors.primary)),
-        ],
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(16),
+        child: Image.asset(image),
       ),
     );
   }

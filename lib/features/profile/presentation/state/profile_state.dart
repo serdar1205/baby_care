@@ -1,9 +1,8 @@
 part of 'profile_cubit.dart';
 
-sealed class ProfileState extends Equatable {
+sealed class ProfileState  {
   const ProfileState();
 
-  @override
   List<Object?> get props => [];
 }
 

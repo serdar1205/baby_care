@@ -1,7 +1,6 @@
 import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/features/profile/data/models/user_dto.dart';
 import 'package:baby_care/features/profile/data/profile_repository.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'profile_state.dart';

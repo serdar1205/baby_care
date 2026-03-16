@@ -1,7 +1,12 @@
+import 'package:baby_care/core/ui/restart_widget.dart';
+import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class SubscriptionDetailsPage extends StatelessWidget {
   const SubscriptionDetailsPage({super.key});
@@ -34,8 +39,21 @@ class SubscriptionDetailsPage extends StatelessWidget {
               height: 48,
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {
+                onPressed: ()async {
                   // TODO: open subscription/payment page
+           final       profileCubit =     context.read<ProfileCubit>();
+           final router = GoRouter.of(context);
+
+
+                await profileCubit.refresh();
+
+                final profileState = profileCubit.state;
+                if (profileState is ProfileLoaded && profileState.user.isSubscribed) {
+                  if (!context.mounted) return;
+                  // RestartWidget.restartApp(router);
+                  router.go(AppRoutes.splash1);
+                }
+
                 },
                 child: Text(l10n.subscription_renew),
               ),
