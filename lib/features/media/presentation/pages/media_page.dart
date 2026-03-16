@@ -20,8 +20,6 @@ class MediaPage extends StatelessWidget {
         child: Column(
           children: [
             MediaSliderWidget(),
-            const SizedBox(height: 20),
-
             Expanded(
               child: Row(
                 children: [
@@ -53,7 +51,7 @@ class _MediaTile extends StatelessWidget {
   final VoidCallback onTap;
   final String image;
 
-  const _MediaTile({ required this.image,required this.onTap});
+  const _MediaTile({required this.image, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +61,7 @@ class _MediaTile extends StatelessWidget {
 
       child: ClipRRect(
         borderRadius: BorderRadius.circular(16),
-        child: Image.asset(image),
+        child: Image.asset(image,),
       ),
     );
   }

@@ -133,7 +133,10 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
     return BlocBuilder<ArticleCategoriesCubit, ArticleCategoriesState>(
       builder: (context, state) {
         if (state is ArticleCategoriesLoading) {
-          return const ShimmerHorizontalStripPlaceholder(height: 50);
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: const ShimmerHorizontalStripPlaceholder(height: 50),
+          );
         }
         if (state is ArticleCategoriesError) {
           final l10n = AppLocalizations.of(context)!;

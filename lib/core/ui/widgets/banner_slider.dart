@@ -106,39 +106,4 @@ class CarouselSliderImage extends StatelessWidget {
       ),
     );
   }
-
-  // goDetails(BannerEntity banner, BuildContext context) {
-  //   switch (banner.type) {
-  //     case "books":
-  //       {
-  //         if (banner.slug.isNotEmpty) {
-  //           context.push('${AppRoutes.bookDetail}/${banner.slug}');
-  //         }
-  //       }
-  //       break;
-  //     case "others":
-  //       {
-  //         if (banner.link.isNotEmpty) {
-  //           final Uri url = Uri.parse(banner.link);
-  //
-  //           launchUrlLink(url);
-  //         }
-  //       }
-  //       break;
-  //     case "genres":
-  //       {
-  //         if (banner.slug.isNotEmpty) {
-  //           context.push('${AppRoutes.selectedCategory}/${banner.slug}');
-  //         }
-  //       }
-  //       break;
-  //     case "authors":
-  //       {
-  //         if (banner.slug.isNotEmpty) {
-  //           context.push('${AppRoutes.authorDetail}/${banner.slug}');
-  //         }
-  //       }
-  //       break;
-  //   }
-  // }
 }
