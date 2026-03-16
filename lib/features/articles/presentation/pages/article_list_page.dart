@@ -74,7 +74,8 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
                   borderRadius: BorderRadius.circular(16),
                   onTap: () {
                     context.push(
-                      '/articles/${a.id}?title=${Uri.encodeComponent(a.title)}',
+                      // '/articles/${a.id}?title=${Uri.encodeComponent(a.title)}',
+                      '/articles/${a.id}?title=${Uri.encodeComponent(widget.title)}',
                     );
                   },
                   child: Container(

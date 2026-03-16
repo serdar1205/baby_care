@@ -12,17 +12,17 @@ class PaymentsHistoryPage extends StatelessWidget {
     final items = [
       _PaymentItem(
         date: '2026-02-10',
-        amount: '10 TMT',
+        amount: '20 TMT',
         status: l10n.payment_status_success,
       ),
       _PaymentItem(
         date: '2026-01-10',
-        amount: '10 TMT',
+        amount: '20 TMT',
         status: l10n.payment_status_success,
       ),
       _PaymentItem(
         date: '2025-12-10',
-        amount: '10 TMT',
+        amount: '20 TMT',
         status: l10n.payment_status_success,
       ),
     ];

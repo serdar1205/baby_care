@@ -230,12 +230,12 @@ class _ArticleDescriptionState extends State<_ArticleDescription> {
           if (description.isEmpty) {
             return Text(
               description,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.bodyLarge,
             );
           }
 
           final style =
-              Theme.of(context).textTheme.bodyMedium ?? const TextStyle();
+              Theme.of(context).textTheme.bodyLarge ?? const TextStyle();
           final span = TextSpan(text: description, style: style);
           final painter = TextPainter(
             text: span,

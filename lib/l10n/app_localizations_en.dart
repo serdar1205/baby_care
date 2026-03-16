@@ -381,7 +381,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscription_plan => 'Plan';
 
   @override
-  String get subscription_plan_price => '10 TMT / month';
+  String get subscription_plan_price => '20 TMT / month';
 
   @override
   String get subscription_activation_method => 'Activation method';

@@ -135,7 +135,7 @@
   "subscription_renew": "Renew subscription",
   "subscription_active": "Active",
   "subscription_plan": "Plan",
-  "subscription_plan_price": "10 TMT / month",
+  "subscription_plan_price": "20 TMT / month",
   "subscription_activation_method": "Activation method",
   "subscription_activation_online": "Online payment",
   "payment_status_success": "Success",

@@ -380,7 +380,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subscription_plan => 'Tarif';
 
   @override
-  String get subscription_plan_price => '10 TMT / aý';
+  String get subscription_plan_price => '20 TMT / aý';
 
   @override
   String get subscription_activation_method => 'Aktiwleşdiriliş usuly';

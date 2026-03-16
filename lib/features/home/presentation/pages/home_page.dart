@@ -408,7 +408,10 @@ class _QuickTilesSectionState extends State<_QuickTilesSection> {
         builder: (context, state) {
           if (state.mainCategoriesStatus == MainCategoriesStatus.loading &&
               state.mainCategories.isEmpty) {
-            return const ShimmerMainCategoriesPlaceholder(height: 140);
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: const ShimmerMainCategoriesPlaceholder(height: 140),
+            );
           }
 
           if (state.mainCategoriesStatus == MainCategoriesStatus.failure &&
