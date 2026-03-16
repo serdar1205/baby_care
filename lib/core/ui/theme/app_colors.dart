@@ -6,34 +6,34 @@ class AppColors {
   // =========================
   // Brand
   // =========================
-  static const Color primary = Color(0xFF4A90E2); // основной синий
-  static const Color primaryLight = Color(0xFF6FB1F5);
-  static const Color primaryDark = Color(0xFF2F6FB2);
+  static const Color primary = Color(0xFF2E6DAE);      // темно-синий из лого
+  static const Color primaryLight = Color(0xFF6A9DB4); // мягкий голубой
+  static const Color primaryDark = Color(0xFF194673);  // затемнённый вариант
 
-  static const Color accentPink = Color(0xFFF36C8D); // розовый акцент
-  static const Color accentOrange = Color(0xFFFFA726); // оранжевый
-  static const Color accentGreen = Color(0xFF66BB6A); // зелёный
-  static const Color accentBlue = Color(0xFF42A5F5); // голубой
+  static const Color accentPink = Color(0xFFE32217);   // малыш
+  static const Color accentOrange = Color(0xFFF39C4A); // 0-1 год
+  static const Color accentGreen = Color(0xFF6BCF8A);  // 1-3 года
+  static const Color accentBlue = Color(0xFF6EC1E4);   // новорожденный
 
   // =========================
   // Backgrounds
   // =========================
-  static const Color background = Color(0xFFF6F8FB); // общий фон
+  static const Color background = Color(0xFFF5F7F8);
   static const Color card = Colors.white;
-  static const Color bannerBackground = Color(0xFFEAF4FF);
+  static const Color bannerBackground = Color(0xFFD4E7EF);
 
   // =========================
   // Text
   // =========================
-  static const Color textPrimary = Color(0xFF2D2D2D);
-  static const Color textSecondary = Color(0xFF6B7280);
-  static const Color textHint = Color(0xFF9CA3AF);
+  static const Color textPrimary = Color(0xFF533C36);
+  static const Color textSecondary = Color(0xFF7A6A65);
+  static const Color textHint = Color(0xFFB0A5A1);
   static const Color textOnPrimary = Colors.white;
 
   // =========================
   // Borders & Dividers
   // =========================
-  static const Color border = Color(0xFFE5E7EB);
+  static const Color border = Color(0xFFE7E3E1);
   static const Color divider = Color(0xFFF0F0F0);
 
   // =========================
@@ -46,15 +46,15 @@ class AppColors {
   // =========================
   // Status
   // =========================
-  static const Color success = Color(0xFF4CAF50);
-  static const Color warning = Color(0xFFFFC107);
-  static const Color error = Color(0xFFF44336);
+  static const Color success = accentGreen;
+  static const Color warning = accentOrange;
+  static const Color error = accentPink;
 
   // =========================
   // Subscription / Premium
   // =========================
-  static const Color premium = Color(0xFFFFD54F);
-  static const Color premiumDark = Color(0xFFFFB300);
+  static const Color premium = Color(0xFFF6C56F);
+  static const Color premiumDark = Color(0xFFE3A73F);
 
   // =========================
   // Transparent overlays

@@ -3,7 +3,6 @@ const String iconPath = "assets/icons";
 const String json = "assets/json";
 
 class ImageAssets {
-  static const String appIcon = "assets/logo.svg";
   static const String noImage = "$imagePath/image.png";
   static const String logo = "$imagePath/applogo.png";
   static const String splashBackground = "$imagePath/pink.jpg";
