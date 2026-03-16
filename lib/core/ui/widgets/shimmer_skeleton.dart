@@ -344,8 +344,8 @@ class ShimmerArticleRowPlaceholder extends StatelessWidget {
 class ShimmerMainCategoriesPlaceholder extends StatelessWidget {
   const ShimmerMainCategoriesPlaceholder({
     super.key,
-    this.height = 90,
-    this.cardCount = 4,
+    this.height = 140,
+    this.cardCount = 3,
   });
 
   final double height;
@@ -353,19 +353,9 @@ class ShimmerMainCategoriesPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ShimmerSkeleton(
-      child: SizedBox(
-        height: height,
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: cardCount,
-          itemBuilder: (_, __) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
-            child: ShimmerBox(width: 72, height: 72),
-          ),
-        ),
-      ),
-    );
+    // Используем тот же дизайн, что и для ShimmerArticleRowPlaceholder,
+    // чтобы скелетон нижних разделов выглядел так же, как для новых статей.
+    return ShimmerArticleRowPlaceholder(height: height, cardCount: cardCount);
   }
 }
 
