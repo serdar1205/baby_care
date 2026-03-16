@@ -3,20 +3,39 @@ import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
 
 class AppScaffold extends StatelessWidget {
-  final String title;
+  final String? title;
   final Widget child;
 
-  const AppScaffold({super.key, required this.title, required this.child});
+  const AppScaffold({super.key,  this.title, required this.child});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
-        title: Text(
-          title,
-          style: TextStyle(fontSize: 26, color: AppColors.primary),
-        ),
+        title: title != null
+            ? Text(
+                title!,
+                style: TextStyle(fontSize: 26, color: AppColors.primary),
+              )
+            : Text.rich(
+              TextSpan(
+                style: const TextStyle(
+                  fontSize: 34,
+                  fontWeight: FontWeight.bold,
+                ),
+                children: [
+                  TextSpan(
+                    text: 'Bäbejigmiň ',
+                    style: TextStyle(color: AppColors.primaryDark),
+                  ),
+                  TextSpan(
+                    text: 'idegi',
+                    style: TextStyle(color: AppColors.accentPink),
+                  ),
+                ],
+              ),
+            ),
         actions: const [AppLogo(), SizedBox(width: 12)],
       ),
       body: SafeArea(child: child), //71 03 80 48

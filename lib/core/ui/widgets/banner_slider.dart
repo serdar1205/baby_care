@@ -1,9 +1,10 @@
 import 'package:baby_care/core/constants/strings/app_strings.dart';
+import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/slider_image.dart';
 import 'package:baby_care/core/utils/open_url.dart';
 import 'package:baby_care/features/banner/data/banner_model.dart';
-import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class CarouselBloc extends Cubit<int> {
@@ -28,42 +29,52 @@ class CarouselSliderImage extends StatelessWidget {
       create: (context) => CarouselBloc(),
       child: BlocBuilder<CarouselBloc, int>(
         builder: (context, currentIndexOfSlider) {
-          return CarouselSlider.builder(
-            itemCount: bannerData.length,
-            options: CarouselOptions(
-              onPageChanged: (index, reason) {
-                context.read<CarouselBloc>().updateCurrentIndex(index);
-              },
-              // height: 150,
-              aspectRatio: aspectRatio,
-              viewportFraction: 1,
-              initialPage: 0,
-              enableInfiniteScroll: true,
-              reverse: false,
-              autoPlay: true,
-              autoPlayInterval: const Duration(seconds: 4),
-              autoPlayAnimationDuration: const Duration(milliseconds: 1),
-              autoPlayCurve: Curves.linear,
-              enlargeCenterPage: false,
-              scrollDirection: Axis.horizontal,
+          return Container(
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: AppColors.bannerBackground,
+              borderRadius: BorderRadius.circular(16),
             ),
-            itemBuilder:
-                (BuildContext context, int itemIndex, int pageViewIndex) {
-                  return InkWell(
-                    onTap: () {
-                      final link = bannerData[itemIndex].link;
-                      print(link);
-                      if (link != null) {
-                        openAttachmentUrl(link);
-                      }
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: CarouselSlider.builder(
+                itemCount: bannerData.length,
+                options: CarouselOptions(
+                  onPageChanged: (index, reason) {
+                    context.read<CarouselBloc>().updateCurrentIndex(index);
+                  },
+                  aspectRatio: aspectRatio,
+                  viewportFraction: 1,
+                  initialPage: 0,
+                  enableInfiniteScroll: true,
+                  reverse: false,
+                  autoPlay: true,
+                  autoPlayInterval: const Duration(seconds: 4),
+                  autoPlayAnimationDuration: const Duration(milliseconds: 1),
+                  autoPlayCurve: Curves.linear,
+                  enlargeCenterPage: false,
+                  scrollDirection: Axis.horizontal,
+                ),
+                itemBuilder:
+                    (BuildContext context, int itemIndex, int pageViewIndex) {
+                      return InkWell(
+                        onTap: () {
+                          final link = bannerData[itemIndex].link;
+                          print(link);
+                          if (link != null) {
+                            openAttachmentUrl(link);
+                          }
+                        },
+                        child: SliderImage(
+                          image: bannerData[itemIndex].image ?? AppStrings.img,
+                          bookTitle: '',
+                          description: '',
+                        ),
+                      );
                     },
-                    child: SliderImage(
-                      image: bannerData[itemIndex].image ?? AppStrings.img,
-                      bookTitle: '',
-                      description: '',
-                    ),
-                  );
-                },
+              ),
+            ),
           );
         },
       ),

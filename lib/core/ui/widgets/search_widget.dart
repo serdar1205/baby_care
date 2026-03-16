@@ -78,7 +78,7 @@ class _HomePageSearchWidgetState extends State<HomePageSearchWidget> {
         ).textTheme.bodyMedium!.copyWith(color: AppColors.textSecondary),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 12,
-          vertical: 15,
+          vertical: 0,
         ),
         fillColor: AppColors.overlayLight,
         filled: widget.filled ?? false,
@@ -100,17 +100,18 @@ class _HomePageSearchWidgetState extends State<HomePageSearchWidget> {
         ),
         suffixIcon: isloading
             ? Container(
-                width: 22,
+                width: 16,
                 alignment: Alignment.center,
                 child: SizedBox(
-                  height: 22,
-                  width: 22,
-                  child: GrayLoadingIndicator(size: 22),
+                  height: 16,
+                  width: 16,
+                  child: GrayLoadingIndicator(size: 16),
                 ),
               )
             : widget.searchCtrl.text.isNotEmpty
             ? InkWell(
                 borderRadius: BorderRadius.circular(10),
+
                 onTap: clear,
                 child: Icon(
                   Icons.clear,

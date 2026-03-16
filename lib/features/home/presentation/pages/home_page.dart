@@ -53,7 +53,6 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return AppScaffold(
-      title: l10n.app_name,
       child: RefreshIndicator(
         onRefresh: () async {
           final bannerCubit = context.read<BannerCubit>();
@@ -61,37 +60,55 @@ class _HomePageState extends State<HomePage> {
           await bannerCubit.loadAll(['first', 'second', 'third']);
           await homeCubit.loadNewArticles();
           await homeCubit.loadMainCategories();
+          context.read<ArticleCategoriesCubit>().loadArticleCategories();
+
         },
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(vertical: 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 16),
-              HomePageSearchWidget(
-                searchCtrl: searchCtrl,
-                hint: l10n.search_hint,
-                onSearch: () {
-                  final q = searchCtrl.text.trim();
-                  if (q.isEmpty) return;
-                  context.push(
-                    '${AppRoutes.home}/${AppRoutes.search}?q=${Uri.encodeComponent(q)}',
-                  );
-                },
-                onClear: () => searchCtrl.clear(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: HomePageSearchWidget(
+                  searchCtrl: searchCtrl,
+                  hint: l10n.search_hint,
+                  onSearch: () {
+                    final q = searchCtrl.text.trim();
+                    if (q.isEmpty) return;
+                    context.push(
+                      '${AppRoutes.home}/${AppRoutes.search}?q=${Uri.encodeComponent(q)}',
+                    );
+                  },
+                  onClear: () => searchCtrl.clear(),
+                ),
               ),
-              SizedBox(height: 10),
-              SizedBox(height: 50, child: _QuickFiltersSection()),
-              SizedBox(height: 20),
-              _AdviceBanner(),
-              SizedBox(height: 24),
-              _PopularArticlesSection(),
-              SizedBox(height: 10),
-              _QuickTilesSection(),
-              SizedBox(height: 20),
+              SizedBox(height: 8),
+              SizedBox(height: 50,
+                  child: _QuickFiltersSection()),
+              SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _AdviceBanner(),
+              ),
+              SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _PopularArticlesSection(),
+              ),
+              SizedBox(height: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: _QuickTilesSection(),
+              ),
+              SizedBox(height: 8),
               // _MiniAdBanner(),
-              BottomSliderWidget(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: BottomSliderWidget(),
+              ),
             ],
           ),
         ),
@@ -144,20 +161,27 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
           return const SizedBox(height: 50);
         }
         return SizedBox(
-          height: 50,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: categories.length,
-            padding: const EdgeInsets.all(3),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             itemBuilder: (context, index) {
               final category = categories[index];
+
               return Padding(
                 padding: const EdgeInsets.all(2),
                 child: ActionChip(
-                  padding: EdgeInsets.zero,
+                  backgroundColor: _chipColor(index),
+                  padding: EdgeInsets.symmetric(vertical: 10,horizontal: 10),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
                   label: Text(
                     category.title,
-                    style: Theme.of(context).textTheme.bodySmall,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                   onPressed: () {
                     if (!_isSubscribed(context)) {
@@ -172,9 +196,18 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
               );
             },
           ),
-        );
-      },
+        );      },
     );
+  }
+  Color _chipColor(int index) {
+    final colors = [
+      AppColors.accentPink,
+      AppColors.accentBlue,
+      AppColors.accentOrange,
+      AppColors.accentGreen,
+    ];
+
+    return colors[index % colors.length];
   }
 }
 
@@ -308,54 +341,61 @@ class _ArticleCard extends StatelessWidget {
               );
             }
           : null,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: ImageWithShimmer(
-              imageUrl: imageUrl,
-              width: double.infinity,
-              height: 90,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.bannerBackground,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: ImageWithShimmer(
+                imageUrl: imageUrl,
+                width: double.infinity,
+                height: 90,
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 6),
-          SizedBox(
-            width: double.infinity,
-            child: InkWell(
-              onTap: id != null
-                  ? () {
-                      if (!_isSubscribed(context)) {
-                        showPaywallBottomSheet(context);
-                        return;
+            const SizedBox(height: 8),
+            Text(
+              title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 6),
+            SizedBox(
+              width: double.infinity,
+              child: InkWell(
+                onTap: id != null
+                    ? () {
+                        if (!_isSubscribed(context)) {
+                          showPaywallBottomSheet(context);
+                          return;
+                        }
+                        context.push(
+                          '${AppRoutes.articles}/$id?title=${Uri.encodeComponent(title)}',
+                        );
                       }
-                      context.push(
-                        '${AppRoutes.articles}/$id?title=${Uri.encodeComponent(title)}',
-                      );
-                    }
-                  : null,
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.accentGreen,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  AppLocalizations.of(context)!.read_article,
-                  style: const TextStyle(color: AppColors.textOnPrimary),
+                    : null,
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.accentGreen,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    AppLocalizations.of(context)!.read_article,
+                    style: const TextStyle(color: AppColors.textOnPrimary),
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -449,7 +489,7 @@ class _MainCategoryTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: AppColors.bannerBackground,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.border),
         ),
@@ -466,7 +506,7 @@ class _MainCategoryTile extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 1.0),
+              padding: const EdgeInsets.symmetric(horizontal: 4.0),
               child: Text(
                 category.title,
                 textAlign: TextAlign.center,
@@ -482,119 +522,3 @@ class _MainCategoryTile extends StatelessWidget {
   }
 }
 
-// class _QuickTilesSection extends StatefulWidget {
-//   const _QuickTilesSection();
-//
-//   @override
-//   State<_QuickTilesSection> createState() => _QuickTilesSectionState();
-// }
-//
-// class _QuickTilesSectionState extends State<_QuickTilesSection> {
-//   @override
-//   void initState() {
-//     super.initState();
-//     context.read<HomeCubit>().loadMainCategories();
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return LayoutBuilder(
-//       builder: (context, constraints) {
-//         return BlocBuilder<HomeCubit, HomeState>(
-//           builder: (context, state) {
-//             if (state.mainCategoriesStatus == MainCategoriesStatus.loading &&
-//                 state.mainCategories.isEmpty) {
-//               return const ShimmerMainCategoriesPlaceholder(height: 90);
-//             }
-//             if (state.mainCategoriesStatus == MainCategoriesStatus.failure &&
-//                 state.mainCategories.isEmpty) {
-//               final l10n = AppLocalizations.of(context)!;
-//               final text = state.mainCategoriesErrorType != null
-//                   ? l10n.errorForType(state.mainCategoriesErrorType)
-//                   : l10n.error_load_categories;
-//               return SizedBox(
-//                 //  height: 90,
-//                 child: Center(
-//                   child: Text(
-//                     text,
-//                     style: const TextStyle(color: AppColors.textSecondary),
-//                   ),
-//                 ),
-//               );
-//             }
-//             if (state.mainCategories.isEmpty) {
-//               return const SizedBox(height: 90);
-//             }
-//             return SingleChildScrollView(
-//               scrollDirection: Axis.horizontal,
-//               child: ConstrainedBox(
-//                 constraints: BoxConstraints(minWidth: constraints.maxWidth),
-//                 child: Row(
-//                   mainAxisAlignment: MainAxisAlignment.center,
-//                   children: state.mainCategories.map((category) {
-//                     return Padding(
-//                       padding: const EdgeInsets.symmetric(horizontal: 6),
-//                       child: _MainCategoryTile(category: category),
-//                     );
-//                   }).toList(),
-//                 ),
-//               ),
-//             );
-//           },
-//         );
-//       },
-//     );
-//   }
-// }
-//
-// class _MainCategoryTile extends StatelessWidget {
-//   const _MainCategoryTile({required this.category});
-//
-//   final ArticleCategoryModel category;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return InkWell(
-//       borderRadius: BorderRadius.circular(12),
-//       onTap: () {
-//         if (!_isSubscribed(context)) {
-//           showPaywallBottomSheet(context);
-//           return;
-//         }
-//         context.push(
-//           '${AppRoutes.sections}/${category.id}?title=${Uri.encodeComponent(category.title)}',
-//         );
-//       },
-//       child: Container(
-//         width: 90,
-//         padding: const EdgeInsets.only(bottom: 12),
-//         decoration: BoxDecoration(
-//           color: AppColors.card,
-//           borderRadius: BorderRadius.circular(12),
-//           border: Border.all(color: AppColors.border),
-//         ),
-//         child: Column(
-//           mainAxisSize: MainAxisSize.min,
-//           children: [
-//             ClipRRect(
-//               borderRadius: BorderRadius.circular(12),
-//               child: ImageWithShimmer(
-//                 imageUrl: category.image,
-//                 width: double.infinity,
-//                 height: 90,
-//               ),
-//             ),
-//             const SizedBox(height: 6),
-//             Text(
-//               category.title,
-//               textAlign: TextAlign.center,
-//               style: Theme.of(context).textTheme.bodyMedium,
-//               maxLines: 2,
-//               overflow: TextOverflow.ellipsis,
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
