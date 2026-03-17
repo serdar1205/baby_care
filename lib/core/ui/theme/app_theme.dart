@@ -21,7 +21,7 @@ class AppTheme {
       scaffoldBackgroundColor: AppColors.bannerBackground,
 
       // Typography
-      fontFamily: TextFonts.philosopher,
+      fontFamily: TextFonts.badScript,
       textTheme: const TextTheme(
         titleLarge: TextStyle(
           fontSize: 20,
@@ -57,7 +57,7 @@ class AppTheme {
 
       // AppBar
       appBarTheme: const AppBarTheme(
-        backgroundColor:  Colors.transparent,
+        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: false,
@@ -171,10 +171,12 @@ class AppTheme {
 
       // Bottom navigation
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor:  Colors.transparent,
+        backgroundColor: Colors.transparent,
 
         selectedItemColor: AppColors.primary,
-        unselectedItemColor: AppColors.textHint,
+        unselectedItemColor: AppColors.overlayDark,
+        unselectedLabelStyle: TextStyle(color: AppColors.overlayDark),
+        unselectedIconTheme: IconThemeData(color: AppColors.overlayDark),
         type: BottomNavigationBarType.fixed,
         elevation: 0,
         showUnselectedLabels: true,
