@@ -5,15 +5,18 @@ import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/banner_slider.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/presentation/pages/article_audio_player_page.dart';
 import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../../core/ui/app_scaffold.dart';
@@ -89,26 +92,7 @@ class _Content extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           // Media
-          AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppColors.bannerBackground,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: article.hasVideo
-                  ? ArticleVideoPlayer(videoUrl: article.fullVideoUrl)
-                  : ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: ImageWithShimmer(
-                        imageUrl: article.image,
-                        width: double.infinity,
-                        height: double.infinity,
-                      ),
-                    ),
-            ),
-          ),
+          ..._buildMediaSection(context, article),
           const SizedBox(height: 16),
 
           ArticleStatsRow(
@@ -195,6 +179,142 @@ class _Content extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  static List<Widget> _buildMediaSection(
+    BuildContext context,
+    ArticleModel article,
+  ) {
+    if (article.hasVideo) {
+      return [
+        AspectRatio(
+          aspectRatio: 16 / 9,
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.bannerBackground,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: ArticleVideoPlayer(videoUrl: article.fullVideoUrl),
+          ),
+        ),
+      ];
+    }
+    final urls = article.displayImageUrls;
+    if (urls.isEmpty) {
+      return [
+        AspectRatio(
+          aspectRatio: 16 / 9,
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.bannerBackground,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Center(
+                child: Icon(
+                  Icons.image_not_supported_outlined,
+                  size: 48,
+                  color: AppColors.textHint,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ];
+    }
+    if (urls.length == 1) {
+      return [
+        AspectRatio(
+          aspectRatio: 16 / 9,
+          child: Container(
+            decoration: BoxDecoration(
+              color: AppColors.bannerBackground,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: ImageWithShimmer(
+                imageUrl: urls[0],
+                width: double.infinity,
+                height: double.infinity,
+              ),
+            ),
+          ),
+        ),
+      ];
+    }
+    return [
+      BlocProvider(
+        create: (_) => CarouselBloc(),
+        child: BlocBuilder<CarouselBloc, int>(
+          builder: (context, currentIndex) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: AppColors.bannerBackground,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: CarouselSlider.builder(
+                        itemCount: urls.length,
+                        options: CarouselOptions(
+                          onPageChanged: (index, reason) {
+                            context.read<CarouselBloc>().updateCurrentIndex(
+                              index,
+                            );
+                          },
+                          aspectRatio: 16 / 9,
+                          viewportFraction: 1,
+                          initialPage: 0,
+                          enableInfiniteScroll: true,
+                          autoPlay: true,
+                          autoPlayInterval: const Duration(seconds: 4),
+                          autoPlayAnimationDuration: const Duration(
+                            milliseconds: 300,
+                          ),
+                          enlargeCenterPage: false,
+                          scrollDirection: Axis.horizontal,
+                        ),
+                        itemBuilder: (context, index, realIndex) {
+                          return ImageWithShimmer(
+                            imageUrl: urls[index],
+                            width: double.infinity,
+                            height: double.infinity,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                AnimatedSmoothIndicator(
+                  activeIndex: currentIndex,
+                  count: urls.length,
+                  effect: ExpandingDotsEffect(
+                    dotHeight: 8,
+                    dotWidth: 8,
+                    spacing: 6,
+                    dotColor: AppColors.textHint,
+                    activeDotColor: AppColors.primary,
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    ];
   }
 }
 

@@ -93,8 +93,8 @@ class _VideoCategoryCard extends StatelessWidget {
           children: [
             Expanded(
               child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(15),
+                borderRadius:  BorderRadius.circular(
+                 15
                 ),
                 child: category.cover.isNotEmpty
                     ? Image.network(

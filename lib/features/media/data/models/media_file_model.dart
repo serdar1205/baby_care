@@ -21,6 +21,7 @@ class MediaFileCategoryInfo {
 class MediaFileModel {
   final int id;
   final String title;
+  final String? image;
   final String streamUrl;
   final int categoryMediaId;
   final MediaFileCategoryInfo? category;
@@ -31,6 +32,7 @@ class MediaFileModel {
   const MediaFileModel({
     required this.id,
     required this.title,
+    required this.image,
     required this.streamUrl,
     required this.categoryMediaId,
     this.category,
@@ -43,6 +45,7 @@ class MediaFileModel {
     return MediaFileModel(
       id: json['id'] as int,
       title: json['title'] as String? ?? '',
+      image: json['image'],
       streamUrl: json['stream_url'] as String? ?? '',
       categoryMediaId: json['category_media_id'] as int,
       category: json['category'] != null
@@ -60,6 +63,7 @@ class MediaFileModel {
     return MediaFileModel(
       id: id,
       title: title,
+      image: image,
       streamUrl: streamUrl,
       categoryMediaId: categoryMediaId,
       category: category,

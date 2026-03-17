@@ -1,8 +1,5 @@
 import 'package:baby_care/app/locator.dart';
-import 'package:baby_care/core/ui/theme/app_colors.dart';
-import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
-import 'package:baby_care/features/articles/data/models/category_dto.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
@@ -84,7 +81,7 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
                         '/articles?categoryId=${c.id}&title=${Uri.encodeComponent(c.title)}',
                       );
                     },
-                    child: CategoryCard(title: c.title,image: c.image,),
+                    child: CategoryCard(title: c.title, image: c.image),
                   );
                 },
               );

@@ -1,8 +1,6 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
-import 'package:baby_care/features/articles/data/models/category_dto.dart';
-import 'package:baby_care/features/articles/presentation/pages/subcategory_page.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
@@ -74,9 +72,7 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
                         );
                       }
                     },
-                    child:
-
-                    CategoryCard(title: item.title, image: item.image,),
+                    child: CategoryCard(title: item.title, image: item.image),
                   );
                 },
               );
@@ -91,11 +87,7 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
 }
 
 class CategoryCard extends StatelessWidget {
-  const CategoryCard({
-    super.key,
-    required this.title,
-    required this.image,
-  });
+  const CategoryCard({super.key, required this.title, required this.image});
 
   final String image;
   final String title;

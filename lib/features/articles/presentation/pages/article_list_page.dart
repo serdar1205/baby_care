@@ -74,7 +74,6 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
                   borderRadius: BorderRadius.circular(16),
                   onTap: () {
                     context.push(
-                      // '/articles/${a.id}?title=${Uri.encodeComponent(a.title)}',
                       '/articles/${a.id}?title=${Uri.encodeComponent(widget.title)}',
                     );
                   },
@@ -94,7 +93,7 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
                               left: Radius.circular(16),
                             ),
                             child: ImageWithShimmer(
-                              imageUrl: a.image,
+                              imageUrl: a.images.first.image,
                               width: double.infinity,
                               height: double.infinity,
                             ),

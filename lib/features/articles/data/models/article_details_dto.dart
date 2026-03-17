@@ -1,10 +1,26 @@
 import 'package:baby_care/core/constants/strings/endpoints.dart';
 
+/// Single image entry from API (e.g. articles detail "images" array).
+class ArticleImageItem {
+  final int? id;
+  final String? image;
+
+  const ArticleImageItem({this.id, this.image});
+
+  factory ArticleImageItem.fromJson(Map<String, dynamic> json) {
+    return ArticleImageItem(
+      id: json['id'] as int?,
+      image: json['image'] as String?,
+    );
+  }
+}
+
 class ArticleModel {
   final int? id;
   final String? title;
   final String? description;
   final String? image;
+  final List<ArticleImageItem> images;
   final String? video;
   final String? audioTm;
   final String? audioRu;
@@ -19,6 +35,7 @@ class ArticleModel {
     this.title,
     this.description,
     this.image,
+    this.images = const [],
     this.video,
     this.audioTm,
     this.audioRu,
@@ -30,11 +47,21 @@ class ArticleModel {
   });
 
   factory ArticleModel.fromJson(Map<String, dynamic> json) {
+    final imagesRaw = json['images'];
+    final List<ArticleImageItem> imagesList = [];
+    if (imagesRaw is List) {
+      for (final e in imagesRaw) {
+        if (e is Map<String, dynamic>) {
+          imagesList.add(ArticleImageItem.fromJson(e));
+        }
+      }
+    }
     return ArticleModel(
       id: json['id'] as int?,
       title: json['title'] as String?,
       description: json['description'] as String?,
       image: json['image'] as String?,
+      images: imagesList,
       video: json['video'] as String?,
       audioTm: json['audio_tm'] as String?,
       audioRu: json['audio_ru'] as String?,
@@ -46,12 +73,26 @@ class ArticleModel {
     );
   }
 
+  /// URLs to show in article detail: [images] if non-empty, else [image] as single item.
+  List<String> get displayImageUrls {
+    if (images.isNotEmpty) {
+      return images
+          .map((e) => e.image)
+          .whereType<String>()
+          .where((s) => s.isNotEmpty)
+          .toList();
+    }
+    if (image != null && image!.isNotEmpty) return [image!];
+    return [];
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
       'title': title,
       'description': description,
       'image': image,
+      'images': images.map((e) => {'id': e.id, 'image': e.image}).toList(),
       'video': video,
       'audio_tm': audioTm,
       'audio_ru': audioRu,
@@ -68,6 +109,7 @@ class ArticleModel {
     String? title,
     String? description,
     String? image,
+    List<ArticleImageItem>? images,
     String? video,
     String? audioTm,
     String? audioRu,
@@ -82,6 +124,7 @@ class ArticleModel {
       title: title ?? this.title,
       description: description ?? this.description,
       image: image ?? this.image,
+      images: images ?? this.images,
       video: video ?? this.video,
       audioTm: audioTm ?? this.audioTm,
       audioRu: audioRu ?? this.audioRu,

@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
@@ -171,14 +172,13 @@ class _MediaItemTile extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: AppColors.bannerBackground,
-                    borderRadius: BorderRadius.circular(12),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: ImageWithShimmer(
+                    imageUrl: item.image,
+                    width:56,
+                    height:56,
                   ),
-                  child: Icon(icon, size: 32, color: AppColors.primary),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
