@@ -10,7 +10,10 @@ import 'package:just_audio/just_audio.dart';
 
 /// Arguments for the article audio player route.
 class ArticleAudioPlayerArgs {
-  const ArticleAudioPlayerArgs({required this.audioUrl, required this.title});
+  const ArticleAudioPlayerArgs({
+    required this.audioUrl,
+    required this.title,
+  });
 
   final String audioUrl;
   final String title;
@@ -36,87 +39,102 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
   StreamSubscription<Duration>? _positionSubscription;
   StreamSubscription<Duration?>? _durationSubscription;
   StreamSubscription<PlayerState>? _playerStateSubscription;
-  StreamSubscription<PlayerException>? _errorSubscription;
 
   Duration _position = Duration.zero;
   Duration? _duration;
   bool _isLoading = true;
+  bool _isChangingSource = false;
   String? _errorMessage;
 
   @override
   void initState() {
     super.initState();
     _listenToPlayer();
-    _loadAndPlay();
+    unawaited(_loadAndPlay());
   }
 
   Future<void> _loadAndPlay() async {
+    if (!mounted) return;
+
     setState(() {
       _errorMessage = null;
       _isLoading = true;
+      _isChangingSource = true;
+      _position = Duration.zero;
+      _duration = null;
     });
 
     try {
-      await _player.stop();
-    } catch (_) {}
+      try {
+        await _player.stop();
+      } catch (_) {}
 
-    if (widget.audioUrl.isEmpty) {
-      if (!mounted) return;
-      setState(() {
-        _errorMessage = 'No stream URL';
-        _isLoading = false;
-      });
-      return;
-    }
+      if (widget.audioUrl.isEmpty) {
+        if (!mounted) return;
+        setState(() {
+          _errorMessage = 'No stream URL';
+          _isLoading = false;
+        });
+        return;
+      }
 
-    try {
-      final session = await AudioSession.instance;
-      await session.configure(const AudioSessionConfiguration.music());
-    } catch (_) {}
+      try {
+        final session = await AudioSession.instance;
+        await session.configure(const AudioSessionConfiguration.music());
+      } catch (_) {}
 
-    try {
-      await _player.setUrl(widget.audioUrl);
-      if (!mounted) return;
-      setState(() => _isLoading = false);
-    } on MissingPluginException {
+      try {
+        await _player.setUrl(widget.audioUrl);
+
+        if (!mounted) return;
+        setState(() {
+          _isLoading = false;
+          _errorMessage = null;
+          _duration = _player.duration;
+          _position = Duration.zero;
+        });
+      } on MissingPluginException {
+        if (!mounted) return;
+        setState(() {
+          _errorMessage = 'Audio plugin not loaded. Stop the app and run again.';
+          _isLoading = false;
+        });
+      } on PlayerException catch (e) {
+        if (!mounted) return;
+        setState(() {
+          _errorMessage = e.message ?? 'Failed to load audio';
+          _isLoading = false;
+        });
+      } catch (_) {
+        if (!mounted) return;
+        setState(() {
+          _errorMessage = 'Failed to load audio';
+          _isLoading = false;
+        });
+      }
+    } finally {
       if (!mounted) return;
       setState(() {
-        _errorMessage = 'Audio plugin not loaded. Stop the app and run again.';
-        _isLoading = false;
-      });
-    } on PlayerException catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _errorMessage = e.message ?? 'Failed to load audio';
-        _isLoading = false;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _errorMessage = 'Failed to load audio';
-        _isLoading = false;
+        _isChangingSource = false;
       });
     }
   }
 
   void _listenToPlayer() {
-    _positionSubscription = _player.positionStream.listen(
-      (p) => setState(() => _position = p),
-    );
+    _positionSubscription = _player.positionStream.listen((p) {
+      if (!mounted) return;
+      setState(() => _position = p);
+    });
 
-    _durationSubscription = _player.durationStream.listen(
-      (d) => setState(() => _duration = d),
-    );
+    _durationSubscription = _player.durationStream.listen((d) {
+      if (!mounted) return;
+      setState(() => _duration = d);
+    });
 
-    _playerStateSubscription = _player.playerStateStream.listen(
-      (_) => setState(() {}),
-    );
-
-    _errorSubscription = _player.errorStream.listen(
-      (e) => setState(() {
-        _errorMessage = e.message;
-      }),
-    );
+    _playerStateSubscription = _player.playerStateStream.listen((_) {
+      if (!mounted) return;
+      setState(() {});
+    });
   }
 
   @override
@@ -124,21 +142,84 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
     _positionSubscription?.cancel();
     _durationSubscription?.cancel();
     _playerStateSubscription?.cancel();
-    _errorSubscription?.cancel();
-    _player.dispose();
+    unawaited(_player.dispose());
     super.dispose();
   }
 
-  void _playPause() {
-    _player.playing ? _player.pause() : _player.play();
+  Future<void> _playPause() async {
+    if (_isLoading || _isChangingSource) return;
+
+    final state = _player.processingState;
+
+    try {
+      if (state == ProcessingState.completed) {
+        await _player.seek(Duration.zero);
+        unawaited(_player.play());
+        return;
+      }
+
+      if (_player.playing) {
+        await _player.pause();
+      } else {
+        unawaited(_player.play());
+      }
+    } on PlayerException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = e.message ?? 'Failed to play audio';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = 'Failed to play audio';
+      });
+    }
   }
 
-  void _seekTo(Duration position) => _player.seek(position);
+  Future<void> _seekTo(Duration position) async {
+    final duration = _duration ?? Duration.zero;
+    final safe = position < Duration.zero
+        ? Duration.zero
+        : (position > duration ? duration : position);
+    await _player.seek(safe);
+  }
+
+  Future<void> _seekBackward10() async {
+    await _seekTo(_position - const Duration(seconds: 10));
+  }
+
+  Future<void> _seekForward10() async {
+    await _seekTo(_position + const Duration(seconds: 10));
+  }
+
+  Future<void> _restart() async {
+    await _player.seek(Duration.zero);
+    if (!_player.playing &&
+        _player.processingState != ProcessingState.loading &&
+        _player.processingState != ProcessingState.buffering) {
+      unawaited(_player.play());
+    }
+  }
+
+  Future<void> _toggleRepeatOne() async {
+    final nextMode =
+    _player.loopMode == LoopMode.one ? LoopMode.off : LoopMode.one;
+    await _player.setLoopMode(nextMode);
+    if (!mounted) return;
+    setState(() {});
+  }
 
   String _formatDuration(Duration? d) {
     if (d == null) return '--:--';
+
+    final hours = d.inHours;
     final m = d.inMinutes.remainder(60).toString().padLeft(2, '0');
     final s = d.inSeconds.remainder(60).toString().padLeft(2, '0');
+
+    if (hours > 0) {
+      return '$hours:$m:$s';
+    }
+
     return '$m:$s';
   }
 
@@ -164,44 +245,42 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
         ),
         actions: const [AppLogo(), SizedBox(width: 12)],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFF8F9FF), Color(0xFFEFF1FF)],
-          ),
-        ),
-        child: SafeArea(
-          child: _errorMessage != null
-              ? _buildError(context)
-              : _isLoading
-              ? const Center(child: CircularProgressIndicator())
-              : _buildPlayer(),
-        ),
+      body: SafeArea(
+        child: _errorMessage != null
+            ? _buildError(context)
+            : _isLoading
+            ? const Center(child: CircularProgressIndicator())
+            : _buildPlayer(),
       ),
     );
   }
 
   Widget _buildError(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+
     String display;
     if (_errorMessage == null || _errorMessage == 'Error') {
       display = l10n.error_message;
     } else if (_errorMessage == 'No stream URL') {
       display = l10n.error_no_stream_url;
-    } else if (_errorMessage == 'Failed to load audio') {
+    } else if (_errorMessage == 'Failed to load audio' ||
+        _errorMessage == 'Failed to play audio') {
       display = l10n.error_load_audio;
     } else {
       display = _errorMessage!;
     }
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline_rounded, size: 64, color: AppColors.error),
+            const Icon(
+              Icons.error_outline_rounded,
+              size: 64,
+              color: AppColors.error,
+            ),
             const SizedBox(height: 16),
             Text(
               display,
@@ -259,7 +338,7 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
             ),
             child: Slider(
               value: positionSec.clamp(0.0, 1.0),
-              onChanged: totalSec > 0
+              onChanged: totalSec > 0 && !_isChangingSource
                   ? (v) => _seekTo(Duration(seconds: (v * totalSec).round()))
                   : null,
             ),
@@ -269,18 +348,75 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
             children: [
               Text(
                 _formatDuration(_position),
-                style: const TextStyle(fontSize: 12, color: AppColors.textHint),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textHint,
+                ),
               ),
               Text(
                 _formatDuration(_duration),
-                style: const TextStyle(fontSize: 12, color: AppColors.textHint),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textHint,
+                ),
               ),
             ],
           ),
           const SizedBox(height: 36),
-          _buildPlayPauseButton(),
+          _buildPlaybackControls(),
         ],
       ),
+    );
+  }
+
+  Widget _buildPlaybackControls() {
+    final loopMode = _player.loopMode;
+    final repeatColor =
+    loopMode == LoopMode.one ? AppColors.primary : AppColors.textHint;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton(
+          onPressed: _isChangingSource ? null : _toggleRepeatOne,
+          icon: Icon(
+            loopMode == LoopMode.one
+                ? Icons.repeat_one_rounded
+                : Icons.repeat_rounded,
+            size: 28,
+            color: repeatColor,
+          ),
+        ),
+        const SizedBox(width: 8),
+        IconButton(
+          onPressed: _isChangingSource ? null : _seekBackward10,
+          icon: Icon(
+            Icons.replay_10_rounded,
+            size: 34,
+            color: _isChangingSource ? AppColors.textHint : AppColors.primary,
+          ),
+        ),
+        const SizedBox(width: 16),
+        _buildPlayPauseButton(),
+        const SizedBox(width: 16),
+        IconButton(
+          onPressed: _isChangingSource ? null : _seekForward10,
+          icon: Icon(
+            Icons.forward_10_rounded,
+            size: 34,
+            color: _isChangingSource ? AppColors.textHint : AppColors.primary,
+          ),
+        ),
+        const SizedBox(width: 8),
+        IconButton(
+          onPressed: _isChangingSource ? null : _restart,
+          icon: Icon(
+            Icons.restart_alt_rounded,
+            size: 28,
+            color: _isChangingSource ? AppColors.textHint : AppColors.primary,
+          ),
+        ),
+      ],
     );
   }
 
@@ -306,7 +442,7 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
           ),
         ],
       ),
-      child: Center(
+      child: const Center(
         child: Icon(
           Icons.headphones_rounded,
           size: 64,
@@ -318,9 +454,13 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
 
   Widget _buildPlayPauseButton() {
     final processingState = _player.processingState;
-    final isLoading =
+    final isBusy = _isLoading ||
+        _isChangingSource ||
         processingState == ProcessingState.loading ||
         processingState == ProcessingState.buffering;
+
+    final isCompleted = processingState == ProcessingState.completed;
+    final showPause = _player.playing && !isCompleted && !isBusy;
 
     return Container(
       decoration: BoxDecoration(
@@ -343,27 +483,27 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
         color: Colors.transparent,
         child: InkWell(
           customBorder: const CircleBorder(),
-          onTap: isLoading ? null : _playPause,
+          onTap: isBusy ? null : _playPause,
           child: SizedBox(
             width: 84,
             height: 84,
             child: Center(
-              child: isLoading
+              child: isBusy
                   ? const SizedBox(
-                      width: 28,
-                      height: 28,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
+                width: 28,
+                height: 28,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
+              )
                   : Icon(
-                      _player.playing
-                          ? Icons.pause_rounded
-                          : Icons.play_arrow_rounded,
-                      size: 44,
-                      color: Colors.white,
-                    ),
+                showPause
+                    ? Icons.pause_rounded
+                    : Icons.play_arrow_rounded,
+                size: 44,
+                color: Colors.white,
+              ),
             ),
           ),
         ),

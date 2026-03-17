@@ -524,24 +524,12 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           SizedBox(width: 12),
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFF8F9FF),
-              Color(0xFFEFF1FF),
-            ],
-          ),
-        ),
-        child: SafeArea(
-          child: _errorMessage != null
-              ? _buildError(context)
-              : _isLoading || _media == null
-              ? const Center(child: CircularProgressIndicator())
-              : _buildPlayer(context),
-        ),
+      body: SafeArea(
+        child: _errorMessage != null
+            ? _buildError(context)
+            : _isLoading || _media == null
+            ? const Center(child: CircularProgressIndicator())
+            : _buildPlayer(context),
       ),
     );
   }
