@@ -23,7 +23,7 @@ class ImageWithShimmer extends StatelessWidget {
       imageUrl: imageUrl ?? AppStrings.img,
       height: height,
       width: width,
-      fit: BoxFit.cover,
+      fit: BoxFit.contain,
       placeholder: (_, __) => Shimmer.fromColors(
         baseColor: Theme.of(context).cardColor,
         highlightColor: AppColors.success,

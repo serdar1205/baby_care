@@ -86,21 +86,24 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
                     ),
                     child: Row(
                       children: [
-                        AspectRatio(
-                          aspectRatio: 12 / 9,
-                          child: ClipRRect(
-                            borderRadius: const BorderRadius.horizontal(
-                              left: Radius.circular(16),
-                            ),
-                            child: ImageWithShimmer(
-                              imageUrl: a.images.first.image,
-                              width: double.infinity,
-                              height: double.infinity,
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: AspectRatio(
+                            aspectRatio: 9 / 9,
+                            child: ClipRRect(
+                              borderRadius: const BorderRadius.horizontal(
+                                left: Radius.circular(16),
+                              ),
+                              child: ImageWithShimmer(
+                                imageUrl: a.images.isNotEmpty ? a.images.first.image:'',
+                                width: double.infinity,
+                                height: double.infinity,
+                              ),
                             ),
                           ),
                         ),
-
-                        const SizedBox(width: 12),
+                        //
+                        // const SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             a.title,
@@ -109,7 +112,7 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 8),
                       ],
                     ),
                   ),

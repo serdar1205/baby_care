@@ -1,6 +1,7 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
+import 'package:baby_care/features/articles/presentation/pages/subcategory_page.dart' show CategoryCard;
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
@@ -86,44 +87,44 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
   }
 }
 
-class CategoryCard extends StatelessWidget {
-  const CategoryCard({super.key, required this.title, required this.image});
-
-  final String image;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Column(
-        children: [
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: ImageWithShimmer(
-                imageUrl: image,
-                width: double.infinity,
-                height: 80,
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+// class CategoryCard extends StatelessWidget {
+//   const CategoryCard({super.key, required this.title, required this.image});
+//
+//   final String image;
+//   final String title;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Container(
+//       decoration: BoxDecoration(
+//         color: AppColors.card,
+//         borderRadius: BorderRadius.circular(16),
+//         border: Border.all(color: AppColors.border),
+//       ),
+//       child: Column(
+//         children: [
+//           Expanded(
+//             child: ClipRRect(
+//               borderRadius: BorderRadius.circular(12),
+//               child: ImageWithShimmer(
+//                 imageUrl: image,
+//                 width: double.infinity,
+//                 height: 80,
+//               ),
+//             ),
+//           ),
+//           Padding(
+//             padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+//             child: Text(
+//               title,
+//               textAlign: TextAlign.center,
+//               style: Theme.of(context).textTheme.titleMedium,
+//               maxLines: 2,
+//               overflow: TextOverflow.ellipsis,
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }

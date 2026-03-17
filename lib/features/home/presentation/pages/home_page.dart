@@ -66,11 +66,10 @@ class _HomePageState extends State<HomePage> {
         },
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: const EdgeInsets.symmetric(vertical: 2),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: HomePageSearchWidget(
@@ -86,22 +85,21 @@ class _HomePageState extends State<HomePage> {
                   onClear: () => searchCtrl.clear(),
                 ),
               ),
-              SizedBox(height: 8),
               SizedBox(height: 50, child: _QuickFiltersSection()),
-              SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: _AdviceBanner(),
               ),
               SizedBox(height: 8),
+
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: _NewArticlesSection(),
               ),
               SizedBox(height: 8),
               _QuickTilesSection(),
-              SizedBox(height: 8),
               // _MiniAdBanner(),
+              SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: BottomSliderWidget(),
@@ -180,7 +178,7 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
                     category.title,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Colors.white,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   onPressed: () {
@@ -220,7 +218,7 @@ class _AdviceBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(vertical: 16),
       decoration: BoxDecoration(
         color: AppColors.bannerBackground,
         borderRadius: BorderRadius.circular(16),
@@ -228,9 +226,12 @@ class _AdviceBanner extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            AppLocalizations.of(context)!.daily_tip,
-            style: Theme.of(context).textTheme.titleMedium,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: Text(
+              AppLocalizations.of(context)!.daily_tip,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
           ),
           const SizedBox(height: 12),
           ImageSliderWidget(),
@@ -263,7 +264,7 @@ class _NewArticlesSectionState extends State<_NewArticlesSection> {
           AppLocalizations.of(context)!.new_articles,
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 4),
         BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
             if (state.newArticlesStatus == NewArticlesStatus.loading &&
@@ -288,7 +289,7 @@ class _NewArticlesSectionState extends State<_NewArticlesSection> {
               return const SizedBox.shrink();
             }
             return SizedBox(
-              height: 180,
+              height: 200,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: state.newArticles.length,

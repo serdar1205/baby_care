@@ -1,4 +1,6 @@
 import 'package:baby_care/app/locator.dart';
+import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
@@ -69,7 +71,7 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
                   crossAxisCount: 2,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
-                  childAspectRatio: 1.15,
+                  childAspectRatio: 1.05,
                 ),
                 itemBuilder: (context, index) {
                   final c = categories[index];
@@ -95,51 +97,57 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
   }
 }
 
-// class CategoryCard extends StatelessWidget {
-//   const CategoryCard({
-//     super.key,
-//     required this.title,
-//     required this.image,
-//   });
-//
-//   final String image;
-//   final String title;
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Container(
-//       decoration: BoxDecoration(
-//         color: AppColors.card,
-//         borderRadius: BorderRadius.circular(16),
-//         border: Border.all(color: AppColors.border),
-//       ),
-//       child: Stack(
-//         children: [
-//           Positioned.fill(
-//             child: ClipRRect(
-//               borderRadius: BorderRadius.circular(12),
-//               child: ImageWithShimmer(
-//                 imageUrl: image,
-//                 width: double.infinity,
-//                 height: 200,
-//               ),
-//             ),
-//           ),
-//           Align(
-//             alignment: Alignment.bottomCenter,
-//             child: Padding(
-//               padding: const EdgeInsets.all(12),
-//               child: Text(
-//                 title,
-//                 textAlign: TextAlign.center,
-//                 style: Theme.of(context).textTheme.titleMedium,
-//                 maxLines: 2,
-//                 overflow: TextOverflow.ellipsis,
-//               ),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
+class CategoryCard extends StatelessWidget {
+  const CategoryCard({
+    super.key,
+    required this.title,
+    required this.image,
+  });
+
+  final String image;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(16),
+        // border: Border.all(color: AppColors.border),
+      ),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: ImageWithShimmer(
+                imageUrl: image,
+                width: double.infinity,
+                height: 190,
+              ),
+            ),
+          ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Container(
+              margin: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: AppColors.card.withAlpha(150),
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

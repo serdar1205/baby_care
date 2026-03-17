@@ -1,3 +1,4 @@
+import 'package:baby_care/core/constants/strings/text_fonts.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +17,7 @@ class AppScaffold extends StatelessWidget {
         title: title != null
             ? Text(
                 title!,
-                style: TextStyle(fontSize: 26, color: AppColors.primary),
+                style: TextStyle(fontSize: 26, color: AppColors.primary,fontFamily: TextFonts.badScript),
               )
             : Text.rich(
               TextSpan(
@@ -27,11 +28,11 @@ class AppScaffold extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: 'Bäbejigmiň ',
-                    style: TextStyle(color: AppColors.primaryDark),
+                    style: TextStyle(color: AppColors.primaryDark,fontFamily: TextFonts.badScript),
                   ),
                   TextSpan(
                     text: 'idegi',
-                    style: TextStyle(color: AppColors.accentPink),
+                    style: TextStyle(color: AppColors.accentPink,fontFamily: TextFonts.badScript),
                   ),
                 ],
               ),
