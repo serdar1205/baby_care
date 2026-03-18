@@ -20,6 +20,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:video_player/video_player.dart';
 
 import '../../../../core/ui/app_scaffold.dart';
+import 'package:flutter_html/flutter_html.dart';
 
 class ArticlePage extends StatelessWidget {
   final String articleId;
@@ -323,24 +324,15 @@ class _Content extends StatelessWidget {
 
 /// Description text: if more than 5 lines, show 5 lines + "Read more" button.
 /// On "Read more" tap: expand and POST read API.
-class _ArticleDescription extends StatefulWidget {
+
+class _ArticleDescription extends StatelessWidget {
   final ArticleModel article;
 
   const _ArticleDescription({required this.article});
 
   @override
-  State<_ArticleDescription> createState() => _ArticleDescriptionState();
-}
-
-class _ArticleDescriptionState extends State<_ArticleDescription> {
-  bool _expanded = true;
-
-
-  @override
   Widget build(BuildContext context) {
-    final description = (widget.article.description?.trim().isNotEmpty ?? false)
-        ? widget.article.description!.trim()
-        : '';
+    final description = article.description?.trim() ?? '';
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -349,50 +341,19 @@ class _ArticleDescriptionState extends State<_ArticleDescription> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          if (description.isEmpty) {
-            return Text(
-              description,
-              style: Theme.of(context).textTheme.bodyLarge,
-            );
-          }
-
-          final style =
-              Theme.of(context).textTheme.bodyLarge ?? const TextStyle();
-          final span = TextSpan(text: description, style: style);
-          final painter = TextPainter(
-            text: span,
-            maxLines: 5,
-            textDirection: TextDirection.ltr,
-          );
-          painter.layout(maxWidth: constraints.maxWidth);
-          final hasMoreThanFiveLines = painter.didExceedMaxLines;
-          final showReadMore = !_expanded && hasMoreThanFiveLines;
-
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                description,
-                style: style,
-                maxLines: showReadMore ? 5 : null,
-                overflow: showReadMore ? TextOverflow.ellipsis : null,
-              ),
-              if (showReadMore)
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: () {
-                      setState(() => _expanded = true);
-                      context.read<ArticleDetailsCubit>().recordRead();
-                    },
-                    child: Text(AppLocalizations.of(context)!.read_more),
-                  ),
-                ),
-            ],
-          );
+      child: description.isEmpty
+          ? const SizedBox.shrink()
+          : Html(
+        data: description,
+        style: {
+          'body': Style(
+            fontSize: FontSize(
+              Theme.of(context).textTheme.bodyLarge?.fontSize ?? 14,
+            ),
+            color: Theme.of(context).textTheme.bodyLarge?.color,
+            margin: Margins.zero,
+            padding: HtmlPaddings.zero,
+          ),
         },
       ),
     );

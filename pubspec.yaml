@@ -58,6 +58,7 @@ dependencies:
   audio_session: ^0.1.21
   connectivity_plus: ^6.1.1
   smooth_page_indicator: ^1.2.0
+  flutter_html: ^3.0.0
 
 dev_dependencies:
   flutter_test:
