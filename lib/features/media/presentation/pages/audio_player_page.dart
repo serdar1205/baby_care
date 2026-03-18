@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:baby_care/app/locator.dart';
+import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
@@ -501,30 +502,9 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     final l10n = AppLocalizations.of(context)!;
     final title = _media?.title ?? l10n.media_audio;
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-          ),
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: const [
-          AppLogo(),
-          SizedBox(width: 12),
-        ],
-      ),
-      body: SafeArea(
+    return AppScaffold(
+      title: title,
+      child: SafeArea(
         child: _errorMessage != null
             ? _buildError(context)
             : _isLoading || _media == null

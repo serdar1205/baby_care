@@ -112,5 +112,8 @@ flutter:
     - family: BadScript
       fonts:
         - asset: assets/fonts/BadScript.ttf
+    - family: NatoSerif
+      fonts:
+        - asset: assets/fonts/NatoSerif.ttf
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

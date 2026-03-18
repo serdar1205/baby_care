@@ -25,6 +25,7 @@ class MediaPage extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _MediaTile(
+                      title: 'Video',
                       image: ImageAssets.video,
                       onTap: () => context.push('/media/video'),
                     ),
@@ -32,6 +33,7 @@ class MediaPage extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _MediaTile(
+                      title: 'Audio',
                       image: ImageAssets.audio,
 
                       onTap: () => context.push('/media/audio'),
@@ -50,8 +52,13 @@ class MediaPage extends StatelessWidget {
 class _MediaTile extends StatelessWidget {
   final VoidCallback onTap;
   final String image;
+  final String title;
 
-  const _MediaTile({required this.image, required this.onTap});
+  const _MediaTile({
+    required this.image,
+    required this.title,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -59,9 +66,34 @@ class _MediaTile extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
 
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: Image.asset(image,),
+      child: Stack(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.asset(image),
+          ),
+          Positioned(
+            bottom: 0,
+            right: 5,
+            left: 5,
+            child: Container(
+              margin: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: AppColors.card.withAlpha(150),
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(color: AppColors.border),
+              ),
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

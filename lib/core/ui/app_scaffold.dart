@@ -17,7 +17,7 @@ class AppScaffold extends StatelessWidget {
         title: title != null
             ? Text(
                 title!,
-                style: TextStyle(fontSize: 26, color: AppColors.primary,fontFamily: TextFonts.badScript),
+                style: TextStyle(fontSize: 26, color: AppColors.primary,fontFamily: TextFonts.natoSerif),
               )
             : Text.rich(
               TextSpan(
@@ -28,11 +28,11 @@ class AppScaffold extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: 'Bäbejigmiň ',
-                    style: TextStyle(color: AppColors.primaryDark,fontFamily: TextFonts.badScript),
+                    style: TextStyle(color: AppColors.primaryDark,fontFamily: TextFonts.natoSerif),
                   ),
                   TextSpan(
                     text: 'idegi',
-                    style: TextStyle(color: AppColors.accentPink,fontFamily: TextFonts.badScript),
+                    style: TextStyle(color: AppColors.accentPink,fontFamily: TextFonts.natoSerif),
                   ),
                 ],
               ),

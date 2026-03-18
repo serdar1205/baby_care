@@ -21,7 +21,7 @@ class AppTheme {
       scaffoldBackgroundColor: AppColors.bannerBackground,
 
       // Typography
-      fontFamily: TextFonts.badScript,
+      fontFamily: TextFonts.natoSerif,
       textTheme: const TextTheme(
         titleLarge: TextStyle(
           fontSize: 20,

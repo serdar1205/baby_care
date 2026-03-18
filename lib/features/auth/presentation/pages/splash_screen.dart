@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
+import 'package:baby_care/core/constants/strings/text_fonts.dart';
 import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
@@ -76,11 +77,11 @@ class _SplashScreenState extends State<SplashScreen> {
                     children: [
                       TextSpan(
                         text: 'Bäbejigmiň ',
-                        style: TextStyle(color: AppColors.primaryDark),
+                        style: TextStyle(color: AppColors.primaryDark, fontFamily: TextFonts.badScript),
                       ),
                       TextSpan(
                         text: 'idegi',
-                        style: TextStyle(color: AppColors.accentPink),
+                        style: TextStyle(color: AppColors.accentPink,fontFamily: TextFonts.badScript),
                       ),
                     ],
                   ),
@@ -90,7 +91,9 @@ class _SplashScreenState extends State<SplashScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
                   AppLocalizations.of(context)!.splash_welcome_message,
-                  style: Theme.of(context).textTheme.titleLarge,
+                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
+                      fontFamily: TextFonts.badScript
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),

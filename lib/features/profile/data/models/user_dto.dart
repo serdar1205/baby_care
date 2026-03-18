@@ -47,8 +47,8 @@ class UserModel {
       location: json['location'] as String?,
       childrenCount: json['children_count'] as int?,
       youngestChildAgeMonths: json['youngest_child_age_months'] as int?,
-      isPregnant: json['is_pregnant'] as bool?,
-      status: json['status'] as bool?,
+      isPregnant: _parseBool(json['is_pregnant']),  // ✅
+      status: _parseBool(json['status']),            // ✅
       subscriptionStatus: json['subscription_status'] as String?,
       subscriptionEndsAt: json['subscription_ends_at'] != null
           ? DateTime.tryParse(json['subscription_ends_at'])
@@ -60,6 +60,13 @@ class UserModel {
           ? DateTime.tryParse(json['updated_at'])
           : null,
     );
+  }
+
+  static bool? _parseBool(dynamic value) {
+    if (value == null) return null;
+    if (value is bool) return value;
+    if (value is int) return value != 0;
+    return null;
   }
 
   Map<String, dynamic> toJson() {

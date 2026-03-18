@@ -8,7 +8,6 @@ import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
-import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
@@ -19,14 +18,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'home_banner.dart';
-
-bool _isSubscribed(BuildContext context) {
-  final authState = context.read<AuthBloc>().state;
-  if (authState is! Authenticated) return false;
-  final profileState = context.read<ProfileCubit>().state;
-  if (profileState is! ProfileLoaded) return false;
-  return profileState.user.isSubscribed;
-}
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -60,9 +51,9 @@ class _HomePageState extends State<HomePage> {
           await bannerCubit.loadAll(['first', 'second', 'third']);
           await homeCubit.loadNewArticles();
           await homeCubit.loadMainCategories();
+          if (!context.mounted) return;
           context.read<ArticleCategoriesCubit>().loadArticleCategories();
-         context.read<ProfileCubit>().refresh();
-
+          context.read<ProfileCubit>().refresh();
         },
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -181,8 +172,11 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  onPressed: () {
-                    if (!_isSubscribed(context)) {
+                  onPressed: () async {
+                    final hasSubscribedAccess = await canAccessSubscribedContent(context);
+                    if (!context.mounted) return;  // ✅ good
+
+                    if (!hasSubscribedAccess) {
                       showPaywallBottomSheet(context);
                       return;
                     }
@@ -322,8 +316,13 @@ class _ArticleCard extends StatelessWidget {
 
     return InkWell(
       onTap: id != null
-          ? () {
-              if (!_isSubscribed(context)) {
+          ? () async {
+              final hasSubscribedAccess = await canAccessSubscribedContent(
+                context,
+              );
+              if (!context.mounted) return;
+
+              if (!hasSubscribedAccess) {
                 showPaywallBottomSheet(context);
                 return;
               }
@@ -361,8 +360,12 @@ class _ArticleCard extends StatelessWidget {
               width: double.infinity,
               child: InkWell(
                 onTap: id != null
-                    ? () {
-                        if (!_isSubscribed(context)) {
+                    ? () async {
+                        final hasSubscribedAccess =
+                            await canAccessSubscribedContent(context);
+                        if (!context.mounted) return;
+
+                        if (!hasSubscribedAccess) {
                           showPaywallBottomSheet(context);
                           return;
                         }
@@ -468,15 +471,24 @@ class _MainCategoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       borderRadius: BorderRadius.circular(12),
-      onTap: () {
-        if (!_isSubscribed(context)) {
+      onTap: () async {
+        final hasSubscribedAccess = await canAccessSubscribedContent(context);
+        if (!context.mounted) return;
+
+        if (!hasSubscribedAccess) {
           showPaywallBottomSheet(context);
           return;
         }
 
-        context.push(
-          '${AppRoutes.sections}/${category.id}?title=${Uri.encodeComponent(category.title)}',
-        );
+        if (category.hasSubCat) {
+          context.push(
+            '/sections/${category.id}?title=${Uri.encodeComponent(category.title)}',
+          );
+        } else {
+          context.push(
+            '/articles?categoryId=${category.id}&title=${Uri.encodeComponent(category.title)}',
+          );
+        }
       },
       child: Container(
         padding: const EdgeInsets.all(8),

@@ -4,4 +4,5 @@ class TextFonts {
 
   static const marckScript = 'MarckScript';
   static const badScript = 'BadScript';
+  static const natoSerif = 'NatoSerif';
 }

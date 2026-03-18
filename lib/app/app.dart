@@ -76,7 +76,8 @@ class App extends StatelessWidget {
                     return Stack(
                       children: [
                         if (child != null) child,
-                        if (!isConnected) _OfflineBanner(overlayContext: context),
+                        if (!isConnected)
+                          _OfflineBanner(overlayContext: context),
                       ],
                     );
                   },
@@ -146,10 +147,9 @@ class ShellWithProfileLoad extends StatefulWidget {
 
 class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
   bool _profileLoadTriggered = false;
+  bool _postFrameCheckScheduled = false;
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  void _loadProfileIfAuthenticated(BuildContext context) {
     if (_profileLoadTriggered) return;
     final authState = context.read<AuthBloc>().state;
     if (authState is Authenticated) {
@@ -159,8 +159,28 @@ class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadProfileIfAuthenticated(context);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return AppShell(navigationShell: widget.navigationShell);
+    // Schedule a one-time check after first frame so we catch auth that was
+    // already Authenticated before the shell was built (e.g. on app restart).
+    if (!_postFrameCheckScheduled) {
+      _postFrameCheckScheduled = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _loadProfileIfAuthenticated(context);
+      });
+    }
+    return BlocListener<AuthBloc, AuthState>(
+      listener: (context, authState) {
+        _loadProfileIfAuthenticated(context);
+      },
+      child: AppShell(navigationShell: widget.navigationShell),
+    );
   }
 }
 
@@ -169,19 +189,17 @@ class AppShell extends StatelessWidget {
 
   const AppShell({super.key, required this.navigationShell});
 
-  bool _isSubscribed(BuildContext context) {
-    final authState = context.read<AuthBloc>().state;
-    if (authState is! Authenticated) return false;
-    final profileState = context.read<ProfileCubit>().state;
-    if (profileState is! ProfileLoaded) return false;
-    return profileState.user.isSubscribed;
-  }
+  Future<void> _onTap(BuildContext context, int index) async {
+    if (index != 0) {
+      final hasSubscribedAccess = await canAccessSubscribedContent(context);
+      if (!context.mounted) return;
 
-  void _onTap(BuildContext context, int index) {
-    if (index != 0 && !_isSubscribed(context)) {
-      showPaywallBottomSheet(context);
-      return;
+      if (!hasSubscribedAccess) {
+        showPaywallBottomSheet(context);
+        return;
+      }
     }
+
     navigationShell.goBranch(
       index,
       initialLocation: index == navigationShell.currentIndex,
@@ -196,7 +214,7 @@ class AppShell extends StatelessWidget {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: navigationShell.currentIndex,
         onTap: (index) => _onTap(context, index),
-        backgroundColor:  AppColors.bannerBackground,
+        backgroundColor: AppColors.bannerBackground,
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textHint,
         type: BottomNavigationBarType.fixed,

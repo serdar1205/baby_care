@@ -1,6 +1,7 @@
 class ApiEndpoints {
   // static const baseUrl = 'http://192.168.50.72:8000/api';
-  static const baseUrl = 'http://babejigiminidegi.com.tm/api';
+  static const baseUrl = 'http://baby.it-helper-tm.ru/api';
+  // static const baseUrl = 'http://babejigiminidegi.com.tm/api';
   static const register = '/register';
   static const login = '/login';
 
@@ -12,6 +13,7 @@ class ApiEndpoints {
 
   static String articleSubCategories(int id) =>
       '/article-categories/$id/children';
+
   static String articles(int id) => '/articles?category_id=$id';
   static String articleDetail(int id) => '/articles/$id';
   static String articleLike(int id) => '/articles/$id/like';

@@ -1,3 +1,4 @@
+import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
@@ -54,22 +55,9 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        title: Text(
-          widget.title,
-          style: const TextStyle(fontSize: 26, color: AppColors.primary),
-        ),
-        actions: const [AppLogo(), SizedBox(width: 12)],
-      ),
-      body: SafeArea(
+    return AppScaffold(
+      title:   widget.title,
+      child: SafeArea(
         child: BlocBuilder<MediaFilesCubit, MediaFilesState>(
           builder: (context, state) {
             if (state.status == MediaFilesStatus.loading &&

@@ -2,6 +2,7 @@ import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
+import 'package:baby_care/features/articles/presentation/pages/subcategory_page.dart';
 import 'package:baby_care/features/media/data/models/media_category_model.dart';
 import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
@@ -82,42 +83,44 @@ class _VideoCategoryCard extends StatelessWidget {
         );
       },
       borderRadius: BorderRadius.circular(16),
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.card,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius:  BorderRadius.circular(
-                 15
-                ),
-                child: category.cover.isNotEmpty
-                    ? Image.network(
-                        category.cover,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) =>
-                            const Icon(Icons.video_library_outlined, size: 48),
-                      )
-                    : const Icon(Icons.video_library_outlined, size: 48),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Text(
-                category.title,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
-      ),
+      child: CategoryCard(title: category.title, image: category.cover,)
+      //
+      // Container(
+      //   decoration: BoxDecoration(
+      //     color: AppColors.card,
+      //     borderRadius: BorderRadius.circular(16),
+      //     border: Border.all(color: AppColors.border),
+      //   ),
+      //   child: Column(
+      //     crossAxisAlignment: CrossAxisAlignment.stretch,
+      //     children: [
+      //       Expanded(
+      //         child: ClipRRect(
+      //           borderRadius:  BorderRadius.circular(
+      //            15
+      //           ),
+      //           child: category.cover.isNotEmpty
+      //               ? Image.network(
+      //                   category.cover,
+      //                   fit: BoxFit.cover,
+      //                   errorBuilder: (_, __, ___) =>
+      //                       const Icon(Icons.video_library_outlined, size: 48),
+      //                 )
+      //               : const Icon(Icons.video_library_outlined, size: 48),
+      //         ),
+      //       ),
+      //       Padding(
+      //         padding: const EdgeInsets.all(8),
+      //         child: Text(
+      //           category.title,
+      //           textAlign: TextAlign.center,
+      //           maxLines: 2,
+      //           overflow: TextOverflow.ellipsis,
+      //         ),
+      //       ),
+      //     ],
+      //   ),
+      // ),
     );
   }
 }

@@ -20,6 +20,29 @@ void showPaywallBottomSheet(BuildContext context) {
   );
 }
 
+Future<bool> canAccessSubscribedContent(BuildContext context) async {
+  final authState = context.read<AuthBloc>().state;
+  if (authState is! Authenticated) return false;
+
+  final profileCubit = context.read<ProfileCubit>();
+
+  // If already loaded, use cached state immediately
+  final current = profileCubit.state;
+  if (current is ProfileLoaded) {
+    return current.user.isSubscribed;
+  }
+
+  // Not loaded yet — trigger refresh and wait for a definitive state
+  profileCubit.refresh();
+
+  final nextState = await profileCubit.stream.firstWhere(
+        (s) => s is ProfileLoaded || s is ProfileError,
+  );
+
+  if (!context.mounted) return false;
+  if (nextState is ProfileLoaded) return nextState.user.isSubscribed;
+  return false;
+}
 class _PaywallBottomSheet extends StatelessWidget {
   const _PaywallBottomSheet();
 
@@ -32,7 +55,7 @@ class _PaywallBottomSheet extends StatelessWidget {
     await context.push(AppRoutes.subscription);
 
     // After an await, the widget may be gone — always guard with mounted.
-   if (!context.mounted) return;
+    if (!context.mounted) return;
 
     await profileCubit.refresh();
 
@@ -48,24 +71,24 @@ class _PaywallBottomSheet extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final authState = context.read<AuthBloc>().state;
     final profileState = context.read<ProfileCubit>().state;
-    final isExpired =
-        authState is Authenticated &&
-        profileState is ProfileLoaded &&
-        !profileState.user.isSubscribed;
+    final isAuthenticated = authState is Authenticated;
+    final isLoaded = profileState is ProfileLoaded;
+    final isSubscribed = isLoaded && (profileState as ProfileLoaded).user.isSubscribed;
+
+// Authenticated but profile not yet loaded — treat as expired, not unauthenticated
+    final isExpired = isAuthenticated && (!isLoaded || !isSubscribed);
 
     final String title = isExpired
         ? l10n.paywall_title_subscription_expired
         : l10n.subscription_title;
+
     final String buttonText = isExpired
         ? l10n.paywall_button_subscribe
         : l10n.auth_register;
+
     final VoidCallback onPressed = isExpired
-        ? () {
-            _handleExpiredPressed(context);
-          }
-        : () {
-            context.push(AppRoutes.register, extra: true);
-          };
+        ? () => _handleExpiredPressed(context)
+        : () => context.push(AppRoutes.register, extra: true);
 
     return Container(
       padding: EdgeInsets.only(

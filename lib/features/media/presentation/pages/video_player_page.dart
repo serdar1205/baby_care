@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
+import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
@@ -149,36 +150,9 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     final l10n = AppLocalizations.of(context)!;
     final title = _media?.title ?? l10n.media_video;
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-          ),
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: const [AppLogo(), SizedBox(width: 12)],
-      ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFF8F9FF), Color(0xFFEFF1FF)],
-          ),
-        ),
-        child: SafeArea(child: _buildBody()),
-      ),
+    return AppScaffold(
+   title: title,
+      child: SafeArea(child: _buildBody()),
     );
   }
 
@@ -236,17 +210,17 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
           ),
         ),
 
-        const SizedBox(height: 32),
+        const SizedBox(height: 12),
 
         /// CONTENT CARD
         Expanded(
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.all(24),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
-            ),
+            // decoration: const BoxDecoration(
+            //   color: Colors.white,
+            //   borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+            // ),
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,30 +233,33 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  if (_media!.category != null)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.primary.withOpacity(0.08),
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      child: Text(
-                        _media!.category!.title,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
+
                   const SizedBox(height: 20),
 
                   Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
+                      if (_media!.category != null)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primary.withOpacity(0.08),
+                            borderRadius: BorderRadius.circular(30),
+                          ),
+                          child: Text(
+                            _media!.category!.title,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ),
+                      if (_media!.category != null)
+                      const SizedBox(width: 16),
                       _StatChip(
                         icon: Icons.visibility_outlined,
                         value: _media!.viewCount.toString(),
@@ -329,6 +306,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                           ),
                         ),
                       ),
+
                     ],
                   ),
                 ],
