@@ -19,7 +19,7 @@ import 'package:go_router/go_router.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:video_player/video_player.dart';
 
-import '../../../../core/ui/app_scaffold.dart';
+// import '../../../../core/ui/app_scaffold.dart';
 import 'package:flutter_html/flutter_html.dart';
 
 class ArticlePage extends StatelessWidget {
@@ -58,9 +58,9 @@ class _ArticlePageView extends StatelessWidget {
       },
       builder: (context, state) {
         if (state is ArticleDetailsLoading || state is ArticleDetailsInitial) {
-          return AppScaffold(
-            title: fallbackTitle,
-            child: Center(child: CircularProgressIndicator()),
+          return Scaffold(
+            appBar: AppBar(title: Text(fallbackTitle),),
+            body: Center(child: CircularProgressIndicator()),
           );
         }
 
@@ -69,7 +69,8 @@ class _ArticlePageView extends StatelessWidget {
         }
 
         // Error / Unauthorized уже обработали listener-ом
-        return AppScaffold(title: fallbackTitle, child: SizedBox.shrink());
+        return Scaffold(            appBar: AppBar(title: Text(fallbackTitle),),
+            body: SizedBox.shrink());
       },
     );
   }
@@ -87,9 +88,10 @@ class _Content extends StatelessWidget {
         ? article.title!.trim()
         : fallbackTitle;
 
-    return AppScaffold(
-      title: fallbackTitle,
-      child: ListView(
+    return Scaffold(
+      backgroundColor: AppColors.card,
+      appBar: AppBar(title: Text(fallbackTitle),),
+      body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           // Media

@@ -20,7 +20,7 @@ class AppColors {
   // =========================
   static const Color background = Color(0xFFF5F7F8);
   static const Color card = Colors.white;
-  static const Color bannerBackground = Color(0xFFD9F3FB);
+  static const Color bannerBackground = Color(0xCCF0F0F0);
 
   // =========================
   // Text

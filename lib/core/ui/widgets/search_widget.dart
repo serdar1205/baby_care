@@ -35,7 +35,7 @@ class _HomePageSearchWidgetState extends State<HomePageSearchWidget> {
       setState(() {});
       debounce?.cancel();
     }
-    debounce = Timer(const Duration(milliseconds: 800), fetch);
+    debounce = Timer(const Duration(seconds: 4), fetch);
   }
 
   fetch() async {

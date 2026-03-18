@@ -259,7 +259,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get no_data => 'Нет данных';
 
   @override
-  String get article_listen_audio_hint => 'Слушать аудио статьи (наушники)';
+  String get article_listen_audio_hint => 'Слушать аудио статьи';
 
   @override
   String get play => 'Играть';

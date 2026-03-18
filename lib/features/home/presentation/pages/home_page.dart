@@ -83,10 +83,7 @@ class _HomePageState extends State<HomePage> {
               ),
               SizedBox(height: 8),
 
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: _NewArticlesSection(),
-              ),
+              _NewArticlesSection(),
               SizedBox(height: 8),
               _QuickTilesSection(),
               // _MiniAdBanner(),
@@ -161,15 +158,16 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
                 padding: const EdgeInsets.all(2),
                 child: ActionChip(
                   backgroundColor: _chipColor(index),
-                  padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                  padding: EdgeInsets.symmetric(vertical: 8, horizontal: 2),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(6),
                   ),
                   label: Text(
                     category.title,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: Colors.white,
-                      fontWeight: FontWeight.w600,
+                     // fontWeight: FontWeight.w600,
+                      letterSpacing: 1.3
                     ),
                   ),
                   onPressed: () async {
@@ -224,7 +222,7 @@ class _AdviceBanner extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
             child: Text(
               AppLocalizations.of(context)!.daily_tip,
-              style: Theme.of(context).textTheme.titleMedium,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
           const SizedBox(height: 12),
@@ -254,9 +252,12 @@ class _NewArticlesSectionState extends State<_NewArticlesSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          AppLocalizations.of(context)!.new_articles,
-          style: Theme.of(context).textTheme.titleMedium,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(
+            AppLocalizations.of(context)!.new_articles,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
         ),
         const SizedBox(height: 4),
         BlocBuilder<HomeCubit, HomeState>(
@@ -283,15 +284,17 @@ class _NewArticlesSectionState extends State<_NewArticlesSection> {
               return const SizedBox.shrink();
             }
             return SizedBox(
-              height: 200,
+              height: 205,
               child: ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+
                 scrollDirection: Axis.horizontal,
                 itemCount: state.newArticles.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 12),
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
                   return SizedBox(
-                    width: 100, // reduce width
-                    child: _ArticleCard(article: state.newArticles[index]),
+                    width: 124, // reduce width
+                    child: _ArticleCard(article: state.newArticles[index], index: index,),
                   );
                 },
               ),
@@ -304,9 +307,10 @@ class _NewArticlesSectionState extends State<_NewArticlesSection> {
 }
 
 class _ArticleCard extends StatelessWidget {
-  const _ArticleCard({required this.article});
+  const _ArticleCard({required this.article, required this.index});
 
   final ArticleModel article;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
@@ -350,10 +354,10 @@ class _ArticleCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              title,
+              title+title+title+title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 6),
             SizedBox(
@@ -378,12 +382,13 @@ class _ArticleCard extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.accentPink,
+                    color: index % 2 == 0 ?      AppColors.accentBlue
+                      : AppColors.accentPink,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     AppLocalizations.of(context)!.read_article,
-                    style: const TextStyle(color: AppColors.textOnPrimary),
+                    style: const TextStyle(color: AppColors.textOnPrimary,fontWeight: FontWeight.w600),
                   ),
                 ),
               ),
@@ -412,7 +417,7 @@ class _QuickTilesSectionState extends State<_QuickTilesSection> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 140,
+      height: 165,
       child: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
           if (state.mainCategoriesStatus == MainCategoriesStatus.loading &&
@@ -451,7 +456,7 @@ class _QuickTilesSectionState extends State<_QuickTilesSection> {
             separatorBuilder: (_, __) => const SizedBox(width: 8),
             itemBuilder: (context, index) {
               return SizedBox(
-                width: 100,
+                width: 124,
                 child: _MainCategoryTile(category: categories[index]),
               );
             },
@@ -512,7 +517,7 @@ class _MainCategoryTile extends StatelessWidget {
               child: Text(
                 category.title,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall,
+                style: Theme.of(context).textTheme.bodyLarge,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),

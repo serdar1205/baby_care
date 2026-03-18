@@ -77,11 +77,11 @@ class _SplashScreenState extends State<SplashScreen> {
                     children: [
                       TextSpan(
                         text: 'Bäbejigmiň ',
-                        style: TextStyle(color: AppColors.primaryDark, fontFamily: TextFonts.badScript),
+                        style: TextStyle(color: AppColors.primaryDark),
                       ),
                       TextSpan(
                         text: 'idegi',
-                        style: TextStyle(color: AppColors.accentPink,fontFamily: TextFonts.badScript),
+                        style: TextStyle(color: AppColors.accentPink),
                       ),
                     ],
                   ),
@@ -91,9 +91,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
                   AppLocalizations.of(context)!.splash_welcome_message,
-                  style: Theme.of(context).textTheme.titleLarge!.copyWith(
-                      fontFamily: TextFonts.badScript
-                  ),
+                  style: Theme.of(context).textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
               ),
