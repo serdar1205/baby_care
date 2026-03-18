@@ -28,17 +28,37 @@ class Splash2Page extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Opacity(
-                    opacity: 0.2,
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: ImageWithShimmer(
-                        imageUrl: AppStrings.img,
-                        width: 300,
+                      child: Image.asset(
+                        ImageAssets.main,
+                        fit: BoxFit.contain,
                         height: 300,
                       ),
+
+
                     ),
                   ),
+                  // Opacity(
+                  //   opacity: 0.2,
+                  //   child: ClipRRect(
+                  //     borderRadius: BorderRadius.circular(10),
+                  //     child: Image.asset(
+                  //       ImageAssets.main,
+                  //
+                  //       width: 300,
+                  //       height: 300,
+                  //     ),
+                  //
+                  //     // ImageWithShimmer(
+                  //     //   imageUrl: AppStrings.img,
+                  //     //   width: 300,
+                  //     //   height: 300,
+                  //     // ),
+                  //   ),
+                  // ),
                   Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Text(

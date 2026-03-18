@@ -4,6 +4,7 @@ const String json = "assets/json";
 
 class ImageAssets {
   static const String noImage = "$imagePath/image.png";
+  static const String main = "$imagePath/main.png";
   static const String logo = "$imagePath/applogo.png";
   static const String splashBackground = "$imagePath/pink.jpg";
   static const String audio = "$imagePath/audio.jpg";
