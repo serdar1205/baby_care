@@ -96,7 +96,24 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
         looping: false,
         allowFullScreen: true,
         allowMuting: true,
+        showControlsOnInitialize: true,
+        errorBuilder: (context, errorMessage) {
+          return Center(
+            child: Text(
+              errorMessage,
+              style: const TextStyle(color: Colors.white),
+            ),
+          );
+        },
       );
+      vc.addListener(() {
+        if (vc.value.isInitialized &&
+            !vc.value.isPlaying &&
+            !vc.value.isBuffering &&
+            vc.value.position >= vc.value.duration) {
+          vc.seekTo(Duration.zero);
+        }
+      });
 
       _chewieController?.dispose();
       _videoController?.dispose();
@@ -235,31 +252,34 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                   ),
 
                   const SizedBox(height: 20),
-
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      if (_media!.category != null)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withOpacity(0.08),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Text(
-                            _media!.category!.title,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.primary,
-                            ),
+                  if (_media!.category != null)
+                    Align(
+                      alignment: Alignment.center,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withOpacity(0.08),
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: Text(
+                          _media!.category!.title,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
                           ),
                         ),
-                      if (_media!.category != null)
-                      const SizedBox(width: 16),
+                      ),
+                    ),
+                  const SizedBox(height: 16),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+
                       _StatChip(
                         icon: Icons.visibility_outlined,
                         value: _media!.viewCount.toString(),
