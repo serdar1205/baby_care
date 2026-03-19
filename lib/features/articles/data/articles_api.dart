@@ -148,15 +148,19 @@ class ArticlesApi {
     }
   }
 
-  /// Toggles like for the article. Returns `({int likeCount, bool recorded})`.
-  Future<ApiResult<({int likeCount, bool recorded})>> toggleLike(int id) async {
+  /// Toggles like for the article. Returns `({int likeCount, bool isLiked})`.
+  Future<ApiResult<({int likeCount, bool isLiked})>> toggleLike(int id) async {
     try {
       final response = await client.dio.post(ApiEndpoints.articleLike(id));
       final json = response.data as Map<String, dynamic>;
       final data = json['data'] as Map<String, dynamic>;
-      final likeCount = data['like_count'] as int;
-      final recorded = json['recorded'] as bool;
-      return ApiResult.success((likeCount: likeCount, recorded: recorded));
+      final likeCount = data['like_count'] as int? ?? 0;
+      final isLiked =
+          (json['liked'] as bool?) ??
+          (json['recorded'] as bool?) ??
+          (data['is_liked'] as bool?) ??
+          false;
+      return ApiResult.success((likeCount: likeCount, isLiked: isLiked));
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (e) {

@@ -22,12 +22,12 @@ class AppScaffold extends StatelessWidget {
             : Text.rich(
               TextSpan(
                 style: const TextStyle(
-                  fontSize: 34,
+                  fontSize: 28,
                   fontWeight: FontWeight.bold,
                 ),
                 children: [
                   TextSpan(
-                    text: 'Bäbejigmiň ',
+                    text: 'Bäbejigimiň ',
                     style: TextStyle(color: AppColors.primaryDark,fontFamily: TextFonts.natoSerif),
                   ),
                   TextSpan(
@@ -39,7 +39,7 @@ class AppScaffold extends StatelessWidget {
             ),
         actions: const [AppLogo(), SizedBox(width: 12)],
       ),
-      body: SafeArea(child: child), //71 03 80 48
+      body: SafeArea(child: child),
     );
   }
 }

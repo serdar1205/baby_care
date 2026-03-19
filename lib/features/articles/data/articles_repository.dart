@@ -43,7 +43,7 @@ class ArticlesRepository {
     return remote.recordRead(id);
   }
 
-  Future<ApiResult<({int likeCount, bool recorded})>> toggleLike(int id) {
+  Future<ApiResult<({int likeCount, bool isLiked})>> toggleLike(int id) {
     return remote.toggleLike(id);
   }
 }

@@ -1,10 +1,10 @@
 import 'package:baby_care/core/connectivity/connectivity_cubit.dart';
 import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/app_router.dart';
-import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
-import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/core/ui/theme/app_theme.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
@@ -12,13 +12,12 @@ import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:go_router/go_router.dart';
 
-import '../features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'locator.dart';
 
 class App extends StatelessWidget {
@@ -31,7 +30,9 @@ class App extends StatelessWidget {
         BlocProvider<LanguageCubit>(
           create: (context) => locator<LanguageCubit>(),
         ),
-        BlocProvider<AuthBloc>(create: (context) => locator<AuthBloc>()),
+        BlocProvider<AuthBloc>(
+          create: (context) => locator<AuthBloc>(),
+        ),
         BlocProvider<ArticleCategoriesCubit>(
           create: (context) => locator<ArticleCategoriesCubit>(),
         ),
@@ -44,9 +45,15 @@ class App extends StatelessWidget {
         BlocProvider<ProfileCubit>(
           create: (context) => locator<ProfileCubit>(),
         ),
-        BlocProvider<BannerCubit>(create: (context) => locator<BannerCubit>()),
-        BlocProvider<HomeCubit>(create: (context) => locator<HomeCubit>()),
-        BlocProvider<MediaCubit>(create: (context) => locator<MediaCubit>()),
+        BlocProvider<BannerCubit>(
+          create: (context) => locator<BannerCubit>(),
+        ),
+        BlocProvider<HomeCubit>(
+          create: (context) => locator<HomeCubit>(),
+        ),
+        BlocProvider<MediaCubit>(
+          create: (context) => locator<MediaCubit>(),
+        ),
         BlocProvider<ConnectivityCubit>(
           create: (context) => locator<ConnectivityCubit>(),
         ),
@@ -56,28 +63,29 @@ class App extends StatelessWidget {
           final locale = context.select((LanguageCubit cubit) => cubit.state);
 
           return MaterialApp.router(
-            theme: AppTheme.light(),
-            routerConfig: AppRouter.router,
             debugShowCheckedModeBanner: false,
+            routerConfig: AppRouter.router,
             locale: locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
+            theme: AppTheme.light(),
+            themeMode: ThemeMode.light,
             builder: (context, child) {
-              final mediaQuery = MediaQuery.of(context);
-              // фиксируем масштаб текста = 1.0, игнорируя настройки телефона
-              final fixedMediaQuery = mediaQuery.copyWith(
-                textScaler: const TextScaler.linear(1.0),
-              );
+              final media = MediaQuery.of(context);
 
               return MediaQuery(
-                data: fixedMediaQuery,
+                data: media.copyWith(
+                  textScaler: const TextScaler.linear(1.0),
+                  boldText: false,
+                  highContrast: false,
+                  disableAnimations: false,
+                ),
                 child: BlocBuilder<ConnectivityCubit, bool>(
                   builder: (context, isConnected) {
                     return Stack(
                       children: [
-                        if (child != null) child,
-                        if (!isConnected)
-                          _OfflineBanner(overlayContext: context),
+                        child ?? const SizedBox.shrink(),
+                        if (!isConnected) const _OfflineBanner(),
                       ],
                     );
                   },
@@ -92,14 +100,13 @@ class App extends StatelessWidget {
 }
 
 class _OfflineBanner extends StatelessWidget {
-  const _OfflineBanner({required this.overlayContext});
-
-  final BuildContext overlayContext;
+  const _OfflineBanner();
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(overlayContext);
+    final l10n = AppLocalizations.of(context);
     final message = l10n?.error_connection ?? 'No internet connection';
+
     return Positioned(
       top: 0,
       left: 0,
@@ -113,11 +120,13 @@ class _OfflineBanner extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               children: [
-                Icon(Icons.wifi_off, color: Colors.white, size: 22),
+                const Icon(Icons.wifi_off, color: Colors.white, size: 22),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     message,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 14,
@@ -134,10 +143,11 @@ class _OfflineBanner extends StatelessWidget {
   }
 }
 
-/// Wraps [AppShell] and ensures profile is loaded when user is authenticated,
-/// so subscription status is available for gating.
 class ShellWithProfileLoad extends StatefulWidget {
-  const ShellWithProfileLoad({super.key, required this.navigationShell});
+  const ShellWithProfileLoad({
+    super.key,
+    required this.navigationShell,
+  });
 
   final StatefulNavigationShell navigationShell;
 
@@ -151,6 +161,7 @@ class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
 
   void _loadProfileIfAuthenticated(BuildContext context) {
     if (_profileLoadTriggered) return;
+
     final authState = context.read<AuthBloc>().state;
     if (authState is Authenticated) {
       _profileLoadTriggered = true;
@@ -166,8 +177,6 @@ class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
 
   @override
   Widget build(BuildContext context) {
-    // Schedule a one-time check after first frame so we catch auth that was
-    // already Authenticated before the shell was built (e.g. on app restart).
     if (!_postFrameCheckScheduled) {
       _postFrameCheckScheduled = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -175,6 +184,7 @@ class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
         _loadProfileIfAuthenticated(context);
       });
     }
+
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, authState) {
         _loadProfileIfAuthenticated(context);
@@ -185,9 +195,12 @@ class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
 }
 
 class AppShell extends StatelessWidget {
-  final StatefulNavigationShell navigationShell;
+  const AppShell({
+    super.key,
+    required this.navigationShell,
+  });
 
-  const AppShell({super.key, required this.navigationShell});
+  final StatefulNavigationShell navigationShell;
 
   Future<void> _onTap(BuildContext context, int index) async {
     if (index != 0) {
@@ -209,6 +222,7 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: SplashBackground(child: navigationShell),
       bottomNavigationBar: BottomNavigationBar(
@@ -218,6 +232,8 @@ class AppShell extends StatelessWidget {
         selectedItemColor: AppColors.primary,
         unselectedItemColor: AppColors.textHint,
         type: BottomNavigationBarType.fixed,
+        selectedFontSize: 12,
+        unselectedFontSize: 12,
         items: [
           BottomNavigationBarItem(
             icon: const Icon(Icons.home_rounded),

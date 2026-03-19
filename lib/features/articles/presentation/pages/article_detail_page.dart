@@ -59,18 +59,24 @@ class _ArticlePageView extends StatelessWidget {
       builder: (context, state) {
         if (state is ArticleDetailsLoading || state is ArticleDetailsInitial) {
           return Scaffold(
-            appBar: AppBar(title: Text(fallbackTitle),),
+            appBar: AppBar(title: Text(fallbackTitle)),
             body: Center(child: CircularProgressIndicator()),
           );
         }
 
         if (state is ArticleDetailsLoaded) {
-          return _Content(article: state.article, fallbackTitle: fallbackTitle);
+          return _Content(
+            article: state.article,
+            fallbackTitle: fallbackTitle,
+            isLikeUpdating: state.isLikeUpdating,
+          );
         }
 
         // Error / Unauthorized уже обработали listener-ом
-        return Scaffold(            appBar: AppBar(title: Text(fallbackTitle),),
-            body: SizedBox.shrink());
+        return Scaffold(
+          appBar: AppBar(title: Text(fallbackTitle)),
+          body: SizedBox.shrink(),
+        );
       },
     );
   }
@@ -79,8 +85,13 @@ class _ArticlePageView extends StatelessWidget {
 class _Content extends StatelessWidget {
   final ArticleModel article;
   final String fallbackTitle;
+  final bool isLikeUpdating;
 
-  const _Content({required this.article, required this.fallbackTitle});
+  const _Content({
+    required this.article,
+    required this.fallbackTitle,
+    this.isLikeUpdating = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +101,7 @@ class _Content extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.card,
-      appBar: AppBar(title: Text(fallbackTitle),),
+      appBar: AppBar(title: Text(fallbackTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -103,7 +114,10 @@ class _Content extends StatelessWidget {
             viewCount: article.viewCount ?? 0,
             likeCount: article.likeCount ?? 0,
             isLiked: article.isLiked,
-            onLikeTap: () => context.read<ArticleDetailsCubit>().toggleLike(),
+            isLikeUpdating: isLikeUpdating,
+            onLikeTap: isLikeUpdating
+                ? null
+                : () => context.read<ArticleDetailsCubit>().toggleLike(),
           ),
 
           const SizedBox(height: 12),
@@ -183,10 +197,11 @@ class _Content extends StatelessWidget {
       ),
     );
   }
+
   static List<Widget> _buildMediaSection(
-      BuildContext context,
-      ArticleModel article,
-      ) {
+    BuildContext context,
+    ArticleModel article,
+  ) {
     if (article.hasVideo) {
       return [
         AspectRatio(
@@ -278,7 +293,9 @@ class _Content extends StatelessWidget {
                         itemCount: sliderUrls.length,
                         options: CarouselOptions(
                           onPageChanged: (index, reason) {
-                            context.read<CarouselBloc>().updateCurrentIndex(index);
+                            context.read<CarouselBloc>().updateCurrentIndex(
+                              index,
+                            );
                           },
                           aspectRatio: 16 / 9,
                           viewportFraction: 1,
@@ -346,18 +363,18 @@ class _ArticleDescription extends StatelessWidget {
       child: description.isEmpty
           ? const SizedBox.shrink()
           : Html(
-        data: description,
-        style: {
-          'body': Style(
-            fontSize: FontSize(
-              Theme.of(context).textTheme.bodyLarge?.fontSize ?? 14,
+              data: description,
+              style: {
+                'body': Style(
+                  fontSize: FontSize(
+                    Theme.of(context).textTheme.bodyLarge?.fontSize ?? 14,
+                  ),
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
+                  margin: Margins.zero,
+                  padding: HtmlPaddings.zero,
+                ),
+              },
             ),
-            color: Theme.of(context).textTheme.bodyLarge?.color,
-            margin: Margins.zero,
-            padding: HtmlPaddings.zero,
-          ),
-        },
-      ),
     );
   }
 }
@@ -537,6 +554,7 @@ class ArticleStatsRow extends StatelessWidget {
   final int viewCount;
   final int likeCount;
   final bool isLiked;
+  final bool isLikeUpdating;
   final VoidCallback? onLikeTap;
 
   const ArticleStatsRow({
@@ -545,6 +563,7 @@ class ArticleStatsRow extends StatelessWidget {
     required this.viewCount,
     required this.likeCount,
     this.isLiked = false,
+    this.isLikeUpdating = false,
     this.onLikeTap,
   });
 
@@ -628,7 +647,9 @@ class ArticleStatsRow extends StatelessWidget {
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
-                      l10n.stat_likes,
+                      isLikeUpdating
+                          ? '${l10n.stat_likes}...'
+                          : l10n.stat_likes,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(

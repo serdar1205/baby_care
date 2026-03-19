@@ -9,7 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get app_name => 'Bäbejigmiň idegi';
+  String get app_name => 'Bäbejigimiň idegi';
 
   @override
   String get auth_login => 'Войти';

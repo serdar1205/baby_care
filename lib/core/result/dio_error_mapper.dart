@@ -68,6 +68,16 @@ class DioErrorMapper {
     final data = e.response?.data;
 
     if (data is Map<String, dynamic>) {
+      // Prefer first field error (e.g. errors.phone[0]) over top-level message
+      final errors = data['errors'];
+      if (errors is Map<String, dynamic>) {
+        for (final fieldMessages in errors.values) {
+          if (fieldMessages is List && fieldMessages.isNotEmpty) {
+            final first = fieldMessages.first;
+            if (first != null) return first.toString();
+          }
+        }
+      }
       return data['message']?.toString();
     }
 

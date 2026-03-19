@@ -189,12 +189,13 @@ class _LoginPageState extends State<LoginPage> {
                                   context.go(AppRoutes.home);
                                 }
                                 if (state is AuthFailure) {
+                                  final l10n = AppLocalizations.of(context)!;
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
-                                        AppLocalizations.of(
-                                          context,
-                                        )!.error_message,
+                                        state.error.isNotEmpty
+                                            ? state.error
+                                            : l10n.error_message,
                                       ),
                                     ),
                                   );

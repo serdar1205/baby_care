@@ -156,7 +156,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         ),
                         children: [
                           TextSpan(
-                            text: 'Bäbejigmiň ',
+                            text: 'Bäbejigimiň ',
                             style: TextStyle(color: AppColors.primaryDark),
                           ),
                           TextSpan(

@@ -17,10 +17,12 @@ final class ArticleDetailsLoading extends ArticleDetailsState {
 
 final class ArticleDetailsLoaded extends ArticleDetailsState {
   final ArticleModel article;
-  const ArticleDetailsLoaded(this.article);
+  final bool isLikeUpdating;
+
+  const ArticleDetailsLoaded(this.article, {this.isLikeUpdating = false});
 
   @override
-  List<Object?> get props => [article];
+  List<Object?> get props => [article, isLikeUpdating];
 }
 
 final class ArticleDetailsError extends ArticleDetailsState {

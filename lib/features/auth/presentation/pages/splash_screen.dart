@@ -76,7 +76,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     ),
                     children: [
                       TextSpan(
-                        text: 'Bäbejigmiň ',
+                        text: 'Bäbejigimiň ',
                         style: TextStyle(color: AppColors.primaryDark),
                       ),
                       TextSpan(

@@ -85,7 +85,7 @@ class _HomePageState extends State<HomePage> {
 
               _NewArticlesSection(),
               SizedBox(height: 8),
-              _QuickTilesSection(),
+              _MainCategories(),
               // _MiniAdBanner(),
               SizedBox(height: 8),
               Padding(
@@ -264,7 +264,10 @@ class _NewArticlesSectionState extends State<_NewArticlesSection> {
           builder: (context, state) {
             if (state.newArticlesStatus == NewArticlesStatus.loading &&
                 state.newArticles.isEmpty) {
-              return const ShimmerArticleRowPlaceholder(height: 140);
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: const ShimmerArticleRowPlaceholder(height: 140),
+              );
             }
             if (state.newArticlesStatus == NewArticlesStatus.failure &&
                 state.newArticles.isEmpty) {
@@ -316,7 +319,7 @@ class _ArticleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = article.id;
     final title = article.title ?? '';
-    final imageUrl = article.image ?? '';
+    final imageUrl = article.images.isNotEmpty ? article.images.first.image : '';
 
     return InkWell(
       onTap: id != null
@@ -342,7 +345,7 @@ class _ArticleCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
@@ -354,10 +357,14 @@ class _ArticleCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              title+title+title+title,
+              title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.w500),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                fontWeight: FontWeight.w600,
+                fontSize: 15
+            ),
             ),
             const SizedBox(height: 6),
             SizedBox(
@@ -400,14 +407,14 @@ class _ArticleCard extends StatelessWidget {
   }
 }
 
-class _QuickTilesSection extends StatefulWidget {
-  const _QuickTilesSection();
+class _MainCategories extends StatefulWidget {
+  const _MainCategories();
 
   @override
-  State<_QuickTilesSection> createState() => _QuickTilesSectionState();
+  State<_MainCategories> createState() => _MainCategoriesState();
 }
 
-class _QuickTilesSectionState extends State<_QuickTilesSection> {
+class _MainCategoriesState extends State<_MainCategories> {
   @override
   void initState() {
     super.initState();
@@ -517,7 +524,10 @@ class _MainCategoryTile extends StatelessWidget {
               child: Text(
                 category.title,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge,
+                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 15
+                ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),

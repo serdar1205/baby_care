@@ -374,49 +374,88 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
     final repeatColor =
     loopMode == LoopMode.one ? AppColors.primary : AppColors.textHint;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        IconButton(
-          onPressed: _isChangingSource ? null : _toggleRepeatOne,
-          icon: Icon(
-            loopMode == LoopMode.one
-                ? Icons.repeat_one_rounded
-                : Icons.repeat_rounded,
-            size: 28,
-            color: repeatColor,
-          ),
-        ),
-        const SizedBox(width: 8),
-        IconButton(
-          onPressed: _isChangingSource ? null : _seekBackward10,
-          icon: Icon(
-            Icons.replay_10_rounded,
-            size: 34,
-            color: _isChangingSource ? AppColors.textHint : AppColors.primary,
-          ),
-        ),
-        const SizedBox(width: 16),
-        _buildPlayPauseButton(),
-        const SizedBox(width: 16),
-        IconButton(
-          onPressed: _isChangingSource ? null : _seekForward10,
-          icon: Icon(
-            Icons.forward_10_rounded,
-            size: 34,
-            color: _isChangingSource ? AppColors.textHint : AppColors.primary,
-          ),
-        ),
-        const SizedBox(width: 8),
-        IconButton(
-          onPressed: _isChangingSource ? null : _restart,
-          icon: Icon(
-            Icons.restart_alt_rounded,
-            size: 28,
-            color: _isChangingSource ? AppColors.textHint : AppColors.primary,
-          ),
-        ),
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 360;
+
+        final sideIconSize = compact ? 26.0 : 28.0;
+        final seekIconSize = compact ? 30.0 : 34.0;
+        final playButtonSize = compact ? 72.0 : 84.0;
+        final playIconSize = compact ? 32.0 : 36.0;
+        final gapSmall = compact ? 4.0 : 8.0;
+        final gapLarge = compact ? 8.0 : 16.0;
+
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: IconButton(
+                  onPressed: _isChangingSource ? null : _toggleRepeatOne,
+                  icon: Icon(
+                    loopMode == LoopMode.one
+                        ? Icons.repeat_one_rounded
+                        : Icons.repeat_rounded,
+                    size: sideIconSize,
+                    color: repeatColor,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: gapSmall),
+            Flexible(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: IconButton(
+                  onPressed: _isChangingSource ? null : _seekBackward10,
+                  icon: Icon(
+                    Icons.replay_10_rounded,
+                    size: seekIconSize,
+                    color:
+                    _isChangingSource ? AppColors.textHint : AppColors.primary,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: gapLarge),
+            _buildPlayPauseButton(
+              size: playButtonSize,
+              iconSize: playIconSize,
+            ),
+            SizedBox(width: gapLarge),
+            Flexible(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: IconButton(
+                  onPressed: _isChangingSource ? null : _seekForward10,
+                  icon: Icon(
+                    Icons.forward_10_rounded,
+                    size: seekIconSize,
+                    color:
+                    _isChangingSource ? AppColors.textHint : AppColors.primary,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: gapSmall),
+            Flexible(
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: IconButton(
+                  onPressed: _isChangingSource ? null : _restart,
+                  icon: Icon(
+                    Icons.restart_alt_rounded,
+                    size: sideIconSize,
+                    color:
+                    _isChangingSource ? AppColors.textHint : AppColors.primary,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -452,7 +491,10 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
     );
   }
 
-  Widget _buildPlayPauseButton() {
+  Widget _buildPlayPauseButton({
+    double size = 84,
+    double iconSize = 36,
+  }) {
     final processingState = _player.processingState;
     final isBusy = _isLoading ||
         _isChangingSource ||
@@ -485,8 +527,8 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
           customBorder: const CircleBorder(),
           onTap: isBusy ? null : _playPause,
           child: SizedBox(
-            width: 84,
-            height: 84,
+            width: size,
+            height: size,
             child: Center(
               child: isBusy
                   ? const SizedBox(
@@ -501,7 +543,7 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
                 showPause
                     ? Icons.pause_rounded
                     : Icons.play_arrow_rounded,
-                size: 44,
+                size: iconSize,
                 color: Colors.white,
               ),
             ),
@@ -509,5 +551,4 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
         ),
       ),
     );
-  }
-}
+  }}

@@ -43,6 +43,7 @@ class ArticleDetailsCubit extends Cubit<ArticleDetailsState> {
   Future<void> toggleLike() async {
     final current = state;
     if (current is! ArticleDetailsLoaded) return;
+    if (current.isLikeUpdating) return;
 
     final article = current.article;
     final articleId = article.id;
@@ -55,13 +56,16 @@ class ArticleDetailsCubit extends Cubit<ArticleDetailsState> {
           ? (article.likeCount ?? 1) - 1
           : (article.likeCount ?? 0) + 1,
     );
-    emit(ArticleDetailsLoaded(optimistic));
+    emit(ArticleDetailsLoaded(optimistic, isLikeUpdating: true));
 
     final result = await repository.toggleLike(articleId);
 
     if (result.isSuccess && result.data != null) {
-      final (:likeCount, :recorded) = result.data!;
-      final synced = article.copyWith(likeCount: likeCount, isLiked: recorded);
+      final (:likeCount, :isLiked) = result.data!;
+      final synced = optimistic.copyWith(
+        likeCount: likeCount,
+        isLiked: isLiked,
+      );
       emit(ArticleDetailsLoaded(synced));
     } else {
       // Revert on failure

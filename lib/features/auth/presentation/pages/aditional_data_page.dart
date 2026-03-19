@@ -166,7 +166,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                             ),
                             children: [
                               TextSpan(
-                                text: 'Bäbejigmiň ',
+                                text: 'Bäbejigimiň ',
                                 style: TextStyle(color: AppColors.primaryDark),
                               ),
                               TextSpan(
@@ -371,7 +371,11 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
-                                  AppLocalizations.of(context)!.error_message,
+                                  state.error.isNotEmpty
+                                      ? state.error
+                                      : AppLocalizations.of(
+                                          context,
+                                        )!.error_message,
                                 ),
                               ),
                             );
@@ -448,7 +452,6 @@ class _TextField extends StatelessWidget {
   final String label;
   final IconData prefixIcon;
   final TextInputType? keyboardType;
-  final String? helperText;
   final String? Function(String?)? validator;
 
   const _TextField({
@@ -456,7 +459,6 @@ class _TextField extends StatelessWidget {
     required this.label,
     required this.prefixIcon,
     this.keyboardType,
-    this.helperText,
     this.validator,
   });
 
@@ -467,7 +469,6 @@ class _TextField extends StatelessWidget {
       keyboardType: keyboardType,
       decoration: InputDecoration(
         labelText: label,
-        helperText: helperText,
         prefixIcon: Icon(prefixIcon, color: AppColors.primary),
       ),
       validator: validator,
