@@ -83,10 +83,10 @@ class MediaLikeResponse {
 
   factory MediaLikeResponse.fromJson(Map<String, dynamic> json) {
     final data = json['data'] as Map<String, dynamic>? ?? json;
-    return MediaLikeResponse(
-      likeCount: data['like_count'] as int? ?? 0,
-      isLiked: data['is_liked'] as bool? ?? false,
-    );
+    final likeCount = data['like_count'] as int? ?? 0;
+    final isLiked =
+        (json['liked'] as bool?) ?? (data['is_liked'] as bool?) ?? false;
+    return MediaLikeResponse(likeCount: likeCount, isLiked: isLiked);
   }
 }
 

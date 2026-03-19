@@ -283,7 +283,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                                 size: 18,
                                 color: _media!.isLiked
                                     ? AppColors.accentPink
-                                    : AppColors.textHint,
+                                    : AppColors.primary,
                               ),
                               const SizedBox(width: 6),
                               if (_isLiking)
@@ -297,10 +297,8 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                               else
                                 Text(
                                   _media!.likeCount.toString(),
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    color: AppColors.textSecondary,
-                                  ),
+                                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+
                                 ),
                             ],
                           ),
@@ -369,17 +367,17 @@ class _StatChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade50,
-        borderRadius: BorderRadius.circular(30),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+      // decoration: BoxDecoration(
+      //   color: Colors.grey.shade50,
+      //   borderRadius: BorderRadius.circular(30),
+      //   boxShadow: [
+      //     BoxShadow(
+      //       color: Colors.black.withOpacity(0.05),
+      //       blurRadius: 12,
+      //       offset: const Offset(0, 4),
+      //     ),
+      //   ],
+      // ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

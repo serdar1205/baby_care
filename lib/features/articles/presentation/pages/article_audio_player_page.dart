@@ -380,7 +380,7 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
 
         final sideIconSize = compact ? 26.0 : 28.0;
         final seekIconSize = compact ? 30.0 : 34.0;
-        final playButtonSize = compact ? 72.0 : 84.0;
+        final playButtonSize = compact ? 62.0 : 74.0;
         final playIconSize = compact ? 32.0 : 36.0;
         final gapSmall = compact ? 4.0 : 8.0;
         final gapLarge = compact ? 8.0 : 16.0;

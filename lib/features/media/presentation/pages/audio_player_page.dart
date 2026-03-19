@@ -650,6 +650,8 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           ),
           const SizedBox(height: 36),
           _buildPlaybackControls(),
+          const SizedBox(height: 10),
+
         ],
       ),
     );
@@ -673,37 +675,37 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           onPressed: _isChangingSource ? null : _cycleLoopMode,
           icon: Icon(
             loopIcon,
-            size: 28,
+            size: 24,
             color: loopColor,
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 4),
         IconButton(
           onPressed: _canGoPrevious ? _goToPrevious : null,
           icon: Icon(
             Icons.skip_previous_rounded,
-            size: 40,
+            size: 32,
             color: _canGoPrevious ? AppColors.primary : AppColors.textHint,
           ),
         ),
-        const SizedBox(width: 16),
+        const SizedBox(width: 10),
         _buildPlayPauseButton(),
-        const SizedBox(width: 16),
+        const SizedBox(width: 10),
         IconButton(
           onPressed: _canGoNext ? _goToNext : null,
           icon: Icon(
             Icons.skip_next_rounded,
-            size: 40,
+            size: 32,
             color: _canGoNext ? AppColors.primary : AppColors.textHint,
           ),
         ),
-        const SizedBox(width: 8),
-        if (showShuffle)
+        const SizedBox(width: 4),
+        // if (showShuffle)
           IconButton(
-            onPressed: _isChangingSource ? null : _toggleShuffle,
+            onPressed: showShuffle ? (_isChangingSource ? null : _toggleShuffle) : null,
             icon: Icon(
               Icons.shuffle_rounded,
-              size: 28,
+              size: 24,
               color: _shuffleEnabled ? AppColors.primary : AppColors.textHint,
             ),
           ),
@@ -769,7 +771,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
                   size: 18,
                   color: media.isLiked
                       ? AppColors.accentPink
-                      : AppColors.textHint,
+                      : AppColors.primary,
                 ),
                 const SizedBox(width: 6),
                 if (_isLiking)
@@ -783,7 +785,8 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
                     media.likeCount.toString(),
                     style: const TextStyle(
                       fontSize: 14,
-                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w600,
+
                     ),
                   ),
               ],
@@ -828,8 +831,8 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           customBorder: const CircleBorder(),
           onTap: isBusy ? null : _playPause,
           child: SizedBox(
-            width: 84,
-            height: 84,
+            width: 60,
+            height: 60,
             child: Center(
               child: isBusy
                   ? const SizedBox(
@@ -868,17 +871,17 @@ class _StatChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(30),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+      // decoration: BoxDecoration(
+      //   color: Colors.white,
+      //   borderRadius: BorderRadius.circular(30),
+      //   boxShadow: [
+      //     BoxShadow(
+      //       color: Colors.black.withOpacity(0.05),
+      //       blurRadius: 12,
+      //       offset: const Offset(0, 4),
+      //     ),
+      //   ],
+      // ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

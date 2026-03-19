@@ -591,19 +591,19 @@ class ArticleStatsRow extends StatelessWidget {
                   color: AppColors.textPrimary,
                 ),
               ),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
+              // const SizedBox(width: 6),
+              // Flexible(
+              //   child: Text(
+              //     label,
+              //     maxLines: 1,
+              //     overflow: TextOverflow.ellipsis,
+              //     style: const TextStyle(
+              //       color: AppColors.textSecondary,
+              //       fontWeight: FontWeight.w600,
+              //       fontSize: 12,
+              //     ),
+              //   ),
+              // ),
             ],
           ),
         ),
@@ -644,21 +644,21 @@ class ArticleStatsRow extends StatelessWidget {
                       color: AppColors.textPrimary,
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      isLikeUpdating
-                          ? '${l10n.stat_likes}...'
-                          : l10n.stat_likes,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
+                  // const SizedBox(width: 6),
+                  // Flexible(
+                  //   child: Text(
+                  //     isLikeUpdating
+                  //         ? '${l10n.stat_likes}...'
+                  //         : l10n.stat_likes,
+                  //     maxLines: 1,
+                  //     overflow: TextOverflow.ellipsis,
+                  //     style: TextStyle(
+                  //       color: AppColors.textSecondary,
+                  //       fontWeight: FontWeight.w600,
+                  //       fontSize: 12,
+                  //     ),
+                  //   ),
+                  // ),
                 ],
               ),
             ),

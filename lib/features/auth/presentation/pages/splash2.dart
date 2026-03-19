@@ -87,6 +87,7 @@ class Splash2Page extends StatelessWidget {
                       ),
                     ),
                   ),
+                  SizedBox(height: 20,)
                 ],
               ),
             ],

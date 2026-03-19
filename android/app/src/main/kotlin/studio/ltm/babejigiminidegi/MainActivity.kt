@@ -1,4 +1,4 @@
-package com.example.baby_care
+package studio.ltm.babejigiminidegi
 
 import io.flutter.embedding.android.FlutterActivity
 
