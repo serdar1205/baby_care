@@ -151,6 +151,8 @@ class ShimmerGridPlaceholder extends StatelessWidget {
     this.childAspectRatio = 1.05,
     this.padding = const EdgeInsets.all(16),
     this.spacing = 12,
+    this.shrinkWrap = false,
+    this.physics,
   });
 
   final int itemCount;
@@ -158,12 +160,18 @@ class ShimmerGridPlaceholder extends StatelessWidget {
   final double childAspectRatio;
   final EdgeInsets padding;
   final double spacing;
+  final bool shrinkWrap;
+  final ScrollPhysics? physics;
 
   @override
   Widget build(BuildContext context) {
     return ShimmerSkeleton(
       child: GridView.builder(
         padding: padding,
+        shrinkWrap: shrinkWrap,
+        physics: shrinkWrap
+            ? (physics ?? const NeverScrollableScrollPhysics())
+            : physics,
         itemCount: itemCount,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxisCount,

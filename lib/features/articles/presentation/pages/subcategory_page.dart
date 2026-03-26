@@ -10,8 +10,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/ui/app_scaffold.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'articles_category_page.dart';
-
 class SubcategoryPage extends StatefulWidget {
   final int sectionId;
   final String title;
@@ -98,11 +96,7 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
 }
 
 class CategoryCard extends StatelessWidget {
-  const CategoryCard({
-    super.key,
-    required this.title,
-    required this.image,
-  });
+  const CategoryCard({super.key, required this.title, required this.image});
 
   final String image;
   final String title;
