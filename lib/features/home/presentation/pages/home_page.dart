@@ -88,10 +88,10 @@ class _HomePageState extends State<HomePage> {
               _MainCategories(),
               // _MiniAdBanner(),
               SizedBox(height: 8),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: BottomSliderWidget(),
-              ),
+              // Padding(
+              //   padding: const EdgeInsets.symmetric(horizontal: 16),
+              //   child: BottomSliderWidget(),
+              // ),
             ],
           ),
         ),

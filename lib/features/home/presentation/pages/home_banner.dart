@@ -13,14 +13,14 @@ class ImageSliderWidget extends StatelessWidget {
   }
 }
 
-class BottomSliderWidget extends StatelessWidget {
-  const BottomSliderWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const BannerByTypeWidget(type: 'second', aspectRatio: 2 / 1);
-  }
-}
+// class BottomSliderWidget extends StatelessWidget {
+//   const BottomSliderWidget({super.key});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return const BannerByTypeWidget(type: 'second', aspectRatio: 2 / 1);
+//   }
+// }
 
 class MediaSliderWidget extends StatelessWidget {
   const MediaSliderWidget({super.key});
