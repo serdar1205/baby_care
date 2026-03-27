@@ -4,6 +4,8 @@ enum NewArticlesStatus { initial, loading, success, failure }
 
 enum MainCategoriesStatus { initial, loading, success, failure }
 
+enum NewVideosStatus { initial, loading, success, failure }
+
 @immutable
 class HomeState extends Equatable {
   const HomeState({
@@ -13,6 +15,9 @@ class HomeState extends Equatable {
     this.mainCategoriesStatus = MainCategoriesStatus.initial,
     this.mainCategories = const [],
     this.mainCategoriesErrorType,
+    this.newVideosStatus = NewVideosStatus.initial,
+    this.newVideos = const [],
+    this.newVideosErrorType,
   });
 
   final NewArticlesStatus newArticlesStatus;
@@ -21,6 +26,9 @@ class HomeState extends Equatable {
   final MainCategoriesStatus mainCategoriesStatus;
   final List<ArticleCategoryModel> mainCategories;
   final ApiErrorType? mainCategoriesErrorType;
+  final NewVideosStatus newVideosStatus;
+  final List<MediaFileModel> newVideos;
+  final ApiErrorType? newVideosErrorType;
 
   HomeState copyWith({
     NewArticlesStatus? newArticlesStatus,
@@ -29,6 +37,9 @@ class HomeState extends Equatable {
     MainCategoriesStatus? mainCategoriesStatus,
     List<ArticleCategoryModel>? mainCategories,
     ApiErrorType? mainCategoriesErrorType,
+    NewVideosStatus? newVideosStatus,
+    List<MediaFileModel>? newVideos,
+    ApiErrorType? newVideosErrorType,
   }) {
     return HomeState(
       newArticlesStatus: newArticlesStatus ?? this.newArticlesStatus,
@@ -37,6 +48,9 @@ class HomeState extends Equatable {
       mainCategoriesStatus: mainCategoriesStatus ?? this.mainCategoriesStatus,
       mainCategories: mainCategories ?? this.mainCategories,
       mainCategoriesErrorType: mainCategoriesErrorType,
+      newVideosStatus: newVideosStatus ?? this.newVideosStatus,
+      newVideos: newVideos ?? this.newVideos,
+      newVideosErrorType: newVideosErrorType,
     );
   }
 
@@ -48,5 +62,8 @@ class HomeState extends Equatable {
     mainCategoriesStatus,
     mainCategories,
     mainCategoriesErrorType,
+    newVideosStatus,
+    newVideos,
+    newVideosErrorType,
   ];
 }

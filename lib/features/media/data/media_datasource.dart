@@ -95,6 +95,27 @@ class MediaRemoteDataSource {
     }
   }
 
+  Future<ApiResult<List<MediaFileModel>>> getNewVideos() async {
+    try {
+      final res = await dio.get(ApiEndpoints.newVideos);
+      final data = res.data as Map<String, dynamic>?;
+      final list = data?['data'] as List<dynamic>?;
+
+      final items = (list ?? [])
+          .whereType<Map<String, dynamic>>()
+          .map(MediaFileModel.fromJson)
+          .toList();
+
+      return ApiResult.success(items);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (_) {
+      return ApiResult.failure(
+        const ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
   Future<ApiResult<MediaLikeResponse>> toggleLike(int id) async {
     try {
       final res = await dio.post(ApiEndpoints.mediaFileLike(id));

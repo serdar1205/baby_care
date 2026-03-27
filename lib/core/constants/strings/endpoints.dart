@@ -10,6 +10,7 @@ class ApiEndpoints {
   static const rootCategories = '/article-categories/roots';
   static const mainCategories = '/article-categories/main';
   static const newArticles = '/new-articles';
+  static const newVideos = '/new-media-videos';
 
   static String articleSubCategories(int id) =>
       '/article-categories/$id/children';

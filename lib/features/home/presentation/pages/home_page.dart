@@ -1,6 +1,6 @@
+import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
-import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/search_widget.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
@@ -10,12 +10,18 @@ import 'package:baby_care/features/articles/data/models/category_dto.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
+import 'package:baby_care/features/media/data/models/media_file_model.dart';
+import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart'
+    show AudioPlayerListArgs;
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shimmer/shimmer.dart';
 
 import 'home_banner.dart';
 
@@ -51,6 +57,7 @@ class _HomePageState extends State<HomePage> {
           await bannerCubit.loadAll(['first', 'second', 'third']);
           await homeCubit.loadNewArticles();
           await homeCubit.loadMainCategories();
+          await homeCubit.loadNewVideos();
           if (!context.mounted) return;
           context.read<ArticleCategoriesCubit>().loadArticleCategories();
           context.read<ProfileCubit>().refresh();
@@ -87,11 +94,9 @@ class _HomePageState extends State<HomePage> {
               SizedBox(height: 8),
               _MainCategories(),
               // _MiniAdBanner(),
-              SizedBox(height: 8),
-              // Padding(
-              //   padding: const EdgeInsets.symmetric(horizontal: 16),
-              //   child: BottomSliderWidget(),
-              // ),
+              const SizedBox(height: 8),
+              const _NewVideosSection(),
+              const SizedBox(height: 16),
             ],
           ),
         ),
@@ -166,13 +171,14 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
                     category.title,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: Colors.white,
-                     // fontWeight: FontWeight.w600,
-                      letterSpacing: 1.3
+                      // fontWeight: FontWeight.w600,
+                      letterSpacing: 1.3,
                     ),
                   ),
                   onPressed: () async {
-                    final hasSubscribedAccess = await canAccessSubscribedContent(context);
-                    if (!context.mounted) return;  // ✅ good
+                    final hasSubscribedAccess =
+                        await canAccessSubscribedContent(context);
+                    if (!context.mounted) return; // ✅ good
 
                     if (!hasSubscribedAccess) {
                       showPaywallBottomSheet(context);
@@ -297,7 +303,10 @@ class _NewArticlesSectionState extends State<_NewArticlesSection> {
                 itemBuilder: (context, index) {
                   return SizedBox(
                     width: 124, // reduce width
-                    child: _ArticleCard(article: state.newArticles[index], index: index,),
+                    child: _ArticleCard(
+                      article: state.newArticles[index],
+                      index: index,
+                    ),
                   );
                 },
               ),
@@ -319,7 +328,9 @@ class _ArticleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = article.id;
     final title = article.title ?? '';
-    final imageUrl = article.images.isNotEmpty ? article.images.first.image : '';
+    final imageUrl = article.images.isNotEmpty
+        ? article.images.first.image
+        : '';
 
     return InkWell(
       onTap: id != null
@@ -363,8 +374,8 @@ class _ArticleCard extends StatelessWidget {
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                 fontWeight: FontWeight.w600,
-                fontSize: 15
-            ),
+                fontSize: 15,
+              ),
             ),
             const SizedBox(height: 6),
             SizedBox(
@@ -389,13 +400,17 @@ class _ArticleCard extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: index % 2 == 0 ?      AppColors.accentBlue
-                      : AppColors.accentPink,
+                    color: index % 2 == 0
+                        ? AppColors.accentBlue
+                        : AppColors.accentPink,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     AppLocalizations.of(context)!.read_article,
-                    style: const TextStyle(color: AppColors.textOnPrimary,fontWeight: FontWeight.w600),
+                    style: const TextStyle(
+                      color: AppColors.textOnPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
@@ -526,7 +541,7 @@ class _MainCategoryTile extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge!.copyWith(
                   fontWeight: FontWeight.w600,
-                  fontSize: 15
+                  fontSize: 15,
                 ),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -534,6 +549,176 @@ class _MainCategoryTile extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _NewVideosSection extends StatefulWidget {
+  const _NewVideosSection();
+
+  @override
+  State<_NewVideosSection> createState() => _NewVideosSectionState();
+}
+
+class _NewVideosSectionState extends State<_NewVideosSection> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<HomeCubit>().loadNewVideos();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(
+            AppLocalizations.of(context)!.media_video,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+        ),
+        const SizedBox(height: 4),
+        BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) {
+            if (state.newVideosStatus == NewVideosStatus.loading &&
+                state.newVideos.isEmpty) {
+              return const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.0),
+                child: ShimmerArticleRowPlaceholder(height: 140),
+              );
+            }
+            if (state.newVideosStatus == NewVideosStatus.failure &&
+                state.newVideos.isEmpty) {
+              final l10n = AppLocalizations.of(context)!;
+              final text = state.newVideosErrorType != null
+                  ? l10n.errorForType(state.newVideosErrorType)
+                  : l10n.error_load_video;
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  text,
+                  style: const TextStyle(color: AppColors.textSecondary),
+                ),
+              );
+            }
+            if (state.newVideos.isEmpty) {
+              return const SizedBox.shrink();
+            }
+            final videos = state.newVideos;
+            final videoIds = videos.map((e) => e.id).toList();
+            return SizedBox(
+              height: 180,
+              child: ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                scrollDirection: Axis.horizontal,
+                itemCount: videos.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    width: 220,
+                    child: _VideoCard(
+                      video: videos[index],
+                      listArgs: AudioPlayerListArgs(
+                        mediaIds: videoIds,
+                        currentIndex: index,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _VideoCard extends StatelessWidget {
+  const _VideoCard({required this.video, required this.listArgs});
+
+  final MediaFileModel video;
+  final AudioPlayerListArgs listArgs;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.card,
+      borderRadius: BorderRadius.circular(12),
+      clipBehavior: Clip.antiAlias,
+      elevation: 1,
+      shadowColor: Colors.black26,
+      child: InkWell(
+        onTap: () {
+          context.push(
+            '${AppRoutes.media}/play-video/${video.id}',
+            extra: listArgs,
+          );
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildThumbnail(context),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+              child: Text(
+                video.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                  height: 1.3,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildThumbnail(BuildContext context) {
+    final url = video.image;
+    return AspectRatio(
+      aspectRatio: 16 / 9,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (url != null && url.isNotEmpty)
+            CachedNetworkImage(
+              imageUrl: url,
+              fit: BoxFit.cover,
+              placeholder: (ctx, _) => Shimmer.fromColors(
+                baseColor: Theme.of(ctx).cardColor,
+                highlightColor: AppColors.success,
+                child: Container(color: Colors.white),
+              ),
+              errorWidget: (_, __, ___) =>
+                  Image.asset(ImageAssets.noImage, fit: BoxFit.cover),
+            )
+          else
+            Image.asset(ImageAssets.noImage, fit: BoxFit.cover),
+          Center(
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.5),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.play_arrow_rounded,
+                color: Colors.white,
+                size: 26,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

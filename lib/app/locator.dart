@@ -108,7 +108,9 @@ Future<void> initLocator() async {
   locator.registerSingleton<ArticlesCubit>(ArticlesCubit(locator()));
   locator.registerSingleton<ProfileCubit>(ProfileCubit(locator()));
   locator.registerLazySingleton<BannerCubit>(() => BannerCubit(locator()));
-  locator.registerLazySingleton<HomeCubit>(() => HomeCubit(locator()));
+  locator.registerLazySingleton<HomeCubit>(
+    () => HomeCubit(locator<ArticlesRepository>(), locator<MediaRepository>()),
+  );
   locator.registerLazySingleton<MediaCubit>(() => MediaCubit(locator()));
   locator.registerFactory<MediaFilesCubit>(() => MediaFilesCubit(locator()));
   locator.registerFactory<ArticleDetailsCubit>(
