@@ -132,8 +132,8 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
       childrenCount: _selectedChildrenCount ?? 0,
       youngestChildAgeMonths:
           (_selectedChildrenCount != null && _selectedChildrenCount! > 0)
-          ? (int.tryParse(_youngestChildAgeController.text.trim()) ?? 0)
-          : 0,
+          ? _youngestChildAgeController.text.trim()
+          : '',
       isPregnant: _pregnant == Pregnant.yes,
     );
 
@@ -182,8 +182,12 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         alignment: Alignment.centerLeft,
                         child: Text(
                           l10n.additional_data_title,
-                          style: Theme.of(context).textTheme.titleLarge,
-                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.headlineSmall
+                              ?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.textPrimary,
+                              ),
+                          textAlign: TextAlign.start,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -191,10 +195,12 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         alignment: Alignment.centerLeft,
                         child: Text(
                           l10n.additional_data_subtitle,
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 16,
-                          ),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                color: AppColors.textSecondary,
+                                fontSize: 14,
+                              ),
+                          textAlign: TextAlign.start,
                         ),
                       ),
                       const SizedBox(height: 28),
@@ -297,24 +303,62 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         value: _selectedChildrenCount,
                         decoration: InputDecoration(
                           labelText: l10n.field_children_count,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 14,
+                          ),
                           prefixIcon: Icon(
                             Icons.family_restroom,
                             color: AppColors.primary,
                           ),
                         ),
-                        hint: Text(l10n.field_children_count),
+                        hint: Text(l10n.field_children_count,style: TextStyle(fontSize: 14),),
                         items: [
                           DropdownMenuItem(
                             value: 0,
-                            child: Text(l10n.children_count_none),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              child: Text(l10n.children_count_none),
+                            ),
                           ),
-                          const DropdownMenuItem(value: 1, child: Text('1')),
-                          const DropdownMenuItem(value: 2, child: Text('2')),
-                          const DropdownMenuItem(value: 3, child: Text('3')),
-                          const DropdownMenuItem(value: 4, child: Text('4')),
+                          const DropdownMenuItem(
+                            value: 1,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 12),
+                              child: Text('1'),
+                            ),
+                          ),
+                          const DropdownMenuItem(
+                            value: 2,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 12),
+                              child: Text('2'),
+                            ),
+                          ),
+                          const DropdownMenuItem(
+                            value: 3,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 12),
+                              child: Text('3'),
+                            ),
+                          ),
+                          const DropdownMenuItem(
+                            value: 4,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 12),
+                              child: Text('4'),
+                            ),
+                          ),
                           DropdownMenuItem(
                             value: 5,
-                            child: Text(l10n.children_count_5_plus),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
+                              child: Text(l10n.children_count_5_plus),
+                            ),
                           ),
                         ],
                         onChanged: (v) {
@@ -334,14 +378,14 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                           controller: _youngestChildAgeController,
                           label: l10n.field_youngest_child_age,
                           prefixIcon: Icons.child_care,
-                          keyboardType: TextInputType.number,
-                          validator: (v) => _intValidator(
-                            v,
-                            emptyMsg: null,
-                            min: 0,
-                            max: 216,
-                            l10n: l10n,
-                          ),
+                          keyboardType: TextInputType.text,
+                          // validator: (v) => _intValidator(
+                          //   v,
+                          //   emptyMsg: null,
+                          //   min: 0,
+                          //   max: 216,
+                          //   l10n: l10n,
+                          // ),
                         ),
                       ],
                       const SizedBox(height: 16),
@@ -498,6 +542,7 @@ class _CardBlock extends StatelessWidget {
             title,
             style: const TextStyle(
               fontWeight: FontWeight.w700,
+              fontSize: 14,
               color: AppColors.textPrimary,
             ),
           ),
@@ -538,7 +583,11 @@ class _RadioTile<T> extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(color: AppColors.textPrimary),
+              style: const TextStyle(
+                color: AppColors.textPrimary,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ],

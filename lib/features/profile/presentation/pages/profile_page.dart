@@ -30,7 +30,7 @@ class _ProfilePageState extends State<ProfilePage> {
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(l10n.profile),
-        actions: [const LanguageSwitcher(), const SizedBox(width: 8)],
+       // actions: [const LanguageSwitcher(), const SizedBox(width: 8)],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

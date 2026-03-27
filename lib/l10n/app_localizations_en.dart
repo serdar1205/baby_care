@@ -42,6 +42,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_min_password => 'Minimum 6 characters';
 
   @override
+  String get auth_create_password => 'Create a password';
+
+  @override
+  String get auth_password_six_digits =>
+      'Password must consist of at least 6 characters';
+
+  @override
   String get auth_invalid_phone => 'Enter a valid phone number';
 
   @override

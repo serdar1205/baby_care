@@ -1,8 +1,6 @@
-import 'package:baby_care/core/constants/strings/app_strings.dart';
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
-import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -13,13 +11,24 @@ class Splash2Page extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    const warningText =
+        'Eger sizde ýa-da çagaňyzda haýsydyr bir näsazlyk ýüze çyksa, hökman we gijikdirmän lukmana ýüz tutuň.';
+    final disclaimerText = l10n.splash_disclaimer;
+    final baseText = disclaimerText.replaceFirst('\n\n$warningText', '');
+    final bodyStyle =
+        Theme.of(context).textTheme.bodyMedium ?? const TextStyle();
+    final warningStyle = bodyStyle.copyWith(
+      fontWeight: FontWeight.w700,
+      fontSize: (bodyStyle.fontSize ?? 14) + 2,
+    );
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(ImageAssets.splashBackground),
-            fit: BoxFit.cover,
-          ),
+          color: Colors.white,
+          // image: DecorationImage(
+          //   image: AssetImage(ImageAssets.splashBackground),
+          //   fit: BoxFit.cover,
+          // ),
         ),
         child: Center(
           child: ListView(
@@ -33,12 +42,10 @@ class Splash2Page extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: Image.asset(
-                        ImageAssets.main,
+                        ImageAssets.gelin,
                         fit: BoxFit.contain,
                         height: 300,
                       ),
-
-
                     ),
                   ),
                   // Opacity(
@@ -61,10 +68,15 @@ class Splash2Page extends StatelessWidget {
                   // ),
                   Padding(
                     padding: const EdgeInsets.all(16.0),
-                    child: Text(
-                      l10n.splash_disclaimer,
-                      style: Theme.of(context).textTheme.bodyMedium,
+                    child: RichText(
                       textAlign: TextAlign.start,
+                      text: TextSpan(
+                        style: bodyStyle,
+                        children: [
+                          TextSpan(text: '$baseText\n\n'),
+                          TextSpan(text: warningText, style: warningStyle),
+                        ],
+                      ),
                     ),
                   ),
                   ElevatedButton(
@@ -87,7 +99,7 @@ class Splash2Page extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: 20,)
+                  SizedBox(height: 20),
                 ],
               ),
             ],

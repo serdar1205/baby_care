@@ -12,6 +12,8 @@
   "auth_enter_password": "Введите пароль",
   "auth_enter_full_name": "Введите имя и фамилию",
   "auth_min_password": "Минимум 6 символов",
+  "auth_create_password": "Придумайте пароль",
+  "auth_password_six_digits": "Пароль должен состоять минимум из 6 символов",
   "auth_invalid_phone": "Введите корректный номер",
 
   "additional_data_title": "Дополнительные данные",

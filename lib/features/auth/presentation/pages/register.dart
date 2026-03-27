@@ -116,7 +116,9 @@ class _RegisterPageState extends State<RegisterPage> {
 
   String? _passwordValidator(String? v, AppLocalizations l10n) {
     if (v == null || v.trim().isEmpty) return l10n.auth_enter_password;
-    if (v.trim().length < 6) return l10n.auth_min_password;
+    if (v.trim().length < 6) {
+      return l10n.auth_password_six_digits;
+    }
     return null;
   }
 
@@ -226,7 +228,28 @@ class _RegisterPageState extends State<RegisterPage> {
                   ),
                   const SizedBox(height: 16),
 
-                  // Пароль (show/hide)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      l10n.auth_create_password,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      l10n.auth_password_six_digits,
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+
                   PasswordField(
                     controller: _passwordController,
                     validator: (v) => _passwordValidator(v, l10n),

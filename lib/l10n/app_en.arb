@@ -13,6 +13,8 @@
   "auth_enter_password": "Enter password",
   "auth_enter_full_name": "Enter full name",
   "auth_min_password": "Minimum 6 characters",
+  "auth_create_password": "Create a password",
+  "auth_password_six_digits": "Password must consist of at least 6 characters",
   "auth_invalid_phone": "Enter a valid phone number",
 
   "additional_data_title": "Additional Information",

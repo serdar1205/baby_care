@@ -166,6 +166,18 @@ abstract class AppLocalizations {
   /// **'Minimum 6 characters'**
   String get auth_min_password;
 
+  /// No description provided for @auth_create_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a password'**
+  String get auth_create_password;
+
+  /// No description provided for @auth_password_six_digits.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must consist of 6 digits'**
+  String get auth_password_six_digits;
+
   /// No description provided for @auth_invalid_phone.
   ///
   /// In en, this message translates to:

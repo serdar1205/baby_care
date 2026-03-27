@@ -42,6 +42,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get auth_min_password => 'Минимум 6 символов';
 
   @override
+  String get auth_create_password => 'Придумайте пароль';
+
+  @override
+  String get auth_password_six_digits =>
+      'Пароль должен состоять минимум из 6 символов';
+
+  @override
   String get auth_invalid_phone => 'Введите корректный номер';
 
   @override

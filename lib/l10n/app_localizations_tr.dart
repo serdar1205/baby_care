@@ -42,6 +42,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get auth_min_password => 'Iň az 6 nyşan';
 
   @override
+  String get auth_create_password => 'Paroly düzüň';
+
+  @override
+  String get auth_password_six_digits => 'Parol iň az 6 nyşan bolmaly';
+
+  @override
   String get auth_invalid_phone => 'Dogry telefon belgini giriziň';
 
   @override

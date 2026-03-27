@@ -6,7 +6,7 @@ class RegisterRequest {
   final String phone;
   final String password;
   final int childrenCount;
-  final int youngestChildAgeMonths;
+  final String youngestChildAgeMonths;
   final bool isPregnant;
 
   RegisterRequest({

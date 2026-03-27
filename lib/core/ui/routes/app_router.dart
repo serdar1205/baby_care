@@ -36,7 +36,7 @@ final GlobalKey<NavigatorState> rootNavKey = GlobalKey<NavigatorState>();
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.splash1,
+    initialLocation: AppRoutes.register,
     navigatorKey: rootNavKey,
     // redirect: (context, state) async {
     //   final isSelected =
