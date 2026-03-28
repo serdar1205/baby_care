@@ -33,10 +33,10 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _addressController = TextEditingController();
+  final TextEditingController _addressController = TextEditingController(text: ' ');
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _youngestChildAgeController =
-      TextEditingController();
+      TextEditingController(text: ' ');
 
   Gender? _gender = Gender.female;
   Pregnant? _pregnant = Pregnant.no;
@@ -223,6 +223,11 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                             child: InputDecorator(
                               decoration: InputDecoration(
                                 labelText: l10n.field_age,
+                                labelStyle:  const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 18,
+                                color: AppColors.textPrimary,
+                              ),
                                 prefixIcon: Icon(
                                   Icons.cake,
                                   color: AppColors.primary,
@@ -303,6 +308,11 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         value: _selectedChildrenCount,
                         decoration: InputDecoration(
                           labelText: l10n.field_children_count,
+                          labelStyle:  const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 18,
+                            color: AppColors.textPrimary,
+                          ),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 12,
                             vertical: 14,
@@ -513,6 +523,12 @@ class _TextField extends StatelessWidget {
       keyboardType: keyboardType,
       decoration: InputDecoration(
         labelText: label,
+
+        labelStyle:  const TextStyle(
+          fontWeight: FontWeight.w700,
+          fontSize: 18,
+          color: AppColors.textPrimary,
+        ),
         prefixIcon: Icon(prefixIcon, color: AppColors.primary),
       ),
       validator: validator,
