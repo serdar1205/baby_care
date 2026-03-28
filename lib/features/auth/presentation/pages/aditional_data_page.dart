@@ -33,7 +33,9 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _addressController = TextEditingController(text: ' ');
+  final TextEditingController _addressController = TextEditingController(
+    text: ' ',
+  );
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _youngestChildAgeController =
       TextEditingController(text: ' ');
@@ -133,7 +135,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
       youngestChildAgeMonths:
           (_selectedChildrenCount != null && _selectedChildrenCount! > 0)
           ? _youngestChildAgeController.text.trim()
-          : '',
+          : null,
       isPregnant: _pregnant == Pregnant.yes,
     );
 
@@ -223,11 +225,11 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                             child: InputDecorator(
                               decoration: InputDecoration(
                                 labelText: l10n.field_age,
-                                labelStyle:  const TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 18,
-                                color: AppColors.textPrimary,
-                              ),
+                                labelStyle: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 18,
+                                  color: AppColors.textPrimary,
+                                ),
                                 prefixIcon: Icon(
                                   Icons.cake,
                                   color: AppColors.primary,
@@ -308,7 +310,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         value: _selectedChildrenCount,
                         decoration: InputDecoration(
                           labelText: l10n.field_children_count,
-                          labelStyle:  const TextStyle(
+                          labelStyle: const TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 18,
                             color: AppColors.textPrimary,
@@ -322,7 +324,10 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                             color: AppColors.primary,
                           ),
                         ),
-                        hint: Text(l10n.field_children_count,style: TextStyle(fontSize: 14),),
+                        hint: Text(
+                          l10n.field_children_count,
+                          style: TextStyle(fontSize: 14),
+                        ),
                         items: [
                           DropdownMenuItem(
                             value: 0,
@@ -524,7 +529,7 @@ class _TextField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: label,
 
-        labelStyle:  const TextStyle(
+        labelStyle: const TextStyle(
           fontWeight: FontWeight.w700,
           fontSize: 18,
           color: AppColors.textPrimary,

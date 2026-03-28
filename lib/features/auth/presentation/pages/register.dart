@@ -75,13 +75,14 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   void _submit() {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
-
-    final digits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
+    final isValid = _formKey.currentState?.validate() ?? false;
+    if (!isValid) return;
+    final allDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
+  //  final localNumber = allDigits.substring(3); // ✅ strip '993'
 
     final draft = RegisterDraft(
       fullName: _fullNameController.text.trim(),
-      phone: digits,
+      phone: allDigits,
       password: _passwordController.text.trim(),
     );
 

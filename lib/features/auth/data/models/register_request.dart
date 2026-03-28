@@ -6,7 +6,7 @@ class RegisterRequest {
   final String phone;
   final String password;
   final int childrenCount;
-  final String youngestChildAgeMonths;
+  final String? youngestChildAgeMonths;
   final bool isPregnant;
 
   RegisterRequest({
@@ -27,7 +27,7 @@ class RegisterRequest {
       "age": age,
       "gender": gender,
       "location": location,
-      "phone": phone,
+      "phone": '+${phone.trim()}',
       "password": password,
       "children_count": childrenCount,
       "youngest_child_age_months": youngestChildAgeMonths,
@@ -43,6 +43,6 @@ class LoginRequest {
   LoginRequest({required this.phone, required this.password});
 
   Map<String, dynamic> toJson() {
-    return {"phone": phone.trim(), "password": password};
+    return {"phone": '+${phone.trim()}', "password": password};
   }
 }
