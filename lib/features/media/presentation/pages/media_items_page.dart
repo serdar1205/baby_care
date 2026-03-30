@@ -16,6 +16,7 @@ import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
@@ -278,6 +279,8 @@ class _VideoItemTileState extends State<_VideoItemTile> {
   bool get _hasPrevious => _hasList && _currentIndex > 0;
   bool get _hasNext => _hasList && _currentIndex < _mediaIds!.length - 1;
   bool _wasFullScreen = false;
+  OverlayEntry? _fullScreenOverlay;
+  bool get _isFullScreen => _fullScreenOverlay != null;
   @override
   void initState() {
     super.initState();
@@ -306,6 +309,8 @@ class _VideoItemTileState extends State<_VideoItemTile> {
   @override
   void dispose() {
     _disposed = true;
+    _fullScreenOverlay?.remove();
+    _fullScreenOverlay = null;
     widget.activeTileItemId.removeListener(_onActiveTileChanged);
     if (widget.activeTileItemId.value == widget.item.id) {
       widget.activeTileItemId.value = null;
@@ -315,45 +320,192 @@ class _VideoItemTileState extends State<_VideoItemTile> {
     super.dispose();
   }
 
-  Future<void> _exitFullScreenIfNeeded() async {
+  Future<void> _initVideo(String videoUrl) async {
     try {
-      final nav = Navigator.of(context, rootNavigator: true);
-      if (nav.canPop()) nav.pop();
-    } catch (_) {}
-    await Future<void>.delayed(const Duration(milliseconds: 80));
+      final token = await locator<SecureStorage>().getAccessToken();
+      if (!mounted || widget.activeTileItemId.value != widget.item.id) return;
+
+      final headers = <String, String>{
+        if (token != null) 'Authorization': 'Bearer $token',
+      };
+
+      final vc = VideoPlayerController.networkUrl(
+        Uri.parse(videoUrl),
+        httpHeaders: headers,
+      );
+
+      await vc.initialize();
+
+      if (!mounted) { vc.dispose(); return; }
+      if (widget.activeTileItemId.value != widget.item.id) { vc.dispose(); return; }
+
+      vc.addListener(() {
+        if (vc.value.isInitialized &&
+            !vc.value.isPlaying &&
+            !vc.value.isBuffering &&
+            vc.value.duration > Duration.zero &&
+            vc.value.position >= vc.value.duration) {
+          vc.seekTo(Duration.zero);
+        }
+      });
+
+      final cc = ChewieController(
+        videoPlayerController: vc,
+        autoPlay: true,
+        looping: false,
+        allowFullScreen: false, // Chewie fullscreen disabled — we use OverlayEntry
+        allowMuting: true,
+        showControlsOnInitialize: true,
+        errorBuilder: (context, errorMessage) => Center(
+          child: Text(errorMessage, style: const TextStyle(color: Colors.white)),
+        ),
+      );
+
+      final oldCc = _chewieController;
+      final oldVc = _videoController;
+
+      _videoController = vc;
+      _chewieController = cc;
+
+      if (mounted) {
+        setState(() {});
+        // Rebuild overlay with new controller if fullscreen is active
+        _fullScreenOverlay?.markNeedsBuild();
+        // Dispose old controllers after the frame renders the new ones
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          oldCc?.dispose();
+          oldVc?.dispose();
+        });
+      } else {
+        oldCc?.dispose();
+        oldVc?.dispose();
+        vc.dispose();
+        cc.dispose();
+      }
+    } catch (e, st) {
+      debugPrint('Inline video init failed id=$_currentMediaId error=$e $st');
+      _chewieController?.dispose();
+      _videoController?.dispose();
+      _chewieController = null;
+      _videoController = null;
+      if (widget.activeTileItemId.value == widget.item.id) {
+        widget.activeTileItemId.value = null;
+      }
+      if (mounted) {
+        setState(() {
+          _isLoadingVideo = false;
+          _isChangingSource = false;
+          _errorMessage = 'Failed to load video';
+        });
+      }
+    }
   }
 
   Future<void> _goToPrevious() async {
     if (!_hasPrevious || _isChangingSource) return;
-    _wasFullScreen = _chewieController?.isFullScreen ?? false;
-    await _exitFullScreenIfNeeded();
-    if (!mounted || _disposed) return;
-    setState(() {
-      _currentIndex--;
-      _isLocked = false;
-    });
+    setState(() { _currentIndex--; _isLocked = false; });
     await _fetchAndPlay();
-    if (_wasFullScreen && mounted && !_disposed) {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-      _chewieController?.enterFullScreen();
-    }
+    // Overlay stays open — it rebuilds automatically via setState
+    _fullScreenOverlay?.markNeedsBuild();
   }
 
   Future<void> _goToNext() async {
     if (!_hasNext || _isChangingSource) return;
-    _wasFullScreen = _chewieController?.isFullScreen ?? false;
-    await _exitFullScreenIfNeeded();
-    if (!mounted || _disposed) return;
-    setState(() {
-      _currentIndex++;
-      _isLocked = false;
-    });
+    setState(() { _currentIndex++; _isLocked = false; });
     await _fetchAndPlay();
-    if (_wasFullScreen && mounted && !_disposed) {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-      _chewieController?.enterFullScreen();
-    }
+    _fullScreenOverlay?.markNeedsBuild();
   }
+
+  void _enterFullScreen() {
+    if (_chewieController == null || _isFullScreen) return;
+
+    final overlay = Overlay.of(context, rootOverlay: true);
+
+    _fullScreenOverlay = OverlayEntry(
+      builder: (_) => Material(
+        color: Colors.black,
+        child: SafeArea(
+          top: false,
+          bottom: false,
+          child: OrientationBuilder(
+            builder: (context, orientation) {
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  Chewie(controller: _chewieController!),
+                  ..._playerChromeOverlayWidgets(safeArea: true),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+
+    overlay.insert(_fullScreenOverlay!);
+
+    // Lock to landscape
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+
+    setState(() {});
+  }
+
+  void _exitFullScreen() {
+    _fullScreenOverlay?.remove();
+    _fullScreenOverlay = null;
+
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitUp,
+      DeviceOrientation.portraitDown,
+    ]);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+
+    setState(() {});
+  }
+
+  // Future<void> _exitFullScreenIfNeeded() async {
+  //   try {
+  //     final nav = Navigator.of(context, rootNavigator: true);
+  //     if (nav.canPop()) nav.pop();
+  //   } catch (_) {}
+  //   await Future<void>.delayed(const Duration(milliseconds: 80));
+  // }
+
+  // Future<void> _goToPrevious() async {
+  //   if (!_hasPrevious || _isChangingSource) return;
+  //   _wasFullScreen = _chewieController?.isFullScreen ?? false;
+  //   await _exitFullScreenIfNeeded();
+  //   if (!mounted || _disposed) return;
+  //   setState(() {
+  //     _currentIndex--;
+  //     _isLocked = false;
+  //   });
+  //   await _fetchAndPlay();
+  //   if (_wasFullScreen && mounted && !_disposed) {
+  //     await Future<void>.delayed(const Duration(milliseconds: 100));
+  //     _chewieController?.enterFullScreen();
+  //   }
+  // }
+  //
+  // Future<void> _goToNext() async {
+  //   if (!_hasNext || _isChangingSource) return;
+  //   _wasFullScreen = _chewieController?.isFullScreen ?? false;
+  //   await _exitFullScreenIfNeeded();
+  //   if (!mounted || _disposed) return;
+  //   setState(() {
+  //     _currentIndex++;
+  //     _isLocked = false;
+  //   });
+  //   await _fetchAndPlay();
+  //   if (_wasFullScreen && mounted && !_disposed) {
+  //     await Future<void>.delayed(const Duration(milliseconds: 100));
+  //     _chewieController?.enterFullScreen();
+  //   }
+  // }
 
   int _resolveInitialIndex() {
     final args = widget.listArgs;
@@ -471,103 +623,103 @@ class _VideoItemTileState extends State<_VideoItemTile> {
   //   _fetchAndPlay();
   // }
 
-  Future<void> _initVideo(String videoUrl) async {
-    try {
-      final token = await locator<SecureStorage>().getAccessToken();
-      if (!mounted || widget.activeTileItemId.value != widget.item.id) return;
-
-      final headers = <String, String>{
-        if (token != null) 'Authorization': 'Bearer $token',
-      };
-
-      final vc = VideoPlayerController.networkUrl(
-        Uri.parse(videoUrl),
-        httpHeaders: headers,
-      );
-
-      await vc.initialize();
-
-      if (!mounted) {
-        vc.dispose();
-        return;
-      }
-      if (widget.activeTileItemId.value != widget.item.id) {
-        vc.dispose();
-        return;
-      }
-
-      final cc = ChewieController(
-        videoPlayerController: vc,
-        autoPlay: true,
-        looping: false,
-        allowFullScreen: true,
-        allowMuting: true,
-        showControlsOnInitialize: true,
-        errorBuilder: (context, errorMessage) {
-          return Center(
-            child: Text(
-              errorMessage,
-              style: const TextStyle(color: Colors.white),
-            ),
-          );
-        },
-        routePageBuilder: (context, animation, secondaryAnimation, provider) {
-          return AnimatedBuilder(
-            animation: animation,
-            builder: (context, child) {
-              return Scaffold(
-                resizeToAvoidBottomInset: false,
-                body: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    ColoredBox(
-                      color: Colors.black,
-                      child: Center(child: provider),
-                    ),
-                    ..._playerChromeOverlayWidgets(safeArea: true),
-                  ],
-                ),
-              );
-            },
-          );
-        },
-      );
-
-      vc.addListener(() {
-        if (vc.value.isInitialized &&
-            !vc.value.isPlaying &&
-            !vc.value.isBuffering &&
-            vc.value.duration > Duration.zero &&
-            vc.value.position >= vc.value.duration) {
-          vc.seekTo(Duration.zero);
-        }
-      });
-
-      _chewieController?.dispose();
-      _videoController?.dispose();
-
-      _videoController = vc;
-      _chewieController = cc;
-
-      if (mounted) setState(() {});
-    } catch (e, st) {
-      debugPrint('Inline video init failed id=$_currentMediaId error=$e $st');
-      _chewieController?.dispose();
-      _videoController?.dispose();
-      _chewieController = null;
-      _videoController = null;
-      if (widget.activeTileItemId.value == widget.item.id) {
-        widget.activeTileItemId.value = null;
-      }
-      if (mounted) {
-        setState(() {
-          _isLoadingVideo = false;
-          _isChangingSource = false;
-          _errorMessage = 'Failed to load video';
-        });
-      }
-    }
-  }
+  // Future<void> _initVideo(String videoUrl) async {
+  //   try {
+  //     final token = await locator<SecureStorage>().getAccessToken();
+  //     if (!mounted || widget.activeTileItemId.value != widget.item.id) return;
+  //
+  //     final headers = <String, String>{
+  //       if (token != null) 'Authorization': 'Bearer $token',
+  //     };
+  //
+  //     final vc = VideoPlayerController.networkUrl(
+  //       Uri.parse(videoUrl),
+  //       httpHeaders: headers,
+  //     );
+  //
+  //     await vc.initialize();
+  //
+  //     if (!mounted) {
+  //       vc.dispose();
+  //       return;
+  //     }
+  //     if (widget.activeTileItemId.value != widget.item.id) {
+  //       vc.dispose();
+  //       return;
+  //     }
+  //
+  //     final cc = ChewieController(
+  //       videoPlayerController: vc,
+  //       autoPlay: true,
+  //       looping: false,
+  //       allowFullScreen: true,
+  //       allowMuting: true,
+  //       showControlsOnInitialize: true,
+  //       errorBuilder: (context, errorMessage) {
+  //         return Center(
+  //           child: Text(
+  //             errorMessage,
+  //             style: const TextStyle(color: Colors.white),
+  //           ),
+  //         );
+  //       },
+  //       routePageBuilder: (context, animation, secondaryAnimation, provider) {
+  //         return AnimatedBuilder(
+  //           animation: animation,
+  //           builder: (context, child) {
+  //             return Scaffold(
+  //               resizeToAvoidBottomInset: false,
+  //               body: Stack(
+  //                 fit: StackFit.expand,
+  //                 children: [
+  //                   ColoredBox(
+  //                     color: Colors.black,
+  //                     child: Center(child: provider),
+  //                   ),
+  //                   ..._playerChromeOverlayWidgets(safeArea: true),
+  //                 ],
+  //               ),
+  //             );
+  //           },
+  //         );
+  //       },
+  //     );
+  //
+  //     vc.addListener(() {
+  //       if (vc.value.isInitialized &&
+  //           !vc.value.isPlaying &&
+  //           !vc.value.isBuffering &&
+  //           vc.value.duration > Duration.zero &&
+  //           vc.value.position >= vc.value.duration) {
+  //         vc.seekTo(Duration.zero);
+  //       }
+  //     });
+  //
+  //     _chewieController?.dispose();
+  //     _videoController?.dispose();
+  //
+  //     _videoController = vc;
+  //     _chewieController = cc;
+  //
+  //     if (mounted) setState(() {});
+  //   } catch (e, st) {
+  //     debugPrint('Inline video init failed id=$_currentMediaId error=$e $st');
+  //     _chewieController?.dispose();
+  //     _videoController?.dispose();
+  //     _chewieController = null;
+  //     _videoController = null;
+  //     if (widget.activeTileItemId.value == widget.item.id) {
+  //       widget.activeTileItemId.value = null;
+  //     }
+  //     if (mounted) {
+  //       setState(() {
+  //         _isLoadingVideo = false;
+  //         _isChangingSource = false;
+  //         _errorMessage = 'Failed to load video';
+  //       });
+  //     }
+  //   }
+  // }
 
 
 
@@ -741,37 +893,35 @@ class _VideoItemTileState extends State<_VideoItemTile> {
           ),
         ),
       ],
+      // Replace the lock button area — add a fullscreen toggle button
       if (!_isLocked)
-        safeArea
-            ? Positioned(
-                top: 0,
-                right: 0,
-                child: SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Material(
-                      color: Colors.black45,
-                      borderRadius: BorderRadius.circular(20),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(20),
-                        onTap: () => setState(() => _isLocked = true),
-                        child: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Icon(
-                            Icons.lock_rounded,
-                            color: Colors.white,
-                            size: 20,
-                          ),
-                        ),
+        Positioned(
+          top: safeArea ? 0 : 8,
+          right: safeArea ? 0 : 8,
+          child: SafeArea(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Fullscreen toggle
+                Material(
+                  color: Colors.black45,
+                  borderRadius: BorderRadius.circular(20),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: _isFullScreen ? _exitFullScreen : _enterFullScreen,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Icon(
+                        _isFullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
+                        color: Colors.white,
+                        size: 20,
                       ),
                     ),
                   ),
                 ),
-              )
-            : Positioned(
-                top: 8,
-                right: 8,
-                child: Material(
+                const SizedBox(width: 4),
+                // Lock button
+                Material(
                   color: Colors.black45,
                   borderRadius: BorderRadius.circular(20),
                   child: InkWell(
@@ -779,15 +929,14 @@ class _VideoItemTileState extends State<_VideoItemTile> {
                     onTap: () => setState(() => _isLocked = true),
                     child: const Padding(
                       padding: EdgeInsets.all(8),
-                      child: Icon(
-                        Icons.lock_rounded,
-                        color: Colors.white,
-                        size: 20,
-                      ),
+                      child: Icon(Icons.lock_rounded, color: Colors.white, size: 20),
                     ),
                   ),
                 ),
-              ),
+              ],
+            ),
+          ),
+        ),
       if (_isLocked) _buildLockOverlay(safeAreaUnlock: safeArea),
     ];
   }
