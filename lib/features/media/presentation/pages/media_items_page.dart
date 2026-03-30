@@ -277,7 +277,7 @@ class _VideoItemTileState extends State<_VideoItemTile> {
   bool get _hasList => _mediaIds != null && _mediaIds!.isNotEmpty;
   bool get _hasPrevious => _hasList && _currentIndex > 0;
   bool get _hasNext => _hasList && _currentIndex < _mediaIds!.length - 1;
-
+  bool _wasFullScreen = false;
   @override
   void initState() {
     super.initState();
@@ -325,24 +325,34 @@ class _VideoItemTileState extends State<_VideoItemTile> {
 
   Future<void> _goToPrevious() async {
     if (!_hasPrevious || _isChangingSource) return;
+    _wasFullScreen = _chewieController?.isFullScreen ?? false;
     await _exitFullScreenIfNeeded();
     if (!mounted || _disposed) return;
     setState(() {
       _currentIndex--;
       _isLocked = false;
     });
-    _fetchAndPlay();
+    await _fetchAndPlay();
+    if (_wasFullScreen && mounted && !_disposed) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      _chewieController?.enterFullScreen();
+    }
   }
 
   Future<void> _goToNext() async {
     if (!_hasNext || _isChangingSource) return;
+    _wasFullScreen = _chewieController?.isFullScreen ?? false;
     await _exitFullScreenIfNeeded();
     if (!mounted || _disposed) return;
     setState(() {
       _currentIndex++;
       _isLocked = false;
     });
-    _fetchAndPlay();
+    await _fetchAndPlay();
+    if (_wasFullScreen && mounted && !_disposed) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      _chewieController?.enterFullScreen();
+    }
   }
 
   int _resolveInitialIndex() {

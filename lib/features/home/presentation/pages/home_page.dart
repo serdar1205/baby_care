@@ -652,7 +652,15 @@ class _VideoCard extends StatelessWidget {
       elevation: 1,
       shadowColor: Colors.black26,
       child: InkWell(
-        onTap: () {
+        onTap: () async{
+          final hasSubscribedAccess = await canAccessSubscribedContent(context);
+          if (!context.mounted) return;
+
+          if (!hasSubscribedAccess) {
+            showPaywallBottomSheet(context);
+            return;
+          }
+
           context.push(
             '${AppRoutes.media}/play-video/${video.id}',
             extra: listArgs,
