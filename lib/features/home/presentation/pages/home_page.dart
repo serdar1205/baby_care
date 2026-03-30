@@ -576,7 +576,7 @@ class _NewVideosSectionState extends State<_NewVideosSection> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Text(
-            AppLocalizations.of(context)!.media_video,
+            AppLocalizations.of(context)!.new_videos,
             style: Theme.of(context).textTheme.titleLarge,
           ),
         ),

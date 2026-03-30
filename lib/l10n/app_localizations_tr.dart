@@ -447,5 +447,5 @@ class AppLocalizationsTr extends AppLocalizations {
   String get not_loaded => 'Ýüklenmedi';
 
   @override
-  String get new_videos => "Täze wideolar";
+  String get new_videos => 'Täze wideolar';
 }
