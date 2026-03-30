@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
-import 'package:baby_care/core/constants/strings/text_fonts.dart';
 import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';

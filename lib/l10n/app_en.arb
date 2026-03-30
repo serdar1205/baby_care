@@ -161,5 +161,6 @@
   "error_not_found": "Not found",
   "error_empty_response": "Empty response",
   "confirm_logout": "Are you sure you want to logout?",
-  "not_loaded": "Failed to load"
+  "not_loaded": "Failed to load",
+  "new_videos": "New videos"
 }

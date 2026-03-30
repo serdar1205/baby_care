@@ -4,7 +4,6 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:path_provider/path_provider.dart';
 import 'app/app.dart';
 import 'app/locator.dart';
-import 'core/ui/restart_widget.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

@@ -1,4 +1,3 @@
-import 'package:baby_care/core/ui/restart_widget.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';

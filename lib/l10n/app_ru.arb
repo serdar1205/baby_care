@@ -160,5 +160,6 @@
   "error_not_found": "Не найдено",
   "error_empty_response": "Пустой ответ",
   "confirm_logout": "Вы уверены, что хотите выйти?",
-  "not_loaded": "Не удалось загрузить"
+  "not_loaded": "Не удалось загрузить",
+  "new_videos": "Новые видео"
 }

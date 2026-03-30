@@ -45,8 +45,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_create_password => 'Create a password';
 
   @override
-  String get auth_password_six_digits =>
-      'Password must consist of at least 6 characters';
+  String get auth_password_six_digits => 'Password must consist of at least 6 characters';
 
   @override
   String get auth_invalid_phone => 'Enter a valid phone number';
@@ -218,27 +217,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language_russian_subtitle => 'Russian language';
 
   @override
-  String get language_change_later =>
-      'You can change language later in settings';
+  String get language_change_later => 'You can change language later in settings';
 
   @override
-  String get splash_welcome_message =>
-      'Welcome to the baby care advice platform!';
+  String get splash_welcome_message => 'Welcome to the baby care advice platform!';
 
   @override
-  String get splash_disclaimer =>
-      'This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.';
+  String get splash_disclaimer => 'This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.';
 
   @override
   String get agreement => 'Agree to the terms';
 
   @override
-  String get paywall_message =>
-      'To see other contents you need to pay for a subscription.';
+  String get paywall_message => 'To see other contents you need to pay for a subscription.';
 
   @override
-  String get paywall_title_subscription_expired =>
-      'Your subscription is expired';
+  String get paywall_title_subscription_expired => 'Your subscription is expired';
 
   @override
   String get paywall_button_subscribe => 'Subscribe';
@@ -268,8 +262,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no_data => 'No data';
 
   @override
-  String get article_listen_audio_hint =>
-      'Listen to article audio (headphones)';
+  String get article_listen_audio_hint => 'Listen to article audio (headphones)';
 
   @override
   String get play => 'Play';
@@ -452,4 +445,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get not_loaded => 'Failed to load';
+
+  @override
+  String get new_videos => 'New videos';
 }

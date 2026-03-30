@@ -1,8 +1,6 @@
-import 'package:baby_care/core/constants/strings/app_strings.dart';
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
-import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/home/presentation/pages/home_banner.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

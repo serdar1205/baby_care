@@ -73,7 +73,7 @@ class _PaywallBottomSheet extends StatelessWidget {
     final profileState = context.read<ProfileCubit>().state;
     final isAuthenticated = authState is Authenticated;
     final isLoaded = profileState is ProfileLoaded;
-    final isSubscribed = isLoaded && (profileState as ProfileLoaded).user.isSubscribed;
+    final isSubscribed = isLoaded && (profileState).user.isSubscribed;
 
 // Authenticated but profile not yet loaded — treat as expired, not unauthenticated
     final isExpired = isAuthenticated && (!isLoaded || !isSubscribed);

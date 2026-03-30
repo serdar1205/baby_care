@@ -189,7 +189,7 @@ class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
       listener: (context, authState) {
         _loadProfileIfAuthenticated(context);
       },
-      child: AppShell(navigationShell: widget.navigationShell),
+      child: AppShell(navigationShell: widget.navigationShell,isAuthenticated: _profileLoadTriggered,),
     );
   }
 }
@@ -198,19 +198,42 @@ class AppShell extends StatelessWidget {
   const AppShell({
     super.key,
     required this.navigationShell,
+    required this.isAuthenticated,
   });
 
   final StatefulNavigationShell navigationShell;
+  final bool isAuthenticated;
 
   Future<void> _onTap(BuildContext context, int index) async {
-    if (index != 0) {
-      final hasSubscribedAccess = await canAccessSubscribedContent(context);
-      if (!context.mounted) return;
+    // Home is always accessible
+    if (index == 0) {
+      navigationShell.goBranch(
+        index,
+        initialLocation: index == navigationShell.currentIndex,
+      );
+      return;
+    }
 
-      if (!hasSubscribedAccess) {
+// Profile: requires login only
+    if (index == 3) {
+      if (!isAuthenticated) {
         showPaywallBottomSheet(context);
         return;
       }
+      navigationShell.goBranch(
+        index,
+        initialLocation: index == navigationShell.currentIndex,
+      );
+      return;
+    }
+
+    // Articles (1) and Media (2): require subscription
+    final hasSubscribedAccess = await canAccessSubscribedContent(context);
+    if (!context.mounted) return;
+
+    if (!hasSubscribedAccess) {
+      showPaywallBottomSheet(context);
+      return;
     }
 
     navigationShell.goBranch(

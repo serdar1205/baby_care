@@ -9,7 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get app_name => 'Bäbejigimiň idegi';
+  String get app_name => 'Bäbejigmiň idegi';
 
   @override
   String get auth_login => 'Войти';
@@ -45,8 +45,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get auth_create_password => 'Придумайте пароль';
 
   @override
-  String get auth_password_six_digits =>
-      'Пароль должен состоять минимум из 6 символов';
+  String get auth_password_six_digits => 'Пароль должен состоять минимум из 6 символов';
 
   @override
   String get auth_invalid_phone => 'Введите корректный номер';
@@ -221,19 +220,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get language_change_later => 'Язык можно изменить позже в настройках';
 
   @override
-  String get splash_welcome_message =>
-      'Добро пожаловать на современную онлайн-платформу по консультированию и уходу за ребёнком!';
+  String get splash_welcome_message => 'Добро пожаловать на современную онлайн-платформу по консультированию и уходу за ребёнком!';
 
   @override
-  String get splash_disclaimer =>
-      'Онлайн-платформа «Уход за малышом» предназначена для женщин во время беременности и для мам, у которых есть дети до 3 лет.\nВ программе размещены полезные советы о беременности по месяцам, о периоде младенчества, а также рекомендации для здорового, спокойного и правильного развития детей до 3 лет. Информация подготовлена на основе медицинских знаний, практического опыта педиатров и с учётом самых частых вопросов и трудностей, с которыми сталкиваются родители.\nСоветы и материалы в программе не предназначены для лечения. Это только источник информации и социальная поддержка для молодых мам.\nЕсли у вас или у вашего ребёнка появится какое-либо недомогание, обязательно и без промедления обратитесь к врачу.';
+  String get splash_disclaimer => 'Онлайн-платформа «Уход за малышом» предназначена для женщин во время беременности и для мам, у которых есть дети до 3 лет.\nВ программе размещены полезные советы о беременности по месяцам, о периоде младенчества, а также рекомендации для здорового, спокойного и правильного развития детей до 3 лет. Информация подготовлена на основе медицинских знаний, практического опыта педиатров и с учётом самых частых вопросов и трудностей, с которыми сталкиваются родители.\nСоветы и материалы в программе не предназначены для лечения. Это только источник информации и социальная поддержка для молодых мам.\nЕсли у вас или у вашего ребёнка появится какое-либо недомогание, обязательно и без промедления обратитесь к врачу.';
 
   @override
   String get agreement => 'Согласиться с условиями';
 
   @override
-  String get paywall_message =>
-      'Чтобы просматривать остальные материалы, необходимо оформить подписку.';
+  String get paywall_message => 'Чтобы просматривать остальные материалы, необходимо оформить подписку.';
 
   @override
   String get paywall_title_subscription_expired => 'Ваша подписка истекла';
@@ -266,7 +262,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get no_data => 'Нет данных';
 
   @override
-  String get article_listen_audio_hint => 'Слушать аудио статьи';
+  String get article_listen_audio_hint => 'Слушать аудио статьи (наушники)';
 
   @override
   String get play => 'Играть';
@@ -349,12 +345,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get error_load_media_files => 'Не удалось загрузить медиафайлы';
 
   @override
-  String get error_load_video_categories =>
-      'Не удалось загрузить видео категории';
+  String get error_load_video_categories => 'Не удалось загрузить видео категории';
 
   @override
-  String get error_load_audio_categories =>
-      'Не удалось загрузить аудио категории';
+  String get error_load_audio_categories => 'Не удалось загрузить аудио категории';
 
   @override
   String get cancel => 'Отмена';
@@ -387,7 +381,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subscription_plan => 'Тариф';
 
   @override
-  String get subscription_plan_price => '20 TMT / месяц';
+  String get subscription_plan_price => '10 TMT / месяц';
 
   @override
   String get subscription_activation_method => 'Способ активации';
@@ -451,4 +445,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get not_loaded => 'Не удалось загрузить';
+
+  @override
+  String get new_videos => 'Новые видео';
 }

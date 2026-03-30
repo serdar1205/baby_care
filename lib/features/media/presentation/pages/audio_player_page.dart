@@ -5,7 +5,6 @@ import 'package:audio_session/audio_session.dart';
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
-import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/l10n/app_localizations.dart';

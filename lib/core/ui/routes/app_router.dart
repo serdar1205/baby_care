@@ -38,16 +38,6 @@ class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: AppRoutes.splash1,
     navigatorKey: rootNavKey,
-    // redirect: (context, state) async {
-    //   final isSelected =
-    //   await locator<SecureStorage>().isLanguageSelected();
-    //
-    //   if (!isSelected && state.uri.path != AppRoutes.language) {
-    //     return AppRoutes.language;
-    //   }
-    //
-    //   return null;
-    // },
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

@@ -7,7 +7,7 @@ class UserModel {
   final String? gender;
   final String? location;
   final int? childrenCount;
-  final int? youngestChildAgeMonths;
+  final String? youngestChildAgeMonths;
   final bool? isPregnant;
   final bool? status;
   final String? subscriptionStatus;
@@ -46,7 +46,7 @@ class UserModel {
       gender: json['gender'] as String?,
       location: json['location'] as String?,
       childrenCount: json['children_count'] as int?,
-      youngestChildAgeMonths: json['youngest_child_age_months'] as int?,
+      youngestChildAgeMonths: json['youngest_child_age_months'] as String?,
       isPregnant: _parseBool(json['is_pregnant']),  // ✅
       status: _parseBool(json['status']),            // ✅
       subscriptionStatus: json['subscription_status'] as String?,
@@ -114,7 +114,7 @@ class UserModel {
     String? gender,
     String? location,
     int? childrenCount,
-    int? youngestChildAgeMonths,
+    String? youngestChildAgeMonths,
     bool? isPregnant,
     bool? status,
     String? subscriptionStatus,

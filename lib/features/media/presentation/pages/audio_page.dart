@@ -1,6 +1,5 @@
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
-import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/presentation/pages/subcategory_page.dart';
 import 'package:baby_care/features/media/data/models/media_category_model.dart';

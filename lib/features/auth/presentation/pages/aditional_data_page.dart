@@ -106,20 +106,20 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
     if (picked != null && mounted) setState(() => _selectedBirthday = picked);
   }
 
-  String? _intValidator(
-    String? v, {
-    String? emptyMsg,
-    int? min,
-    int? max,
-    required AppLocalizations l10n,
-  }) {
-    if (v == null || v.trim().isEmpty) return emptyMsg;
-    final n = int.tryParse(v.trim());
-    if (n == null) return l10n.validation_enter_number;
-    if (min != null && n < min) return l10n.validation_min_value(min);
-    if (max != null && n > max) return l10n.validation_max_value(max);
-    return null;
-  }
+  // String? _intValidator(
+  //   String? v, {
+  //   String? emptyMsg,
+  //   int? min,
+  //   int? max,
+  //   required AppLocalizations l10n,
+  // }) {
+  //   if (v == null || v.trim().isEmpty) return emptyMsg;
+  //   final n = int.tryParse(v.trim());
+  //   if (n == null) return l10n.validation_enter_number;
+  //   if (min != null && n < min) return l10n.validation_min_value(min);
+  //   if (max != null && n > max) return l10n.validation_max_value(max);
+  //   return null;
+  // }
 
   void _submit() {
     if (!_validate()) return;
@@ -227,7 +227,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                                 labelText: l10n.field_age,
                                 labelStyle: const TextStyle(
                                   fontWeight: FontWeight.w700,
-                                  fontSize: 18,
+                                  fontSize: 19,
                                   color: AppColors.textPrimary,
                                 ),
                                 prefixIcon: Icon(
@@ -312,7 +312,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                           labelText: l10n.field_children_count,
                           labelStyle: const TextStyle(
                             fontWeight: FontWeight.w700,
-                            fontSize: 18,
+                            fontSize: 19,
                             color: AppColors.textPrimary,
                           ),
                           contentPadding: const EdgeInsets.symmetric(
@@ -531,7 +531,7 @@ class _TextField extends StatelessWidget {
 
         labelStyle: const TextStyle(
           fontWeight: FontWeight.w700,
-          fontSize: 18,
+          fontSize: 19,
           color: AppColors.textPrimary,
         ),
         prefixIcon: Icon(prefixIcon, color: AppColors.primary),

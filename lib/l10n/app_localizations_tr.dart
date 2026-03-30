@@ -54,8 +54,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get additional_data_title => 'Goşmaça maglumatlar';
 
   @override
-  String get additional_data_subtitle =>
-      'Dowam etmek üçin maglumatlary dolduryň';
+  String get additional_data_subtitle => 'Dowam etmek üçin maglumatlary dolduryň';
 
   @override
   String get field_age => 'Doglanan senesi';
@@ -218,23 +217,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get language_russian_subtitle => 'Rus dili';
 
   @override
-  String get language_change_later =>
-      'Dili soňra sazlamalardan üýtgedip bilersiňiz';
+  String get language_change_later => 'Dili soňra sazlamalardan üýtgedip bilersiňiz';
 
   @override
-  String get splash_welcome_message =>
-      'Döwrebap maslahat beriş onlaýn platformasyna hoş geldiňiz!';
+  String get splash_welcome_message => 'Bäbejigimiň idegi döwrebap maslahat beriş onlaýn platformasyna hoş geldiňiz!';
 
   @override
-  String get splash_disclaimer =>
-      '«Bäbejigimiň idegi» onlaýn platformasy göwrelilik döwründäki aýallar we 3 ýaşa çenli çagasy bolan eneler üçin niýetlenendir.\n\nProgrammada göwreliligiň aýlaryna görä peýdaly maslahatlar, bäbeklik döwri baradaky maglumatlar, şeýle hem 3 ýaşa çenli çagalaryň sagdyn, rahat we dogry ösmegi üçin maslahatlar ýerleşdirilen. Maglumatlar lukmançylyk bilimleriniň, pediatrlaryň amaly tejribesiniň esasynda taýýarlanyldy we ene-atalaryň iň köp berýän soraglaryny hem-de ýüzbe-ýüz bolýan kynçylyklaryny göz öňünde tutýar.\n\nProgrammadaky maslahatlar we materiallar bejergi üçin niýetlenmedikdir. Bu diňe maglumat çeşmesi we ýaş eneler üçin jemgyýetçilik goldawydyr.\n\nEger sizde ýa-da çagaňyzda haýsydyr bir näsazlyk ýüze çyksa, hökman we gijikdirmän lukmana ýüz tutuň.';
+  String get splash_disclaimer => '«Bäbejigimiň idegi» onlaýn platformasy göwrelilik döwründäki aýallar we 3 ýaşa çenli çagasy bolan eneler üçin niýetlenendir.\n\nProgrammada göwreliligiň aýlaryna görä peýdaly maslahatlar, bäbeklik döwri baradaky maglumatlar, şeýle hem 3 ýaşa çenli çagalaryň sagdyn, rahat we dogry ösmegi üçin maslahatlar ýerleşdirilen. Maglumatlar lukmançylyk bilimleriniň, pediatrlaryň amaly tejribesiniň esasynda taýýarlanyldy we ene-atalaryň iň köp berýän soraglaryny hem-de ýüzbe-ýüz bolýan kynçylyklaryny göz öňünde tutýar.\n\nProgrammadaky maslahatlar we materiallar bejergi üçin niýetlenmedikdir. Bu diňe maglumat çeşmesi we ýaş eneler üçin jemgyýetçilik goldawydyr.\n\nEger sizde ýa-da çagaňyzda haýsydyr bir näsazlyk ýüze çyksa, hökman we gijikdirmän lukmana ýüz tutuň.';
 
   @override
   String get agreement => 'Şertlere razylaşmak';
 
   @override
-  String get paywall_message =>
-      'Beýleki mazmuny görmek üçin ýazylyşyk tölemeli.';
+  String get paywall_message => 'Beýleki mazmuny görmek üçin ýazylyşyk tölemeli.';
 
   @override
   String get paywall_title_subscription_expired => 'Ýazylyşygyňyz gutardy';
@@ -267,7 +262,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get no_data => 'Maglumat ýok';
 
   @override
-  String get article_listen_audio_hint => 'Makalany sesi diňlemek';
+  String get article_listen_audio_hint => 'Makalany sesi diňlemek (naşnik)';
 
   @override
   String get play => 'Oýnat';
@@ -450,4 +445,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get not_loaded => 'Ýüklenmedi';
+
+  @override
+  String get new_videos => "Täze wideolar";
 }

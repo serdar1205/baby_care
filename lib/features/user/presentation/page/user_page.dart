@@ -1,8 +1,8 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/profile/data/models/user_dto.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
-import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
@@ -26,9 +26,9 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
   final TextEditingController _locationController = TextEditingController();
   final TextEditingController _ageController = TextEditingController();
   final TextEditingController _childrenCountController =
-      TextEditingController();
+  TextEditingController();
   final TextEditingController _youngestChildAgeController =
-      TextEditingController();
+  TextEditingController();
 
   String? _gender;
   bool? _isPregnant;
@@ -37,7 +37,9 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) context.read<ProfileCubit>().load();
+      if (mounted) {
+        context.read<ProfileCubit>().load();
+      }
     });
   }
 
@@ -60,8 +62,7 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
     _locationController.text = user.location ?? '';
     _ageController.text = user.age?.toString() ?? '';
     _childrenCountController.text = user.childrenCount?.toString() ?? '';
-    _youngestChildAgeController.text =
-        user.youngestChildAgeMonths?.toString() ?? '';
+    _youngestChildAgeController.text = user.youngestChildAgeMonths ?? '';
     _gender = user.gender;
     _isPregnant = user.isPregnant;
     setState(() => _isEditing = true);
@@ -72,12 +73,12 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
   }
 
   String? _intValidator(
-    String? v, {
-    String? emptyMsg,
-    int? min,
-    int? max,
-    required AppLocalizations l10n,
-  }) {
+      String? v, {
+        String? emptyMsg,
+        int? min,
+        int? max,
+        required AppLocalizations l10n,
+      }) {
     if (v == null || v.trim().isEmpty) return emptyMsg;
     final n = int.tryParse(v.trim());
     if (n == null) return l10n.validation_enter_number;
@@ -86,10 +87,11 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
     return null;
   }
 
-  UserModel? _buildUserFromForm(UserModel current) {
+  UserModel _buildUserFromForm(UserModel current) {
     final age = int.tryParse(_ageController.text.trim());
     final childrenCount = int.tryParse(_childrenCountController.text.trim());
-    final youngest = int.tryParse(_youngestChildAgeController.text.trim());
+    final youngestText = _youngestChildAgeController.text.trim();
+    final youngest = youngestText.isEmpty ? null : youngestText;
 
     return current.copyWith(
       fullName: _fullNameController.text.trim().isEmpty
@@ -108,8 +110,8 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
       gender: _gender,
       childrenCount: childrenCount,
       youngestChildAgeMonths: (childrenCount != null && childrenCount > 0)
-          ? (youngest ?? 0)
-          : 0,
+          ? (youngest ?? '')
+          : '',
       isPregnant: _gender == 'female' ? _isPregnant : null,
     );
   }
@@ -117,6 +119,7 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+
     return BlocConsumer<ProfileCubit, ProfileState>(
       listener: (context, state) {
         if (state is ProfileError) {
@@ -124,10 +127,12 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
           final msg = state.errorType != null
               ? l10n.errorForType(state.errorType)
               : l10n.error_load_profile;
+
           ScaffoldMessenger.of(
             context,
           ).showSnackBar(SnackBar(content: Text(msg)));
         }
+
         if (state is ProfileLoaded &&
             !state.isUpdating &&
             _isSaving &&
@@ -194,8 +199,9 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
               ),
               _InfoRow(
                 l10n.user_youngest_age,
-                u.youngestChildAgeMonths != null
-                    ? '${u.youngestChildAgeMonths}'
+                (u.youngestChildAgeMonths != null &&
+                    u.youngestChildAgeMonths!.isNotEmpty)
+                    ? u.youngestChildAgeMonths!
                     : l10n.user_dash,
               ),
               _InfoRow(l10n.user_gender, _genderText(l10n, u.gender)),
@@ -224,11 +230,11 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
   }
 
   Widget _buildEditForm(
-    BuildContext context,
-    UserModel user,
-    AppLocalizations l10n,
-    bool isUpdating,
-  ) {
+      BuildContext context,
+      UserModel user,
+      AppLocalizations l10n,
+      bool isUpdating,
+      ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Form(
@@ -324,20 +330,21 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
                   color: AppColors.primary,
                 ),
               ),
-              keyboardType: TextInputType.number,
-              validator: (v) {
-                final count = int.tryParse(
-                  _childrenCountController.text.trim(),
-                );
-                if (count == null || count == 0) return null;
-                return _intValidator(
-                  v,
-                  emptyMsg: null,
-                  min: 0,
-                  max: 216,
-                  l10n: l10n,
-                );
-              },
+              keyboardType: TextInputType.text,
+              // validator: (v) {
+              //   final count = int.tryParse(
+              //     _childrenCountController.text.trim(),
+              //   );
+              //   if (count == null || count == 0) return null;
+              //
+              //   return _intValidator(
+              //     v,
+              //     emptyMsg: null,
+              //     min: 0,
+              //     max: 216,
+              //     l10n: l10n,
+              //   );
+              // },
             ),
             const SizedBox(height: 16),
             _card(
@@ -427,16 +434,14 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
                     onPressed: isUpdating
                         ? null
                         : () {
-                            if (_formKey.currentState?.validate() ?? false) {
-                              final updated = _buildUserFromForm(user);
-                              if (updated != null) {
-                                _isSaving = true;
-                                context.read<ProfileCubit>().updateProfile(
-                                  updated,
-                                );
-                              }
-                            }
-                          },
+                      if (_formKey.currentState?.validate() ?? false) {
+                        final updated = _buildUserFromForm(user);
+                        _isSaving = true;
+                        context.read<ProfileCubit>().updateProfile(
+                          updated,
+                        );
+                      }
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       shape: RoundedRectangleBorder(
@@ -445,20 +450,20 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
                     ),
                     child: isUpdating
                         ? const SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
                         : Text(
-                            l10n.save,
-                            style: const TextStyle(
-                              color: AppColors.textOnPrimary,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
+                      l10n.save,
+                      style: const TextStyle(
+                        color: AppColors.textOnPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ),
               ],
