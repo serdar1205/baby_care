@@ -635,14 +635,14 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
                 _formatDuration(_position),
                 style: const TextStyle(
                   fontSize: 12,
-                  color: AppColors.textHint,
+                  color: AppColors.primary,
                 ),
               ),
               Text(
                 _formatDuration(_duration),
                 style: const TextStyle(
                   fontSize: 12,
-                  color: AppColors.textHint,
+                  color: AppColors.primary,
                 ),
               ),
             ],

@@ -257,10 +257,13 @@ class _Content extends StatelessWidget {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              child: ImageWithShimmer(
-                imageUrl: urls[0],
-                width: double.infinity,
-                height: double.infinity,
+              child: GestureDetector(
+                onTap: () => _openImageFullscreen(context, urls, 0),
+                child: ImageWithShimmer(
+                  imageUrl: urls[0],
+                  width: double.infinity,
+                  height: double.infinity,
+                ),
               ),
             ),
           ),
@@ -310,10 +313,17 @@ class _Content extends StatelessWidget {
                           scrollDirection: Axis.horizontal,
                         ),
                         itemBuilder: (context, index, realIndex) {
-                          return ImageWithShimmer(
-                            imageUrl: sliderUrls[index],
-                            width: double.infinity,
-                            height: double.infinity,
+                          return GestureDetector(
+                            onTap: () => _openImageFullscreen(
+                              context,
+                              sliderUrls,
+                              index,
+                            ),
+                            child: ImageWithShimmer(
+                              imageUrl: sliderUrls[index],
+                              width: double.infinity,
+                              height: double.infinity,
+                            ),
                           );
                         },
                       ),
@@ -338,6 +348,113 @@ class _Content extends StatelessWidget {
         ),
       ),
     ];
+  }
+
+  static void _openImageFullscreen(
+    BuildContext context,
+    List<String> imageUrls,
+    int initialIndex,
+  ) {
+    if (imageUrls.isEmpty) return;
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => _FullscreenImageViewer(
+          imageUrls: imageUrls,
+          initialIndex: initialIndex,
+        ),
+      ),
+    );
+  }
+}
+
+class _FullscreenImageViewer extends StatefulWidget {
+  final List<String> imageUrls;
+  final int initialIndex;
+
+  const _FullscreenImageViewer({
+    required this.imageUrls,
+    required this.initialIndex,
+  });
+
+  @override
+  State<_FullscreenImageViewer> createState() => _FullscreenImageViewerState();
+}
+
+class _FullscreenImageViewerState extends State<_FullscreenImageViewer> {
+  late final PageController _pageController;
+  late int _currentIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialIndex;
+    _pageController = PageController(initialPage: widget.initialIndex);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: SafeArea(
+        child: Stack(
+          children: [
+            PageView.builder(
+              controller: _pageController,
+              itemCount: widget.imageUrls.length,
+              onPageChanged: (index) {
+                setState(() {
+                  _currentIndex = index;
+                });
+              },
+              itemBuilder: (context, index) {
+                return InteractiveViewer(
+                  minScale: 1,
+                  maxScale: 4,
+                  child: Center(
+                    child: ImageWithShimmer(
+                      imageUrl: widget.imageUrls[index],
+                      width: double.infinity,
+                      height: double.infinity,
+                    ),
+                  ),
+                );
+              },
+            ),
+            Positioned(
+              top: 8,
+              right: 8,
+              child: IconButton(
+                onPressed: () => Navigator.of(context).pop(),
+                icon: const Icon(Icons.close, color: Colors.white, size: 28),
+              ),
+            ),
+            if (widget.imageUrls.length > 1)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 16,
+                child: Center(
+                  child: Text(
+                    '${_currentIndex + 1}/${widget.imageUrls.length}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
