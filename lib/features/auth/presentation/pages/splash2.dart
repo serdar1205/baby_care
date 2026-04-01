@@ -42,7 +42,7 @@ class Splash2Page extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: Image.asset(
-                        ImageAssets.gelin,
+                        ImageAssets.logo2,
                         fit: BoxFit.contain,
                         height: 300,
                       ),

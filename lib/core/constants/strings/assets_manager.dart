@@ -7,6 +7,7 @@ class ImageAssets {
   static const String main = "$imagePath/main.png";
   static const String gelin = "$imagePath/gelin.png";
   static const String logo = "$imagePath/applogo.png";
+  static const String logo2 = "$imagePath/logo2.png";
   static const String splashBackground = "$imagePath/pink.jpg";
   static const String audio = "$imagePath/audio.jpg";
   static const String video = "$imagePath/video.jpg";

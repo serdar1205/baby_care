@@ -12,7 +12,7 @@
   "auth_enter_password": "Paroly giriziň",
   "auth_enter_full_name": "Adyňyzy we familiýaňyzy giriziň",
   "auth_min_password": "Iň az 6 nyşan",
-  "auth_create_password": "Paroly düzüň",
+  "auth_create_password": "Paroly özüňiz  düzmeli",
   "auth_password_six_digits": "Parol iň az 6 nyşan bolmaly",
   "auth_invalid_phone": "Dogry telefon belgini giriziň",
 
