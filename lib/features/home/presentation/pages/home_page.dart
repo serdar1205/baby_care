@@ -298,7 +298,7 @@ class _NewArticlesSectionState extends State<_NewArticlesSection> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
 
                 scrollDirection: Axis.horizontal,
-                itemCount: state.newArticles.length,
+                itemCount: state.newArticles.length > 3 ? 3 : state.newArticles.length,
                 separatorBuilder: (_, __) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
                   return SizedBox(
@@ -619,7 +619,7 @@ class _NewVideosSectionState extends State<_NewVideosSection> {
               child: ListView.separated(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 scrollDirection: Axis.horizontal,
-                itemCount: videos.length,
+                itemCount: videos.length > 3 ? 3 : videos.length,
                 separatorBuilder: (_, __) => const SizedBox(width: 10),
                 itemBuilder: (context, index) {
                   return SizedBox(
