@@ -184,9 +184,17 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
                       showPaywallBottomSheet(context);
                       return;
                     }
-                    context.push(
-                      '${AppRoutes.sections}/${category.id}?title=${Uri.encodeComponent(category.title)}',
-                    );
+
+
+                    if (category.hasSubCat) {
+                      context.push(
+                        '${AppRoutes.sections}/${category.id}?title=${Uri.encodeComponent(category.title)}',
+                      );
+                    } else {
+                      context.push(
+                        '/articles?categoryId=${category.id}&title=${Uri.encodeComponent(category.title)}',
+                      );
+                    }
                   },
                 ),
               );
