@@ -30,7 +30,7 @@ class _ProfilePageState extends State<ProfilePage> {
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(l10n.profile),
-       // actions: [const LanguageSwitcher(), const SizedBox(width: 8)],
+        // actions: [const LanguageSwitcher(), const SizedBox(width: 8)],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -48,7 +48,10 @@ class _ProfilePageState extends State<ProfilePage> {
           }),
           const SizedBox(height: 12),
 
-          ElevatedButton(onPressed: () {}, child: Text(l10n.subscription_buy)),
+          ElevatedButton(
+            onPressed: () => context.push(AppRoutes.subscriptionPayment),
+            child: Text(l10n.subscription_buy),
+          ),
 
           const SizedBox(height: 8),
 

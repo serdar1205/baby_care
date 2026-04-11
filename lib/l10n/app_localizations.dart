@@ -847,6 +847,114 @@ abstract class AppLocalizations {
   /// **'Online payment'**
   String get subscription_activation_online;
 
+  /// No description provided for @subscription_inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get subscription_inactive;
+
+  /// No description provided for @payment_method_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get payment_method_title;
+
+  /// No description provided for @payment_method_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how you want to pay for your subscription.'**
+  String get payment_method_subtitle;
+
+  /// No description provided for @payment_method_card_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank card'**
+  String get payment_method_card_title;
+
+  /// No description provided for @payment_method_card_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay online on a secure page inside the app.'**
+  String get payment_method_card_subtitle;
+
+  /// No description provided for @payment_method_transfer_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get payment_method_transfer_title;
+
+  /// No description provided for @payment_method_transfer_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay by transfer and confirm with the administrator.'**
+  String get payment_method_transfer_subtitle;
+
+  /// No description provided for @payment_transfer_page_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment by transfer'**
+  String get payment_transfer_page_title;
+
+  /// No description provided for @payment_transfer_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this option if you pay by bank transfer. After the transfer, call the administrator so your subscription can be activated.'**
+  String get payment_transfer_intro;
+
+  /// No description provided for @payment_transfer_admin_phone_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator phone'**
+  String get payment_transfer_admin_phone_label;
+
+  /// No description provided for @payment_transfer_step_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer the subscription amount using your bank\'s app or branch.'**
+  String get payment_transfer_step_1;
+
+  /// No description provided for @payment_transfer_step_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Call the administrator and say you paid by transfer.'**
+  String get payment_transfer_step_2;
+
+  /// No description provided for @payment_transfer_step_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention the phone number you use in this app so we can find your account.'**
+  String get payment_transfer_step_3;
+
+  /// No description provided for @payment_transfer_call_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Call administrator'**
+  String get payment_transfer_call_button;
+
+  /// No description provided for @payment_transfer_copy_number.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get payment_transfer_copy_number;
+
+  /// No description provided for @payment_transfer_number_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get payment_transfer_number_copied;
+
+  /// No description provided for @payment_webview_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Card payment'**
+  String get payment_webview_title;
+
+  /// No description provided for @error_load_checkout_url.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start card payment. Please try again.'**
+  String get error_load_checkout_url;
+
   /// No description provided for @payment_status_success.
   ///
   /// In en, this message translates to:

@@ -390,6 +390,60 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subscription_activation_online => 'Onlaýn töleg';
 
   @override
+  String get subscription_inactive => 'Aktiw däl';
+
+  @override
+  String get payment_method_title => 'Töleg usuly';
+
+  @override
+  String get payment_method_subtitle => 'Ýazylyşygy nädip tölemek isleýändigiňizi saýlaň.';
+
+  @override
+  String get payment_method_card_title => 'Bank karty arkaly';
+
+  @override
+  String get payment_method_card_subtitle => 'Programmanyň içinde howpsuz sahypada töleg.';
+
+  @override
+  String get payment_method_transfer_title => 'Töleg geçirmek arkaly';
+
+  @override
+  String get payment_method_transfer_subtitle => 'Bank geçirişi we dolandyryjy bilen tassyklama.';
+
+  @override
+  String get payment_transfer_page_title => 'Geçiriş bilen töleg';
+
+  @override
+  String get payment_transfer_intro => 'Bank geçirişi bilen töleýän bolsaňyz, bu usuly ulanyň. Geçirişden soň ýazylyşygy işjeňleşdirmek üçin dolandyryja jaň ediň.';
+
+  @override
+  String get payment_transfer_admin_phone_label => 'Dolandyryjynyň telefony';
+
+  @override
+  String get payment_transfer_step_1 => 'Ýazylyşygyň mukdaryny bank programmasy ýa-da bölümi arkaly geçiriň.';
+
+  @override
+  String get payment_transfer_step_2 => 'Dolandyryja jaň ediň we geçiriş bilen töleýändigiňizi aýdyň.';
+
+  @override
+  String get payment_transfer_step_3 => 'Bu programmada görkezen telefon belgiňizi aýdyň, hasabyňyzy tapyň.';
+
+  @override
+  String get payment_transfer_call_button => 'Dolandyryja jaň et';
+
+  @override
+  String get payment_transfer_copy_number => 'Belgini göçür';
+
+  @override
+  String get payment_transfer_number_copied => 'Belgi göçürildi';
+
+  @override
+  String get payment_webview_title => 'Kart bilen töleg';
+
+  @override
+  String get error_load_checkout_url => 'Kart bilen tölege başlap bolmady. Täzeden synanyşyň.';
+
+  @override
   String get payment_status_success => 'Üstünlikli';
 
   @override

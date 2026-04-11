@@ -24,6 +24,10 @@ import 'package:baby_care/features/media/presentation/state/media_files_cubit.da
 import 'package:baby_care/features/profile/data/profile_api.dart';
 import 'package:baby_care/features/profile/data/profile_repository.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
+import 'package:baby_care/features/subscriprion/data/subscription_payment_api.dart';
+import 'package:baby_care/features/subscriprion/data/subscription_payment_repository_impl.dart';
+import 'package:baby_care/features/subscriprion/domain/subscription_payment_repository.dart';
+import 'package:baby_care/features/subscriprion/presentation/state/subscription_card_checkout/subscription_card_checkout_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -66,6 +70,9 @@ Future<void> initLocator() async {
 
   locator.registerLazySingleton<ArticlesApi>(() => ArticlesApi(locator()));
   locator.registerLazySingleton<ProfileApi>(() => ProfileApi(locator()));
+  locator.registerLazySingleton<SubscriptionPaymentApi>(
+    () => SubscriptionPaymentApi(locator()),
+  );
   locator.registerLazySingleton<BannerRemoteDataSource>(
     () => BannerRemoteDataSource(locator<DioClient>().dio),
   );
@@ -82,6 +89,9 @@ Future<void> initLocator() async {
   );
   locator.registerLazySingleton<ProfileRepository>(
     () => ProfileRepository(locator()),
+  );
+  locator.registerLazySingleton<SubscriptionPaymentRepository>(
+    () => SubscriptionPaymentRepositoryImpl(locator<SubscriptionPaymentApi>()),
   );
 
   locator.registerLazySingleton<BannerRepository>(
@@ -115,5 +125,9 @@ Future<void> initLocator() async {
   locator.registerFactory<MediaFilesCubit>(() => MediaFilesCubit(locator()));
   locator.registerFactory<ArticleDetailsCubit>(
     () => ArticleDetailsCubit(locator()),
+  );
+  locator.registerFactory<SubscriptionCardCheckoutCubit>(
+    () =>
+        SubscriptionCardCheckoutCubit(locator<SubscriptionPaymentRepository>()),
   );
 }

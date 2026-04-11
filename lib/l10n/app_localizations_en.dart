@@ -390,6 +390,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscription_activation_online => 'Online payment';
 
   @override
+  String get subscription_inactive => 'Inactive';
+
+  @override
+  String get payment_method_title => 'Payment method';
+
+  @override
+  String get payment_method_subtitle => 'Choose how you want to pay for your subscription.';
+
+  @override
+  String get payment_method_card_title => 'Bank card';
+
+  @override
+  String get payment_method_card_subtitle => 'Pay online on a secure page inside the app.';
+
+  @override
+  String get payment_method_transfer_title => 'Bank transfer';
+
+  @override
+  String get payment_method_transfer_subtitle => 'Pay by transfer and confirm with the administrator.';
+
+  @override
+  String get payment_transfer_page_title => 'Payment by transfer';
+
+  @override
+  String get payment_transfer_intro => 'Use this option if you pay by bank transfer. After the transfer, call the administrator so your subscription can be activated.';
+
+  @override
+  String get payment_transfer_admin_phone_label => 'Administrator phone';
+
+  @override
+  String get payment_transfer_step_1 => 'Transfer the subscription amount using your bank\'s app or branch.';
+
+  @override
+  String get payment_transfer_step_2 => 'Call the administrator and say you paid by transfer.';
+
+  @override
+  String get payment_transfer_step_3 => 'Mention the phone number you use in this app so we can find your account.';
+
+  @override
+  String get payment_transfer_call_button => 'Call administrator';
+
+  @override
+  String get payment_transfer_copy_number => 'Copy number';
+
+  @override
+  String get payment_transfer_number_copied => 'Number copied';
+
+  @override
+  String get payment_webview_title => 'Card payment';
+
+  @override
+  String get error_load_checkout_url => 'Could not start card payment. Please try again.';
+
+  @override
   String get payment_status_success => 'Success';
 
   @override

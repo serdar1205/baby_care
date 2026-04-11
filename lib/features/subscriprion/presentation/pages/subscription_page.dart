@@ -1,3 +1,4 @@
+import 'package:baby_care/core/ui/restart_widget.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
@@ -6,64 +7,91 @@ import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 class SubscriptionDetailsPage extends StatelessWidget {
   const SubscriptionDetailsPage({super.key});
+
+  static String _formatDate(BuildContext context, DateTime? date) {
+    if (date == null) return '—';
+    final tag = Localizations.localeOf(context).toLanguageTag();
+    return DateFormat.yMMMd(tag).format(date);
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return SplashBackground(
       child: Scaffold(
-          backgroundColor: Colors.transparent,
-
+        backgroundColor: Colors.transparent,
         appBar: AppBar(title: Text(l10n.subscription_title)),
-
-        body: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            _card(
-              children: [
-                _InfoRow(l10n.subscription_status, l10n.subscription_active),
-                _InfoRow(l10n.subscription_expiry, '2026-03-17'),
-                _InfoRow(l10n.subscription_plan, l10n.subscription_plan_price),
-                _InfoRow(
-                  l10n.subscription_activation_method,
-                  l10n.subscription_activation_online,
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            SizedBox(
-              height: 48,
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: ()async {
-                  // TODO: open subscription/payment page
-           final       profileCubit =     context.read<ProfileCubit>();
-           final router = GoRouter.of(context);
-
-
-                await profileCubit.refresh();
-
-                final profileState = profileCubit.state;
-                if (profileState is ProfileLoaded && profileState.user.isSubscribed) {
-                  if (!context.mounted) return;
-                  // RestartWidget.restartApp(router);
-                  router.go(AppRoutes.splash1);
-                }
-
-                },
-                child: Text(l10n.subscription_renew),
-              ),
-            ),
-          ],
+        body: BlocBuilder<ProfileCubit, ProfileState>(
+          builder: (context, profileState) {
+            if (profileState is ProfileLoaded) {
+              final user = profileState.user;
+              final statusLabel = user.isSubscribed
+                  ? l10n.subscription_active
+                  : l10n.subscription_inactive;
+              final expiry = user.isSubscribed
+                  ? _formatDate(context, user.subscriptionEndsAt)
+                  : '—';
+              return ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  _SummaryCard(
+                    children: [
+                      _InfoRow(l10n.subscription_status, statusLabel),
+                      _InfoRow(l10n.subscription_expiry, expiry),
+                      _InfoRow(
+                        l10n.subscription_plan,
+                        l10n.subscription_plan_price,
+                      ),
+                      _InfoRow(
+                        l10n.subscription_activation_method,
+                        l10n.subscription_activation_online,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  SizedBox(
+                    height: 48,
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        await context.push(AppRoutes.subscriptionPayment);
+                        if (!context.mounted) return;
+                        final profileCubit = context.read<ProfileCubit>();
+                        await profileCubit.refresh();
+                        final next = profileCubit.state;
+                        if (next is ProfileLoaded && next.user.isSubscribed) {
+                          if (!context.mounted) return;
+                          RestartWidget.restartApp(context);
+                        }
+                      },
+                      child: Text(l10n.subscription_renew),
+                    ),
+                  ),
+                ],
+              );
+            }
+            if (profileState is ProfileError) {
+              return Center(child: Text(l10n.error_load_profile));
+            }
+            return const Center(child: CircularProgressIndicator());
+          },
         ),
       ),
     );
   }
+}
 
-  Widget _card({required List<Widget> children}) {
+class _SummaryCard extends StatelessWidget {
+  const _SummaryCard({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -77,10 +105,10 @@ class SubscriptionDetailsPage extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
+  const _InfoRow(this.label, this.value);
+
   final String label;
   final String value;
-
-  const _InfoRow(this.label, this.value);
 
   @override
   Widget build(BuildContext context) {

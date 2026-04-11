@@ -390,6 +390,60 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subscription_activation_online => 'Онлайн-оплата';
 
   @override
+  String get subscription_inactive => 'Не активна';
+
+  @override
+  String get payment_method_title => 'Способ оплаты';
+
+  @override
+  String get payment_method_subtitle => 'Выберите, как вы хотите оплатить подписку.';
+
+  @override
+  String get payment_method_card_title => 'Банковская карта';
+
+  @override
+  String get payment_method_card_subtitle => 'Оплата на защищённой странице внутри приложения.';
+
+  @override
+  String get payment_method_transfer_title => 'Оплата переводом';
+
+  @override
+  String get payment_method_transfer_subtitle => 'Перевод в банке и подтверждение у администратора.';
+
+  @override
+  String get payment_transfer_page_title => 'Оплата через перевод';
+
+  @override
+  String get payment_transfer_intro => 'Этот способ подходит, если вы оплачиваете банковским переводом. После перевода позвоните администратору, чтобы активировать подписку.';
+
+  @override
+  String get payment_transfer_admin_phone_label => 'Телефон администратора';
+
+  @override
+  String get payment_transfer_step_1 => 'Переведите сумму подписки через приложение банка или отделение банка.';
+
+  @override
+  String get payment_transfer_step_2 => 'Позвоните администратору и сообщите, что оплатили переводом.';
+
+  @override
+  String get payment_transfer_step_3 => 'Назовите номер телефона, который вы указали в этом приложении, чтобы мы нашли ваш аккаунт.';
+
+  @override
+  String get payment_transfer_call_button => 'Позвонить администратору';
+
+  @override
+  String get payment_transfer_copy_number => 'Скопировать номер';
+
+  @override
+  String get payment_transfer_number_copied => 'Номер скопирован';
+
+  @override
+  String get payment_webview_title => 'Оплата картой';
+
+  @override
+  String get error_load_checkout_url => 'Не удалось начать оплату картой. Попробуйте снова.';
+
+  @override
   String get payment_status_success => 'Успешно';
 
   @override

@@ -36,13 +36,14 @@ Future<bool> canAccessSubscribedContent(BuildContext context) async {
   profileCubit.refresh();
 
   final nextState = await profileCubit.stream.firstWhere(
-        (s) => s is ProfileLoaded || s is ProfileError,
+    (s) => s is ProfileLoaded || s is ProfileError,
   );
 
   if (!context.mounted) return false;
   if (nextState is ProfileLoaded) return nextState.user.isSubscribed;
   return false;
 }
+
 class _PaywallBottomSheet extends StatelessWidget {
   const _PaywallBottomSheet();
 
@@ -52,7 +53,7 @@ class _PaywallBottomSheet extends StatelessWidget {
 
     Navigator.of(context).pop();
 
-    await context.push(AppRoutes.subscription);
+    await context.push(AppRoutes.subscriptionPayment);
 
     // After an await, the widget may be gone — always guard with mounted.
     if (!context.mounted) return;
@@ -75,7 +76,7 @@ class _PaywallBottomSheet extends StatelessWidget {
     final isLoaded = profileState is ProfileLoaded;
     final isSubscribed = isLoaded && (profileState).user.isSubscribed;
 
-// Authenticated but profile not yet loaded — treat as expired, not unauthenticated
+    // Authenticated but profile not yet loaded — treat as expired, not unauthenticated
     final isExpired = isAuthenticated && (!isLoaded || !isSubscribed);
 
     final String title = isExpired

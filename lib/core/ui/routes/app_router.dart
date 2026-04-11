@@ -21,8 +21,12 @@ import 'package:baby_care/features/media/presentation/pages/video_player_page.da
 import 'package:baby_care/features/media/presentation/pages/media_items_page.dart';
 import 'package:baby_care/features/media/presentation/pages/media_page.dart';
 import 'package:baby_care/features/media/presentation/state/media_files_cubit.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/bank_transfer_payment_page.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/payment_method_page.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/payment_result_page.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/subscription_checkout_webview_page.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/subscription_page.dart';
+import 'package:baby_care/features/subscriprion/presentation/state/subscription_card_checkout/subscription_card_checkout_cubit.dart';
 import 'package:baby_care/features/user/presentation/page/user_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -256,6 +260,31 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.subscription,
         builder: (context, state) => SubscriptionDetailsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptionPayment,
+        builder: (context, state) => BlocProvider(
+          create: (_) => locator<SubscriptionCardCheckoutCubit>(),
+          child: const PaymentMethodPage(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptionPaymentWeb,
+        builder: (context, state) {
+          final extra = state.extra;
+          final l10n = AppLocalizations.of(context)!;
+          if (extra is! Uri) {
+            return Scaffold(
+              appBar: AppBar(title: Text(l10n.error_generic)),
+              body: Center(child: Text(l10n.error_unknown)),
+            );
+          }
+          return SubscriptionCheckoutWebViewPage(checkoutUri: extra);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptionPaymentTransfer,
+        builder: (context, state) => const BankTransferPaymentPage(),
       ),
       GoRoute(
         path: AppRoutes.payments,

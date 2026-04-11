@@ -1,12 +1,14 @@
 class ApiEndpoints {
-  // static const baseUrl = 'http://192.168.50.72:8000/api';
-  // static const baseUrl = 'http://baby.it-helper-tm.ru/api';
+  // static const baseUrl = 'http://192.168.31.64:8000/api';
   static const baseUrl = 'https://babejigiminidegi.com.tm/api';
   static const register = '/register';
   static const login = '/login';
 
   static const logout = '/logout';
   static const profile = '/profile';
+
+  /// Returns a URL to open in a WebView for card checkout (JSON shape parsed in app).
+  static const subscriptionCardCheckout = '/subscription/payment-url';
   static const rootCategories = '/article-categories/roots';
   static const mainCategories = '/article-categories/main';
   static const newArticles = '/new-articles';
