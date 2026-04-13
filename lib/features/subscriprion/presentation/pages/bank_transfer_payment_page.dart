@@ -105,7 +105,7 @@ class BankTransferPaymentPage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              'Telefon arkaly toleg etmegin tapgyrlary:',
+              'Telefon arkaly töleg etmegiň tapgyrlary:',
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary,
@@ -126,32 +126,41 @@ class BankTransferPaymentPage extends StatelessWidget {
             const SizedBox(height: 12),
             _buildTariffSection(context, l10n),
             const SizedBox(height: 24),
-            _StepRow(index: 1, text: 'Tarifler bilen tanysyn we saylan.'),
+            _StepRow(index: 1, text: 'Tarifler bilen tanysyň we saýlaň.'),
             const SizedBox(height: 10),
             _StepRow(
               index: 2,
-              text: 'Gorkezilen belga saylan tarifinizin pul mukdaryny gecirin',
+              text: 'Görkezilen belgä saýlan tarifiňiziň pul mukdaryny geçiriň',
             ),
             const SizedBox(height: 10),
             _StepRow(
               index: 3,
               text:
-                  ' Gecirim baradaky smsi skrinşot edip imodan gorkezilen belga ugradyn.',
+                  'Geçirim baradaky smsi skrinşot edip imodan görkezilen belgä ugradyň.',
             ),
 
             const SizedBox(height: 10),
-            _StepRow(index: 4, text: 'Imodan size giris kody beriler.'),
+            _StepRow(index: 4, text: 'Imodan size giriş kody beriler.'),
 
             const SizedBox(height: 10),
             _StepRow(
               index: 5,
-              text: 'Giris kodyny yazyp programma gosuly bilersiniz.',
+              text: 'Giriş koduny ýazyp programma goşulyp bilersiňiz.',
             ),
 
             const SizedBox(height: 28),
-            const _TariffCard(
-              line: 'Toleg etmek we sorag-jogap uçin \n+99362617535',
+            const Text(
+              'Töleg etmek we sorag-jogap üçin:',
+              style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 16,
+                color: AppColors.textPrimary,
+                height: 1.35,
+              ),
             ),
+            const SizedBox(height: 10),
+
+            _TariffCard(line: '+993 62617535')
           ],
         ),
       ),
@@ -192,7 +201,7 @@ class _TariffCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.border),
       ),
-      child: Text(
+      child: SelectableText(
         line,
         style: const TextStyle(
           fontWeight: FontWeight.w800,

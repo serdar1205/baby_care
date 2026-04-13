@@ -411,7 +411,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_method_transfer_subtitle => 'Bank geçirişi we dolandyryjy bilen tassyklama.';
 
   @override
-  String get payment_transfer_page_title => 'Geçiriş bilen töleg';
+  String get payment_transfer_page_title => 'Telefon arkaly töleg';
 
   @override
   String get payment_transfer_intro => 'Bank geçirişi bilen töleýän bolsaňyz, bu usuly ulanyň. Geçirişden soň ýazylyşygy işjeňleşdirmek üçin dolandyryja jaň ediň.';
@@ -438,7 +438,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_transfer_number_copied => 'Belgi göçürildi';
 
   @override
-  String get payment_transfer_tariffs_title => 'Tarifler';
+  String get payment_transfer_tariffs_title => 'Tarifler:';
 
   @override
   String payment_transfer_tariff_1_month(int price) {

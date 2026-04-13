@@ -162,7 +162,7 @@
   "payment_transfer_call_button": "Dolandyryja jaň et",
   "payment_transfer_copy_number": "Belgini göçür",
   "payment_transfer_number_copied": "Belgi göçürildi",
-  "payment_transfer_tariffs_title": "Tarifler",
+  "payment_transfer_tariffs_title": "Tarifler:",
   "payment_transfer_tariff_1_month": "1 aýlyk — {price} TMT",
   "@payment_transfer_tariff_1_month": {
     "placeholders": {
