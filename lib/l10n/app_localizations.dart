@@ -943,6 +943,30 @@ abstract class AppLocalizations {
   /// **'Number copied'**
   String get payment_transfer_number_copied;
 
+  /// No description provided for @payment_transfer_tariffs_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tariffs'**
+  String get payment_transfer_tariffs_title;
+
+  /// No description provided for @payment_transfer_tariff_1_month.
+  ///
+  /// In en, this message translates to:
+  /// **'1 month — {price} TMT'**
+  String payment_transfer_tariff_1_month(int price);
+
+  /// No description provided for @payment_transfer_tariff_3_months.
+  ///
+  /// In en, this message translates to:
+  /// **'3 months — {price} TMT'**
+  String payment_transfer_tariff_3_months(int price);
+
+  /// No description provided for @payment_transfer_tariff_6_months.
+  ///
+  /// In en, this message translates to:
+  /// **'6 months — {price} TMT'**
+  String payment_transfer_tariff_6_months(int price);
+
   /// No description provided for @payment_webview_title.
   ///
   /// In en, this message translates to:

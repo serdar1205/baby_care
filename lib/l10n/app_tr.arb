@@ -147,11 +147,11 @@
   "subscription_activation_method": "Aktiwleşdiriliş usuly",
   "subscription_activation_online": "Onlaýn töleg",
   "subscription_inactive": "Aktiw däl",
-  "payment_method_title": "Töleg usuly",
+  "payment_method_title": "Töleg görnüşi",
   "payment_method_subtitle": "Ýazylyşygy nädip tölemek isleýändigiňizi saýlaň.",
   "payment_method_card_title": "Bank karty arkaly",
   "payment_method_card_subtitle": "Programmanyň içinde howpsuz sahypada töleg.",
-  "payment_method_transfer_title": "Töleg geçirmek arkaly",
+  "payment_method_transfer_title": "Telefon arkaly töleg etmek",
   "payment_method_transfer_subtitle": "Bank geçirişi we dolandyryjy bilen tassyklama.",
   "payment_transfer_page_title": "Geçiriş bilen töleg",
   "payment_transfer_intro": "Bank geçirişi bilen töleýän bolsaňyz, bu usuly ulanyň. Geçirişden soň ýazylyşygy işjeňleşdirmek üçin dolandyryja jaň ediň.",
@@ -162,6 +162,31 @@
   "payment_transfer_call_button": "Dolandyryja jaň et",
   "payment_transfer_copy_number": "Belgini göçür",
   "payment_transfer_number_copied": "Belgi göçürildi",
+  "payment_transfer_tariffs_title": "Tarifler",
+  "payment_transfer_tariff_1_month": "1 aýlyk — {price} TMT",
+  "@payment_transfer_tariff_1_month": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "payment_transfer_tariff_3_months": "3 aýlyk — {price} TMT",
+  "@payment_transfer_tariff_3_months": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "payment_transfer_tariff_6_months": "6 aýlyk — {price} TMT",
+  "@payment_transfer_tariff_6_months": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
   "payment_webview_title": "Kart bilen töleg",
   "error_load_checkout_url": "Kart bilen tölege başlap bolmady. Täzeden synanyşyň.",
   "payment_status_success": "Üstünlikli",

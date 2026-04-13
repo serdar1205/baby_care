@@ -393,7 +393,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subscription_inactive => 'Aktiw däl';
 
   @override
-  String get payment_method_title => 'Töleg usuly';
+  String get payment_method_title => 'Töleg görnüşi';
 
   @override
   String get payment_method_subtitle => 'Ýazylyşygy nädip tölemek isleýändigiňizi saýlaň.';
@@ -405,7 +405,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_method_card_subtitle => 'Programmanyň içinde howpsuz sahypada töleg.';
 
   @override
-  String get payment_method_transfer_title => 'Töleg geçirmek arkaly';
+  String get payment_method_transfer_title => 'Telefon arkaly töleg etmek';
 
   @override
   String get payment_method_transfer_subtitle => 'Bank geçirişi we dolandyryjy bilen tassyklama.';
@@ -436,6 +436,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get payment_transfer_number_copied => 'Belgi göçürildi';
+
+  @override
+  String get payment_transfer_tariffs_title => 'Tarifler';
+
+  @override
+  String payment_transfer_tariff_1_month(int price) {
+    return '1 aýlyk — $price TMT';
+  }
+
+  @override
+  String payment_transfer_tariff_3_months(int price) {
+    return '3 aýlyk — $price TMT';
+  }
+
+  @override
+  String payment_transfer_tariff_6_months(int price) {
+    return '6 aýlyk — $price TMT';
+  }
 
   @override
   String get payment_webview_title => 'Kart bilen töleg';

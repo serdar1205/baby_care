@@ -27,6 +27,7 @@ import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart
 import 'package:baby_care/features/subscriprion/data/subscription_payment_api.dart';
 import 'package:baby_care/features/subscriprion/data/subscription_payment_repository_impl.dart';
 import 'package:baby_care/features/subscriprion/domain/subscription_payment_repository.dart';
+import 'package:baby_care/features/subscriprion/presentation/state/subscription/subscription_cubit.dart';
 import 'package:baby_care/features/subscriprion/presentation/state/subscription_card_checkout/subscription_card_checkout_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -129,5 +130,8 @@ Future<void> initLocator() async {
   locator.registerFactory<SubscriptionCardCheckoutCubit>(
     () =>
         SubscriptionCardCheckoutCubit(locator<SubscriptionPaymentRepository>()),
+  );
+  locator.registerFactory<SubscriptionCubit>(
+    () => SubscriptionCubit(locator<SubscriptionPaymentRepository>()),
   );
 }

@@ -438,6 +438,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payment_transfer_number_copied => 'Number copied';
 
   @override
+  String get payment_transfer_tariffs_title => 'Tariffs';
+
+  @override
+  String payment_transfer_tariff_1_month(int price) {
+    return '1 month — $price TMT';
+  }
+
+  @override
+  String payment_transfer_tariff_3_months(int price) {
+    return '3 months — $price TMT';
+  }
+
+  @override
+  String payment_transfer_tariff_6_months(int price) {
+    return '6 months — $price TMT';
+  }
+
+  @override
   String get payment_webview_title => 'Card payment';
 
   @override

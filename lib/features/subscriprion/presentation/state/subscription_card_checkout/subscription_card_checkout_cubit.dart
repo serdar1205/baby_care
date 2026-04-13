@@ -12,9 +12,9 @@ class SubscriptionCardCheckoutCubit
 
   final SubscriptionPaymentRepository _repository;
 
-  Future<void> requestCheckoutUrl() async {
+  Future<void> requestCheckoutUrl({required int planId}) async {
     emit(const SubscriptionCardCheckoutLoading());
-    final result = await _repository.getCardCheckoutUrl();
+    final result = await _repository.initiateCardPayment(planId: planId);
     if (result.isSuccess && result.data != null) {
       emit(SubscriptionCardCheckoutReady(result.data!));
       return;

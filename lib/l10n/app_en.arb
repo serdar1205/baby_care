@@ -156,6 +156,31 @@
   "payment_transfer_call_button": "Call administrator",
   "payment_transfer_copy_number": "Copy number",
   "payment_transfer_number_copied": "Number copied",
+  "payment_transfer_tariffs_title": "Tariffs",
+  "payment_transfer_tariff_1_month": "1 month — {price} TMT",
+  "@payment_transfer_tariff_1_month": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "payment_transfer_tariff_3_months": "3 months — {price} TMT",
+  "@payment_transfer_tariff_3_months": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "payment_transfer_tariff_6_months": "6 months — {price} TMT",
+  "@payment_transfer_tariff_6_months": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
   "payment_webview_title": "Card payment",
   "error_load_checkout_url": "Could not start card payment. Please try again.",
   "payment_status_success": "Success",

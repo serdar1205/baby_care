@@ -26,6 +26,7 @@ import 'package:baby_care/features/subscriprion/presentation/pages/payment_metho
 import 'package:baby_care/features/subscriprion/presentation/pages/payment_result_page.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/subscription_checkout_webview_page.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/subscription_page.dart';
+import 'package:baby_care/features/subscriprion/presentation/state/subscription/subscription_cubit.dart';
 import 'package:baby_care/features/subscriprion/presentation/state/subscription_card_checkout/subscription_card_checkout_cubit.dart';
 import 'package:baby_care/features/user/presentation/page/user_page.dart';
 import 'package:flutter/material.dart';
@@ -259,12 +260,22 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.subscription,
-        builder: (context, state) => SubscriptionDetailsPage(),
+        builder: (context, state) => BlocProvider(
+          create: (_) => locator<SubscriptionCubit>()..loadPlans(),
+          child: const SubscriptionDetailsPage(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.subscriptionPayment,
-        builder: (context, state) => BlocProvider(
-          create: (_) => locator<SubscriptionCardCheckoutCubit>(),
+        builder: (context, state) => MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) => locator<SubscriptionCardCheckoutCubit>(),
+            ),
+            BlocProvider(
+              create: (_) => locator<SubscriptionCubit>()..loadPlans(),
+            ),
+          ],
           child: const PaymentMethodPage(),
         ),
       ),
@@ -284,7 +295,10 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.subscriptionPaymentTransfer,
-        builder: (context, state) => const BankTransferPaymentPage(),
+        builder: (context, state) => BlocProvider(
+          create: (_) => locator<SubscriptionCubit>()..loadPlans(),
+          child: const BankTransferPaymentPage(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.payments,

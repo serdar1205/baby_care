@@ -1,43 +1,96 @@
 import 'package:baby_care/core/constants/subscription_payment_constants.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/features/subscriprion/domain/subscription_plan.dart';
+import 'package:baby_care/features/subscriprion/presentation/state/subscription/subscription_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BankTransferPaymentPage extends StatelessWidget {
   const BankTransferPaymentPage({super.key});
 
-  Future<void> _callAdmin(BuildContext context) async {
-    final uri = SubscriptionPaymentConstants.adminPhoneDialUri;
-    if (!await canLaunchUrl(uri)) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.error_unknown)),
-      );
-      return;
-    }
-    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!context.mounted) return;
-    if (!launched) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.error_unknown)),
-      );
+  String _fallbackTariffLine(AppLocalizations l10n, BankTransferTariff t) {
+    switch (t.durationMonths) {
+      case 1:
+        return l10n.payment_transfer_tariff_1_month(t.priceTmt);
+      case 3:
+        return l10n.payment_transfer_tariff_3_months(t.priceTmt);
+      case 6:
+        return l10n.payment_transfer_tariff_6_months(t.priceTmt);
+      default:
+        throw StateError('Unknown bank transfer tariff: ${t.durationMonths}');
     }
   }
 
-  Future<void> _copyNumber(BuildContext context) async {
-    await Clipboard.setData(
-      const ClipboardData(text: SubscriptionPaymentConstants.adminPhoneDisplay),
-    );
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          AppLocalizations.of(context)!.payment_transfer_number_copied,
-        ),
-      ),
+  String _planTitle(BuildContext context, SubscriptionPlan plan) {
+    final code = Localizations.localeOf(context).languageCode.toLowerCase();
+    final ru = plan.nameRu.trim();
+    final tm = plan.nameTm.trim();
+    if (code == 'ru') {
+      if (ru.isNotEmpty) return ru;
+      if (tm.isNotEmpty) return tm;
+    } else {
+      if (tm.isNotEmpty) return tm;
+      if (ru.isNotEmpty) return ru;
+    }
+    return '${plan.days} days';
+  }
+
+  String _priceLabel(double value) {
+    if (value == value.roundToDouble()) {
+      return value.toStringAsFixed(0);
+    }
+    return value.toStringAsFixed(2);
+  }
+
+  List<String> _fallbackTariffs(AppLocalizations l10n) {
+    return SubscriptionPaymentConstants.bankTransferTariffs
+        .map((tariff) => _fallbackTariffLine(l10n, tariff))
+        .toList(growable: false);
+  }
+
+  Widget _buildTariffSection(BuildContext context, AppLocalizations l10n) {
+    return BlocBuilder<SubscriptionCubit, SubscriptionState>(
+      builder: (context, state) {
+        if (state is SubscriptionLoading || state is SubscriptionIdle) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        if (state is SubscriptionSuccess) {
+          final lines = state.plans
+              .map(
+                (plan) =>
+                    '${_planTitle(context, plan)} - ${_priceLabel(plan.price)} ${plan.currency}',
+              )
+              .toList(growable: false);
+          return _TariffList(lines: lines);
+        }
+
+        if (state is SubscriptionFailure) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                state.message,
+                style: const TextStyle(color: AppColors.textSecondary),
+              ),
+              const SizedBox(height: 8),
+              _TariffList(lines: _fallbackTariffs(l10n)),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () => context.read<SubscriptionCubit>().loadPlans(),
+                child: const Text('Retry'),
+              ),
+            ],
+          );
+        }
+
+        return _TariffList(lines: _fallbackTariffs(l10n));
+      },
     );
   }
 
@@ -52,32 +105,52 @@ class BankTransferPaymentPage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           children: [
             Text(
-              l10n.payment_transfer_intro,
+              'Telefon arkaly toleg etmegin tapgyrlary:',
               style: const TextStyle(
                 fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary,
                 height: 1.35,
+                fontSize: 16,
               ),
-            ),
-            const SizedBox(height: 16),
-            _NumberCard(
-              label: l10n.payment_transfer_admin_phone_label,
-              onCopy: () => _copyNumber(context),
             ),
             const SizedBox(height: 20),
-            _StepRow(index: 1, text: l10n.payment_transfer_step_1),
-            const SizedBox(height: 10),
-            _StepRow(index: 2, text: l10n.payment_transfer_step_2),
-            const SizedBox(height: 10),
-            _StepRow(index: 3, text: l10n.payment_transfer_step_3),
-            const SizedBox(height: 28),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: ElevatedButton(
-                onPressed: () => _callAdmin(context),
-                child: Text(l10n.payment_transfer_call_button),
+            Text(
+              l10n.payment_transfer_tariffs_title,
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+                fontSize: 15,
+                height: 1.35,
               ),
+            ),
+            const SizedBox(height: 12),
+            _buildTariffSection(context, l10n),
+            const SizedBox(height: 24),
+            _StepRow(index: 1, text: 'Tarifler bilen tanysyn we saylan.'),
+            const SizedBox(height: 10),
+            _StepRow(
+              index: 2,
+              text: 'Gorkezilen belga saylan tarifinizin pul mukdaryny gecirin',
+            ),
+            const SizedBox(height: 10),
+            _StepRow(
+              index: 3,
+              text:
+                  ' Gecirim baradaky smsi skrinşot edip imodan gorkezilen belga ugradyn.',
+            ),
+
+            const SizedBox(height: 10),
+            _StepRow(index: 4, text: 'Imodan size giris kody beriler.'),
+
+            const SizedBox(height: 10),
+            _StepRow(
+              index: 5,
+              text: 'Giris kodyny yazyp programma gosuly bilersiniz.',
+            ),
+
+            const SizedBox(height: 28),
+            const _TariffCard(
+              line: 'Toleg etmek we sorag-jogap uçin \n+99362617535',
             ),
           ],
         ),
@@ -86,51 +159,47 @@ class BankTransferPaymentPage extends StatelessWidget {
   }
 }
 
-class _NumberCard extends StatelessWidget {
-  const _NumberCard({required this.label, required this.onCopy});
+class _TariffList extends StatelessWidget {
+  const _TariffList({required this.lines});
 
-  final String label;
-  final VoidCallback onCopy;
+  final List<String> lines;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      children: [
+        for (var i = 0; i < lines.length; i++) ...[
+          if (i != 0) const SizedBox(height: 12),
+          _TariffCard(line: lines[i]),
+        ],
+      ],
+    );
+  }
+}
+
+class _TariffCard extends StatelessWidget {
+  const _TariffCard({required this.line});
+
+  final String line;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: AppColors.border),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 8),
-          SelectableText(
-            SubscriptionPaymentConstants.adminPhoneDisplay,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              onPressed: onCopy,
-              icon: const Icon(Icons.copy_rounded, size: 20),
-              label: Text(l10n.payment_transfer_copy_number),
-            ),
-          ),
-        ],
+      child: Text(
+        line,
+        style: const TextStyle(
+          fontWeight: FontWeight.w800,
+          fontSize: 16,
+          color: AppColors.textPrimary,
+          height: 1.35,
+        ),
       ),
     );
   }

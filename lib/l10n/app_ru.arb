@@ -155,6 +155,31 @@
   "payment_transfer_call_button": "Позвонить администратору",
   "payment_transfer_copy_number": "Скопировать номер",
   "payment_transfer_number_copied": "Номер скопирован",
+  "payment_transfer_tariffs_title": "Тарифы",
+  "payment_transfer_tariff_1_month": "1 месяц — {price} TMT",
+  "@payment_transfer_tariff_1_month": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "payment_transfer_tariff_3_months": "3 месяца — {price} TMT",
+  "@payment_transfer_tariff_3_months": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "payment_transfer_tariff_6_months": "6 месяцев — {price} TMT",
+  "@payment_transfer_tariff_6_months": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
   "payment_webview_title": "Оплата картой",
   "error_load_checkout_url": "Не удалось начать оплату картой. Попробуйте снова.",
   "payment_status_success": "Успешно",
