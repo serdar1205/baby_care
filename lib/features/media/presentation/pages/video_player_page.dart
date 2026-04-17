@@ -132,6 +132,9 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
         looping: false,
         allowFullScreen: true,
         allowMuting: true,
+        // Hide overflow options menu (three dots) to avoid overlap with
+        // top-right lock control in fullscreen landscape.
+        showOptions: false,
         showControlsOnInitialize: true,
         errorBuilder: (context, errorMessage) {
           return Center(
