@@ -402,6 +402,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_method_card_title => 'Bank karty arkaly';
 
   @override
+  String get payment_bank_select_title => 'Bank saýlaň';
+
+  @override
+  String get payment_bank_rysgal => 'Rysgal bank';
+
+  @override
+  String get payment_bank_senagat => 'Senagat bank';
+
+  @override
+  String get payment_status_subscription_activated => 'Ýazylyşyk işjeňleşdirildi/uzaldyldy';
+
+  @override
+  String get payment_status_processing => 'Töleg işlenýär';
+
+  @override
+  String get payment_status_failed => 'Töleg şowsuz boldy';
+
+  @override
+  String payment_status_polling_attempt(int current, int total) {
+    return 'Töleg barlanýar ($current/$total)';
+  }
+
+  @override
   String get payment_method_card_subtitle => 'Programmanyň içinde howpsuz sahypada töleg.';
 
   @override
@@ -411,7 +434,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_method_transfer_subtitle => 'Bank geçirişi we dolandyryjy bilen tassyklama.';
 
   @override
-  String get payment_transfer_page_title => 'Telefon arkaly töleg';
+  String get payment_transfer_page_title => 'Geçiriş bilen töleg';
 
   @override
   String get payment_transfer_intro => 'Bank geçirişi bilen töleýän bolsaňyz, bu usuly ulanyň. Geçirişden soň ýazylyşygy işjeňleşdirmek üçin dolandyryja jaň ediň.';

@@ -871,6 +871,48 @@ abstract class AppLocalizations {
   /// **'Bank card'**
   String get payment_method_card_title;
 
+  /// No description provided for @payment_bank_select_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Select bank'**
+  String get payment_bank_select_title;
+
+  /// No description provided for @payment_bank_rysgal.
+  ///
+  /// In en, this message translates to:
+  /// **'Rysgal bank'**
+  String get payment_bank_rysgal;
+
+  /// No description provided for @payment_bank_senagat.
+  ///
+  /// In en, this message translates to:
+  /// **'Senagat bank'**
+  String get payment_bank_senagat;
+
+  /// No description provided for @payment_status_subscription_activated.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription activated/renewed'**
+  String get payment_status_subscription_activated;
+
+  /// No description provided for @payment_status_processing.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment is being processed'**
+  String get payment_status_processing;
+
+  /// No description provided for @payment_status_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get payment_status_failed;
+
+  /// No description provided for @payment_status_polling_attempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking payment ({current}/{total})'**
+  String payment_status_polling_attempt(int current, int total);
+
   /// No description provided for @payment_method_card_subtitle.
   ///
   /// In en, this message translates to:

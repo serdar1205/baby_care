@@ -402,6 +402,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payment_method_card_title => 'Bank card';
 
   @override
+  String get payment_bank_select_title => 'Select bank';
+
+  @override
+  String get payment_bank_rysgal => 'Rysgal bank';
+
+  @override
+  String get payment_bank_senagat => 'Senagat bank';
+
+  @override
+  String get payment_status_subscription_activated => 'Subscription activated/renewed';
+
+  @override
+  String get payment_status_processing => 'Payment is being processed';
+
+  @override
+  String get payment_status_failed => 'Payment failed';
+
+  @override
+  String payment_status_polling_attempt(int current, int total) {
+    return 'Checking payment ($current/$total)';
+  }
+
+  @override
   String get payment_method_card_subtitle => 'Pay online on a secure page inside the app.';
 
   @override

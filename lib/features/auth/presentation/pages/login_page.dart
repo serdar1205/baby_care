@@ -72,7 +72,8 @@ class _LoginPageState extends State<LoginPage> {
 
     final digits = value.replaceAll(RegExp(r'\D'), '');
 
-    if (digits.length != 11) {          // ✅ full number: 993 + 8 digits
+    if (digits.length != 11) {
+      // ✅ full number: 993 + 8 digits
       return l10n.auth_enter_full_phone;
     }
 
@@ -91,18 +92,19 @@ class _LoginPageState extends State<LoginPage> {
 
   bool get _isButtonDisabled {
     final phoneDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
-    return phoneDigits.length != 11 ||   // ✅ same fix here
-        _passwordController.text.trim().length < 6;  }
+    return phoneDigits.length != 11 || // ✅ same fix here
+        _passwordController.text.trim().length < 6;
+  }
 
   void _submit() {
     final isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) return;
 
     final allDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
-   // final localNumber = allDigits.substring(3); // ✅ strip '993', send only 8 digits
+    // final localNumber = allDigits.substring(3); // ✅ strip '993', send only 8 digits
 
     final req = LoginRequest(
-      phone: allDigits,//localNumber,
+      phone: allDigits, //localNumber,
       password: _passwordController.text.trim(),
     );
 

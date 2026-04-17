@@ -150,6 +150,23 @@
   "payment_method_title": "Töleg görnüşi",
   "payment_method_subtitle": "Ýazylyşygy nädip tölemek isleýändigiňizi saýlaň.",
   "payment_method_card_title": "Bank karty arkaly",
+  "payment_bank_select_title": "Bank saýlaň",
+  "payment_bank_rysgal": "Rysgal bank",
+  "payment_bank_senagat": "Senagat bank",
+  "payment_status_subscription_activated": "Ýazylyşyk işjeňleşdirildi/uzaldyldy",
+  "payment_status_processing": "Töleg işlenýär",
+  "payment_status_failed": "Töleg şowsuz boldy",
+  "payment_status_polling_attempt": "Töleg barlanýar ({current}/{total})",
+  "@payment_status_polling_attempt": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "payment_method_card_subtitle": "Programmanyň içinde howpsuz sahypada töleg.",
   "payment_method_transfer_title": "Telefon arkaly töleg etmek",
   "payment_method_transfer_subtitle": "Bank geçirişi we dolandyryjy bilen tassyklama.",

@@ -143,6 +143,23 @@
   "payment_method_title": "Способ оплаты",
   "payment_method_subtitle": "Выберите, как вы хотите оплатить подписку.",
   "payment_method_card_title": "Банковская карта",
+  "payment_bank_select_title": "Выберите банк",
+  "payment_bank_rysgal": "Банк Рысгал",
+  "payment_bank_senagat": "Банк Сенагат",
+  "payment_status_subscription_activated": "Подписка активирована/продлена",
+  "payment_status_processing": "Платеж обрабатывается",
+  "payment_status_failed": "Оплата не прошла",
+  "payment_status_polling_attempt": "Проверка платежа ({current}/{total})",
+  "@payment_status_polling_attempt": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "payment_method_card_subtitle": "Оплата на защищённой странице внутри приложения.",
   "payment_method_transfer_title": "Оплата переводом",
   "payment_method_transfer_subtitle": "Перевод в банке и подтверждение у администратора.",

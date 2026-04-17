@@ -402,6 +402,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_method_card_title => 'Банковская карта';
 
   @override
+  String get payment_bank_select_title => 'Выберите банк';
+
+  @override
+  String get payment_bank_rysgal => 'Банк Рысгал';
+
+  @override
+  String get payment_bank_senagat => 'Банк Сенагат';
+
+  @override
+  String get payment_status_subscription_activated => 'Подписка активирована/продлена';
+
+  @override
+  String get payment_status_processing => 'Платеж обрабатывается';
+
+  @override
+  String get payment_status_failed => 'Оплата не прошла';
+
+  @override
+  String payment_status_polling_attempt(int current, int total) {
+    return 'Проверка платежа ($current/$total)';
+  }
+
+  @override
   String get payment_method_card_subtitle => 'Оплата на защищённой странице внутри приложения.';
 
   @override

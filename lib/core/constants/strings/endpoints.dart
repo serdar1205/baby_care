@@ -6,10 +6,11 @@ class ApiEndpoints {
 
   static const logout = '/logout';
   static const profile = '/profile';
-//telefon arkaly toleg etmek
+
   /// Returns a URL to open in a WebView for card checkout (JSON shape parsed in app).
   static const subscriptionCardCheckout = '/subscription/payment-url';
   static const subscriptionPaymentInitiate = '/payment/initiate';
+  static String paymentStatus(int paymentId) => '/payment/$paymentId/status';
   static const subscriptionPlans = '/subscription-plans';
   static const rootCategories = '/article-categories/roots';
   static const mainCategories = '/article-categories/main';
@@ -17,7 +18,7 @@ class ApiEndpoints {
   static const newVideos = '/new-media-videos';
 
   static String articleSubCategories(int id) =>
-      '/article-categories/$id/children';
+      '/article-categories/$id/children'; //9934 1210 9683 9267   03/33 328 ismailhan baylyyew
 
   static String articles(int id) => '/articles?category_id=$id';
   static String articleDetail(int id) => '/articles/$id';

@@ -1,6 +1,9 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
+import 'package:baby_care/features/subscriprion/domain/subscription_payment_gateway.dart';
+import 'package:baby_care/features/subscriprion/domain/subscription_payment_status.dart';
 import 'package:baby_care/features/subscriprion/domain/subscription_plan.dart';
 import 'package:baby_care/features/subscriprion/presentation/state/subscription/subscription_cubit.dart';
 import 'package:baby_care/features/subscriprion/presentation/state/subscription_card_checkout/subscription_card_checkout_cubit.dart';
@@ -18,6 +21,63 @@ class PaymentMethodPage extends StatefulWidget {
 
 class _PaymentMethodPageState extends State<PaymentMethodPage> {
   bool _showCardTariffs = false;
+
+  String _statusMessage(
+    BuildContext context,
+    SubscriptionPaymentStatus status,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (status) {
+      case SubscriptionPaymentStatus.success:
+        return l10n.payment_status_subscription_activated;
+      case SubscriptionPaymentStatus.pending:
+        return l10n.payment_status_processing;
+      case SubscriptionPaymentStatus.failed:
+        return l10n.payment_status_failed;
+    }
+  }
+
+  Future<SubscriptionPaymentGateway?> _selectBank(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return showModalBottomSheet<SubscriptionPaymentGateway>(
+      context: context,
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.payment_bank_select_title,
+                  style: const TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _BankOptionTile(
+                  title: l10n.payment_bank_rysgal,
+                  onTap: () => Navigator.of(
+                    context,
+                  ).pop(SubscriptionPaymentGateway.rysgal),
+                ),
+                const SizedBox(height: 8),
+                _BankOptionTile(
+                  title: l10n.payment_bank_senagat,
+                  onTap: () => Navigator.of(
+                    context,
+                  ).pop(SubscriptionPaymentGateway.senagat),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   String _planName(BuildContext context, SubscriptionPlan plan) {
     final code = Localizations.localeOf(context).languageCode.toLowerCase();
@@ -72,9 +132,13 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                 _TariffCard(
                   title:
                       '${_planName(context, plan)} - ${_price(plan.price)} ${plan.currency}',
-                  onTap: () => context
-                      .read<SubscriptionCardCheckoutCubit>()
-                      .requestCheckoutUrl(planId: plan.id),
+                  onTap: () async {
+                    final gateway = await _selectBank(context);
+                    if (gateway == null || !context.mounted) return;
+                    await context
+                        .read<SubscriptionCardCheckoutCubit>()
+                        .requestCheckoutUrl(planId: plan.id, gateway: gateway);
+                  },
                 ),
                 const SizedBox(height: 10),
               ],
@@ -100,13 +164,28 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
             >(
               listenWhen: (prev, next) =>
                   next is SubscriptionCardCheckoutReady ||
+                  next is SubscriptionCardCheckoutStatusResolved ||
                   next is SubscriptionCardCheckoutFailure,
               listener: (context, state) {
                 if (state is SubscriptionCardCheckoutReady) {
-                  final uri = state.checkoutUri;
+                  final session = state.session;
                   context.read<SubscriptionCardCheckoutCubit>().reset();
                   if (!context.mounted) return;
-                  context.push(AppRoutes.subscriptionPaymentWeb, extra: uri);
+                  context
+                      .push<bool>(
+                        AppRoutes.subscriptionPaymentWeb,
+                        extra: session.checkoutUri,
+                      )
+                      .then((_) async {
+                        if (!context.mounted) return;
+                        await context
+                            .read<SubscriptionCardCheckoutCubit>()
+                            .pollPaymentStatus(paymentId: session.paymentId);
+                      });
+                } else if (state is SubscriptionCardCheckoutStatusResolved) {
+                  if (state.status == SubscriptionPaymentStatus.success) {
+                    context.read<ProfileCubit>().refresh();
+                  }
                 } else if (state is SubscriptionCardCheckoutFailure) {
                   ScaffoldMessenger.of(
                     context,
@@ -149,14 +228,47 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     SubscriptionCardCheckoutState
                   >(
                     buildWhen: (p, c) =>
-                        c is SubscriptionCardCheckoutLoading ||
-                        p is SubscriptionCardCheckoutLoading,
+                        c is SubscriptionCardCheckoutStatusResolved ||
+                        p is SubscriptionCardCheckoutStatusResolved,
                     builder: (context, state) {
-                      if (state is SubscriptionCardCheckoutLoading) {
-                        return const Center(
-                          child: Padding(
-                            padding: EdgeInsets.all(24),
-                            child: CircularProgressIndicator(),
+                      if (state is! SubscriptionCardCheckoutStatusResolved) {
+                        return const SizedBox.shrink();
+                      }
+                      return Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: AppColors.card,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        child: Text(
+                          _statusMessage(context, state.status),
+                          style: const TextStyle(
+                            color: AppColors.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  BlocBuilder<
+                    SubscriptionCardCheckoutCubit,
+                    SubscriptionCardCheckoutState
+                  >(
+                    buildWhen: (p, c) =>
+                        c is SubscriptionCardCheckoutCheckoutLoading ||
+                        p is SubscriptionCardCheckoutCheckoutLoading ||
+                        c is SubscriptionCardCheckoutStatusPolling ||
+                        p is SubscriptionCardCheckoutStatusPolling,
+                    builder: (context, state) {
+                      if (state is SubscriptionCardCheckoutCheckoutLoading) {
+                        return const _LoadingBlock();
+                      }
+                      if (state is SubscriptionCardCheckoutStatusPolling) {
+                        return _LoadingBlock(
+                          label: l10n.payment_status_polling_attempt(
+                            state.attempt,
+                            state.maxAttempts,
                           ),
                         );
                       }
@@ -166,6 +278,36 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                 ],
               ),
             ),
+      ),
+    );
+  }
+}
+
+class _LoadingBlock extends StatelessWidget {
+  const _LoadingBlock({this.label});
+
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            const CircularProgressIndicator(),
+            if (label != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                label!,
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -267,6 +409,46 @@ class _TariffCard extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               const Icon(Icons.open_in_new_rounded),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BankOptionTile extends StatelessWidget {
+  const _BankOptionTile({required this.title, required this.onTap});
+
+  final String title;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.card,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.border),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const Icon(Icons.account_balance_rounded),
             ],
           ),
         ),

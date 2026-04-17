@@ -9,16 +9,34 @@ final class SubscriptionCardCheckoutInitial
   const SubscriptionCardCheckoutInitial();
 }
 
-final class SubscriptionCardCheckoutLoading
+final class SubscriptionCardCheckoutCheckoutLoading
     extends SubscriptionCardCheckoutState {
-  const SubscriptionCardCheckoutLoading();
+  const SubscriptionCardCheckoutCheckoutLoading();
 }
 
 final class SubscriptionCardCheckoutReady
     extends SubscriptionCardCheckoutState {
-  const SubscriptionCardCheckoutReady(this.checkoutUri);
+  const SubscriptionCardCheckoutReady(this.session);
 
-  final Uri checkoutUri;
+  final SubscriptionCheckoutSession session;
+}
+
+final class SubscriptionCardCheckoutStatusPolling
+    extends SubscriptionCardCheckoutState {
+  const SubscriptionCardCheckoutStatusPolling({
+    required this.attempt,
+    required this.maxAttempts,
+  });
+
+  final int attempt;
+  final int maxAttempts;
+}
+
+final class SubscriptionCardCheckoutStatusResolved
+    extends SubscriptionCardCheckoutState {
+  const SubscriptionCardCheckoutStatusResolved(this.status);
+
+  final SubscriptionPaymentStatus status;
 }
 
 final class SubscriptionCardCheckoutFailure

@@ -78,7 +78,7 @@ class _RegisterPageState extends State<RegisterPage> {
     final isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) return;
     final allDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
-  //  final localNumber = allDigits.substring(3); // ✅ strip '993'
+    //  final localNumber = allDigits.substring(3); // ✅ strip '993'
 
     final draft = RegisterDraft(
       fullName: _fullNameController.text.trim(),
@@ -131,7 +131,6 @@ class _RegisterPageState extends State<RegisterPage> {
       body: SplashBackground(
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Form(
               key: _formKey,
               child: Column(
@@ -149,140 +148,181 @@ class _RegisterPageState extends State<RegisterPage> {
                   //     ),
                   //   ),
                   // ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 35),
-                    child: Text.rich(
-                      TextSpan(
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        children: [
-                          TextSpan(
-                            text: 'Bäbejigimiň ',
-                            style: TextStyle(color: AppColors.primaryDark),
-                          ),
-                          TextSpan(
-                            text: 'idegi',
-                            style: TextStyle(color: AppColors.accentPink),
-                          ),
-                        ],
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          if (context.canPop()) {
+                            context.pop();
+                            return;
+                          }
+                          context.go(AppRoutes.home);
+                        },
+                        icon: const Icon(Icons.arrow_back),
                       ),
-                    ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 35),
+                        child: Text.rich(
+                          TextSpan(
+                            style: const TextStyle(
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: 'Bäbejigimiň ',
+                                style: TextStyle(color: AppColors.primaryDark),
+                              ),
+                              TextSpan(
+                                text: 'idegi',
+                                style: TextStyle(color: AppColors.accentPink),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      l10n.auth_register,
-                      style: const TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 32,
-                        fontWeight: FontWeight.w800,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l10n.auth_register,
+                        style: const TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 32,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      l10n.additional_data_subtitle,
-                      style: const TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 16,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l10n.additional_data_subtitle,
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 16,
+                        ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 28),
 
-                  CustomTextField(
-                    controller: _fullNameController,
-                    label: l10n.field_full_name,
-                    prefixIcon: Icons.person,
-                    validator: (v) => _fullNameValidator(v, l10n),
-                  ),
-                  const SizedBox(height: 16),
-
-                  TextFormField(
-                    controller: _phoneController,
-                    keyboardType: TextInputType.phone,
-                    inputFormatters: [_phoneFormatter],
-                    decoration: InputDecoration(
-                      labelText: l10n.field_phone,
-                      prefixIcon: const Icon(
-                        Icons.phone,
-                        color: AppColors.primary,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: CustomTextField(
+                      controller: _fullNameController,
+                      label: l10n.field_full_name,
+                      prefixIcon: Icons.person,
+                      validator: (v) => _fullNameValidator(v, l10n),
                     ),
-                    validator: (v) => _phoneValidator(v, l10n),
-                    onTap: () {
-                      // защищаем "+993 " от удаления
-                      if (_phoneController.text.trim().isEmpty ||
-                          _phoneController.text == '+993') {
-                        _setCountryTM();
-                      }
-                      if (_phoneController.selection.baseOffset < 5) {
-                        _phoneController.selection = TextSelection.collapsed(
-                          offset: _phoneController.text.length,
-                        );
-                      }
-                    },
                   ),
                   const SizedBox(height: 16),
 
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      l10n.auth_create_password,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: TextFormField(
+                      controller: _phoneController,
+                      keyboardType: TextInputType.phone,
+                      inputFormatters: [_phoneFormatter],
+                      decoration: InputDecoration(
+                        labelText: l10n.field_phone,
+                        prefixIcon: const Icon(
+                          Icons.phone,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      validator: (v) => _phoneValidator(v, l10n),
+                      onTap: () {
+                        // защищаем "+993 " от удаления
+                        if (_phoneController.text.trim().isEmpty ||
+                            _phoneController.text == '+993') {
+                          _setCountryTM();
+                        }
+                        if (_phoneController.selection.baseOffset < 5) {
+                          _phoneController.selection = TextSelection.collapsed(
+                            offset: _phoneController.text.length,
+                          );
+                        }
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l10n.auth_create_password,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
                       ),
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      l10n.auth_password_six_digits,
-                      style: TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 13,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l10n.auth_password_six_digits,
+                        style: TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 13,
+                        ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 10),
 
-                  PasswordField(
-                    controller: _passwordController,
-                    validator: (v) => _passwordValidator(v, l10n),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: PasswordField(
+                      controller: _passwordController,
+                      validator: (v) => _passwordValidator(v, l10n),
+                    ),
                   ),
 
                   const SizedBox(height: 22),
 
-                  SizedBox(
-                    width: double.infinity,
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: _isButtonDisabled ? null : _submit,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        disabledBackgroundColor: AppColors.buttonDisabled,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: SizedBox(
+                      width: double.infinity,
+                      height: 48,
+                      child: ElevatedButton(
+                        onPressed: _isButtonDisabled ? null : _submit,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          disabledBackgroundColor: AppColors.buttonDisabled,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        l10n.auth_continue,
-                        style: const TextStyle(
-                          color: AppColors.textOnPrimary,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
+                        child: Text(
+                          l10n.auth_continue,
+                          style: const TextStyle(
+                            color: AppColors.textOnPrimary,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                     ),
                   ),
                   const SizedBox(height: 16),
 
-                  _SignInPrompt(l10n: l10n),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: _SignInPrompt(l10n: l10n),
+                  ),
                   const SizedBox(height: 18),
                 ],
               ),
@@ -312,6 +352,7 @@ class AdditionalDataRouteExtra {
     required this.draft,
     this.navigateToSubscriptionOnSuccess = false,
   });
+
   final RegisterDraft draft;
   final bool navigateToSubscriptionOnSuccess;
 }
@@ -366,6 +407,7 @@ class _SignInPrompt extends StatelessWidget {
           l10n.auth_already_have_account,
           style: const TextStyle(color: AppColors.textSecondary, fontSize: 14),
         ),
+        SizedBox(width: 5),
         GestureDetector(
           onTap: () => context.go(AppRoutes.login),
           child: Text(

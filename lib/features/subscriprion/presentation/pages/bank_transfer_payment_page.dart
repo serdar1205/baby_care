@@ -6,9 +6,21 @@ import 'package:baby_care/features/subscriprion/presentation/state/subscription/
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class BankTransferPaymentPage extends StatelessWidget {
   const BankTransferPaymentPage({super.key});
+
+  Future<void> _callAdmin(BuildContext context) async {
+    final ok = await launchUrl(
+      SubscriptionPaymentConstants.adminPhoneDialUri,
+      mode: LaunchMode.externalApplication,
+    );
+    if (ok || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Could not open phone dialer')),
+    );
+  }
 
   String _fallbackTariffLine(AppLocalizations l10n, BankTransferTariff t) {
     switch (t.durationMonths) {
@@ -101,6 +113,18 @@ class BankTransferPaymentPage extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(title: Text(l10n.payment_transfer_page_title)),
+        bottomNavigationBar: SafeArea(
+          minimum: const EdgeInsets.fromLTRB(16, 8, 16, 30),
+          child: SizedBox(
+            width: double.infinity,
+            height: 48,
+            child: ElevatedButton.icon(
+              onPressed: () => _callAdmin(context),
+              icon: const Icon(Icons.call),
+              label: Text(l10n.payment_transfer_call_button),
+            ),
+          ),
+        ),
         body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
@@ -126,7 +150,7 @@ class BankTransferPaymentPage extends StatelessWidget {
             const SizedBox(height: 12),
             _buildTariffSection(context, l10n),
             const SizedBox(height: 24),
-            _StepRow(index: 1, text: 'Tarifler bilen tanysyň we saýlaň.'),
+            _StepRow(index: 1, text: 'Tarifler bilen tanyşyň we saýlaň.'),
             const SizedBox(height: 10),
             _StepRow(
               index: 2,
@@ -159,8 +183,19 @@ class BankTransferPaymentPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
+            const Text(
+              '(Telefon belginiň işleýän wagty 9:00 - dan 18:00 - a çenli)',
+              style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 16,
+                color: AppColors.textPrimary,
+                height: 1.35,
+              ),
+            ),
+            const SizedBox(height: 10),
 
-            _TariffCard(line: '+993 62617535')
+            _TariffCard(line: SubscriptionPaymentConstants.adminPhoneDisplay),
+
           ],
         ),
       ),

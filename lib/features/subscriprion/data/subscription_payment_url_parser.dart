@@ -1,11 +1,17 @@
-/// Extracts a checkout [Uri] from typical Laravel-style JSON responses.
+import 'package:baby_care/features/subscriprion/domain/subscription_checkout_session.dart';
+
+/// Extracts checkout session payload from typical Laravel-style JSON responses.
 class SubscriptionPaymentUrlParser {
   const SubscriptionPaymentUrlParser._();
 
-  static Uri? parse(dynamic root) {
+  static SubscriptionCheckoutSession? parseSession(dynamic root) {
     final raw = _extractStringUrl(root);
     if (raw == null || raw.isEmpty) return null;
-    return Uri.tryParse(raw);
+    final uri = Uri.tryParse(raw);
+    if (uri == null) return null;
+    final paymentId = _extractPaymentId(root);
+    if (paymentId == null) return null;
+    return SubscriptionCheckoutSession(checkoutUri: uri, paymentId: paymentId);
   }
 
   static String? _extractStringUrl(dynamic root) {
@@ -31,6 +37,28 @@ class SubscriptionPaymentUrlParser {
       }
     }
 
+    return null;
+  }
+
+  static int? _extractPaymentId(dynamic root) {
+    if (root is! Map) return null;
+    final map = Map<String, dynamic>.from(root);
+    final direct = _asInt(map['payment_id']);
+    if (direct != null) return direct;
+
+    final data = map['data'];
+    if (data is Map) {
+      final dataMap = Map<String, dynamic>.from(data);
+      final nested = _asInt(dataMap['payment_id']);
+      if (nested != null) return nested;
+    }
+    return null;
+  }
+
+  static int? _asInt(dynamic value) {
+    if (value is int) return value;
+    if (value is num) return value.toInt();
+    if (value is String) return int.tryParse(value);
     return null;
   }
 }

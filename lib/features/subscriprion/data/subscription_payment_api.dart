@@ -5,6 +5,9 @@ import 'package:baby_care/core/result/api_result.dart';
 import 'package:baby_care/core/result/dio_error_mapper.dart';
 import 'package:baby_care/features/subscriprion/data/models/plan_dto.dart';
 import 'package:baby_care/features/subscriprion/data/subscription_payment_url_parser.dart';
+import 'package:baby_care/features/subscriprion/domain/subscription_checkout_session.dart';
+import 'package:baby_care/features/subscriprion/domain/subscription_payment_gateway.dart';
+import 'package:baby_care/features/subscriprion/domain/subscription_payment_status.dart';
 import 'package:dio/dio.dart';
 
 class SubscriptionPaymentApi {
@@ -12,15 +15,18 @@ class SubscriptionPaymentApi {
 
   final DioClient _client;
 
-  Future<ApiResult<Uri>> initiateCardPayment({required int planId}) async {
+  Future<ApiResult<SubscriptionCheckoutSession>> initiateCardPayment({
+    required int planId,
+    required SubscriptionPaymentGateway gateway,
+  }) async {
     try {
       final response = await _client.dio.post<dynamic>(
         ApiEndpoints.subscriptionPaymentInitiate,
-        data: {'plan_id': planId},
+        data: buildInitiateCardPaymentPayload(planId: planId, gateway: gateway),
       );
 
-      final uri = SubscriptionPaymentUrlParser.parse(response.data);
-      if (uri == null) {
+      final session = SubscriptionPaymentUrlParser.parseSession(response.data);
+      if (session == null) {
         return ApiResult.failure(
           ApiError(
             message: 'Empty checkout response',
@@ -29,18 +35,57 @@ class SubscriptionPaymentApi {
         );
       }
 
-      if (!uri.hasScheme || (uri.scheme != 'http' && uri.scheme != 'https')) {
+      if (!session.checkoutUri.hasScheme ||
+          (session.checkoutUri.scheme != 'http' &&
+              session.checkoutUri.scheme != 'https')) {
         return ApiResult.failure(
           ApiError(message: 'Invalid checkout URL', type: ApiErrorType.unknown),
         );
       }
 
-      return ApiResult.success(uri);
+      return ApiResult.success(session);
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (_) {
       return ApiResult.failure(
         ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
+  Future<ApiResult<SubscriptionPaymentStatus>> checkPaymentStatus({
+    required int paymentId,
+  }) async {
+    try {
+      final response = await _client.dio.get<dynamic>(
+        ApiEndpoints.paymentStatus(paymentId),
+      );
+      final data = response.data;
+      if (data is! Map<String, dynamic>) {
+        return ApiResult.failure(
+          const ApiError(
+            message: 'Unexpected payment status response',
+            type: ApiErrorType.unknown,
+          ),
+        );
+      }
+      final status = SubscriptionPaymentStatusX.fromApiValue(
+        data['status'] as String?,
+      );
+      if (status == null) {
+        return ApiResult.failure(
+          const ApiError(
+            message: 'Unknown payment status',
+            type: ApiErrorType.unknown,
+          ),
+        );
+      }
+      return ApiResult.success(status);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (_) {
+      return ApiResult.failure(
+        const ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
       );
     }
   }
@@ -83,4 +128,11 @@ class SubscriptionPaymentApi {
       );
     }
   }
+}
+
+Map<String, dynamic> buildInitiateCardPaymentPayload({
+  required int planId,
+  required SubscriptionPaymentGateway gateway,
+}) {
+  return {'plan_id': planId, 'gateway': gateway.apiValue};
 }

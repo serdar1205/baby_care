@@ -3,30 +3,33 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('SubscriptionPaymentUrlParser', () {
-    test('parses url at root', () {
-      final uri = SubscriptionPaymentUrlParser.parse({
+    test('parses session at root', () {
+      final session = SubscriptionPaymentUrlParser.parseSession({
+        'payment_id': 91,
         'url': 'https://pay.example/checkout',
       });
-      expect(uri?.toString(), 'https://pay.example/checkout');
+      expect(session?.paymentId, 91);
+      expect(session?.checkoutUri.toString(), 'https://pay.example/checkout');
     });
 
-    test('parses url inside data map', () {
-      final uri = SubscriptionPaymentUrlParser.parse({
-        'data': {'payment_url': 'https://pay.example/p'},
+    test('parses session inside data map', () {
+      final session = SubscriptionPaymentUrlParser.parseSession({
+        'data': {'payment_id': '33', 'payment_url': 'https://pay.example/p'},
       });
-      expect(uri?.host, 'pay.example');
+      expect(session?.paymentId, 33);
+      expect(session?.checkoutUri.host, 'pay.example');
     });
 
-    test('parses string data', () {
-      final uri = SubscriptionPaymentUrlParser.parse({
-        'data': 'https://pay.example/s',
+    test('returns null when payment_id is missing', () {
+      final session = SubscriptionPaymentUrlParser.parseSession({
+        'data': {'payment_url': 'https://pay.example/s'},
       });
-      expect(uri?.path, '/s');
+      expect(session, isNull);
     });
 
     test('returns null when missing', () {
-      expect(SubscriptionPaymentUrlParser.parse({'data': {}}), isNull);
-      expect(SubscriptionPaymentUrlParser.parse(null), isNull);
+      expect(SubscriptionPaymentUrlParser.parseSession({'data': {}}), isNull);
+      expect(SubscriptionPaymentUrlParser.parseSession(null), isNull);
     });
   });
 }

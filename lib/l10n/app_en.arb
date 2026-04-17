@@ -144,6 +144,23 @@
   "payment_method_title": "Payment method",
   "payment_method_subtitle": "Choose how you want to pay for your subscription.",
   "payment_method_card_title": "Bank card",
+  "payment_bank_select_title": "Select bank",
+  "payment_bank_rysgal": "Rysgal bank",
+  "payment_bank_senagat": "Senagat bank",
+  "payment_status_subscription_activated": "Subscription activated/renewed",
+  "payment_status_processing": "Payment is being processed",
+  "payment_status_failed": "Payment failed",
+  "payment_status_polling_attempt": "Checking payment ({current}/{total})",
+  "@payment_status_polling_attempt": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "payment_method_card_subtitle": "Pay online on a secure page inside the app.",
   "payment_method_transfer_title": "Bank transfer",
   "payment_method_transfer_subtitle": "Pay by transfer and confirm with the administrator.",
