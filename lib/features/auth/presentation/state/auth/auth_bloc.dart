@@ -37,7 +37,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             err?.type == ApiErrorType.timeout) {
           emit(AuthConnectionError());
         } else {
-          emit(AuthFailure(err?.message ?? 'Error'));
+          emit(AuthFailure(errorType: err?.type, message: err?.message ?? ''));
         }
       }
     }
@@ -58,7 +58,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             err?.type == ApiErrorType.timeout) {
           emit(AuthConnectionError());
         } else {
-          emit(AuthFailure(err?.message ?? 'Error'));
+          emit(AuthFailure(errorType: err?.type, message: err?.message ?? ''));
         }
       }
     }
@@ -93,7 +93,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       if (result.isSuccess) {
         emit(AuthInitial());
       } else {
-        emit(AuthFailure(result.error?.message ?? 'Error'));
+        emit(
+          AuthFailure(
+            errorType: result.error?.type,
+            message: result.error?.message ?? '',
+          ),
+        );
       }
     }
   }

@@ -5,6 +5,7 @@ import 'package:baby_care/features/auth/data/models/register_request.dart';
 import 'package:baby_care/features/auth/presentation/pages/register.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/cupertino.dart'
     show CupertinoDatePicker, CupertinoDatePickerMode;
 import 'package:flutter/material.dart';
@@ -427,14 +428,14 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                           }
 
                           if (state is AuthFailure) {
+                            final l10n = AppLocalizations.of(context)!;
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(
-                                  state.error.isNotEmpty
-                                      ? state.error
-                                      : AppLocalizations.of(
-                                          context,
-                                        )!.error_message,
+                                  l10n.authFailureMessage(
+                                    errorType: state.errorType,
+                                    detailMessage: state.message,
+                                  ),
                                 ),
                               ),
                             );

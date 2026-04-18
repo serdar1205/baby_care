@@ -18,7 +18,7 @@ class ApiEndpoints {
   static const newVideos = '/new-media-videos';
 
   static String articleSubCategories(int id) =>
-      '/article-categories/$id/children'; //9934 1210 9683 9267   03/33 328 ismailhan baylyyew
+      '/article-categories/$id/children';
 
   static String articles(int id) => '/articles?category_id=$id';
   static String articleDetail(int id) => '/articles/$id';

@@ -3,6 +3,7 @@ import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/auth/data/models/register_request.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:baby_care/features/auth/presentation/pages/register.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:flutter/material.dart';
@@ -197,9 +198,10 @@ class _LoginPageState extends State<LoginPage> {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
-                                        state.error.isNotEmpty
-                                            ? state.error
-                                            : l10n.error_message,
+                                        l10n.authFailureMessage(
+                                          errorType: state.errorType,
+                                          detailMessage: state.message,
+                                        ),
                                       ),
                                     ),
                                   );

@@ -27,4 +27,22 @@ extension ErrorMessageHelper on AppLocalizations {
         return error_message;
     }
   }
+
+  /// Snackbar text for auth failures: localized by [errorType], with optional
+  /// [detailMessage] for validation errors or unknown fallbacks.
+  String authFailureMessage({
+    ApiErrorType? errorType,
+    String detailMessage = '',
+  }) {
+    if (errorType == ApiErrorType.validation && detailMessage.isNotEmpty) {
+      return detailMessage;
+    }
+    if (errorType != null) {
+      return errorForType(errorType);
+    }
+    if (detailMessage.isNotEmpty) {
+      return detailMessage;
+    }
+    return error_message;
+  }
 }
