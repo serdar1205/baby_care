@@ -206,7 +206,18 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                           textAlign: TextAlign.start,
                         ),
                       ),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 16),
+                      Align(
+                        alignment: Alignment.centerLeft,
+
+                        child: Text(l10n.field_age, style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 19,
+                          color: AppColors.textPrimary,
+                        ),
+                        textAlign: TextAlign.start,),
+                      ),
+                      const SizedBox(height: 10),
 
                       FormField<DateTime>(
                         initialValue: _selectedBirthday,
@@ -225,12 +236,12 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                             },
                             child: InputDecorator(
                               decoration: InputDecoration(
-                                labelText: l10n.field_age,
-                                labelStyle: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 19,
-                                  color: AppColors.textPrimary,
-                                ),
+                                // labelText: l10n.field_age,
+                                // labelStyle: const TextStyle(
+                                //   fontWeight: FontWeight.w700,
+                                //   fontSize: 19,
+                                //   color: AppColors.textPrimary,
+                                // ),
                                 prefixIcon: Icon(
                                   Icons.cake,
                                   color: AppColors.primary,
@@ -255,8 +266,18 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                       ),
 
                       const SizedBox(height: 16),
+                      Align(
+                        alignment: Alignment.centerLeft,
+
+                        child: Text(l10n.field_gender, style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 19,
+                          color: AppColors.textPrimary,
+                        ),
+                          textAlign: TextAlign.start,),
+                      ),
+                      const SizedBox(height: 10),
                       _CardBlock(
-                        title: l10n.field_gender,
                         child: Row(
                           children: [
                             Expanded(
@@ -280,8 +301,22 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                       ),
                       if (_gender == Gender.female) const SizedBox(height: 12),
                       if (_gender == Gender.female)
+                        Align(
+                          alignment: Alignment.centerLeft,
+
+                          child: Text(l10n.field_pregnant, style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 19,
+                            color: AppColors.textPrimary,
+                          ),
+                            textAlign: TextAlign.start,),
+                        ),
+                      if (_gender == Gender.female)
+
+                        const SizedBox(height: 10),
+                      if (_gender == Gender.female)
+
                         _CardBlock(
-                          title: l10n.field_pregnant,
                           child: Row(
                             children: [
                               Expanded(
@@ -307,15 +342,26 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         ),
 
                       const SizedBox(height: 16),
+                      Align(
+                        alignment: Alignment.centerLeft,
+
+                        child: Text(l10n.field_children_count, style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 19,
+                          color: AppColors.textPrimary,
+                        ),
+                          textAlign: TextAlign.start,),
+                      ),
+                      const SizedBox(height: 10),
                       DropdownButtonFormField<int>(
                         value: _selectedChildrenCount,
                         decoration: InputDecoration(
-                          labelText: l10n.field_children_count,
-                          labelStyle: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 19,
-                            color: AppColors.textPrimary,
-                          ),
+                          // labelText: l10n.field_children_count,
+                          // labelStyle: const TextStyle(
+                          //   fontWeight: FontWeight.w700,
+                          //   fontSize: 19,
+                          //   color: AppColors.textPrimary,
+                          // ),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 12,
                             vertical: 14,
@@ -392,7 +438,7 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         const SizedBox(height: 18),
                         _TextField(
                           controller: _youngestChildAgeController,
-                          label: l10n.field_youngest_child_age,
+                         // label: l10n.field_youngest_child_age,
                           prefixIcon: Icons.child_care,
                           keyboardType: TextInputType.text,
                           // validator: (v) => _intValidator(
@@ -405,9 +451,19 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         ),
                       ],
                       const SizedBox(height: 16),
+                      Align(
+                        alignment: Alignment.centerLeft,
+
+                        child: Text(l10n.field_address, style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 19,
+                          color: AppColors.textPrimary,
+                        ),
+                          textAlign: TextAlign.start,),
+                      ),
+                      const SizedBox(height: 10),
                       _TextField(
                         controller: _addressController,
-                        label: l10n.field_address,
                         prefixIcon: Icons.location_on,
                         validator: (v) {
                           // можно сделать обязательным — если нужно, замените на required
@@ -509,14 +565,12 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
 
 class _TextField extends StatelessWidget {
   final TextEditingController controller;
-  final String label;
   final IconData prefixIcon;
   final TextInputType? keyboardType;
   final String? Function(String?)? validator;
 
   const _TextField({
     required this.controller,
-    required this.label,
     required this.prefixIcon,
     this.keyboardType,
     this.validator,
@@ -528,7 +582,6 @@ class _TextField extends StatelessWidget {
       controller: controller,
       keyboardType: keyboardType,
       decoration: InputDecoration(
-        labelText: label,
 
         labelStyle: const TextStyle(
           fontWeight: FontWeight.w700,
@@ -543,10 +596,9 @@ class _TextField extends StatelessWidget {
 }
 
 class _CardBlock extends StatelessWidget {
-  final String title;
   final Widget child;
 
-  const _CardBlock({required this.title, required this.child});
+  const _CardBlock({required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -557,21 +609,7 @@ class _CardBlock extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.border),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            title,
-            style: const TextStyle(
-              fontWeight: FontWeight.w700,
-              fontSize: 14,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 8),
-          child,
-        ],
-      ),
+      child: child,
     );
   }
 }
