@@ -126,6 +126,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subscription_buy => 'Оформить подписку';
 
   @override
+  String get subscription_extend => 'Продлить подписку';
+
+  @override
   String get payment_history => 'История оплат';
 
   @override
@@ -543,4 +546,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get new_videos => 'Новые видео';
+
+  @override
+  String get fill_information => 'Заполнить информацию';
 }

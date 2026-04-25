@@ -45,6 +45,7 @@
   "subscription_status": "Статус подписки",
   "subscription_expiry": "Дата окончания",
   "subscription_buy": "Оформить подписку",
+  "subscription_extend": "Продлить подписку",
 
   "payment_history": "История оплат",
   "logout": "Выйти",
@@ -221,5 +222,6 @@
   "error_empty_response": "Пустой ответ",
   "confirm_logout": "Вы уверены, что хотите выйти?",
   "not_loaded": "Не удалось загрузить",
-  "new_videos": "Новые видео"
+  "new_videos": "Новые видео",
+  "fill_information": "Заполнить информацию"
 }

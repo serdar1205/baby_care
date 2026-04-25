@@ -2,6 +2,7 @@ import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -48,9 +49,19 @@ class _ProfilePageState extends State<ProfilePage> {
           }),
           const SizedBox(height: 12),
 
-          ElevatedButton(
-            onPressed: () => context.push(AppRoutes.subscriptionPayment),
-            child: Text(l10n.subscription_buy),
+          BlocBuilder<ProfileCubit, ProfileState>(
+            builder: (context, profileState) {
+              final subscribed =
+                  profileState is ProfileLoaded &&
+                  profileState.user.isSubscribed;
+              final label = subscribed
+                  ? l10n.subscription_extend
+                  : l10n.subscription_buy;
+              return ElevatedButton(
+                onPressed: () => context.push(AppRoutes.subscriptionPayment),
+                child: Text(label),
+              );
+            },
           ),
 
           const SizedBox(height: 8),

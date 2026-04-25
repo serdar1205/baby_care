@@ -331,6 +331,12 @@ abstract class AppLocalizations {
   /// **'Buy Subscription'**
   String get subscription_buy;
 
+  /// No description provided for @subscription_extend.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend subscription'**
+  String get subscription_extend;
+
   /// No description provided for @payment_history.
   ///
   /// In en, this message translates to:
@@ -1140,6 +1146,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New videos'**
   String get new_videos;
+
+  /// No description provided for @fill_information.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in information'**
+  String get fill_information;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

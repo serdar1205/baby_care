@@ -46,6 +46,7 @@
   "subscription_status": "Subscription status",
   "subscription_expiry": "Expiration date",
   "subscription_buy": "Buy Subscription",
+  "subscription_extend": "Extend subscription",
 
   "payment_history": "Payment History",
   "logout": "Logout",
@@ -222,5 +223,6 @@
   "error_empty_response": "Empty response",
   "confirm_logout": "Are you sure you want to logout?",
   "not_loaded": "Failed to load",
-  "new_videos": "New videos"
+  "new_videos": "New videos",
+  "fill_information": "Fill in information"
 }

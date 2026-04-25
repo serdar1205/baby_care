@@ -114,7 +114,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get daily_tip => 'Günüň maslahaty';
 
   @override
-  String get subscription_title => 'Ýazylyşyk';
+  String get subscription_title => 'Bize agza boluň!';
 
   @override
   String get subscription_status => 'Ýazylyşygyň ýagdaýy';
@@ -124,6 +124,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get subscription_buy => 'Ýazylyşyga goşulmak';
+
+  @override
+  String get subscription_extend => 'Ýazylşygy uzaltmak';
 
   @override
   String get payment_history => 'Tölegleriň taryhy';
@@ -229,7 +232,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get agreement => 'Şertlere razylaşmak';
 
   @override
-  String get paywall_message => 'Beýleki mazmuny görmek üçin ýazylyşyk tölemeli.';
+  String get paywall_message => 'Agza bolmak üçin maglumatlary dolduryň!';
 
   @override
   String get paywall_title_subscription_expired => 'Ýazylyşygyňyz gutardy';
@@ -543,4 +546,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get new_videos => 'Täze wideolar';
+
+  @override
+  String get fill_information => 'Maglumatlary doldurmak';
 }
