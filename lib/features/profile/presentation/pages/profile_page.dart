@@ -43,10 +43,10 @@ class _ProfilePageState extends State<ProfilePage> {
           _card(l10n.subscription_title, l10n.subscriptionSub, () {
             context.push(AppRoutes.subscription);
           }),
-          const SizedBox(height: 12),
-          _card(l10n.payment_history, l10n.paymentsSub, () {
-            context.push(AppRoutes.payments);
-          }),
+          // const SizedBox(height: 12),
+          // _card(l10n.payment_history, l10n.paymentsSub, () {
+          //   context.push(AppRoutes.payments);
+          // }),
           const SizedBox(height: 12),
 
           BlocBuilder<ProfileCubit, ProfileState>(

@@ -132,6 +132,7 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
               final isLoading = state is SubscriptionPromoRedeemLoading;
               return AlertDialog(
                 title: Text(l10n.payment_method_promo_dialog_title),
+                titleTextStyle: Theme.of(context).textTheme.titleMedium,
                 content: TextField(
                   controller: _promoCodeController,
                   enabled: !isLoading,

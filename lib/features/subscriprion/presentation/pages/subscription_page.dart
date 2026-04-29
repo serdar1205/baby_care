@@ -16,8 +16,7 @@ class SubscriptionDetailsPage extends StatelessWidget {
 
   static String _formatDate(BuildContext context, DateTime? date) {
     if (date == null) return '—';
-    final tag = Localizations.localeOf(context).toLanguageTag();
-    return DateFormat.yMMMd(tag).format(date);
+    return DateFormat('dd.MM.yyyy').format(date);
   }
 
   @override
