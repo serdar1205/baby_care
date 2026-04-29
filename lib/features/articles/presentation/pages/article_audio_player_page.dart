@@ -10,10 +10,7 @@ import 'package:just_audio/just_audio.dart';
 
 /// Arguments for the article audio player route.
 class ArticleAudioPlayerArgs {
-  const ArticleAudioPlayerArgs({
-    required this.audioUrl,
-    required this.title,
-  });
+  const ArticleAudioPlayerArgs({required this.audioUrl, required this.title});
 
   final String audioUrl;
   final String title;
@@ -96,7 +93,8 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
       } on MissingPluginException {
         if (!mounted) return;
         setState(() {
-          _errorMessage = 'Audio plugin not loaded. Stop the app and run again.';
+          _errorMessage =
+              'Audio plugin not loaded. Stop the app and run again.';
           _isLoading = false;
         });
       } on PlayerException catch (e) {
@@ -202,8 +200,9 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
   }
 
   Future<void> _toggleRepeatOne() async {
-    final nextMode =
-    _player.loopMode == LoopMode.one ? LoopMode.off : LoopMode.one;
+    final nextMode = _player.loopMode == LoopMode.one
+        ? LoopMode.off
+        : LoopMode.one;
     await _player.setLoopMode(nextMode);
     if (!mounted) return;
     setState(() {});
@@ -348,17 +347,11 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
             children: [
               Text(
                 _formatDuration(_position),
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textHint,
-                ),
+                style: const TextStyle(fontSize: 12, color: AppColors.textHint),
               ),
               Text(
                 _formatDuration(_duration),
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textHint,
-                ),
+                style: const TextStyle(fontSize: 12, color: AppColors.textHint),
               ),
             ],
           ),
@@ -371,8 +364,9 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
 
   Widget _buildPlaybackControls() {
     final loopMode = _player.loopMode;
-    final repeatColor =
-    loopMode == LoopMode.one ? AppColors.primary : AppColors.textHint;
+    final repeatColor = loopMode == LoopMode.one
+        ? AppColors.primary
+        : AppColors.textHint;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -412,17 +406,15 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
                   icon: Icon(
                     Icons.replay_10_rounded,
                     size: seekIconSize,
-                    color:
-                    _isChangingSource ? AppColors.textHint : AppColors.primary,
+                    color: _isChangingSource
+                        ? AppColors.textHint
+                        : AppColors.primary,
                   ),
                 ),
               ),
             ),
             SizedBox(width: gapLarge),
-            _buildPlayPauseButton(
-              size: playButtonSize,
-              iconSize: playIconSize,
-            ),
+            _buildPlayPauseButton(size: playButtonSize, iconSize: playIconSize),
             SizedBox(width: gapLarge),
             Flexible(
               child: Align(
@@ -432,8 +424,9 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
                   icon: Icon(
                     Icons.forward_10_rounded,
                     size: seekIconSize,
-                    color:
-                    _isChangingSource ? AppColors.textHint : AppColors.primary,
+                    color: _isChangingSource
+                        ? AppColors.textHint
+                        : AppColors.primary,
                   ),
                 ),
               ),
@@ -447,8 +440,9 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
                   icon: Icon(
                     Icons.restart_alt_rounded,
                     size: sideIconSize,
-                    color:
-                    _isChangingSource ? AppColors.textHint : AppColors.primary,
+                    color: _isChangingSource
+                        ? AppColors.textHint
+                        : AppColors.primary,
                   ),
                 ),
               ),
@@ -491,12 +485,10 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
     );
   }
 
-  Widget _buildPlayPauseButton({
-    double size = 84,
-    double iconSize = 36,
-  }) {
+  Widget _buildPlayPauseButton({double size = 84, double iconSize = 36}) {
     final processingState = _player.processingState;
-    final isBusy = _isLoading ||
+    final isBusy =
+        _isLoading ||
         _isChangingSource ||
         processingState == ProcessingState.loading ||
         processingState == ProcessingState.buffering;
@@ -532,23 +524,24 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
             child: Center(
               child: isBusy
                   ? const SizedBox(
-                width: 28,
-                height: 28,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              )
+                      width: 28,
+                      height: 28,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
                   : Icon(
-                showPause
-                    ? Icons.pause_rounded
-                    : Icons.play_arrow_rounded,
-                size: iconSize,
-                color: Colors.white,
-              ),
+                      showPause
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded,
+                      size: iconSize,
+                      color: Colors.white,
+                    ),
             ),
           ),
         ),
       ),
     );
-  }}
+  }
+}

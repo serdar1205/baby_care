@@ -30,9 +30,7 @@ class App extends StatelessWidget {
         BlocProvider<LanguageCubit>(
           create: (context) => locator<LanguageCubit>(),
         ),
-        BlocProvider<AuthBloc>(
-          create: (context) => locator<AuthBloc>(),
-        ),
+        BlocProvider<AuthBloc>(create: (context) => locator<AuthBloc>()),
         BlocProvider<ArticleCategoriesCubit>(
           create: (context) => locator<ArticleCategoriesCubit>(),
         ),
@@ -45,15 +43,9 @@ class App extends StatelessWidget {
         BlocProvider<ProfileCubit>(
           create: (context) => locator<ProfileCubit>(),
         ),
-        BlocProvider<BannerCubit>(
-          create: (context) => locator<BannerCubit>(),
-        ),
-        BlocProvider<HomeCubit>(
-          create: (context) => locator<HomeCubit>(),
-        ),
-        BlocProvider<MediaCubit>(
-          create: (context) => locator<MediaCubit>(),
-        ),
+        BlocProvider<BannerCubit>(create: (context) => locator<BannerCubit>()),
+        BlocProvider<HomeCubit>(create: (context) => locator<HomeCubit>()),
+        BlocProvider<MediaCubit>(create: (context) => locator<MediaCubit>()),
         BlocProvider<ConnectivityCubit>(
           create: (context) => locator<ConnectivityCubit>(),
         ),
@@ -144,10 +136,7 @@ class _OfflineBanner extends StatelessWidget {
 }
 
 class ShellWithProfileLoad extends StatefulWidget {
-  const ShellWithProfileLoad({
-    super.key,
-    required this.navigationShell,
-  });
+  const ShellWithProfileLoad({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
@@ -189,7 +178,10 @@ class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
       listener: (context, authState) {
         _loadProfileIfAuthenticated(context);
       },
-      child: AppShell(navigationShell: widget.navigationShell,isAuthenticated: _profileLoadTriggered,),
+      child: AppShell(
+        navigationShell: widget.navigationShell,
+        isAuthenticated: _profileLoadTriggered,
+      ),
     );
   }
 }
@@ -214,7 +206,7 @@ class AppShell extends StatelessWidget {
       return;
     }
 
-// Profile: requires login only
+    // Profile: requires login only
     if (index == 3) {
       if (!isAuthenticated) {
         showPaywallBottomSheet(context);

@@ -76,10 +76,7 @@ class _HomePageSearchWidgetState extends State<HomePageSearchWidget> {
         hintStyle: Theme.of(
           context,
         ).textTheme.bodyMedium!.copyWith(color: AppColors.textSecondary),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 0,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
         fillColor: AppColors.overlayLight,
         filled: widget.filled ?? false,
         border: OutlineInputBorder(

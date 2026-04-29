@@ -85,5 +85,26 @@ class SubscriptionCardCheckoutCubit
     );
   }
 
+  Future<void> redeemPromoCode({required String code}) async {
+    emit(const SubscriptionPromoRedeemLoading());
+    final result = await _repository.redeemPromoCode(code: code.trim());
+    if (result.isSuccess) {
+      emit(
+        SubscriptionPromoRedeemSuccess(
+          result.data ?? 'Subscription extended by promo code',
+        ),
+      );
+      return;
+    }
+    developer.log(
+      'Promo code redeem failed',
+      name: 'SubscriptionCardCheckoutCubit',
+      error: result.error,
+    );
+    emit(
+      SubscriptionPromoRedeemFailure(result.error?.message ?? 'Unknown error'),
+    );
+  }
+
   void reset() => emit(const SubscriptionCardCheckoutInitial());
 }

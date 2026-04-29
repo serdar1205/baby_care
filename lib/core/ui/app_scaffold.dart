@@ -7,7 +7,7 @@ class AppScaffold extends StatelessWidget {
   final String? title;
   final Widget child;
 
-  const AppScaffold({super.key,  this.title, required this.child});
+  const AppScaffold({super.key, this.title, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -17,26 +17,36 @@ class AppScaffold extends StatelessWidget {
         title: title != null
             ? Text(
                 title!,
-                style: TextStyle(fontSize: 26, color: AppColors.primary,fontFamily: TextFonts.natoSerif),
+                style: TextStyle(
+                  fontSize: 26,
+                  color: AppColors.primary,
+                  fontFamily: TextFonts.natoSerif,
+                ),
               )
             : Text.rich(
-              TextSpan(
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
+                TextSpan(
+                  style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                  ),
+                  children: [
+                    TextSpan(
+                      text: 'Bäbejigimiň ',
+                      style: TextStyle(
+                        color: AppColors.primaryDark,
+                        fontFamily: TextFonts.natoSerif,
+                      ),
+                    ),
+                    TextSpan(
+                      text: 'idegi',
+                      style: TextStyle(
+                        color: AppColors.accentPink,
+                        fontFamily: TextFonts.natoSerif,
+                      ),
+                    ),
+                  ],
                 ),
-                children: [
-                  TextSpan(
-                    text: 'Bäbejigimiň ',
-                    style: TextStyle(color: AppColors.primaryDark,fontFamily: TextFonts.natoSerif),
-                  ),
-                  TextSpan(
-                    text: 'idegi',
-                    style: TextStyle(color: AppColors.accentPink,fontFamily: TextFonts.natoSerif),
-                  ),
-                ],
               ),
-            ),
         actions: const [AppLogo(), SizedBox(width: 12)],
       ),
       body: SafeArea(child: child),

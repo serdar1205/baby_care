@@ -1,6 +1,6 @@
 part of 'profile_cubit.dart';
 
-sealed class ProfileState  {
+sealed class ProfileState {
   const ProfileState();
 
   List<Object?> get props => [];

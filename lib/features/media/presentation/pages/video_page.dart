@@ -82,7 +82,7 @@ class _VideoCategoryCard extends StatelessWidget {
         );
       },
       borderRadius: BorderRadius.circular(16),
-      child: CategoryCard(title: category.title, image: category.cover,)
+      child: CategoryCard(title: category.title, image: category.cover),
       //
       // Container(
       //   decoration: BoxDecoration(

@@ -21,6 +21,15 @@ class PaymentMethodPage extends StatefulWidget {
 
 class _PaymentMethodPageState extends State<PaymentMethodPage> {
   bool _showCardTariffs = false;
+  final TextEditingController _promoCodeController = TextEditingController();
+  String? _promoCodeErrorText;
+  bool _isPromoDialogOpen = false;
+
+  @override
+  void dispose() {
+    _promoCodeController.dispose();
+    super.dispose();
+  }
 
   String _statusMessage(
     BuildContext context,
@@ -98,6 +107,82 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
     return value.toStringAsFixed(2);
   }
 
+  Future<void> _openPromoCodeDialog(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final checkoutCubit = context.read<SubscriptionCardCheckoutCubit>();
+    _promoCodeController.clear();
+    setState(() => _promoCodeErrorText = null);
+    _isPromoDialogOpen = true;
+    await showDialog<void>(
+      context: context,
+      useRootNavigator: false,
+      builder: (dialogContext) {
+        return BlocProvider<SubscriptionCardCheckoutCubit>.value(
+          value: checkoutCubit,
+          child: BlocBuilder<
+            SubscriptionCardCheckoutCubit,
+            SubscriptionCardCheckoutState
+          >(
+            buildWhen: (previous, current) =>
+                current is SubscriptionPromoRedeemLoading ||
+                current is SubscriptionPromoRedeemFailure ||
+                previous is SubscriptionPromoRedeemLoading ||
+                previous is SubscriptionPromoRedeemFailure,
+            builder: (context, state) {
+              final isLoading = state is SubscriptionPromoRedeemLoading;
+              return AlertDialog(
+                title: Text(l10n.payment_method_promo_dialog_title),
+                content: TextField(
+                  controller: _promoCodeController,
+                  enabled: !isLoading,
+                  textCapitalization: TextCapitalization.characters,
+                  decoration: InputDecoration(
+                    hintText: l10n.payment_method_promo_code_hint,
+                    errorText: _promoCodeErrorText,
+                  ),
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: isLoading
+                        ? null
+                        : () => Navigator.of(dialogContext).pop(),
+                    child: Text(l10n.payment_method_promo_cancel),
+                  ),
+                  FilledButton(
+                    onPressed: isLoading
+                        ? null
+                        : () {
+                            final code = _promoCodeController.text.trim();
+                            if (code.isEmpty) {
+                              setState(
+                                () => _promoCodeErrorText = l10n
+                                    .payment_method_promo_validation_required,
+                              );
+                              return;
+                            }
+                            setState(() => _promoCodeErrorText = null);
+                            context
+                                .read<SubscriptionCardCheckoutCubit>()
+                                .redeemPromoCode(code: code);
+                          },
+                    child: isLoading
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : Text(l10n.payment_method_promo_submit),
+                  ),
+                ],
+              );
+            },
+          ),
+        );
+      },
+    );
+    _isPromoDialogOpen = false;
+  }
+
   Widget _buildCardTariffs() {
     return BlocBuilder<SubscriptionCubit, SubscriptionState>(
       builder: (context, state) {
@@ -165,7 +250,9 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
               listenWhen: (prev, next) =>
                   next is SubscriptionCardCheckoutReady ||
                   next is SubscriptionCardCheckoutStatusResolved ||
-                  next is SubscriptionCardCheckoutFailure,
+                  next is SubscriptionCardCheckoutFailure ||
+                  next is SubscriptionPromoRedeemSuccess ||
+                  next is SubscriptionPromoRedeemFailure,
               listener: (context, state) {
                 if (state is SubscriptionCardCheckoutReady) {
                   final session = state.session;
@@ -191,6 +278,20 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     context,
                   ).showSnackBar(SnackBar(content: Text(state.message)));
                   context.read<SubscriptionCardCheckoutCubit>().reset();
+                } else if (state is SubscriptionPromoRedeemSuccess) {
+                  if (_isPromoDialogOpen) {
+                    Navigator.of(context).pop();
+                    _isPromoDialogOpen = false;
+                  }
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(state.message)));
+                  context.read<ProfileCubit>().refresh();
+                  context.read<SubscriptionCardCheckoutCubit>().reset();
+                } else if (state is SubscriptionPromoRedeemFailure) {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(state.message)));
                 }
               },
               child: ListView(
@@ -221,6 +322,12 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     // subtitle: l10n.payment_method_transfer_subtitle,
                     onTap: () =>
                         context.push(AppRoutes.subscriptionPaymentTransfer),
+                  ),
+                  const SizedBox(height: 12),
+                  _MethodCard(
+                    icon: Icons.redeem_rounded,
+                    title: l10n.payment_method_promo_title,
+                    onTap: () => _openPromoCodeDialog(context),
                   ),
                   const SizedBox(height: 24),
                   BlocBuilder<

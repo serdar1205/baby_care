@@ -111,4 +111,9 @@ class _FakeSubscriptionPaymentRepository
   }) async {
     return checkoutResult;
   }
+
+  @override
+  Future<ApiResult<String>> redeemPromoCode({required String code}) async {
+    return ApiResult.success('ok');
+  }
 }

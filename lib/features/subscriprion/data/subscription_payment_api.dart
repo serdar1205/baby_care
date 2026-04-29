@@ -90,6 +90,43 @@ class SubscriptionPaymentApi {
     }
   }
 
+  Future<ApiResult<String>> redeemPromoCode({required String code}) async {
+    try {
+      final response = await _client.dio.post<dynamic>(
+        ApiEndpoints.promoCodeRedeem,
+        data: {'code': code},
+      );
+      final data = response.data;
+      if (data is! Map<String, dynamic>) {
+        return ApiResult.failure(
+          const ApiError(
+            message: 'Unexpected promo code response',
+            type: ApiErrorType.unknown,
+          ),
+        );
+      }
+
+      final isSuccess = data['success'] == true;
+      if (!isSuccess) {
+        return ApiResult.failure(
+          ApiError(
+            message: data['message']?.toString() ?? 'Promo code redeem failed',
+            type: ApiErrorType.validation,
+          ),
+        );
+      }
+      return ApiResult.success(
+        data['message']?.toString() ?? 'Subscription extended by promo code',
+      );
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (_) {
+      return ApiResult.failure(
+        const ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
   Future<ApiResult<List<PlanDto>>> fetchSubscriptionPlans() async {
     try {
       final response = await _client.dio.get<dynamic>(

@@ -45,7 +45,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_create_password => 'Create a password';
 
   @override
-  String get auth_password_six_digits => 'Password must consist of at least 6 characters';
+  String get auth_password_six_digits =>
+      'Password must consist of at least 6 characters';
 
   @override
   String get auth_invalid_phone => 'Enter a valid phone number';
@@ -220,22 +221,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language_russian_subtitle => 'Russian language';
 
   @override
-  String get language_change_later => 'You can change language later in settings';
+  String get language_change_later =>
+      'You can change language later in settings';
 
   @override
-  String get splash_welcome_message => 'Welcome to the baby care advice platform!';
+  String get splash_welcome_message =>
+      'Welcome to the baby care advice platform!';
 
   @override
-  String get splash_disclaimer => 'This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.';
+  String get splash_disclaimer =>
+      'This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.';
 
   @override
   String get agreement => 'Agree to the terms';
 
   @override
-  String get paywall_message => 'To see other contents you need to pay for a subscription.';
+  String get paywall_message =>
+      'To see other contents you need to pay for a subscription.';
 
   @override
-  String get paywall_title_subscription_expired => 'Your subscription is expired';
+  String get paywall_title_subscription_expired =>
+      'Your subscription is expired';
 
   @override
   String get paywall_button_subscribe => 'Subscribe';
@@ -265,7 +271,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get no_data => 'No data';
 
   @override
-  String get article_listen_audio_hint => 'Listen to article audio (headphones)';
+  String get article_listen_audio_hint =>
+      'Listen to article audio (headphones)';
 
   @override
   String get play => 'Play';
@@ -399,7 +406,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payment_method_title => 'Payment method';
 
   @override
-  String get payment_method_subtitle => 'Choose how you want to pay for your subscription.';
+  String get payment_method_subtitle =>
+      'Choose how you want to pay for your subscription.';
 
   @override
   String get payment_method_card_title => 'Bank card';
@@ -414,7 +422,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payment_bank_senagat => 'Senagat bank';
 
   @override
-  String get payment_status_subscription_activated => 'Subscription activated/renewed';
+  String get payment_status_subscription_activated =>
+      'Subscription activated/renewed';
 
   @override
   String get payment_status_processing => 'Payment is being processed';
@@ -428,31 +437,56 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get payment_method_card_subtitle => 'Pay online on a secure page inside the app.';
+  String get payment_method_card_subtitle =>
+      'Pay online on a secure page inside the app.';
 
   @override
   String get payment_method_transfer_title => 'Bank transfer';
 
   @override
-  String get payment_method_transfer_subtitle => 'Pay by transfer and confirm with the administrator.';
+  String get payment_method_transfer_subtitle =>
+      'Pay by transfer and confirm with the administrator.';
+
+  @override
+  String get payment_method_promo_title => 'Promo code';
+
+  @override
+  String get payment_method_promo_dialog_title => 'Redeem promo code';
+
+  @override
+  String get payment_method_promo_code_hint => 'Enter promo code';
+
+  @override
+  String get payment_method_promo_submit => 'Redeem';
+
+  @override
+  String get payment_method_promo_cancel => 'Cancel';
+
+  @override
+  String get payment_method_promo_validation_required =>
+      'Please enter a promo code';
 
   @override
   String get payment_transfer_page_title => 'Payment by transfer';
 
   @override
-  String get payment_transfer_intro => 'Use this option if you pay by bank transfer. After the transfer, call the administrator so your subscription can be activated.';
+  String get payment_transfer_intro =>
+      'Use this option if you pay by bank transfer. After the transfer, call the administrator so your subscription can be activated.';
 
   @override
   String get payment_transfer_admin_phone_label => 'Administrator phone';
 
   @override
-  String get payment_transfer_step_1 => 'Transfer the subscription amount using your bank\'s app or branch.';
+  String get payment_transfer_step_1 =>
+      'Transfer the subscription amount using your bank\'s app or branch.';
 
   @override
-  String get payment_transfer_step_2 => 'Call the administrator and say you paid by transfer.';
+  String get payment_transfer_step_2 =>
+      'Call the administrator and say you paid by transfer.';
 
   @override
-  String get payment_transfer_step_3 => 'Mention the phone number you use in this app so we can find your account.';
+  String get payment_transfer_step_3 =>
+      'Mention the phone number you use in this app so we can find your account.';
 
   @override
   String get payment_transfer_call_button => 'Call administrator';
@@ -485,7 +519,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payment_webview_title => 'Card payment';
 
   @override
-  String get error_load_checkout_url => 'Could not start card payment. Please try again.';
+  String get error_load_checkout_url =>
+      'Could not start card payment. Please try again.';
 
   @override
   String get payment_status_success => 'Success';

@@ -61,7 +61,4 @@ class AppColors {
   // =========================
   static const Color overlayLight = Color(0x33000000);
   static const Color overlayDark = Color(0x66000000);
-
-
-
 }

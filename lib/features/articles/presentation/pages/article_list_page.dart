@@ -95,7 +95,9 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
                                 left: Radius.circular(16),
                               ),
                               child: ImageWithShimmer(
-                                imageUrl: a.images.isNotEmpty ? a.images.first.image:'',
+                                imageUrl: a.images.isNotEmpty
+                                    ? a.images.first.image
+                                    : '',
                                 width: double.infinity,
                                 height: double.infinity,
                               ),

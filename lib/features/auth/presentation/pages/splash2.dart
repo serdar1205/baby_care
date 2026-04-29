@@ -69,7 +69,7 @@ class Splash2Page extends StatelessWidget {
                   Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(16)
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     margin: EdgeInsets.all(16.0),
                     padding: const EdgeInsets.all(16.0),

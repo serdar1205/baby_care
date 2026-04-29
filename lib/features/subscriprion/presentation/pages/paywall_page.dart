@@ -83,7 +83,7 @@ class _PaywallBottomSheet extends StatelessWidget {
         ? l10n.paywall_title_subscription_expired
         : l10n.subscription_title;
 
-    final String buttonText =l10n.fill_information;
+    final String buttonText = l10n.fill_information;
     // isExpired
     //     ? l10n.paywall_button_subscribe
     //     : l10n.auth_register;

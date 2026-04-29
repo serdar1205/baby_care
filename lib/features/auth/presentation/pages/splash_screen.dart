@@ -32,15 +32,14 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (!mounted) return;
 
-    _appPreferences.isOnBoardingScreenViewed().then((isNotFirstTime) async{
+    _appPreferences.isOnBoardingScreenViewed().then((isNotFirstTime) async {
       if (isNotFirstTime) {
         context.go(AppRoutes.home);
       } else {
         // context.go(AppRoutes.language);
         await locator<AppPreferences>().setOnBoardingScreenViewed();
 
-      context.go(AppRoutes.splash2);
-
+        context.go(AppRoutes.splash2);
       }
     });
   }

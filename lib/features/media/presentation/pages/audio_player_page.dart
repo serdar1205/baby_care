@@ -23,11 +23,7 @@ class AudioPlayerListArgs {
 }
 
 class AudioPlayerPage extends StatefulWidget {
-  const AudioPlayerPage({
-    super.key,
-    required this.mediaId,
-    this.listArgs,
-  });
+  const AudioPlayerPage({super.key, required this.mediaId, this.listArgs});
 
   final int mediaId;
   final AudioPlayerListArgs? listArgs;
@@ -74,13 +70,13 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
 
   bool get _canGoPrevious =>
       !_isLoading &&
-          !_isChangingSource &&
-          (_hasPrevious || (_shuffleEnabled && _hasMultipleItems));
+      !_isChangingSource &&
+      (_hasPrevious || (_shuffleEnabled && _hasMultipleItems));
 
   bool get _canGoNext =>
       !_isLoading &&
-          !_isChangingSource &&
-          (_hasNext || (_shuffleEnabled && _hasMultipleItems));
+      !_isChangingSource &&
+      (_hasNext || (_shuffleEnabled && _hasMultipleItems));
 
   @override
   void initState() {
@@ -104,10 +100,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     await _loadMediaById(_currentMediaId, autoPlay: false);
   }
 
-  Future<void> _loadMediaById(
-      int id, {
-        required bool autoPlay,
-      }) async {
+  Future<void> _loadMediaById(int id, {required bool autoPlay}) async {
     if (!mounted) return;
 
     setState(() {
@@ -212,6 +205,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
       });
     }
   }
+
   Future<void> _goToPrevious() async {
     if (!_canGoPrevious) return;
 
@@ -589,10 +583,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           const SizedBox(height: 8),
           if (_media!.category != null)
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 6,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               decoration: BoxDecoration(
                 color: AppColors.primary.withOpacity(0.08),
                 borderRadius: BorderRadius.circular(30),
@@ -622,9 +613,9 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
               value: sliderValue,
               onChanged: totalSeconds > 0 && !_isChangingSource
                   ? (value) {
-                final seconds = (value * totalSeconds).round();
-                _seekTo(Duration(seconds: seconds));
-              }
+                      final seconds = (value * totalSeconds).round();
+                      _seekTo(Duration(seconds: seconds));
+                    }
                   : null,
             ),
           ),
@@ -633,24 +624,17 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
             children: [
               Text(
                 _formatDuration(_position),
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.primary,
-                ),
+                style: const TextStyle(fontSize: 12, color: AppColors.primary),
               ),
               Text(
                 _formatDuration(_duration),
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.primary,
-                ),
+                style: const TextStyle(fontSize: 12, color: AppColors.primary),
               ),
             ],
           ),
           const SizedBox(height: 36),
           _buildPlaybackControls(),
           const SizedBox(height: 10),
-
         ],
       ),
     );
@@ -664,19 +648,16 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
         ? Icons.repeat_one_rounded
         : Icons.repeat_rounded;
 
-    final Color loopColor =
-    loopMode == LoopMode.off ? AppColors.textHint : AppColors.primary;
+    final Color loopColor = loopMode == LoopMode.off
+        ? AppColors.textHint
+        : AppColors.primary;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         IconButton(
           onPressed: _isChangingSource ? null : _cycleLoopMode,
-          icon: Icon(
-            loopIcon,
-            size: 24,
-            color: loopColor,
-          ),
+          icon: Icon(loopIcon, size: 24, color: loopColor),
         ),
         const SizedBox(width: 4),
         IconButton(
@@ -700,14 +681,16 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
         ),
         const SizedBox(width: 4),
         // if (showShuffle)
-          IconButton(
-            onPressed: showShuffle ? (_isChangingSource ? null : _toggleShuffle) : null,
-            icon: Icon(
-              Icons.shuffle_rounded,
-              size: 24,
-              color: _shuffleEnabled ? AppColors.primary : AppColors.textHint,
-            ),
+        IconButton(
+          onPressed: showShuffle
+              ? (_isChangingSource ? null : _toggleShuffle)
+              : null,
+          icon: Icon(
+            Icons.shuffle_rounded,
+            size: 24,
+            color: _shuffleEnabled ? AppColors.primary : AppColors.textHint,
           ),
+        ),
       ],
     );
   }
@@ -759,20 +742,18 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
           onTap: _isLiking ? null : _toggleLike,
           borderRadius: BorderRadius.circular(20),
           child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 8,
-              vertical: 4,
-            ),      decoration: BoxDecoration(
-            color: Colors.grey.shade100,
-            borderRadius: BorderRadius.circular(30),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: Colors.grey.shade100,
+              borderRadius: BorderRadius.circular(30),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -798,7 +779,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-
                     ),
                   ),
               ],
@@ -812,7 +792,8 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   Widget _buildPlayPauseButton() {
     final processingState = _player.processingState;
 
-    final isBusy = _isLoading ||
+    final isBusy =
+        _isLoading ||
         _isChangingSource ||
         processingState == ProcessingState.loading ||
         processingState == ProcessingState.buffering;
@@ -824,10 +805,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(
-          colors: [
-            AppColors.primary,
-            AppColors.primary.withOpacity(0.85),
-          ],
+          colors: [AppColors.primary, AppColors.primary.withOpacity(0.85)],
         ),
         boxShadow: [
           BoxShadow(
@@ -848,20 +826,20 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
             child: Center(
               child: isBusy
                   ? const SizedBox(
-                width: 28,
-                height: 28,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              )
+                      width: 28,
+                      height: 28,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
                   : Icon(
-                showPause
-                    ? Icons.pause_rounded
-                    : Icons.play_arrow_rounded,
-                size: 44,
-                color: Colors.white,
-              ),
+                      showPause
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded,
+                      size: 44,
+                      color: Colors.white,
+                    ),
             ),
           ),
         ),
@@ -871,10 +849,7 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
 }
 
 class _StatChip extends StatelessWidget {
-  const _StatChip({
-    required this.icon,
-    required this.value,
-  });
+  const _StatChip({required this.icon, required this.value});
 
   final IconData icon;
   final String value;
@@ -882,20 +857,18 @@ class _StatChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: 4,
-      ),      decoration: BoxDecoration(
-      color: Colors.grey.shade100,
-      borderRadius: BorderRadius.circular(30),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.05),
-          blurRadius: 12,
-          offset: const Offset(0, 4),
-        ),
-      ],
-    ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: Colors.grey.shade100,
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -903,10 +876,7 @@ class _StatChip extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             value,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
         ],
       ),

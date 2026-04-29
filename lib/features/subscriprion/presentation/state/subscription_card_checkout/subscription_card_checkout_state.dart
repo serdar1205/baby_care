@@ -45,3 +45,22 @@ final class SubscriptionCardCheckoutFailure
 
   final String message;
 }
+
+final class SubscriptionPromoRedeemLoading
+    extends SubscriptionCardCheckoutState {
+  const SubscriptionPromoRedeemLoading();
+}
+
+final class SubscriptionPromoRedeemSuccess
+    extends SubscriptionCardCheckoutState {
+  const SubscriptionPromoRedeemSuccess(this.message);
+
+  final String message;
+}
+
+final class SubscriptionPromoRedeemFailure
+    extends SubscriptionCardCheckoutState {
+  const SubscriptionPromoRedeemFailure(this.message);
+
+  final String message;
+}

@@ -54,7 +54,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get additional_data_title => 'Goşmaça maglumatlar';
 
   @override
-  String get additional_data_subtitle => 'Dowam etmek üçin maglumatlary dolduryň';
+  String get additional_data_subtitle =>
+      'Dowam etmek üçin maglumatlary dolduryň';
 
   @override
   String get field_age => 'Doglanan senesi';
@@ -220,13 +221,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get language_russian_subtitle => 'Rus dili';
 
   @override
-  String get language_change_later => 'Dili soňra sazlamalardan üýtgedip bilersiňiz';
+  String get language_change_later =>
+      'Dili soňra sazlamalardan üýtgedip bilersiňiz';
 
   @override
-  String get splash_welcome_message => 'Bäbejigimiň idegi döwrebap maslahat beriş onlaýn platformasyna hoş geldiňiz!';
+  String get splash_welcome_message =>
+      'Bäbejigimiň idegi döwrebap maslahat beriş onlaýn platformasyna hoş geldiňiz!';
 
   @override
-  String get splash_disclaimer => '«Bäbejigimiň idegi» onlaýn platformasy göwrelilik döwründäki aýallar we 3 ýaşa çenli çagasy bolan eneler üçin niýetlenendir.\n\nProgrammada göwreliligiň aýlaryna görä peýdaly maslahatlar, bäbeklik döwri baradaky maglumatlar, şeýle hem 3 ýaşa çenli çagalaryň sagdyn, rahat we dogry ösmegi üçin maslahatlar ýerleşdirilen. Maglumatlar lukmançylyk bilimleriniň, pediatrlaryň amaly tejribesiniň esasynda taýýarlanyldy we ene-atalaryň iň köp berýän soraglaryny hem-de ýüzbe-ýüz bolýan kynçylyklaryny göz öňünde tutýar.\n\nProgrammadaky maslahatlar we materiallar bejergi üçin niýetlenmedikdir. Bu diňe maglumat çeşmesi we ýaş eneler üçin jemgyýetçilik goldawydyr.\n\nEger sizde ýa-da çagaňyzda haýsydyr bir näsazlyk ýüze çyksa, hökman we gijikdirmän lukmana ýüz tutuň.';
+  String get splash_disclaimer =>
+      '«Bäbejigimiň idegi» onlaýn platformasy göwrelilik döwründäki aýallar we 3 ýaşa çenli çagasy bolan eneler üçin niýetlenendir.\n\nProgrammada göwreliligiň aýlaryna görä peýdaly maslahatlar, bäbeklik döwri baradaky maglumatlar, şeýle hem 3 ýaşa çenli çagalaryň sagdyn, rahat we dogry ösmegi üçin maslahatlar ýerleşdirilen. Maglumatlar lukmançylyk bilimleriniň, pediatrlaryň amaly tejribesiniň esasynda taýýarlanyldy we ene-atalaryň iň köp berýän soraglaryny hem-de ýüzbe-ýüz bolýan kynçylyklaryny göz öňünde tutýar.\n\nProgrammadaky maslahatlar we materiallar bejergi üçin niýetlenmedikdir. Bu diňe maglumat çeşmesi we ýaş eneler üçin jemgyýetçilik goldawydyr.\n\nEger sizde ýa-da çagaňyzda haýsydyr bir näsazlyk ýüze çyksa, hökman we gijikdirmän lukmana ýüz tutuň.';
 
   @override
   String get agreement => 'Şertlere razylaşmak';
@@ -399,7 +403,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_method_title => 'Töleg görnüşi';
 
   @override
-  String get payment_method_subtitle => 'Ýazylyşygy nädip tölemek isleýändigiňizi saýlaň.';
+  String get payment_method_subtitle =>
+      'Ýazylyşygy nädip tölemek isleýändigiňizi saýlaň.';
 
   @override
   String get payment_method_card_title => 'Bank karty arkaly';
@@ -414,7 +419,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_bank_senagat => 'Senagat bank';
 
   @override
-  String get payment_status_subscription_activated => 'Ýazylyşyk işjeňleşdirildi/uzaldyldy';
+  String get payment_status_subscription_activated =>
+      'Ýazylyşyk işjeňleşdirildi/uzaldyldy';
 
   @override
   String get payment_status_processing => 'Töleg işlenýär';
@@ -428,31 +434,55 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get payment_method_card_subtitle => 'Programmanyň içinde howpsuz sahypada töleg.';
+  String get payment_method_card_subtitle =>
+      'Programmanyň içinde howpsuz sahypada töleg.';
 
   @override
   String get payment_method_transfer_title => 'Telefon arkaly töleg etmek';
 
   @override
-  String get payment_method_transfer_subtitle => 'Bank geçirişi we dolandyryjy bilen tassyklama.';
+  String get payment_method_transfer_subtitle =>
+      'Bank geçirişi we dolandyryjy bilen tassyklama.';
+
+  @override
+  String get payment_method_promo_title => 'Promo kod bilen';
+
+  @override
+  String get payment_method_promo_dialog_title => 'Promo kody işjeňleşdirmek';
+
+  @override
+  String get payment_method_promo_code_hint => 'Promo kody giriziň';
+
+  @override
+  String get payment_method_promo_submit => 'Işjeňleşdir';
+
+  @override
+  String get payment_method_promo_cancel => 'Ýatyr';
+
+  @override
+  String get payment_method_promo_validation_required => 'Promo kody giriziň';
 
   @override
   String get payment_transfer_page_title => 'Geçiriş bilen töleg';
 
   @override
-  String get payment_transfer_intro => 'Bank geçirişi bilen töleýän bolsaňyz, bu usuly ulanyň. Geçirişden soň ýazylyşygy işjeňleşdirmek üçin dolandyryja jaň ediň.';
+  String get payment_transfer_intro =>
+      'Bank geçirişi bilen töleýän bolsaňyz, bu usuly ulanyň. Geçirişden soň ýazylyşygy işjeňleşdirmek üçin dolandyryja jaň ediň.';
 
   @override
   String get payment_transfer_admin_phone_label => 'Dolandyryjynyň telefony';
 
   @override
-  String get payment_transfer_step_1 => 'Ýazylyşygyň mukdaryny bank programmasy ýa-da bölümi arkaly geçiriň.';
+  String get payment_transfer_step_1 =>
+      'Ýazylyşygyň mukdaryny bank programmasy ýa-da bölümi arkaly geçiriň.';
 
   @override
-  String get payment_transfer_step_2 => 'Dolandyryja jaň ediň we geçiriş bilen töleýändigiňizi aýdyň.';
+  String get payment_transfer_step_2 =>
+      'Dolandyryja jaň ediň we geçiriş bilen töleýändigiňizi aýdyň.';
 
   @override
-  String get payment_transfer_step_3 => 'Bu programmada görkezen telefon belgiňizi aýdyň, hasabyňyzy tapyň.';
+  String get payment_transfer_step_3 =>
+      'Bu programmada görkezen telefon belgiňizi aýdyň, hasabyňyzy tapyň.';
 
   @override
   String get payment_transfer_call_button => 'Dolandyryja jaň et';
@@ -485,7 +515,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_webview_title => 'Kart bilen töleg';
 
   @override
-  String get error_load_checkout_url => 'Kart bilen tölege başlap bolmady. Täzeden synanyşyň.';
+  String get error_load_checkout_url =>
+      'Kart bilen tölege başlap bolmady. Täzeden synanyşyň.';
 
   @override
   String get payment_status_success => 'Üstünlikli';

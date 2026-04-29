@@ -24,6 +24,10 @@ class SubscriptionPaymentRepositoryImpl
   }) => _api.checkPaymentStatus(paymentId: paymentId);
 
   @override
+  Future<ApiResult<String>> redeemPromoCode({required String code}) =>
+      _api.redeemPromoCode(code: code);
+
+  @override
   Future<ApiResult<List<SubscriptionPlan>>> getSubscriptionPlans() async {
     final result = await _api.fetchSubscriptionPlans();
     if (result.isFailure) {

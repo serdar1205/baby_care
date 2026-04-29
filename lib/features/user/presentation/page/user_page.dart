@@ -26,9 +26,9 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
   final TextEditingController _locationController = TextEditingController();
   final TextEditingController _ageController = TextEditingController();
   final TextEditingController _childrenCountController =
-  TextEditingController();
+      TextEditingController();
   final TextEditingController _youngestChildAgeController =
-  TextEditingController();
+      TextEditingController();
 
   String? _gender;
   bool? _isPregnant;
@@ -73,12 +73,12 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
   }
 
   String? _intValidator(
-      String? v, {
-        String? emptyMsg,
-        int? min,
-        int? max,
-        required AppLocalizations l10n,
-      }) {
+    String? v, {
+    String? emptyMsg,
+    int? min,
+    int? max,
+    required AppLocalizations l10n,
+  }) {
     if (v == null || v.trim().isEmpty) return emptyMsg;
     final n = int.tryParse(v.trim());
     if (n == null) return l10n.validation_enter_number;
@@ -200,7 +200,7 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
               _InfoRow(
                 l10n.user_youngest_age,
                 (u.youngestChildAgeMonths != null &&
-                    u.youngestChildAgeMonths!.isNotEmpty)
+                        u.youngestChildAgeMonths!.isNotEmpty)
                     ? u.youngestChildAgeMonths!
                     : l10n.user_dash,
               ),
@@ -230,11 +230,11 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
   }
 
   Widget _buildEditForm(
-      BuildContext context,
-      UserModel user,
-      AppLocalizations l10n,
-      bool isUpdating,
-      ) {
+    BuildContext context,
+    UserModel user,
+    AppLocalizations l10n,
+    bool isUpdating,
+  ) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Form(
@@ -434,14 +434,14 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
                     onPressed: isUpdating
                         ? null
                         : () {
-                      if (_formKey.currentState?.validate() ?? false) {
-                        final updated = _buildUserFromForm(user);
-                        _isSaving = true;
-                        context.read<ProfileCubit>().updateProfile(
-                          updated,
-                        );
-                      }
-                    },
+                            if (_formKey.currentState?.validate() ?? false) {
+                              final updated = _buildUserFromForm(user);
+                              _isSaving = true;
+                              context.read<ProfileCubit>().updateProfile(
+                                updated,
+                              );
+                            }
+                          },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       shape: RoundedRectangleBorder(
@@ -450,20 +450,20 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
                     ),
                     child: isUpdating
                         ? const SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
                         : Text(
-                      l10n.save,
-                      style: const TextStyle(
-                        color: AppColors.textOnPrimary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                            l10n.save,
+                            style: const TextStyle(
+                              color: AppColors.textOnPrimary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                   ),
                 ),
               ],

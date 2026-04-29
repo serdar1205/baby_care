@@ -405,7 +405,11 @@ class _SignInPrompt extends StatelessWidget {
       children: [
         Text(
           l10n.auth_already_have_account,
-          style: const TextStyle(color: AppColors.textSecondary, fontSize: 18, fontWeight: FontWeight.w600,),
+          style: const TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(width: 5),
         GestureDetector(

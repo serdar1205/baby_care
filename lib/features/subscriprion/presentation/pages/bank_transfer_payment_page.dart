@@ -195,7 +195,6 @@ class BankTransferPaymentPage extends StatelessWidget {
             const SizedBox(height: 10),
 
             _TariffCard(line: SubscriptionPaymentConstants.adminPhoneDisplay),
-
           ],
         ),
       ),

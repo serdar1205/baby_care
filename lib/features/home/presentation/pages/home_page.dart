@@ -185,7 +185,6 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
                       return;
                     }
 
-
                     if (category.hasSubCat) {
                       context.push(
                         '${AppRoutes.sections}/${category.id}?title=${Uri.encodeComponent(category.title)}',
@@ -306,7 +305,9 @@ class _NewArticlesSectionState extends State<_NewArticlesSection> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
 
                 scrollDirection: Axis.horizontal,
-                itemCount: state.newArticles.length > 3 ? 3 : state.newArticles.length,
+                itemCount: state.newArticles.length > 3
+                    ? 3
+                    : state.newArticles.length,
                 separatorBuilder: (_, __) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
                   return SizedBox(
@@ -665,7 +666,7 @@ class _VideoCard extends StatelessWidget {
       elevation: 1,
       shadowColor: Colors.black26,
       child: InkWell(
-        onTap: () async{
+        onTap: () async {
           final hasSubscribedAccess = await canAccessSubscribedContent(context);
           if (!context.mounted) return;
 

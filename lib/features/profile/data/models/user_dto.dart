@@ -47,8 +47,8 @@ class UserModel {
       location: json['location'] as String?,
       childrenCount: json['children_count'] as int?,
       youngestChildAgeMonths: json['youngest_child_age_months'] as String?,
-      isPregnant: _parseBool(json['is_pregnant']),  // ✅
-      status: _parseBool(json['status']),            // ✅
+      isPregnant: _parseBool(json['is_pregnant']), // ✅
+      status: _parseBool(json['status']), // ✅
       subscriptionStatus: json['subscription_status'] as String?,
       subscriptionEndsAt: json['subscription_ends_at'] != null
           ? DateTime.tryParse(json['subscription_ends_at'])

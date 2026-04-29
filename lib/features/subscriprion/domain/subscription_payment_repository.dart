@@ -13,5 +13,6 @@ abstract interface class SubscriptionPaymentRepository {
   Future<ApiResult<SubscriptionPaymentStatus>> checkPaymentStatus({
     required int paymentId,
   });
+  Future<ApiResult<String>> redeemPromoCode({required String code});
   Future<ApiResult<List<SubscriptionPlan>>> getSubscriptionPlans();
 }
