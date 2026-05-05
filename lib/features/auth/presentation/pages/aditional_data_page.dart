@@ -489,7 +489,8 @@ class _AdditionalDataPageState extends State<AdditionalDataPage> {
                         listener: (context, state) {
                           if (state is Authenticated) {
                             if (widget.navigateToSubscriptionOnSuccess) {
-                              context.go(AppRoutes.subscription);
+                              context.go(AppRoutes.home);
+                              context.push(AppRoutes.subscription);
                             } else {
                               context.go(AppRoutes.home);
                             }
