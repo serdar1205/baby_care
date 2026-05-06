@@ -226,7 +226,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get splash_welcome_message =>
-      'Bäbejigimiň idegi döwrebap maslahat beriş onlaýn platformasyna hoş geldiňiz!';
+      'onlaýn platformasyna hoş geldiňiz!';
 
   @override
   String get splash_disclaimer =>
