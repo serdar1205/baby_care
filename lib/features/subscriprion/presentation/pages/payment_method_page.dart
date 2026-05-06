@@ -206,7 +206,7 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
               const SizedBox(height: 8),
               TextButton(
                 onPressed: () => context.read<SubscriptionCubit>().loadPlans(),
-                child: const Text('Retry'),
+                child: const Text('Gaýtadan'),
               ),
             ],
           );

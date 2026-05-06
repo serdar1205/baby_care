@@ -137,6 +137,16 @@ class BankTransferPaymentPage extends StatelessWidget {
                 fontSize: 16,
               ),
             ),
+            const SizedBox(height: 10),
+            Text(
+              'Telefon arkaly töleg sagat 09:00 - dan 18:00 aralygy kabul edilýär',
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+                height: 1.35,
+                fontSize: 16,
+              ),
+            ),
             const SizedBox(height: 20),
             Text(
               l10n.payment_transfer_tariffs_title,

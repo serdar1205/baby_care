@@ -2,9 +2,9 @@
 abstract final class SubscriptionPaymentConstants {
   SubscriptionPaymentConstants._();
 
-  static const String adminPhoneDisplay = '+99362617535';
+  static const String adminPhoneDisplay = '+99371190774';
 
-  static final Uri adminPhoneDialUri = Uri.parse('tel:+99362617535');
+  static final Uri adminPhoneDialUri = Uri.parse('tel:+99371190774');
 
   /// Phone-transfer subscription options (duration in months, price in TMT).
   static const List<BankTransferTariff> bankTransferTariffs = [
