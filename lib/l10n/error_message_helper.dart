@@ -28,20 +28,24 @@ extension ErrorMessageHelper on AppLocalizations {
     }
   }
 
-  /// Snackbar text for auth failures: localized by [errorType], with optional
-  /// [detailMessage] for validation errors or unknown fallbacks.
+  /// Snackbar text for auth failures: prefers API [detailMessage] when present,
+  /// except for network/timeout where a localized connection message is used.
   String authFailureMessage({
     ApiErrorType? errorType,
     String detailMessage = '',
   }) {
-    if (errorType == ApiErrorType.validation && detailMessage.isNotEmpty) {
-      return detailMessage;
+    if (errorType == ApiErrorType.network ||
+        errorType == ApiErrorType.timeout) {
+      return error_connection;
     }
+
+    final detail = detailMessage.trim();
+    if (detail.isNotEmpty) {
+      return detail;
+    }
+
     if (errorType != null) {
       return errorForType(errorType);
-    }
-    if (detailMessage.isNotEmpty) {
-      return detailMessage;
     }
     return error_message;
   }

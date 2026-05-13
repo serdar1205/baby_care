@@ -16,9 +16,7 @@
   "auth_create_password": "Create a password",
   "auth_password_six_digits": "Password must consist of at least 6 characters",
   "auth_invalid_phone": "Enter a valid phone number",
-
-  "additional_data_title": "Additional Information",
-  "additional_data_subtitle": "Fill in the details to continue",
+  "auth_register_subtitle": "Create an account to continue",
 
   "field_age": "Date of birth",
   "field_birthday_hint": "Select date of birth",

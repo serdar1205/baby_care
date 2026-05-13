@@ -31,21 +31,6 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
     super.dispose();
   }
 
-  String _statusMessage(
-    BuildContext context,
-    SubscriptionPaymentStatus status,
-  ) {
-    final l10n = AppLocalizations.of(context)!;
-    switch (status) {
-      case SubscriptionPaymentStatus.success:
-        return l10n.payment_status_subscription_activated;
-      case SubscriptionPaymentStatus.pending:
-        return l10n.payment_status_processing;
-      case SubscriptionPaymentStatus.failed:
-        return l10n.payment_status_failed;
-    }
-  }
-
   Future<SubscriptionPaymentGateway?> _selectBank(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return showModalBottomSheet<SubscriptionPaymentGateway>(
@@ -252,7 +237,21 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
     return SplashBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(title: Text(l10n.payment_method_title)),
+        appBar: AppBar(
+          title: Text(l10n.payment_method_title),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: () {
+              if (!context.mounted) return;
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(AppRoutes.home);
+              }
+            },
+          ),
+        ),
         body:
             BlocListener<
               SubscriptionCardCheckoutCubit,

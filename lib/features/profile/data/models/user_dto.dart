@@ -95,7 +95,7 @@ class UserModel {
       if (fullName != null) 'full_name': fullName,
       if (phone != null) 'phone': phone,
       if (email != null) 'email': email,
-      if (age != null) 'age': age,
+      if (age != null) 'age': age == 0 ? null : age,
       if (gender != null) 'gender': gender,
       if (location != null) 'location': location,
       if (childrenCount != null) 'children_count': childrenCount,

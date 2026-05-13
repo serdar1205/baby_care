@@ -1,37 +1,19 @@
 class RegisterRequest {
   final String fullName;
-  final int age;
-  final String gender;
-  final String location;
   final String phone;
   final String password;
-  final int childrenCount;
-  final String? youngestChildAgeMonths;
-  final bool isPregnant;
 
   RegisterRequest({
     required this.fullName,
-    required this.age,
-    required this.gender,
-    required this.location,
     required this.phone,
     required this.password,
-    required this.childrenCount,
-    required this.youngestChildAgeMonths,
-    required this.isPregnant,
   });
 
   Map<String, dynamic> toJson() {
     return {
-      "full_name": fullName,
-      "age": age,
-      "gender": gender,
-      "location": location,
-      "phone": '+${phone.trim()}',
-      "password": password,
-      "children_count": childrenCount,
-      "youngest_child_age_months": youngestChildAgeMonths,
-      "is_pregnant": isPregnant,
+      'full_name': fullName,
+      'phone': '+${phone.trim()}',
+      'password': password,
     };
   }
 }
@@ -43,6 +25,6 @@ class LoginRequest {
   LoginRequest({required this.phone, required this.password});
 
   Map<String, dynamic> toJson() {
-    return {"phone": '+${phone.trim()}', "password": password};
+    return {'phone': '+${phone.trim()}', 'password': password};
   }
 }

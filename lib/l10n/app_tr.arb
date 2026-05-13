@@ -15,11 +15,9 @@
   "auth_create_password": "Paroly özüňiz  düzmeli",
   "auth_password_six_digits": "Parol iň az 6 nyşan bolmaly",
   "auth_invalid_phone": "Dogry telefon belgini giriziň",
+  "auth_register_subtitle": "Dowam etmek üçin hasap dörediň",
 
-  "additional_data_title": "Goşmaça maglumatlar",
-  "additional_data_subtitle": "Dowam etmek üçin maglumatlary dolduryň",
-
-  "field_age": "Doglanan senesi",
+  "field_age": "Ulanyjynyň ýaşy",
   "field_birthday_hint": "Doglanan senäni saýlaň",
   "field_gender": "Jynsy",
   "field_male": "Erkek",
@@ -71,7 +69,7 @@
   "validation_enter_number": "San giriziň",
   "validation_min_value": "Iň az {min}",
   "validation_max_value": "Iň köp {max}",
-  "validation_name_too_short": "Ad gaty gysga",
+  "validation_name_too_short": "Ady gaty gysga",
   "validation_phone_required": "Telefon belgisi zerur",
   "validation_phone_full": "Doly belgini giriziň",
   "language_choose": "Diliňizi saýlaň",

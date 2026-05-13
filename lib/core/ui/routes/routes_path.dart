@@ -34,7 +34,6 @@ abstract final class AppRoutes {
   static const String audio = '/audio';
   static const String user = '/user';
   static const String payments = '/payments';
-  static const String additionalDataPage = '/additionalDataPage';
   static const String language = '/language';
   static const String paywall = '/paywall';
 }

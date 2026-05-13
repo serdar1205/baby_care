@@ -1,5 +1,5 @@
 class ApiEndpoints {
-  // static const baseUrl = 'http://192.168.31.5:8000//api';
+  // static const baseUrl = 'http://192.168.31.64:8000/api';
   static const baseUrl = 'https://babejigiminidegi.com.tm/api';
   static const register = '/register';
   static const login = '/login';

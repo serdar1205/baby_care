@@ -1,15 +1,17 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/features/auth/data/models/register_request.dart';
+import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class RegisterPage extends StatefulWidget {
-  const RegisterPage({super.key, this.navigateToSubscriptionOnSuccess = false});
-
-  final bool navigateToSubscriptionOnSuccess;
+  const RegisterPage({super.key});
 
   @override
   State<RegisterPage> createState() => _RegisterPageState();
@@ -78,19 +80,14 @@ class _RegisterPageState extends State<RegisterPage> {
     final isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) return;
     final allDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
-    //  final localNumber = allDigits.substring(3); // ✅ strip '993'
 
-    final draft = RegisterDraft(
+    final request = RegisterRequest(
       fullName: _fullNameController.text.trim(),
       phone: allDigits,
       password: _passwordController.text.trim(),
     );
 
-    final extra = AdditionalDataRouteExtra(
-      draft: draft,
-      navigateToSubscriptionOnSuccess: widget.navigateToSubscriptionOnSuccess,
-    );
-    context.push(AppRoutes.additionalDataPage, extra: extra);
+    context.read<AuthBloc>().add(RegisterEvent(request: request));
   }
 
   String? _fullNameValidator(String? v, AppLocalizations l10n) {
@@ -204,7 +201,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        l10n.additional_data_subtitle,
+                        l10n.auth_register_subtitle,
                         style: const TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 16,
@@ -294,27 +291,70 @@ class _RegisterPageState extends State<RegisterPage> {
 
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: SizedBox(
-                      width: double.infinity,
-                      height: 48,
-                      child: ElevatedButton(
-                        onPressed: _isButtonDisabled ? null : _submit,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          disabledBackgroundColor: AppColors.buttonDisabled,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                    child: BlocConsumer<AuthBloc, AuthState>(
+                      listener: (context, state) {
+                        if (state is Authenticated) {
+                          context.go(AppRoutes.subscriptionPayment);
+                        }
+                        if (state is AuthFailure) {
+                          final l10nListener = AppLocalizations.of(context)!;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                l10nListener.authFailureMessage(
+                                  errorType: state.errorType,
+                                  detailMessage: state.message,
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+                        if (state is AuthConnectionError) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                AppLocalizations.of(context)!.error_connection,
+                              ),
+                            ),
+                          );
+                        }
+                      },
+                      builder: (context, state) {
+                        final isLoading = state is AuthLoading;
+                        return SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: ElevatedButton(
+                            onPressed: (_isButtonDisabled || isLoading)
+                                ? null
+                                : _submit,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.primary,
+                              disabledBackgroundColor: AppColors.buttonDisabled,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: isLoading
+                                ? const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : Text(
+                                    l10n.auth_create_account,
+                                    style: const TextStyle(
+                                      color: AppColors.textOnPrimary,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
                           ),
-                        ),
-                        child: Text(
-                          l10n.auth_continue,
-                          style: const TextStyle(
-                            color: AppColors.textOnPrimary,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -332,29 +372,6 @@ class _RegisterPageState extends State<RegisterPage> {
       ),
     );
   }
-}
-
-class RegisterDraft {
-  final String fullName;
-  final String phone;
-  final String password;
-
-  RegisterDraft({
-    required this.fullName,
-    required this.phone,
-    required this.password,
-  });
-}
-
-/// Extra for the additional data route. Carries draft and optional redirect flag.
-class AdditionalDataRouteExtra {
-  const AdditionalDataRouteExtra({
-    required this.draft,
-    this.navigateToSubscriptionOnSuccess = false,
-  });
-
-  final RegisterDraft draft;
-  final bool navigateToSubscriptionOnSuccess;
 }
 
 class PasswordField extends StatefulWidget {
@@ -437,6 +454,7 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validator;
 
   const CustomTextField({
+    super.key,
     required this.controller,
     required this.label,
     required this.prefixIcon,

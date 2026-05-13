@@ -43,11 +43,11 @@ class SubscriptionDetailsPage extends StatelessWidget {
                     children: [
                       _InfoRow(l10n.subscription_status, statusLabel),
                       _InfoRow(l10n.subscription_expiry, expiry),
-                      const _PlansInfoRow(),
-                      _InfoRow(
-                        l10n.subscription_activation_method,
-                        l10n.subscription_activation_online,
-                      ),
+                      // const _PlansInfoRow(),
+                      // _InfoRow(
+                      //   l10n.subscription_activation_method,
+                      //   l10n.subscription_activation_online,
+                      // ),
                     ],
                   ),
                   const SizedBox(height: 16),
@@ -140,47 +140,47 @@ class _InfoRow extends StatelessWidget {
   }
 }
 
-class _PlansInfoRow extends StatelessWidget {
-  const _PlansInfoRow();
-
-  String _planName(BuildContext context, SubscriptionPlan plan) {
-    final code = Localizations.localeOf(context).languageCode.toLowerCase();
-    final tm = plan.nameTm.trim();
-    final ru = plan.nameRu.trim();
-    if (code == 'ru') {
-      if (ru.isNotEmpty) return ru;
-      if (tm.isNotEmpty) return tm;
-    } else {
-      if (tm.isNotEmpty) return tm;
-      if (ru.isNotEmpty) return ru;
-    }
-    return '${plan.days} days';
-  }
-
-  String _price(double value) {
-    if (value == value.roundToDouble()) return value.toStringAsFixed(0);
-    return value.toStringAsFixed(2);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return BlocBuilder<SubscriptionCubit, SubscriptionState>(
-      builder: (context, state) {
-        if (state is SubscriptionSuccess && state.plans.isNotEmpty) {
-          final labels = state.plans
-              .map(
-                (plan) =>
-                    '${_planName(context, plan)} (${_price(plan.price)} ${plan.currency})',
-              )
-              .join(', ');
-          return _InfoRow(l10n.subscription_plan, labels);
-        }
-        if (state is SubscriptionLoading || state is SubscriptionIdle) {
-          return _InfoRow(l10n.subscription_plan, '...');
-        }
-        return _InfoRow(l10n.subscription_plan, l10n.subscription_plan_price);
-      },
-    );
-  }
-}
+// class _PlansInfoRow extends StatelessWidget {
+//   const _PlansInfoRow();
+//
+//   String _planName(BuildContext context, SubscriptionPlan plan) {
+//     final code = Localizations.localeOf(context).languageCode.toLowerCase();
+//     final tm = plan.nameTm.trim();
+//     final ru = plan.nameRu.trim();
+//     if (code == 'ru') {
+//       if (ru.isNotEmpty) return ru;
+//       if (tm.isNotEmpty) return tm;
+//     } else {
+//       if (tm.isNotEmpty) return tm;
+//       if (ru.isNotEmpty) return ru;
+//     }
+//     return '${plan.days} days';
+//   }
+//
+//   String _price(double value) {
+//     if (value == value.roundToDouble()) return value.toStringAsFixed(0);
+//     return value.toStringAsFixed(2);
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final l10n = AppLocalizations.of(context)!;
+//     return BlocBuilder<SubscriptionCubit, SubscriptionState>(
+//       builder: (context, state) {
+//         if (state is SubscriptionSuccess && state.plans.isNotEmpty) {
+//           final labels = state.plans
+//               .map(
+//                 (plan) =>
+//                     '${_planName(context, plan)} (${_price(plan.price)} ${plan.currency})',
+//               )
+//               .join(', ');
+//           return _InfoRow(l10n.subscription_plan, labels);
+//         }
+//         if (state is SubscriptionLoading || state is SubscriptionIdle) {
+//           return _InfoRow(l10n.subscription_plan, '...');
+//         }
+//         return _InfoRow(l10n.subscription_plan, l10n.subscription_plan_price);
+//       },
+//     );
+//   }
+// }

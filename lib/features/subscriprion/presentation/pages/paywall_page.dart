@@ -90,7 +90,7 @@ class _PaywallBottomSheet extends StatelessWidget {
 
     final VoidCallback onPressed = isExpired
         ? () => _handleExpiredPressed(context)
-        : () => context.push(AppRoutes.register, extra: true);
+        : () => context.push(AppRoutes.register);
 
     return Container(
       padding: EdgeInsets.only(

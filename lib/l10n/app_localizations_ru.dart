@@ -45,17 +45,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get auth_create_password => 'Придумайте пароль';
 
   @override
-  String get auth_password_six_digits =>
-      'Пароль должен состоять минимум из 6 символов';
+  String get auth_password_six_digits => 'Пароль должен состоять минимум из 6 символов';
 
   @override
   String get auth_invalid_phone => 'Введите корректный номер';
 
   @override
-  String get additional_data_title => 'Дополнительные данные';
-
-  @override
-  String get additional_data_subtitle => 'Заполните данные, чтобы продолжить';
+  String get auth_register_subtitle => 'Создайте аккаунт, чтобы продолжить';
 
   @override
   String get field_age => 'Дата рождения';
@@ -224,19 +220,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get language_change_later => 'Язык можно изменить позже в настройках';
 
   @override
-  String get splash_welcome_message =>
-      'Добро пожаловать на современную онлайн-платформу по консультированию и уходу за ребёнком!';
+  String get splash_welcome_message => 'Добро пожаловать на современную онлайн-платформу по консультированию и уходу за ребёнком!';
 
   @override
-  String get splash_disclaimer =>
-      'Онлайн-платформа «Уход за малышом» предназначена для женщин во время беременности и для мам, у которых есть дети до 3 лет.\nВ программе размещены полезные советы о беременности по месяцам, о периоде младенчества, а также рекомендации для здорового, спокойного и правильного развития детей до 3 лет. Информация подготовлена на основе медицинских знаний, практического опыта педиатров и с учётом самых частых вопросов и трудностей, с которыми сталкиваются родители.\nСоветы и материалы в программе не предназначены для лечения. Это только источник информации и социальная поддержка для молодых мам.\nЕсли у вас или у вашего ребёнка появится какое-либо недомогание, обязательно и без промедления обратитесь к врачу.';
+  String get splash_disclaimer => 'Онлайн-платформа «Уход за малышом» предназначена для женщин во время беременности и для мам, у которых есть дети до 3 лет.\nВ программе размещены полезные советы о беременности по месяцам, о периоде младенчества, а также рекомендации для здорового, спокойного и правильного развития детей до 3 лет. Информация подготовлена на основе медицинских знаний, практического опыта педиатров и с учётом самых частых вопросов и трудностей, с которыми сталкиваются родители.\nСоветы и материалы в программе не предназначены для лечения. Это только источник информации и социальная поддержка для молодых мам.\nЕсли у вас или у вашего ребёнка появится какое-либо недомогание, обязательно и без промедления обратитесь к врачу.';
 
   @override
   String get agreement => 'Согласиться с условиями';
 
   @override
-  String get paywall_message =>
-      'Чтобы просматривать остальные материалы, необходимо оформить подписку.';
+  String get paywall_message => 'Чтобы просматривать остальные материалы, необходимо оформить подписку.';
 
   @override
   String get paywall_title_subscription_expired => 'Ваша подписка истекла';
@@ -352,12 +345,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get error_load_media_files => 'Не удалось загрузить медиафайлы';
 
   @override
-  String get error_load_video_categories =>
-      'Не удалось загрузить видео категории';
+  String get error_load_video_categories => 'Не удалось загрузить видео категории';
 
   @override
-  String get error_load_audio_categories =>
-      'Не удалось загрузить аудио категории';
+  String get error_load_audio_categories => 'Не удалось загрузить аудио категории';
 
   @override
   String get cancel => 'Отмена';
@@ -405,8 +396,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_method_title => 'Способ оплаты';
 
   @override
-  String get payment_method_subtitle =>
-      'Выберите, как вы хотите оплатить подписку.';
+  String get payment_method_subtitle => 'Выберите, как вы хотите оплатить подписку.';
 
   @override
   String get payment_method_card_title => 'Банковская карта';
@@ -424,8 +414,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_bank_halk => 'Халк банк';
 
   @override
-  String get payment_status_subscription_activated =>
-      'Подписка активирована/продлена';
+  String get payment_status_subscription_activated => 'Подписка активирована/продлена';
 
   @override
   String get payment_status_processing => 'Платеж обрабатывается';
@@ -439,15 +428,13 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get payment_method_card_subtitle =>
-      'Оплата на защищённой странице внутри приложения.';
+  String get payment_method_card_subtitle => 'Оплата на защищённой странице внутри приложения.';
 
   @override
   String get payment_method_transfer_title => 'Оплата переводом';
 
   @override
-  String get payment_method_transfer_subtitle =>
-      'Перевод в банке и подтверждение у администратора.';
+  String get payment_method_transfer_subtitle => 'Перевод в банке и подтверждение у администратора.';
 
   @override
   String get payment_method_promo_title => 'Промокод';
@@ -471,23 +458,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_transfer_page_title => 'Оплата через перевод';
 
   @override
-  String get payment_transfer_intro =>
-      'Этот способ подходит, если вы оплачиваете банковским переводом. После перевода позвоните администратору, чтобы активировать подписку.';
+  String get payment_transfer_intro => 'Этот способ подходит, если вы оплачиваете банковским переводом. После перевода позвоните администратору, чтобы активировать подписку.';
 
   @override
   String get payment_transfer_admin_phone_label => 'Телефон администратора';
 
   @override
-  String get payment_transfer_step_1 =>
-      'Переведите сумму подписки через приложение банка или отделение банка.';
+  String get payment_transfer_step_1 => 'Переведите сумму подписки через приложение банка или отделение банка.';
 
   @override
-  String get payment_transfer_step_2 =>
-      'Позвоните администратору и сообщите, что оплатили переводом.';
+  String get payment_transfer_step_2 => 'Позвоните администратору и сообщите, что оплатили переводом.';
 
   @override
-  String get payment_transfer_step_3 =>
-      'Назовите номер телефона, который вы указали в этом приложении, чтобы мы нашли ваш аккаунт.';
+  String get payment_transfer_step_3 => 'Назовите номер телефона, который вы указали в этом приложении, чтобы мы нашли ваш аккаунт.';
 
   @override
   String get payment_transfer_call_button => 'Позвонить администратору';
@@ -520,8 +503,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_webview_title => 'Оплата картой';
 
   @override
-  String get error_load_checkout_url =>
-      'Не удалось начать оплату картой. Попробуйте снова.';
+  String get error_load_checkout_url => 'Не удалось начать оплату картой. Попробуйте снова.';
 
   @override
   String get payment_status_success => 'Успешно';

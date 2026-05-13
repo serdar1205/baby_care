@@ -8,7 +8,6 @@ import 'package:baby_care/features/articles/presentation/pages/articles_category
 import 'package:baby_care/features/articles/presentation/pages/search_results_page.dart';
 import 'package:baby_care/features/articles/presentation/pages/subcategory_page.dart';
 import 'package:baby_care/features/articles/presentation/state/search/search_cubit.dart';
-import 'package:baby_care/features/auth/presentation/pages/aditional_data_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/language_selection_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/login_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/register.dart';
@@ -235,23 +234,7 @@ class AppRouter {
       GoRoute(path: AppRoutes.login, builder: (context, state) => LoginPage()),
       GoRoute(
         path: AppRoutes.register,
-        builder: (context, state) {
-          final navigateToSubscription = state.extra == true;
-          return RegisterPage(
-            navigateToSubscriptionOnSuccess: navigateToSubscription,
-          );
-        },
-      ),
-      GoRoute(
-        path: AppRoutes.additionalDataPage,
-        builder: (context, state) {
-          final extra = state.extra as AdditionalDataRouteExtra;
-          return AdditionalDataPage(
-            draft: extra.draft,
-            navigateToSubscriptionOnSuccess:
-                extra.navigateToSubscriptionOnSuccess,
-          );
-        },
+        builder: (context, state) => const RegisterPage(),
       ),
 
       GoRoute(

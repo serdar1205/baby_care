@@ -72,21 +72,6 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
     setState(() => _isEditing = false);
   }
 
-  String? _intValidator(
-    String? v, {
-    String? emptyMsg,
-    int? min,
-    int? max,
-    required AppLocalizations l10n,
-  }) {
-    if (v == null || v.trim().isEmpty) return emptyMsg;
-    final n = int.tryParse(v.trim());
-    if (n == null) return l10n.validation_enter_number;
-    if (min != null && n < min) return l10n.validation_min_value(min);
-    if (max != null && n > max) return l10n.validation_max_value(max);
-    return null;
-  }
-
   UserModel _buildUserFromForm(UserModel current) {
     final age = int.tryParse(_ageController.text.trim());
     final childrenCount = int.tryParse(_childrenCountController.text.trim());
@@ -248,12 +233,6 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
                 labelText: l10n.field_full_name,
                 prefixIcon: const Icon(Icons.person, color: AppColors.primary),
               ),
-              validator: (v) {
-                if (v == null || v.trim().isEmpty) {
-                  return l10n.validation_name_too_short;
-                }
-                return null;
-              },
             ),
             const SizedBox(height: 16),
             TextFormField(
@@ -263,12 +242,6 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
                 prefixIcon: const Icon(Icons.phone, color: AppColors.primary),
               ),
               keyboardType: TextInputType.phone,
-              validator: (v) {
-                if (v == null || v.trim().isEmpty) {
-                  return l10n.validation_phone_required;
-                }
-                return null;
-              },
             ),
             const SizedBox(height: 16),
             TextFormField(
@@ -298,13 +271,6 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
                 prefixIcon: const Icon(Icons.cake, color: AppColors.primary),
               ),
               keyboardType: TextInputType.number,
-              validator: (v) => _intValidator(
-                v,
-                emptyMsg: l10n.field_age_empty_message,
-                min: 10,
-                max: 100,
-                l10n: l10n,
-              ),
             ),
             const SizedBox(height: 16),
             TextFormField(
@@ -317,8 +283,6 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
                 ),
               ),
               keyboardType: TextInputType.number,
-              validator: (v) =>
-                  _intValidator(v, emptyMsg: null, min: 0, max: 20, l10n: l10n),
             ),
             const SizedBox(height: 16),
             TextFormField(
