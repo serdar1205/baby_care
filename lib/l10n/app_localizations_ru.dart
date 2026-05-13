@@ -421,6 +421,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_bank_senagat => 'Банк Сенагат';
 
   @override
+  String get payment_bank_halk => 'Халк банк';
+
+  @override
   String get payment_status_subscription_activated =>
       'Подписка активирована/продлена';
 

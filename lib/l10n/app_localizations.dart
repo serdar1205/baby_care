@@ -898,6 +898,12 @@ abstract class AppLocalizations {
   /// **'Senagat bank'**
   String get payment_bank_senagat;
 
+  /// No description provided for @payment_bank_halk.
+  ///
+  /// In en, this message translates to:
+  /// **'Halk bank'**
+  String get payment_bank_halk;
+
   /// No description provided for @payment_status_subscription_activated.
   ///
   /// In en, this message translates to:

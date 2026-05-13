@@ -226,7 +226,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get splash_welcome_message =>
-      'onlaýn platformasyna hoş geldiňiz!';
+      'döwrebap maslahat beriş onlaýn platformasyna hoş geldiňiz!';
 
   @override
   String get splash_disclaimer =>
@@ -417,6 +417,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get payment_bank_senagat => 'Senagat bank';
+
+  @override
+  String get payment_bank_halk => 'Halk bank we beýlekiler';
 
   @override
   String get payment_status_subscription_activated =>

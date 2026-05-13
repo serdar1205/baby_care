@@ -147,6 +147,7 @@
   "payment_bank_select_title": "Выберите банк",
   "payment_bank_rysgal": "Банк Рысгал",
   "payment_bank_senagat": "Банк Сенагат",
+  "payment_bank_halk": "Халк банк",
   "payment_status_subscription_activated": "Подписка активирована/продлена",
   "payment_status_processing": "Платеж обрабатывается",
   "payment_status_failed": "Оплата не прошла",

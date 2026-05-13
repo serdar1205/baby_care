@@ -80,6 +80,13 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     context,
                   ).pop(SubscriptionPaymentGateway.senagat),
                 ),
+                const SizedBox(height: 8),
+                _BankOptionTile(
+                  title: l10n.payment_bank_halk,
+                  onTap: () => Navigator.of(
+                    context,
+                  ).pop(SubscriptionPaymentGateway.halk),
+                ),
               ],
             ),
           ),
@@ -119,65 +126,68 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
       builder: (dialogContext) {
         return BlocProvider<SubscriptionCardCheckoutCubit>.value(
           value: checkoutCubit,
-          child: BlocBuilder<
-            SubscriptionCardCheckoutCubit,
-            SubscriptionCardCheckoutState
-          >(
-            buildWhen: (previous, current) =>
-                current is SubscriptionPromoRedeemLoading ||
-                current is SubscriptionPromoRedeemFailure ||
-                previous is SubscriptionPromoRedeemLoading ||
-                previous is SubscriptionPromoRedeemFailure,
-            builder: (context, state) {
-              final isLoading = state is SubscriptionPromoRedeemLoading;
-              return AlertDialog(
-                title: Text(l10n.payment_method_promo_dialog_title),
-                titleTextStyle: Theme.of(context).textTheme.titleMedium,
-                content: TextField(
-                  controller: _promoCodeController,
-                  enabled: !isLoading,
-                  textCapitalization: TextCapitalization.characters,
-                  decoration: InputDecoration(
-                    hintText: l10n.payment_method_promo_code_hint,
-                    errorText: _promoCodeErrorText,
-                  ),
-                ),
-                actions: [
-                  TextButton(
-                    onPressed: isLoading
-                        ? null
-                        : () => Navigator.of(dialogContext).pop(),
-                    child: Text(l10n.payment_method_promo_cancel),
-                  ),
-                  FilledButton(
-                    onPressed: isLoading
-                        ? null
-                        : () {
-                            final code = _promoCodeController.text.trim();
-                            if (code.isEmpty) {
-                              setState(
-                                () => _promoCodeErrorText = l10n
-                                    .payment_method_promo_validation_required,
-                              );
-                              return;
-                            }
-                            setState(() => _promoCodeErrorText = null);
-                            context
-                                .read<SubscriptionCardCheckoutCubit>()
-                                .redeemPromoCode(code: code);
-                          },
-                    child: isLoading
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(l10n.payment_method_promo_submit),
-                  ),
-                ],
-              );
-            },
-          ),
+          child:
+              BlocBuilder<
+                SubscriptionCardCheckoutCubit,
+                SubscriptionCardCheckoutState
+              >(
+                buildWhen: (previous, current) =>
+                    current is SubscriptionPromoRedeemLoading ||
+                    current is SubscriptionPromoRedeemFailure ||
+                    previous is SubscriptionPromoRedeemLoading ||
+                    previous is SubscriptionPromoRedeemFailure,
+                builder: (context, state) {
+                  final isLoading = state is SubscriptionPromoRedeemLoading;
+                  return AlertDialog(
+                    title: Text(l10n.payment_method_promo_dialog_title),
+                    titleTextStyle: Theme.of(context).textTheme.titleMedium,
+                    content: TextField(
+                      controller: _promoCodeController,
+                      enabled: !isLoading,
+                      textCapitalization: TextCapitalization.characters,
+                      decoration: InputDecoration(
+                        hintText: l10n.payment_method_promo_code_hint,
+                        errorText: _promoCodeErrorText,
+                      ),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: isLoading
+                            ? null
+                            : () => Navigator.of(dialogContext).pop(),
+                        child: Text(l10n.payment_method_promo_cancel),
+                      ),
+                      FilledButton(
+                        onPressed: isLoading
+                            ? null
+                            : () {
+                                final code = _promoCodeController.text.trim();
+                                if (code.isEmpty) {
+                                  setState(
+                                    () => _promoCodeErrorText = l10n
+                                        .payment_method_promo_validation_required,
+                                  );
+                                  return;
+                                }
+                                setState(() => _promoCodeErrorText = null);
+                                context
+                                    .read<SubscriptionCardCheckoutCubit>()
+                                    .redeemPromoCode(code: code);
+                              },
+                        child: isLoading
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : Text(l10n.payment_method_promo_submit),
+                      ),
+                    ],
+                  );
+                },
+              ),
         );
       },
     );
@@ -331,58 +341,58 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     onTap: () => _openPromoCodeDialog(context),
                   ),
                   const SizedBox(height: 24),
-                  BlocBuilder<
-                    SubscriptionCardCheckoutCubit,
-                    SubscriptionCardCheckoutState
-                  >(
-                    buildWhen: (p, c) =>
-                        c is SubscriptionCardCheckoutStatusResolved ||
-                        p is SubscriptionCardCheckoutStatusResolved,
-                    builder: (context, state) {
-                      if (state is! SubscriptionCardCheckoutStatusResolved) {
-                        return const SizedBox.shrink();
-                      }
-                      return Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppColors.card,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: AppColors.border),
-                        ),
-                        child: Text(
-                          _statusMessage(context, state.status),
-                          style: const TextStyle(
-                            color: AppColors.textPrimary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                  BlocBuilder<
-                    SubscriptionCardCheckoutCubit,
-                    SubscriptionCardCheckoutState
-                  >(
-                    buildWhen: (p, c) =>
-                        c is SubscriptionCardCheckoutCheckoutLoading ||
-                        p is SubscriptionCardCheckoutCheckoutLoading ||
-                        c is SubscriptionCardCheckoutStatusPolling ||
-                        p is SubscriptionCardCheckoutStatusPolling,
-                    builder: (context, state) {
-                      if (state is SubscriptionCardCheckoutCheckoutLoading) {
-                        return const _LoadingBlock();
-                      }
-                      if (state is SubscriptionCardCheckoutStatusPolling) {
-                        return _LoadingBlock(
-                          label: l10n.payment_status_polling_attempt(
-                            state.attempt,
-                            state.maxAttempts,
-                          ),
-                        );
-                      }
-                      return const SizedBox.shrink();
-                    },
-                  ),
+                  // BlocBuilder<
+                  //   SubscriptionCardCheckoutCubit,
+                  //   SubscriptionCardCheckoutState
+                  // >(
+                  //   buildWhen: (p, c) =>
+                  //       c is SubscriptionCardCheckoutStatusResolved ||
+                  //       p is SubscriptionCardCheckoutStatusResolved,
+                  //   builder: (context, state) {
+                  //     if (state is! SubscriptionCardCheckoutStatusResolved) {
+                  //       return const SizedBox.shrink();
+                  //     }
+                  //     return Container(
+                  //       padding: const EdgeInsets.all(12),
+                  //       decoration: BoxDecoration(
+                  //         color: AppColors.card,
+                  //         borderRadius: BorderRadius.circular(10),
+                  //         border: Border.all(color: AppColors.border),
+                  //       ),
+                  //       child: Text(
+                  //         _statusMessage(context, state.status),
+                  //         style: const TextStyle(
+                  //           color: AppColors.textPrimary,
+                  //           fontWeight: FontWeight.w600,
+                  //         ),
+                  //       ),
+                  //     );
+                  //   },
+                  // ),
+                  // BlocBuilder<
+                  //   SubscriptionCardCheckoutCubit,
+                  //   SubscriptionCardCheckoutState
+                  // >(
+                  //   buildWhen: (p, c) =>
+                  //       c is SubscriptionCardCheckoutCheckoutLoading ||
+                  //       p is SubscriptionCardCheckoutCheckoutLoading ||
+                  //       c is SubscriptionCardCheckoutStatusPolling ||
+                  //       p is SubscriptionCardCheckoutStatusPolling,
+                  //   builder: (context, state) {
+                  //     if (state is SubscriptionCardCheckoutCheckoutLoading) {
+                  //       return const _LoadingBlock();
+                  //     }
+                  //     if (state is SubscriptionCardCheckoutStatusPolling) {
+                  //       return _LoadingBlock(
+                  //         label: l10n.payment_status_polling_attempt(
+                  //           state.attempt,
+                  //           state.maxAttempts,
+                  //         ),
+                  //       );
+                  //     }
+                  //     return const SizedBox.shrink();
+                  //   },
+                  // ),
                 ],
               ),
             ),
@@ -391,35 +401,35 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
   }
 }
 
-class _LoadingBlock extends StatelessWidget {
-  const _LoadingBlock({this.label});
-
-  final String? label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            const CircularProgressIndicator(),
-            if (label != null) ...[
-              const SizedBox(height: 10),
-              Text(
-                label!,
-                style: const TextStyle(
-                  color: AppColors.textSecondary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
+// class _LoadingBlock extends StatelessWidget {
+//   const _LoadingBlock({this.label});
+//
+//   final String? label;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Center(
+//       child: Padding(
+//         padding: const EdgeInsets.all(24),
+//         child: Column(
+//           children: [
+//             const CircularProgressIndicator(),
+//             if (label != null) ...[
+//               const SizedBox(height: 10),
+//               Text(
+//                 label!,
+//                 style: const TextStyle(
+//                   color: AppColors.textSecondary,
+//                   fontWeight: FontWeight.w600,
+//                 ),
+//               ),
+//             ],
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 class _MethodCard extends StatelessWidget {
   const _MethodCard({

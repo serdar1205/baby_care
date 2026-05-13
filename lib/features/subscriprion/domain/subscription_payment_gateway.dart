@@ -1,4 +1,4 @@
-enum SubscriptionPaymentGateway { rysgal, senagat }
+enum SubscriptionPaymentGateway { rysgal, senagat, halk }
 
 extension SubscriptionPaymentGatewayX on SubscriptionPaymentGateway {
   String get apiValue {
@@ -7,6 +7,8 @@ extension SubscriptionPaymentGatewayX on SubscriptionPaymentGateway {
         return 'rysgal';
       case SubscriptionPaymentGateway.senagat:
         return 'senagat';
+      case SubscriptionPaymentGateway.halk:
+        return 'mpi';
     }
   }
 }

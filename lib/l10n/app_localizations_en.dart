@@ -422,6 +422,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payment_bank_senagat => 'Senagat bank';
 
   @override
+  String get payment_bank_halk => 'Halk bank we beýlekiler';
+
+  @override
   String get payment_status_subscription_activated =>
       'Subscription activated/renewed';
 

@@ -24,6 +24,16 @@ void main() {
       expect(payload['plan_id'], 40);
       expect(payload['gateway'], 'senagat');
     });
+
+    test('includes mpi gateway value for Halk bank', () {
+      final payload = buildInitiateCardPaymentPayload(
+        planId: 5,
+        gateway: SubscriptionPaymentGateway.halk,
+      );
+
+      expect(payload['plan_id'], 5);
+      expect(payload['gateway'], 'mpi');
+    });
   });
 
   group('SubscriptionPaymentStatusX', () {
