@@ -46,7 +46,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   Duration? _duration;
 
   bool _isLoading = true;
-  bool _isLiking = false;
   bool _shuffleEnabled = false;
   bool _isTransitioningToNext = false; // only for auto-advance
   bool _isChangingSource = false; // for any source change
@@ -317,42 +316,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     });
   }
 
-  Future<void> _toggleLike() async {
-    final media = _media;
-    if (media == null || _isLiking) return;
-
-    setState(() {
-      _isLiking = true;
-    });
-
-    final result = await locator<MediaRepository>().toggleLike(media.id);
-    if (!mounted) return;
-
-    setState(() {
-      _isLiking = false;
-    });
-
-    if (result.isSuccess && result.data != null) {
-      setState(() {
-        _media = media.copyWith(
-          likeCount: result.data!.likeCount,
-          isLiked: result.data!.isLiked,
-        );
-      });
-      return;
-    }
-
-    final l10n = AppLocalizations.of(context)!;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(l10n.error_message),
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.error,
-        duration: const Duration(seconds: 2),
-      ),
-    );
-  }
-
   void _listenToPlayer() {
     _positionSubscription = _player.positionStream.listen((position) {
       if (!mounted) return;
@@ -597,8 +560,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
                 ),
               ),
             ),
-          const SizedBox(height: 28),
-          _buildStats(),
           const SizedBox(height: 32),
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
@@ -727,68 +688,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     );
   }
 
-  Widget _buildStats() {
-    final media = _media!;
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        _StatChip(
-          icon: Icons.visibility_outlined,
-          value: media.viewCount.toString(),
-        ),
-        const SizedBox(width: 16),
-        InkWell(
-          onTap: _isLiking ? null : _toggleLike,
-          borderRadius: BorderRadius.circular(20),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(30),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  media.isLiked
-                      ? Icons.favorite_rounded
-                      : Icons.favorite_border_rounded,
-                  size: 18,
-                  color: media.isLiked
-                      ? AppColors.accentPink
-                      : AppColors.primary,
-                ),
-                const SizedBox(width: 6),
-                if (_isLiking)
-                  const SizedBox(
-                    width: 14,
-                    height: 14,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                else
-                  Text(
-                    media.likeCount.toString(),
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
   Widget _buildPlayPauseButton() {
     final processingState = _player.processingState;
 
@@ -843,42 +742,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _StatChip extends StatelessWidget {
-  const _StatChip({required this.icon, required this.value});
-
-  final IconData icon;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(30),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 18, color: AppColors.primary),
-          const SizedBox(width: 6),
-          Text(
-            value,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-          ),
-        ],
       ),
     );
   }

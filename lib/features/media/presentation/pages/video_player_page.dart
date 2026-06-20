@@ -30,7 +30,6 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   Timer? _timeoutTimer;
 
   bool _isLoading = true;
-  bool _isLiking = false;
   bool _isLocked = false;
   bool _isChangingSource = false;
   String? _errorMessage;
@@ -184,23 +183,6 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     if (!_hasNext || _isChangingSource) return;
     setState(() => _currentIndex++);
     _fetchAndPlay();
-  }
-
-  Future<void> _toggleLike() async {
-    final media = _media;
-    if (media == null || _isLiking) return;
-    setState(() => _isLiking = true);
-    final result = await locator<MediaRepository>().toggleLike(media.id);
-    if (!mounted) return;
-    setState(() => _isLiking = false);
-    if (result.isSuccess && result.data != null) {
-      setState(() {
-        _media = media.copyWith(
-          likeCount: result.data!.likeCount,
-          isLiked: result.data!.isLiked,
-        );
-      });
-    }
   }
 
   @override
@@ -398,69 +380,6 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                   ),
                 ),
               ),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _StatChip(
-                  icon: Icons.visibility_outlined,
-                  value: _media!.viewCount.toString(),
-                ),
-                const SizedBox(width: 16),
-                InkWell(
-                  onTap: _isLiking ? null : _toggleLike,
-                  borderRadius: BorderRadius.circular(20),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
-                      borderRadius: BorderRadius.circular(30),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 12,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            _media!.isLiked
-                                ? Icons.favorite_rounded
-                                : Icons.favorite_border_rounded,
-                            size: 18,
-                            color: _media!.isLiked
-                                ? AppColors.accentPink
-                                : AppColors.primary,
-                          ),
-                          const SizedBox(width: 6),
-                          if (_isLiking)
-                            const SizedBox(
-                              width: 14,
-                              height: 14,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          else
-                            Text(
-                              _media!.likeCount.toString(),
-                              style: const TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
           ],
         ),
       ),
@@ -531,42 +450,6 @@ class _VideoOverlayButton extends StatelessWidget {
             size: 28,
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _StatChip extends StatelessWidget {
-  const _StatChip({required this.icon, required this.value});
-
-  final IconData icon;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(30),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 18, color: AppColors.primary),
-          const SizedBox(width: 6),
-          Text(
-            value,
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-          ),
-        ],
       ),
     );
   }

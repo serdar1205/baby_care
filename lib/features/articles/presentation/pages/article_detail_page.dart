@@ -68,7 +68,6 @@ class _ArticlePageView extends StatelessWidget {
           return _Content(
             article: state.article,
             fallbackTitle: fallbackTitle,
-            isLikeUpdating: state.isLikeUpdating,
           );
         }
 
@@ -85,12 +84,10 @@ class _ArticlePageView extends StatelessWidget {
 class _Content extends StatelessWidget {
   final ArticleModel article;
   final String fallbackTitle;
-  final bool isLikeUpdating;
 
   const _Content({
     required this.article,
     required this.fallbackTitle,
-    this.isLikeUpdating = false,
   });
 
   @override
@@ -108,19 +105,6 @@ class _Content extends StatelessWidget {
           // Media
           ..._buildMediaSection(context, article),
           const SizedBox(height: 16),
-
-          ArticleStatsRow(
-            readCount: article.readCount ?? 0,
-            viewCount: article.viewCount ?? 0,
-            likeCount: article.likeCount ?? 0,
-            isLiked: article.isLiked,
-            isLikeUpdating: isLikeUpdating,
-            onLikeTap: isLikeUpdating
-                ? null
-                : () => context.read<ArticleDetailsCubit>().toggleLike(),
-          ),
-
-          const SizedBox(height: 12),
 
           // Title
           Container(
@@ -662,126 +646,6 @@ class _ArticleVideoPlayerState extends State<ArticleVideoPlayer> {
             ),
         ],
       ),
-    );
-  }
-}
-
-class ArticleStatsRow extends StatelessWidget {
-  final int readCount;
-  final int viewCount;
-  final int likeCount;
-  final bool isLiked;
-  final bool isLikeUpdating;
-  final VoidCallback? onLikeTap;
-
-  const ArticleStatsRow({
-    super.key,
-    required this.readCount,
-    required this.viewCount,
-    required this.likeCount,
-    this.isLiked = false,
-    this.isLikeUpdating = false,
-    this.onLikeTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    Widget stat(IconData icon, String label, int value) {
-      return Expanded(
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(
-            color: AppColors.card,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(icon, size: 18, color: AppColors.textSecondary),
-              const SizedBox(width: 8),
-              Text(
-                '$value',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              // const SizedBox(width: 6),
-              // Flexible(
-              //   child: Text(
-              //     label,
-              //     maxLines: 1,
-              //     overflow: TextOverflow.ellipsis,
-              //     style: const TextStyle(
-              //       color: AppColors.textSecondary,
-              //       fontWeight: FontWeight.w600,
-              //       fontSize: 12,
-              //     ),
-              //   ),
-              // ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    return Row(
-      children: [
-        stat(Icons.menu_book_rounded, l10n.stat_read, readCount),
-        const SizedBox(width: 10),
-        stat(Icons.remove_red_eye_rounded, l10n.stat_views, viewCount),
-        const SizedBox(width: 10),
-        Expanded(
-          child: GestureDetector(
-            onTap: onLikeTap,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    isLiked
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
-                    size: 18,
-                    color: isLiked ? Colors.red : AppColors.textSecondary,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    '$likeCount',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                  // const SizedBox(width: 6),
-                  // Flexible(
-                  //   child: Text(
-                  //     isLikeUpdating
-                  //         ? '${l10n.stat_likes}...'
-                  //         : l10n.stat_likes,
-                  //     maxLines: 1,
-                  //     overflow: TextOverflow.ellipsis,
-                  //     style: TextStyle(
-                  //       color: AppColors.textSecondary,
-                  //       fontWeight: FontWeight.w600,
-                  //       fontSize: 12,
-                  //     ),
-                  //   ),
-                  // ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
