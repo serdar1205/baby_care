@@ -27,7 +27,8 @@ class SecureStorage {
   }
 
   Future<void> clearTokens() async {
-    await storage.deleteAll();
+    await storage.delete(key: _accessKey);
+    await storage.delete(key: _refreshKey);
   }
 
   Future<String?> getLanguage() async {

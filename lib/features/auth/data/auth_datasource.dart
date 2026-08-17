@@ -1,5 +1,6 @@
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/constants/strings/endpoints.dart';
+import 'package:baby_care/core/network/auth_tokens.dart';
 import 'package:baby_care/core/network/dio_client.dart';
 import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/core/result/api_result.dart';
@@ -21,14 +22,17 @@ class AuthRemoteDataSource {
         data: request.toJson(),
       );
 
-      final token = response.data['data']['token'];
+      final persisted = await _persistAuthTokens(response.data);
+      if (!persisted) {
+        return ApiResult.failure(
+          ApiError(
+            message: 'Invalid auth response',
+            type: ApiErrorType.unknown,
+          ),
+        );
+      }
 
-      await locator<SecureStorage>().saveTokens(
-        accessToken: token,
-        refreshToken: '',
-      );
-
-      return ApiResult.success(response.data);
+      return ApiResult.success(null);
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (e) {
@@ -45,12 +49,15 @@ class AuthRemoteDataSource {
         data: request.toJson(),
       );
 
-      final token = response.data['data']['token'];
-
-      await locator<SecureStorage>().saveTokens(
-        accessToken: token,
-        refreshToken: '',
-      );
+      final persisted = await _persistAuthTokens(response.data);
+      if (!persisted) {
+        return ApiResult.failure(
+          ApiError(
+            message: 'Invalid auth response',
+            type: ApiErrorType.unknown,
+          ),
+        );
+      }
 
       return ApiResult.success(null);
     } on DioException catch (e) {
@@ -60,5 +67,16 @@ class AuthRemoteDataSource {
         ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
       );
     }
+  }
+
+  Future<bool> _persistAuthTokens(dynamic responseData) async {
+    final tokens = AuthTokens.tryParse(responseData);
+    if (tokens == null) return false;
+
+    await locator<SecureStorage>().saveTokens(
+      accessToken: tokens.accessToken,
+      refreshToken: tokens.refreshToken,
+    );
+    return true;
   }
 }
