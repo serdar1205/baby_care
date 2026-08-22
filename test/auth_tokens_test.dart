@@ -19,6 +19,24 @@ void main() {
       expect(tokens.refreshToken, 'refresh-jwt');
     });
 
+    test('parses production refresh payload', () {
+      final tokens = AuthTokens.tryParse({
+        'success': true,
+        'data': {
+          'user': {'id': 74, 'full_name': 'Mekan Agamyardow'},
+          'token': 'access-jwt-from-refresh',
+          'token_type': 'bearer',
+          'expires_in': 120,
+          'refresh_token': 'rotated-refresh-jwt',
+          'refresh_expires_in': 240,
+        },
+      });
+
+      expect(tokens, isNotNull);
+      expect(tokens!.accessToken, 'access-jwt-from-refresh');
+      expect(tokens.refreshToken, 'rotated-refresh-jwt');
+    });
+
     test('returns empty refresh token when it is missing', () {
       final tokens = AuthTokens.tryParse({
         'data': {'token': 'access-jwt'},

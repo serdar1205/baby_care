@@ -139,6 +139,7 @@ class AuthInterceptor extends Interceptor {
       final resp = await _refreshDio.post(
         ApiEndpoints.refresh,
         data: {'refresh_token': refreshToken},
+        options: Options(headers: {'Authorization': 'Bearer $refreshToken'}),
       );
 
       final tokens = AuthTokens.tryParse(resp.data);
