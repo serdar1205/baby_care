@@ -425,84 +425,111 @@ class _VideoItemTileState extends State<_VideoItemTile>
   }
 
   Future<void> _initVideo(String url, {required int requestId}) async {
+    final token = await locator<SecureStorage>().getAccessToken();
+    if (_aborted(requestId)) return;
+
+    final vc = VideoPlayerController.networkUrl(
+      Uri.parse(url),
+      httpHeaders: {if (token != null) 'Authorization': 'Bearer $token'},
+    );
     try {
-      final token = await locator<SecureStorage>().getAccessToken();
-      if (_aborted(requestId)) return;
-
-      final vc = VideoPlayerController.networkUrl(
-        Uri.parse(url),
-        httpHeaders: {if (token != null) 'Authorization': 'Bearer $token'},
-      );
       await vc.initialize();
-
-      if (_aborted(requestId)) {
-        vc.dispose();
-        return;
-      }
-
-      vc.addListener(() {
-        if (vc.value.isInitialized &&
-            !vc.value.isPlaying &&
-            !vc.value.isBuffering &&
-            vc.value.duration > Duration.zero &&
-            vc.value.position >= vc.value.duration) {
-          vc.seekTo(Duration.zero);
-        }
-      });
-
-      final cc = ChewieController(
-        videoPlayerController: vc,
-        autoPlay: true,
-        looping: false,
-        allowFullScreen: false,
-        allowMuting: true,
-        showControlsOnInitialize: true,
-        errorBuilder: (_, msg) => Center(
-          child: Text(msg, style: const TextStyle(color: Colors.white)),
-        ),
-      );
-
-      final oldCc = _chewieController;
-      final oldVc = _videoController;
-      _videoController = vc;
-      _chewieController = cc;
-
-      if (mounted && !_disposed && requestId == _sourceRequestId) {
-        _pushSnapshot();
-        setState(() {});
-        updateKeepAlive();
-        if (_isFullScreen) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            _applyFullScreenOrientation();
-          });
-        }
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          oldCc?.dispose();
-          oldVc?.dispose();
-        });
-      } else {
-        oldCc?.dispose();
-        oldVc?.dispose();
-        vc.dispose();
-        cc.dispose();
-      }
     } catch (e, st) {
       debugPrint('Inline video init error id=$_currentMediaId: $e\n$st');
-      _chewieController?.dispose();
-      _videoController?.dispose();
-      _chewieController = null;
-      _videoController = null;
-      if (widget.activeTileItemId.value == widget.item.id) {
-        widget.activeTileItemId.value = null;
+      await vc.dispose();
+      rethrow;
+    }
+
+    if (_aborted(requestId)) {
+      vc.dispose();
+      return;
+    }
+
+    vc.addListener(() {
+      if (vc.value.isInitialized &&
+          !vc.value.isPlaying &&
+          !vc.value.isBuffering &&
+          vc.value.duration > Duration.zero &&
+          vc.value.position >= vc.value.duration) {
+        vc.seekTo(Duration.zero);
       }
-      if (mounted && !_disposed && requestId == _sourceRequestId) {
-        setState(() {
-          _isLoadingVideo = false;
-          _isChangingSource = false;
-          _errorMessage = 'Failed to load video';
+    });
+
+    final cc = ChewieController(
+      videoPlayerController: vc,
+      autoPlay: true,
+      looping: false,
+      allowFullScreen: false,
+      allowMuting: true,
+      showControlsOnInitialize: true,
+      errorBuilder: (_, msg) => Center(
+        child: Text(msg, style: const TextStyle(color: Colors.white)),
+      ),
+    );
+
+    final oldCc = _chewieController;
+    final oldVc = _videoController;
+    _videoController = vc;
+    _chewieController = cc;
+
+    if (mounted && !_disposed && requestId == _sourceRequestId) {
+      _pushSnapshot();
+      setState(() {});
+      updateKeepAlive();
+      if (_isFullScreen) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _applyFullScreenOrientation();
         });
-        _pushSnapshot();
       }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        oldCc?.dispose();
+        oldVc?.dispose();
+      });
+    } else {
+      oldCc?.dispose();
+      oldVc?.dispose();
+      vc.dispose();
+      cc.dispose();
+    }
+  }
+
+  Future<void> _playWithFallback(
+    MediaFileModel media, {
+    required int requestId,
+  }) async {
+    try {
+      await _initVideo(media.playbackUrl, requestId: requestId);
+    } catch (_) {
+      final hls = media.hlsUrl;
+      if (_aborted(requestId)) return;
+      if (hls == null || hls == media.streamUrl) {
+        _setVideoLoadError(requestId);
+        return;
+      }
+      try {
+        await _initVideo(media.streamUrl, requestId: requestId);
+      } catch (_) {
+        if (_aborted(requestId)) return;
+        _setVideoLoadError(requestId);
+      }
+    }
+  }
+
+  void _setVideoLoadError(int requestId) {
+    _chewieController?.dispose();
+    _videoController?.dispose();
+    _chewieController = null;
+    _videoController = null;
+    if (widget.activeTileItemId.value == widget.item.id) {
+      widget.activeTileItemId.value = null;
+    }
+    if (mounted && !_disposed && requestId == _sourceRequestId) {
+      setState(() {
+        _isLoadingVideo = false;
+        _isChangingSource = false;
+        _errorMessage = 'Failed to load video';
+      });
+      _pushSnapshot();
     }
   }
 
@@ -529,11 +556,11 @@ class _VideoItemTileState extends State<_VideoItemTile>
       _pushSnapshot();
     }
 
-    String? streamUrl;
-    MediaFileModel? fetched;
+    MediaFileModel? media;
+    var fetchedFromApi = false;
 
     if (_currentMediaId == widget.item.id && widget.item.streamUrl.isNotEmpty) {
-      streamUrl = widget.item.streamUrl;
+      media = widget.item;
     } else {
       final result = await locator<MediaRepository>().getMediaItem(
         _currentMediaId,
@@ -555,13 +582,13 @@ class _VideoItemTileState extends State<_VideoItemTile>
         _pushSnapshot();
         return;
       }
-      fetched = result.data;
-      streamUrl = fetched?.streamUrl;
+      media = result.data;
+      fetchedFromApi = true;
     }
 
     if (_aborted(rid)) return;
 
-    if (streamUrl == null || streamUrl.isEmpty) {
+    if (media == null || media.streamUrl.isEmpty) {
       debugPrint('Inline video: empty stream URL id=$_currentMediaId');
       if (widget.activeTileItemId.value == widget.item.id) {
         widget.activeTileItemId.value = null;
@@ -575,9 +602,9 @@ class _VideoItemTileState extends State<_VideoItemTile>
       return;
     }
 
-    if (fetched != null) _displayMedia = fetched;
+    if (fetchedFromApi) _displayMedia = media;
 
-    await _initVideo(streamUrl, requestId: rid);
+    await _playWithFallback(media, requestId: rid);
 
     if (!_aborted(rid)) {
       setState(() {

@@ -23,6 +23,7 @@ class MediaFileModel {
   final String title;
   final String? image;
   final String streamUrl;
+  final String? hlsUrl;
   final int categoryMediaId;
   final MediaFileCategoryInfo? category;
   final int viewCount;
@@ -34,6 +35,7 @@ class MediaFileModel {
     required this.title,
     required this.image,
     required this.streamUrl,
+    this.hlsUrl,
     required this.categoryMediaId,
     this.category,
     this.viewCount = 0,
@@ -41,12 +43,20 @@ class MediaFileModel {
     this.isLiked = false,
   });
 
+  /// HLS ladder when the server has one; otherwise the progressive mp4.
+  String get playbackUrl {
+    final hls = hlsUrl;
+    if (hls != null && hls.isNotEmpty) return hls;
+    return streamUrl;
+  }
+
   factory MediaFileModel.fromJson(Map<String, dynamic> json) {
     return MediaFileModel(
       id: json['id'] as int,
       title: json['title'] as String? ?? '',
       image: json['image'],
       streamUrl: json['stream_url'] as String? ?? '',
+      hlsUrl: _optionalUrl(json['hls_url']),
       categoryMediaId: json['category_media_id'] as int,
       category: json['category'] != null
           ? MediaFileCategoryInfo.fromJson(
@@ -65,12 +75,19 @@ class MediaFileModel {
       title: title,
       image: image,
       streamUrl: streamUrl,
+      hlsUrl: hlsUrl,
       categoryMediaId: categoryMediaId,
       category: category,
       viewCount: viewCount,
       likeCount: likeCount ?? this.likeCount,
       isLiked: isLiked ?? this.isLiked,
     );
+  }
+
+  static String? _optionalUrl(Object? value) {
+    if (value is! String) return null;
+    final trimmed = value.trim();
+    return trimmed.isEmpty ? null : trimmed;
   }
 }
 

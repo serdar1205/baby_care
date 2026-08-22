@@ -100,77 +100,100 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     }
 
     setState(() => _media = media);
-    await _initVideo(media.streamUrl);
+    await _playWithFallback(media);
     if (mounted) setState(() => _isChangingSource = false);
+  }
+
+  Future<void> _playWithFallback(MediaFileModel media) async {
+    try {
+      await _initVideo(media.playbackUrl);
+    } catch (_) {
+      final hls = media.hlsUrl;
+      if (hls == null || hls == media.streamUrl) {
+        _setVideoLoadError();
+        return;
+      }
+      try {
+        await _initVideo(media.streamUrl);
+      } catch (_) {
+        _setVideoLoadError();
+      }
+    }
+  }
+
+  void _setVideoLoadError() {
+    _chewieController?.dispose();
+    _videoController?.dispose();
+    _chewieController = null;
+    _videoController = null;
+
+    if (!mounted) return;
+    setState(() {
+      _isLoading = false;
+      _errorMessage = 'Failed to load video';
+    });
   }
 
   Future<void> _initVideo(String videoUrl) async {
     _timeoutTimer?.cancel();
 
+    final token = await locator<SecureStorage>().getAccessToken();
+    final headers = <String, String>{
+      if (token != null) 'Authorization': 'Bearer $token',
+    };
+
+    final vc = VideoPlayerController.networkUrl(
+      Uri.parse(videoUrl),
+      httpHeaders: headers,
+    );
+
     try {
-      final token = await locator<SecureStorage>().getAccessToken();
-      final headers = <String, String>{
-        if (token != null) 'Authorization': 'Bearer $token',
-      };
-
-      final vc = VideoPlayerController.networkUrl(
-        Uri.parse(videoUrl),
-        httpHeaders: headers,
-      );
-
       await vc.initialize();
-
-      if (!mounted) {
-        vc.dispose();
-        return;
-      }
-
-      final cc = ChewieController(
-        videoPlayerController: vc,
-        autoPlay: true,
-        looping: false,
-        allowFullScreen: true,
-        allowMuting: true,
-        // Hide overflow options menu (three dots) to avoid overlap with
-        // top-right lock control in fullscreen landscape.
-        showOptions: false,
-        showControlsOnInitialize: true,
-        errorBuilder: (context, errorMessage) {
-          return Center(
-            child: Text(
-              errorMessage,
-              style: const TextStyle(color: Colors.white),
-            ),
-          );
-        },
-      );
-      vc.addListener(() {
-        if (vc.value.isInitialized &&
-            !vc.value.isPlaying &&
-            !vc.value.isBuffering &&
-            vc.value.position >= vc.value.duration) {
-          vc.seekTo(Duration.zero);
-        }
-      });
-
-      _chewieController?.dispose();
-      _videoController?.dispose();
-
-      _videoController = vc;
-      _chewieController = cc;
-
-      setState(() => _isLoading = false);
     } catch (_) {
-      _chewieController?.dispose();
-      _videoController?.dispose();
-      _chewieController = null;
-      _videoController = null;
-
-      setState(() {
-        _isLoading = false;
-        _errorMessage = 'Failed to load video';
-      });
+      await vc.dispose();
+      rethrow;
     }
+
+    if (!mounted) {
+      vc.dispose();
+      return;
+    }
+
+    final cc = ChewieController(
+      videoPlayerController: vc,
+      autoPlay: true,
+      looping: false,
+      allowFullScreen: true,
+      allowMuting: true,
+      // Hide overflow options menu (three dots) to avoid overlap with
+      // top-right lock control in fullscreen landscape.
+      showOptions: false,
+      showControlsOnInitialize: true,
+      errorBuilder: (context, errorMessage) {
+        return Center(
+          child: Text(
+            errorMessage,
+            style: const TextStyle(color: Colors.white),
+          ),
+        );
+      },
+    );
+    vc.addListener(() {
+      if (vc.value.isInitialized &&
+          !vc.value.isPlaying &&
+          !vc.value.isBuffering &&
+          vc.value.position >= vc.value.duration) {
+        vc.seekTo(Duration.zero);
+      }
+    });
+
+    _chewieController?.dispose();
+    _videoController?.dispose();
+
+    _videoController = vc;
+    _chewieController = cc;
+
+    setState(() => _isLoading = false);
   }
 
   void _goToPrevious() {
