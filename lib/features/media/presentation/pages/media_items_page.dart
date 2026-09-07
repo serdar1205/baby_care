@@ -500,9 +500,8 @@ class _VideoItemTileState extends State<_VideoItemTile>
     try {
       await _initVideo(media.playbackUrl, requestId: requestId);
     } catch (_) {
-      final hls = media.hlsUrl;
       if (_aborted(requestId)) return;
-      if (hls == null || hls == media.streamUrl) {
+      if (media.streamUrl.isEmpty || media.playbackUrl == media.streamUrl) {
         _setVideoLoadError(requestId);
         return;
       }
@@ -559,7 +558,8 @@ class _VideoItemTileState extends State<_VideoItemTile>
     MediaFileModel? media;
     var fetchedFromApi = false;
 
-    if (_currentMediaId == widget.item.id && widget.item.streamUrl.isNotEmpty) {
+    if (_currentMediaId == widget.item.id &&
+        widget.item.playbackUrl.isNotEmpty) {
       media = widget.item;
     } else {
       final result = await locator<MediaRepository>().getMediaItem(
@@ -588,8 +588,8 @@ class _VideoItemTileState extends State<_VideoItemTile>
 
     if (_aborted(rid)) return;
 
-    if (media == null || media.streamUrl.isEmpty) {
-      debugPrint('Inline video: empty stream URL id=$_currentMediaId');
+    if (media == null || media.playbackUrl.isEmpty) {
+      debugPrint('Inline video: empty playback URL id=$_currentMediaId');
       if (widget.activeTileItemId.value == widget.item.id) {
         widget.activeTileItemId.value = null;
       }

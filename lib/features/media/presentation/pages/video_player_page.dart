@@ -90,7 +90,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     }
 
     final media = result.data;
-    if (media == null || media.streamUrl.isEmpty) {
+    if (media == null || media.playbackUrl.isEmpty) {
       setState(() {
         _errorMessage = media == null ? 'Media not found' : 'No stream URL';
         _isLoading = false;
@@ -108,8 +108,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     try {
       await _initVideo(media.playbackUrl);
     } catch (_) {
-      final hls = media.hlsUrl;
-      if (hls == null || hls == media.streamUrl) {
+      if (media.streamUrl.isEmpty || media.playbackUrl == media.streamUrl) {
         _setVideoLoadError();
         return;
       }
