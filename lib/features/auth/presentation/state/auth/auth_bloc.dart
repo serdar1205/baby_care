@@ -16,6 +16,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc(this.repository) : super(AuthInitial()) {
     on<LogInEvent>(_onLogIn);
     on<RegisterEvent>(_onRegister);
+    on<RequestOtpEvent>(_onRequestOtp);
+    on<VerifyOtpEvent>(_onVerifyOtp);
     on<CheckAuthEvent>(_onCheckUser);
     on<LogOutEvent>(_logOut);
     on<InitialEvent>(_onInitialUser);
@@ -54,6 +56,62 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       } else {
         final err = result.error;
 
+        if (err?.type == ApiErrorType.network ||
+            err?.type == ApiErrorType.timeout) {
+          emit(AuthConnectionError());
+        } else {
+          emit(AuthFailure(errorType: err?.type, message: err?.message ?? ''));
+        }
+      }
+    }
+  }
+
+  Future<void> _onRequestOtp(
+    RequestOtpEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+
+    final result = await repository.requestOtp(event.phone);
+
+    if (!emit.isDone) {
+      if (result.isSuccess && result.data != null) {
+        final otp = result.data!;
+        emit(
+          OtpSent(
+            phone: event.phone,
+            delivery: otp.delivery,
+            deliveryMessage: otp.deliveryMessage,
+          ),
+        );
+      } else {
+        final err = result.error;
+        if (err?.type == ApiErrorType.network ||
+            err?.type == ApiErrorType.timeout) {
+          emit(AuthConnectionError());
+        } else {
+          emit(AuthFailure(errorType: err?.type, message: err?.message ?? ''));
+        }
+      }
+    }
+  }
+
+  Future<void> _onVerifyOtp(
+    VerifyOtpEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+
+    final result = await repository.verifyOtp(
+      phone: event.phone,
+      code: event.code,
+    );
+
+    if (!emit.isDone) {
+      if (result.isSuccess) {
+        emit(Authenticated());
+      } else {
+        final err = result.error;
         if (err?.type == ApiErrorType.network ||
             err?.type == ApiErrorType.timeout) {
           emit(AuthConnectionError());

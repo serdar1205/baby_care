@@ -42,11 +42,18 @@ class AuthInterceptor extends Interceptor {
   bool _isRefreshRequest(RequestOptions options) =>
       options.path.endsWith(ApiEndpoints.refresh);
 
+  static const _publicPaths = [
+    ApiEndpoints.login,
+    ApiEndpoints.register,
+    ApiEndpoints.refresh,
+    ApiEndpoints.appVersion,
+    ApiEndpoints.requestOtp,
+    ApiEndpoints.verifyOtp,
+  ];
+
   bool _requiresAuth(RequestOptions options) {
     final path = options.path;
-    return !path.endsWith(ApiEndpoints.login) &&
-        !path.endsWith(ApiEndpoints.register) &&
-        !path.endsWith(ApiEndpoints.refresh);
+    return !_publicPaths.any(path.contains);
   }
 
   bool _alreadyRetried(RequestOptions options) =>

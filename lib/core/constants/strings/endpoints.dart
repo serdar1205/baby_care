@@ -4,6 +4,9 @@ class ApiEndpoints {
   static const register = '/register';
   static const login = '/login';
   static const refresh = '/refresh';
+  static const appVersion = '/v2/app-version';
+  static const requestOtp = '/v2/auth/request-otp';
+  static const verifyOtp = '/v2/auth/verify-otp';
 
   static const logout = '/logout';
   static const profile = '/profile';
@@ -14,15 +17,15 @@ class ApiEndpoints {
   static const promoCodeRedeem = '/promo-codes/redeem';
   static String paymentStatus(int paymentId) => '/payment/$paymentId/status';
   static const subscriptionPlans = '/subscription-plans';
-  static const rootCategories = '/article-categories/roots';
-  static const mainCategories = '/article-categories/main';
+  static const rootCategories = '/v2/article-categories/roots';
+  static const mainCategories = '/v2/article-categories/main';
   static const newArticles = '/new-articles';
   static const newVideos = '/new-media-videos';
 
   static String articleSubCategories(int id) =>
-      '/article-categories/$id/children';
+      '/v2/article-categories/$id/children';
 
-  static String articles(int id) => '/articles?category_id=$id';
+  static String articles(int id) => '/v2/articles?category_id=$id';
   static String articleDetail(int id) => '/articles/$id';
   static String articleLike(int id) => '/articles/$id/like';
   static String articleRead(int id) => '/articles/$id/read';

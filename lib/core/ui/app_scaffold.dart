@@ -31,14 +31,14 @@ class AppScaffold extends StatelessWidget {
                   ),
                   children: [
                     TextSpan(
-                      text: 'Bäbejigimiň ',
+                      text: 'Balam ',
                       style: TextStyle(
                         color: AppColors.primaryDark,
                         fontFamily: TextFonts.natoSerif,
                       ),
                     ),
                     TextSpan(
-                      text: 'idegi',
+                      text: 'care',
                       style: TextStyle(
                         color: AppColors.accentPink,
                         fontFamily: TextFonts.natoSerif,

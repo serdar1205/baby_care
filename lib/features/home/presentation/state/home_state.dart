@@ -13,7 +13,7 @@ class HomeState extends Equatable {
     this.newArticles = const [],
     this.newArticlesErrorType,
     this.mainCategoriesStatus = MainCategoriesStatus.initial,
-    this.mainCategories = const [],
+    this.mainFeed = const [],
     this.mainCategoriesErrorType,
     this.newVideosStatus = NewVideosStatus.initial,
     this.newVideos = const [],
@@ -24,8 +24,13 @@ class HomeState extends Equatable {
   final List<ArticleModel> newArticles;
   final ApiErrorType? newArticlesErrorType;
   final MainCategoriesStatus mainCategoriesStatus;
-  final List<ArticleCategoryModel> mainCategories;
+  final List<CategoryFeedItem> mainFeed;
   final ApiErrorType? mainCategoriesErrorType;
+
+  List<ArticleCategoryModel> get mainCategories => mainFeed
+      .whereType<CategoryFeedCategory>()
+      .map((item) => item.category)
+      .toList();
   final NewVideosStatus newVideosStatus;
   final List<MediaFileModel> newVideos;
   final ApiErrorType? newVideosErrorType;
@@ -35,7 +40,7 @@ class HomeState extends Equatable {
     List<ArticleModel>? newArticles,
     ApiErrorType? newArticlesErrorType,
     MainCategoriesStatus? mainCategoriesStatus,
-    List<ArticleCategoryModel>? mainCategories,
+    List<CategoryFeedItem>? mainFeed,
     ApiErrorType? mainCategoriesErrorType,
     NewVideosStatus? newVideosStatus,
     List<MediaFileModel>? newVideos,
@@ -46,7 +51,7 @@ class HomeState extends Equatable {
       newArticles: newArticles ?? this.newArticles,
       newArticlesErrorType: newArticlesErrorType,
       mainCategoriesStatus: mainCategoriesStatus ?? this.mainCategoriesStatus,
-      mainCategories: mainCategories ?? this.mainCategories,
+      mainFeed: mainFeed ?? this.mainFeed,
       mainCategoriesErrorType: mainCategoriesErrorType,
       newVideosStatus: newVideosStatus ?? this.newVideosStatus,
       newVideos: newVideos ?? this.newVideos,
@@ -60,7 +65,7 @@ class HomeState extends Equatable {
     newArticles,
     newArticlesErrorType,
     mainCategoriesStatus,
-    mainCategories,
+    mainFeed,
     mainCategoriesErrorType,
     newVideosStatus,
     newVideos,

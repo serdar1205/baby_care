@@ -1,17 +1,16 @@
+import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
-import 'package:baby_care/features/articles/presentation/pages/subcategory_page.dart'
-    show CategoryCard;
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
+import 'package:baby_care/features/articles/presentation/widgets/articles_view_mode.dart';
+import 'package:baby_care/features/articles/presentation/widgets/category_feed_list.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../core/ui/app_scaffold.dart';
 
 class ArticlesCategoryPage extends StatefulWidget {
   const ArticlesCategoryPage({super.key});
@@ -21,23 +20,12 @@ class ArticlesCategoryPage extends StatefulWidget {
 }
 
 class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
-  static const double _gridPadding = 16;
-  static const double _gridCrossSpacing = 12;
-  static const double _childAspectRatio = 1.05;
-  static const SliverGridDelegateWithFixedCrossAxisCount _categoryGridDelegate =
-      SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: _gridCrossSpacing,
-        crossAxisSpacing: _gridCrossSpacing,
-        childAspectRatio: _childAspectRatio,
-      );
-
   @override
   void initState() {
     super.initState();
     context.read<ArticleCategoriesCubit>().loadArticleCategories();
     final homeState = context.read<HomeCubit>().state;
-    if (homeState.mainCategories.isEmpty &&
+    if (homeState.mainFeed.isEmpty &&
         homeState.mainCategoriesStatus != MainCategoriesStatus.loading) {
       context.read<HomeCubit>().loadMainCategories();
     }
@@ -70,38 +58,22 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
           builder: (context, state) {
             if (state is ArticleCategoriesLoading) {
               return const ShimmerGridPlaceholder(
-                childAspectRatio: _childAspectRatio,
+                childAspectRatio: ArticlesViewLayout.gridChildAspectRatio,
               );
             }
 
             if (state is ArticleCategoriesError) {
               final l10n = AppLocalizations.of(context)!;
-              final text = l10n.errorForType(state.errorType);
-              return Center(child: Text(text));
+              return Center(child: Text(l10n.errorForType(state.errorType)));
             }
 
             if (state is ArticleCategoriesLoaded) {
-              final items = state.categories;
-
               return CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  SliverPadding(
-                    padding: const EdgeInsets.all(_gridPadding),
-                    sliver: SliverGrid(
-                      gridDelegate: _categoryGridDelegate,
-                      delegate: SliverChildBuilderDelegate((context, index) {
-                        final item = items[index];
-                        return InkWell(
-                          borderRadius: BorderRadius.circular(16),
-                          onTap: () => _openCategory(context, item),
-                          child: CategoryCard(
-                            title: item.title,
-                            image: item.image,
-                          ),
-                        );
-                      }, childCount: items.length),
-                    ),
+                  CategoryFeedSliver(
+                    items: state.items,
+                    onCategoryTap: (item) => _openCategory(context, item),
                   ),
                   _mainCategoriesFooter(context),
                 ],
@@ -116,74 +88,51 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
   }
 
   Widget _mainCategoriesFooter(BuildContext context) {
-    return SliverToBoxAdapter(
-      child: BlocBuilder<HomeCubit, HomeState>(
-        builder: (context, homeState) {
-          if (homeState.mainCategoriesStatus == MainCategoriesStatus.loading &&
-              homeState.mainCategories.isEmpty) {
-            return const ShimmerGridPlaceholder(
+    return BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, homeState) {
+        if (homeState.mainCategoriesStatus == MainCategoriesStatus.loading &&
+            homeState.mainFeed.isEmpty) {
+          return const SliverToBoxAdapter(
+            child: ShimmerGridPlaceholder(
               itemCount: 4,
-              padding: EdgeInsets.fromLTRB(
-                _gridPadding,
-                _gridPadding,
-                _gridPadding,
-                0,
-              ),
-              spacing: _gridCrossSpacing,
-              childAspectRatio: _childAspectRatio,
+              padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+              spacing: ArticlesViewLayout.gridSpacing,
+              childAspectRatio: ArticlesViewLayout.gridChildAspectRatio,
               shrinkWrap: true,
-            );
-          }
+            ),
+          );
+        }
 
-          if (homeState.mainCategoriesStatus == MainCategoriesStatus.failure &&
-              homeState.mainCategories.isEmpty) {
-            final l10n = AppLocalizations.of(context)!;
-            final text = homeState.mainCategoriesErrorType != null
-                ? l10n.errorForType(homeState.mainCategoriesErrorType)
-                : l10n.error_load_categories;
+        if (homeState.mainCategoriesStatus == MainCategoriesStatus.failure &&
+            homeState.mainFeed.isEmpty) {
+          final l10n = AppLocalizations.of(context)!;
+          final text = homeState.mainCategoriesErrorType != null
+              ? l10n.errorForType(homeState.mainCategoriesErrorType)
+              : l10n.error_load_categories;
 
-            return Padding(
-              padding: const EdgeInsets.all(_gridPadding),
+          return SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
               child: Center(
                 child: Text(
                   text,
                   style: const TextStyle(color: AppColors.textSecondary),
                 ),
               ),
-            );
-          }
-
-          if (homeState.mainCategories.isEmpty) {
-            return const SizedBox.shrink();
-          }
-
-          final categories = homeState.mainCategories;
-
-          return GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(
-              _gridPadding,
-              0,
-              _gridPadding,
-              _gridPadding,
             ),
-            gridDelegate: _categoryGridDelegate,
-            itemCount: categories.length,
-            itemBuilder: (context, index) {
-              final category = categories[index];
-              return InkWell(
-                borderRadius: BorderRadius.circular(16),
-                onTap: () => _openCategory(context, category),
-                child: CategoryCard(
-                  title: category.title,
-                  image: category.image,
-                ),
-              );
-            },
           );
-        },
-      ),
+        }
+
+        if (homeState.mainFeed.isEmpty) {
+          return const SliverToBoxAdapter(child: SizedBox.shrink());
+        }
+
+        return CategoryFeedSliver(
+          items: homeState.mainFeed,
+          onCategoryTap: (item) => _openCategory(context, item),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        );
+      },
     );
   }
 }

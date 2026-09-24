@@ -1,0 +1,28 @@
+meta {
+  name: Проверить промокод
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/promo-codes/validate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "code": "{{promoCode}}",
+    "plan_id": {{planId}}
+  }
+}
+
+docs {
+  Проверка промокода **без списания** использования.
+  
+  - `code` — required, string, max 8
+  - `plan_id` — nullable, `exists:subscription_plans,id`
+  
+  Ответ: `data: { valid, message, subscription_grant_unit, subscription_grant_value, grant_calendar_days }`.
+  При невалидном коде HTTP всё равно `200`, но `success = false` и `data.valid = false`.
+}

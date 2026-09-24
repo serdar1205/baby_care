@@ -1,0 +1,16 @@
+meta {
+  name: Статус платежа
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/payment/{{paymentId}}/status
+  body: none
+  auth: inherit
+}
+
+docs {
+  Проверка статуса платежа у банка по внутреннему `payment_id`.
+  Приложение опрашивает этот эндпоинт после возврата из WebView.
+}

@@ -25,7 +25,10 @@ class SubscriptionDetailsPage extends StatelessWidget {
     return SplashBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: AppBar(title: Text(l10n.subscription_title),automaticallyImplyLeading: true,),
+        appBar: AppBar(
+          title: Text(l10n.subscription_title),
+          automaticallyImplyLeading: true,
+        ),
         body: BlocBuilder<ProfileCubit, ProfileState>(
           builder: (context, profileState) {
             if (profileState is ProfileLoaded) {

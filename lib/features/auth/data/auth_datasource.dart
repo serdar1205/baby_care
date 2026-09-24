@@ -8,6 +8,7 @@ import 'package:baby_care/core/result/dio_error_mapper.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:dio/dio.dart';
 
+import 'models/otp_models.dart';
 import 'models/register_request.dart';
 
 class AuthRemoteDataSource {
@@ -63,6 +64,61 @@ class AuthRemoteDataSource {
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
+  Future<ApiResult<OtpRequestResult>> requestOtp(String phone) async {
+    try {
+      final response = await client.dio.post(
+        ApiEndpoints.requestOtp,
+        data: {'phone': phone},
+      );
+      final data = response.data;
+      if (data is! Map<String, dynamic>) {
+        return ApiResult.failure(
+          ApiError(
+            message: 'Invalid auth response',
+            type: ApiErrorType.unknown,
+          ),
+        );
+      }
+      return ApiResult.success(OtpRequestResult.fromJson(data));
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (_) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
+  Future<ApiResult<void>> verifyOtp({
+    required String phone,
+    required String code,
+  }) async {
+    try {
+      final response = await client.dio.post(
+        ApiEndpoints.verifyOtp,
+        data: {'phone': phone, 'code': code},
+      );
+
+      final persisted = await _persistAuthTokens(response.data);
+      if (!persisted) {
+        return ApiResult.failure(
+          ApiError(
+            message: 'Invalid auth response',
+            type: ApiErrorType.unknown,
+          ),
+        );
+      }
+
+      return ApiResult.success(null);
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (_) {
       return ApiResult.failure(
         ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
       );

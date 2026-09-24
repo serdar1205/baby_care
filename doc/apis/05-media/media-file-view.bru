@@ -1,0 +1,15 @@
+meta {
+  name: Отметить просмотр
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/media-files/{{mediaFileId}}/view
+  body: none
+  auth: inherit
+}
+
+docs {
+  Явная фиксация просмотра медиа-файла. Тело запроса не нужно.
+}

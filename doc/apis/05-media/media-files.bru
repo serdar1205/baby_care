@@ -1,0 +1,27 @@
+meta {
+  name: Список медиа-файлов
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/media-files?category_media_id={{mediaCategoryId}}&page=1&per_page=15
+  body: none
+  auth: inherit
+}
+
+params:query {
+  category_media_id: {{mediaCategoryId}}
+  page: 1
+  per_page: 15
+}
+
+docs {
+  Активные медиа-файлы с пагинацией.
+  
+  - `category_media_id` — nullable, integer, `exists:media,id`
+  - `page` — nullable, integer, min 1
+  - `per_page` — nullable, integer, 1..50 (по умолчанию 15)
+  
+  Ответ содержит `meta: { current_page, last_page, per_page, total }`.
+}

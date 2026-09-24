@@ -1,0 +1,51 @@
+meta {
+  name: [Legacy] Вход по паролю
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/api/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "phone": "{{userPhone}}",
+    "password": "{{userPassword}}"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && body && body.data && body.data.token) {
+    bru.setEnvVar("appToken", body.data.token);
+  }
+  const setCookie = res.getHeader("set-cookie");
+  if (setCookie) {
+    const raw = Array.isArray(setCookie) ? setCookie.join("; ") : String(setCookie);
+    const match = raw.match(/refresh_token=([^;]+)/);
+    if (match) {
+      bru.setEnvVar("appRefreshToken", match[1]);
+    }
+  }
+}
+
+tests {
+  test("вход успешен", function() {
+    expect(res.getStatus()).to.equal(200);
+  });
+  test("токен получен", function() {
+    expect(res.getBody().data.token).to.be.a("string");
+  });
+}
+
+docs {
+  **Только старые приложения.** В новом приложении использовать OTP (`/api/v2/auth/...`).
+  
+  - `phone` — required
+  - `password` — required, min 6
+  
+  `401` — неверные данные.
+}

@@ -64,6 +64,14 @@ class ArticleCategoryModel {
     );
   }
 
+  String get coverImage {
+    if (images.isNotEmpty) {
+      final url = images.first.image;
+      if (url != null && url.isNotEmpty) return url;
+    }
+    return image;
+  }
+
   Map<String, dynamic> toJson() {
     return {
       "id": id,

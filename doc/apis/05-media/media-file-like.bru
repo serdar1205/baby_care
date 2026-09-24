@@ -1,0 +1,15 @@
+meta {
+  name: Лайк медиа-файла
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/media-files/{{mediaFileId}}/like
+  body: none
+  auth: inherit
+}
+
+docs {
+  Переключает лайк медиа-файла для текущего пользователя. Тело запроса не нужно.
+}

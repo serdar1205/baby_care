@@ -2,7 +2,8 @@ import 'package:baby_care/core/result/api_result.dart';
 
 import 'articles_api.dart';
 import 'models/article_details_dto.dart';
-import 'models/category_dto.dart';
+import 'models/articles_page_result.dart';
+import 'models/category_feed.dart';
 
 class ArticlesRepository {
   final ArticlesApi remote;
@@ -17,21 +18,19 @@ class ArticlesRepository {
     return remote.searchArticles(query);
   }
 
-  Future<ApiResult<List<ArticleCategoryModel>>> getMainCategories() {
+  Future<ApiResult<CategoryFeedResponse>> getMainCategories() {
     return remote.getMainCategories();
   }
 
-  Future<ApiResult<List<ArticleCategoryModel>>> getArticleCategories() {
+  Future<ApiResult<CategoryFeedResponse>> getArticleCategories() {
     return remote.getArticleCategories();
   }
 
-  Future<ApiResult<List<ArticleCategoryModel>>> getArticleSubCategories(
-    int id,
-  ) {
+  Future<ApiResult<CategoryFeedResponse>> getArticleSubCategories(int id) {
     return remote.getArticleSubCategories(id);
   }
 
-  Future<ApiResult<List<ArticleCategoryModel>>> getArticles(int id) {
+  Future<ApiResult<ArticlesPageResult>> getArticles(int id) {
     return remote.getArticles(id);
   }
 

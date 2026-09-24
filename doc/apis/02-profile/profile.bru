@@ -1,0 +1,17 @@
+meta {
+  name: Мой профиль
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/profile
+  body: none
+  auth: inherit
+}
+
+docs {
+  Профиль текущего пользователя вместе с ролью и подпиской.
+  
+  `200 { "success": true, "data": { id, full_name, phone, age, gender, location, ... } }`
+}

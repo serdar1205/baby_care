@@ -1,0 +1,42 @@
+meta {
+  name: Обновить токен
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/refresh
+  body: none
+  auth: none
+}
+
+headers {
+  Cookie: refresh_token={{appRefreshToken}}
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && body && body.data && body.data.token) {
+    bru.setEnvVar("appToken", body.data.token);
+  }
+  const setCookie = res.getHeader("set-cookie");
+  if (setCookie) {
+    const raw = Array.isArray(setCookie) ? setCookie.join("; ") : String(setCookie);
+    const match = raw.match(/refresh_token=([^;]+)/);
+    if (match) {
+      bru.setEnvVar("appRefreshToken", match[1]);
+    }
+  }
+}
+
+docs {
+  Обновление access-токена по refresh-токену.
+  
+  Middleware `check.refresh.token` читает refresh **только из cookie** `refresh_token`,
+  поэтому заголовок `Cookie` проставлен вручную из переменной `appRefreshToken`
+  (её заполняет запрос «Вход»).
+  
+  Refresh-токен админки здесь не принимается — для него есть `/api/admin/refresh`.
+  
+  Ошибки: `401` — токен отсутствует / истёк / не типа `refresh`.
+}

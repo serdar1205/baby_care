@@ -1,11 +1,9 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
-import 'package:baby_care/features/auth/data/models/register_request.dart';
+import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
-import 'package:baby_care/features/auth/presentation/pages/register.dart';
-import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -15,38 +13,29 @@ class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
   @override
-  _LoginPageState createState() => _LoginPageState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
 class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
-
   final _phoneController = TextEditingController();
-  final _passwordController = TextEditingController();
-
   late final MaskTextInputFormatter _phoneFormatter;
 
   @override
   void initState() {
     super.initState();
-
     _phoneFormatter = MaskTextInputFormatter(
       mask: '+993 ## ## ## ##',
       filter: {'#': RegExp(r'\d')},
     );
-
     _setCountryTM();
-
     _phoneController.addListener(_onTextChanged);
-    _passwordController.addListener(_onTextChanged);
   }
 
   @override
   void dispose() {
     _phoneController.removeListener(_onTextChanged);
-    _passwordController.removeListener(_onTextChanged);
     _phoneController.dispose();
-    _passwordController.dispose();
     super.dispose();
   }
 
@@ -59,57 +48,41 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  // String? _phoneValidator(String? value) {
-  //   if (value == null || value.trim().isEmpty) return 'Введите номер телефона';
-  //
-  //   final digits = value.replaceAll(RegExp(r'\D'), '');
-  //   if (digits.length != 11) return 'Введите полный номер';
-  //   if (!digits.startsWith('993')) return 'Неверный код страны';
-  //
-  //   return null;
-  // }
   String? _phoneValidator(String? value, AppLocalizations l10n) {
     if (value == null) return l10n.auth_enter_phone;
-
     final digits = value.replaceAll(RegExp(r'\D'), '');
-
-    if (digits.length != 11) {
-      // ✅ full number: 993 + 8 digits
-      return l10n.auth_enter_full_phone;
-    }
-
-    if (!digits.startsWith('993')) {
-      return l10n.auth_invalid_country_code;
-    }
-
-    return null;
-  }
-
-  String? _passwordValidator(String? v, AppLocalizations l10n) {
-    if (v == null || v.trim().isEmpty) return l10n.auth_enter_password;
-    if (v.trim().length < 6) return l10n.auth_min_password;
+    if (digits.length != 11) return l10n.auth_enter_full_phone;
+    if (!digits.startsWith('993')) return l10n.auth_invalid_country_code;
     return null;
   }
 
   bool get _isButtonDisabled {
     final phoneDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
-    return phoneDigits.length != 11 || // ✅ same fix here
-        _passwordController.text.trim().length < 6;
+    return phoneDigits.length != 11;
+  }
+
+  String get _e164Phone {
+    final digits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
+    return '+$digits';
   }
 
   void _submit() {
     final isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) return;
+    context.read<AuthBloc>().add(RequestOtpEvent(_e164Phone));
+  }
 
-    final allDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
-    // final localNumber = allDigits.substring(3); // ✅ strip '993', send only 8 digits
-
-    final req = LoginRequest(
-      phone: allDigits, //localNumber,
-      password: _passwordController.text.trim(),
+  void _openOtp(OtpSent state) {
+    final uri = Uri(
+      path: AppRoutes.otp,
+      queryParameters: {
+        'phone': state.phone,
+        'delivery': state.delivery,
+        if (state.deliveryMessage != null && state.deliveryMessage!.isNotEmpty)
+          'message': state.deliveryMessage,
+      },
     );
-
-    context.read<AuthBloc>().add(LogInEvent(req));
+    context.push(uri.toString());
   }
 
   @override
@@ -132,7 +105,6 @@ class _LoginPageState extends State<LoginPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Align(
                               alignment: Alignment.centerLeft,
@@ -149,7 +121,7 @@ class _LoginPageState extends State<LoginPage> {
                             Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
-                                l10n.auth_login_subtitle,
+                                l10n.auth_otp_phone_subtitle,
                                 style: const TextStyle(
                                   color: AppColors.textSecondary,
                                   fontSize: 16,
@@ -182,19 +154,17 @@ class _LoginPageState extends State<LoginPage> {
                                 }
                               },
                             ),
-                            const SizedBox(height: 16),
-                            PasswordField(
-                              controller: _passwordController,
-                              validator: (v) => _passwordValidator(v, l10n),
-                            ),
                             const SizedBox(height: 22),
                             BlocConsumer<AuthBloc, AuthState>(
                               listener: (context, state) {
                                 if (state is Authenticated) {
                                   context.go(AppRoutes.home);
                                 }
+                                if (state is OtpSent &&
+                                    ModalRoute.of(context)?.isCurrent == true) {
+                                  _openOtp(state);
+                                }
                                 if (state is AuthFailure) {
-                                  final l10n = AppLocalizations.of(context)!;
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
@@ -209,11 +179,7 @@ class _LoginPageState extends State<LoginPage> {
                                 if (state is AuthConnectionError) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text(
-                                        AppLocalizations.of(
-                                          context,
-                                        )!.error_connection,
-                                      ),
+                                      content: Text(l10n.error_connection),
                                     ),
                                   );
                                 }
@@ -245,7 +211,7 @@ class _LoginPageState extends State<LoginPage> {
                                             ),
                                           )
                                         : Text(
-                                            l10n.auth_login,
+                                            l10n.auth_send_code,
                                             style: const TextStyle(
                                               color: AppColors.textOnPrimary,
                                               fontSize: 16,
@@ -255,18 +221,6 @@ class _LoginPageState extends State<LoginPage> {
                                   ),
                                 );
                               },
-                            ),
-                            const SizedBox(height: 16),
-                            GestureDetector(
-                              onTap: () => context.go(AppRoutes.register),
-                              child: Text(
-                                l10n.auth_register,
-                                style: const TextStyle(
-                                  color: AppColors.primary,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
                             ),
                           ],
                         ),

@@ -69,8 +69,26 @@ class ArticleModel {
       readCount: json['read_count'] as int?,
       viewCount: json['view_count'] as int?,
       likeCount: json['like_count'] as int?,
-      isLiked: json['is_liked'] as bool? ?? false,
+      isLiked: parseIsLiked(json['is_liked']),
     );
+  }
+
+  static bool parseIsLiked(dynamic value) {
+    if (value is bool) return value;
+    if (value is num) return value != 0;
+    if (value is String) {
+      final lower = value.toLowerCase();
+      return lower == 'true' || lower == '1';
+    }
+    return false;
+  }
+
+  String get coverImage {
+    if (images.isNotEmpty) {
+      final url = images.first.image;
+      if (url != null && url.isNotEmpty) return url;
+    }
+    return image ?? '';
   }
 
   /// URLs to show in article detail: [images] if non-empty, else [image] as single item.

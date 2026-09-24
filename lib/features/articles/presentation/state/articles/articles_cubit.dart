@@ -1,5 +1,6 @@
 import 'package:baby_care/features/articles/data/articles_repository.dart';
-import 'package:baby_care/features/articles/data/models/category_dto.dart';
+import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
+import 'package:baby_care/features/articles/data/models/category_feed.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -16,11 +17,13 @@ class ArticlesCubit extends Cubit<ArticlesState> {
     final result = await repository.getArticles(categoryId);
 
     if (result.isSuccess) {
-      final items = result.data ?? [];
-      if (items.isEmpty) {
+      final page = result.data;
+      final items = page?.articles ?? [];
+      final banners = page?.banners ?? const <CategoryBannerModel>[];
+      if (items.isEmpty && banners.isEmpty) {
         emit(const ArticlesEmpty());
       } else {
-        emit(ArticlesLoaded(items));
+        emit(ArticlesLoaded(items: items, banners: banners));
       }
     } else {
       emit(ArticlesError(result.error?.message ?? 'Error'));

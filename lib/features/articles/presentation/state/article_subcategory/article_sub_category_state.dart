@@ -8,18 +8,22 @@ sealed class ArticleSubCategoryState extends Equatable {
 final class ArticleSubCategoriesLoading extends ArticleSubCategoryState {}
 
 final class ArticleSubCategoriesLoaded extends ArticleSubCategoryState {
-  final List<ArticleCategoryModel> categories;
+  ArticleSubCategoriesLoaded(this.feed);
 
-  ArticleSubCategoriesLoaded(this.categories);
+  final CategoryFeedResponse feed;
+
+  List<CategoryFeedItem> get items => feed.items;
+
+  List<CategoryBannerModel> get banners => feed.banners;
 
   @override
-  List<Object?> get props => [categories];
+  List<Object?> get props => [feed.items, feed.banners];
 }
 
 final class ArticleSubCategoriesError extends ArticleSubCategoryState {
-  final ApiErrorType? errorType;
-
   ArticleSubCategoriesError(this.errorType);
+
+  final ApiErrorType? errorType;
 
   @override
   List<Object?> get props => [errorType];

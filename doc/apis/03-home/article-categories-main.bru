@@ -1,0 +1,17 @@
+meta {
+  name: Главные категории
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v2/article-categories/main
+  body: none
+  auth: none
+}
+
+docs {
+  **Новое приложение (`/api/v2`).** Главные категории + реклама в ленте (`item_type: category|banner`).
+  
+  Старое: `GET /api/article-categories/main`.
+}

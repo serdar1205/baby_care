@@ -1,0 +1,47 @@
+meta {
+  name: [Legacy] Регистрация по паролю
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "full_name": "Mekan Agamyradov",
+    "phone": "{{userPhone}}",
+    "password": "{{userPassword}}",
+    "age": 28,
+    "gender": "male",
+    "location": "Ашхабад",
+    "children_count": 2,
+    "youngest_child_age_months": "3",
+    "is_pregnant": false
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && body && body.data && body.data.token) {
+    bru.setEnvVar("appToken", body.data.token);
+  }
+  const setCookie = res.getHeader("set-cookie");
+  if (setCookie) {
+    const raw = Array.isArray(setCookie) ? setCookie.join("; ") : String(setCookie);
+    const match = raw.match(/refresh_token=([^;]+)/);
+    if (match) {
+      bru.setEnvVar("appRefreshToken", match[1]);
+    }
+  }
+}
+
+docs {
+  **Только старые приложения.** В новом приложении регистрация через OTP (`verify-otp` создаёт пользователя).
+  
+  Обязательные: `full_name`, `phone`, `password` (min 6).
+  Необязательные: `age`, `gender`, `location`, `children_count`, `youngest_child_age_months`, `is_pregnant`.
+}

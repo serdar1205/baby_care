@@ -10,18 +10,22 @@ final class ArticleCategoriesInitial extends ArticleCategoriesState {}
 final class ArticleCategoriesLoading extends ArticleCategoriesState {}
 
 final class ArticleCategoriesLoaded extends ArticleCategoriesState {
-  final List<ArticleCategoryModel> categories;
+  ArticleCategoriesLoaded(this.feed);
 
-  ArticleCategoriesLoaded(this.categories);
+  final CategoryFeedResponse feed;
+
+  List<CategoryFeedItem> get items => feed.items;
+
+  List<ArticleCategoryModel> get categories => feed.categories;
 
   @override
-  List<Object?> get props => [categories];
+  List<Object?> get props => [feed.items, feed.banners];
 }
 
 final class ArticleCategoriesError extends ArticleCategoriesState {
-  final ApiErrorType? errorType;
-
   ArticleCategoriesError(this.errorType);
+
+  final ApiErrorType? errorType;
 
   @override
   List<Object?> get props => [errorType];

@@ -8,9 +8,10 @@ import 'package:baby_care/features/articles/presentation/pages/articles_category
 import 'package:baby_care/features/articles/presentation/pages/search_results_page.dart';
 import 'package:baby_care/features/articles/presentation/pages/subcategory_page.dart';
 import 'package:baby_care/features/articles/presentation/state/search/search_cubit.dart';
+import 'package:baby_care/features/app_version/presentation/pages/force_update_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/language_selection_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/login_page.dart';
-import 'package:baby_care/features/auth/presentation/pages/register.dart';
+import 'package:baby_care/features/auth/presentation/pages/otp_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/splash2.dart';
 import 'package:baby_care/features/auth/presentation/pages/splash_screen.dart';
 import 'package:baby_care/features/home/presentation/pages/home_page.dart';
@@ -231,10 +232,27 @@ class AppRouter {
         path: AppRoutes.splash2,
         builder: (context, state) => const Splash2Page(),
       ),
-      GoRoute(path: AppRoutes.login, builder: (context, state) => LoginPage()),
+      GoRoute(
+        path: AppRoutes.login,
+        builder: (context, state) => const LoginPage(),
+      ),
       GoRoute(
         path: AppRoutes.register,
-        builder: (context, state) => const RegisterPage(),
+        builder: (context, state) => const LoginPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.otp,
+        builder: (context, state) {
+          return OtpPage(
+            phone: state.uri.queryParameters['phone'] ?? '',
+            delivery: state.uri.queryParameters['delivery'] ?? 'sms',
+            deliveryMessage: state.uri.queryParameters['message'],
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.forceUpdate,
+        builder: (context, state) => const ForceUpdatePage(),
       ),
 
       GoRoute(

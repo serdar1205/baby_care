@@ -1,0 +1,27 @@
+meta {
+  name: Возврат из банка (callback)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/payment/complete?orderId=bank-order-id
+  body: none
+  auth: none
+}
+
+params:query {
+  orderId: bank-order-id
+}
+
+docs {
+  Точка возврата после оплаты — банк редиректит сюда сам (GET или POST), авторизация не нужна.
+  
+  - `orderId` или `mdOrder` — идентификатор заказа на стороне банка.
+  
+  Отвечает **редиректом** на `config('payment.redirect_url')` с
+  `?status=success|failed|pending&payment_id=...`. Приложение слушает этот URL в WebView.
+  
+  Без `orderId` → редирект с `?status=failed&reason=no_order_id`.
+  В Bruno имеет смысл отключить авто-следование редиректам, чтобы увидеть `Location`.
+}

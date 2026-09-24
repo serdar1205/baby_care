@@ -1,0 +1,23 @@
+meta {
+  name: Корневые категории
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v2/article-categories/roots
+  body: none
+  auth: none
+}
+
+docs {
+  **Новое приложение (`/api/v2`).** Корневые категории + реклама в ленте.
+  
+  В `data` смешанный список:
+  - `item_type: "category"` — категория
+  - `item_type: "banner"` — после каждых 4 категорий
+  
+  Баннер: `link_type` (`article`|`url`), `article_id`, `deeplink` (`babejigim://article/{id}`), `link`.
+  
+  Старое приложение использует `GET /api/article-categories/roots` (только категории, без баннеров).
+}

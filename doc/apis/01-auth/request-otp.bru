@@ -1,0 +1,27 @@
+meta {
+  name: Запрос OTP
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v2/auth/request-otp
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "phone": "{{userPhone}}"
+  }
+}
+
+docs {
+  **Новое приложение.** Запрос SMS-кода (вход и регистрация одним потоком).
+  
+  - `phone` — required
+  
+  Ответ: `{ success, message, delivery: "sms"|"manual", delivery_message }`
+  
+  При `delivery: manual` SMS не ушла — код смотреть в админке «OTP-коды».
+}

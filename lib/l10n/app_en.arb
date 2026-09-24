@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
 
-  "app_name": "Baby Care",
+  "app_name": "Balam care",
 
   "auth_login": "Login",
   "auth_register": "Register",
@@ -94,6 +94,8 @@
 
   "articles_category_title": "Articles",
   "articles_empty": "No articles yet",
+  "articles_view_list": "List",
+  "articles_view_categories": "Categories",
   "no_data": "No data",
   "article_listen_audio_hint": "Listen to article audio (headphones)",
   "play": "Play",
@@ -229,5 +231,22 @@
   "confirm_logout": "Are you sure you want to logout?",
   "not_loaded": "Failed to load",
   "new_videos": "New videos",
-  "fill_information": "Fill in information"
+  "fill_information": "Fill in information",
+
+  "auth_send_code": "Send code",
+  "auth_otp_phone_subtitle": "Enter your phone number to sign in",
+  "auth_otp_title": "Verification code",
+  "auth_otp_subtitle": "Enter the 6-digit code sent to your phone",
+  "auth_otp_hint": "Code",
+  "auth_otp_verify": "Verify",
+  "auth_otp_resend": "Resend code",
+  "auth_otp_delivery_manual": "SMS was not sent. Ask an administrator for the code.",
+
+  "force_update_title": "Update required",
+  "force_update_body": "Please update the app to continue.",
+  "force_update_button": "Update",
+  "soft_update_title": "Update available",
+  "soft_update_body": "A newer version is available. Update to get the latest features.",
+  "soft_update_later": "Later",
+  "soft_update_now": "Update"
 }

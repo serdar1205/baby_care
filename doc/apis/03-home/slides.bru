@@ -1,0 +1,21 @@
+meta {
+  name: Активные слайды
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/slides?type=first
+  body: none
+  auth: none
+}
+
+params:query {
+  type: first
+}
+
+docs {
+  Активные слайды баннера/карусели. Без авторизации.
+  
+  - `type` — необязательный фильтр: `first` | `second` | `third`.
+}

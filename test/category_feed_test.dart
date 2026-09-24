@@ -1,0 +1,101 @@
+import 'package:baby_care/features/articles/data/models/category_dto.dart';
+import 'package:baby_care/features/articles/data/models/category_feed.dart';
+import 'package:baby_care/features/articles/presentation/widgets/category_feed_list.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  group('CategoryFeedResponse.fromJson', () {
+    test('parses mixed category and banner items and skips unknown types', () {
+      final feed = CategoryFeedResponse.fromJson({
+        'success': true,
+        'data': [
+          {
+            'item_type': 'category',
+            'id': 1,
+            'title': 'Newborn',
+            'image': 'http://img/1',
+            'order': 0,
+          },
+          {
+            'item_type': 'banner',
+            'id': 10,
+            'image': 'http://img/banner',
+            'link_type': 'article',
+            'link': 'babejigim://article/55',
+            'article_id': 55,
+            'deeplink': 'babejigim://article/55',
+            'sort_order': 0,
+          },
+          {'item_type': 'unknown', 'id': 99},
+          {
+            'item_type': 'category',
+            'id': 2,
+            'title': 'Sleep',
+            'image': 'http://img/2',
+          },
+        ],
+        'meta': {
+          'banners': [
+            {'id': 1, 'image': 'http://img/slide', 'sort_order': 2},
+            {'id': 2, 'image': 'http://img/slide2', 'sort_order': 1},
+          ],
+        },
+      });
+
+      expect(feed.items, hasLength(3));
+      expect(feed.items[0], isA<CategoryFeedCategory>());
+      expect((feed.items[0] as CategoryFeedCategory).category.title, 'Newborn');
+      expect(feed.items[1], isA<CategoryFeedBanner>());
+      final banner = (feed.items[1] as CategoryFeedBanner).banner;
+      expect(banner.articleId, 55);
+      expect(banner.linkType, 'article');
+      expect(feed.categories, hasLength(2));
+      expect(feed.banners.map((item) => item.id), [2, 1]);
+    });
+
+    test('treats missing item_type as category', () {
+      final feed = CategoryFeedResponse.fromJson({
+        'data': [
+          {'id': 3, 'title': 'Legacy'},
+        ],
+      });
+
+      expect(feed.items.single, isA<CategoryFeedCategory>());
+    });
+  });
+
+  test('buildCategoryFeedRows inserts full-width banners between pairs', () {
+    final categoryA = ArticleCategoryModel(
+      id: 1,
+      title: 'A',
+      image: '',
+      order: 0,
+    );
+    final categoryB = ArticleCategoryModel(
+      id: 2,
+      title: 'B',
+      image: '',
+      order: 1,
+    );
+    const banner = AdBannerModel(
+      id: 10,
+      image: 'http://banner',
+      linkType: 'url',
+      link: 'https://example.com',
+    );
+
+    final rows = buildCategoryFeedRows([
+      CategoryFeedCategory(categoryA),
+      CategoryFeedCategory(categoryB),
+      const CategoryFeedBanner(banner),
+      CategoryFeedCategory(categoryA),
+    ]);
+
+    expect(rows, hasLength(3));
+    expect(rows[0], isA<CategoryFeedPairRow>());
+    expect((rows[0] as CategoryFeedPairRow).second, isNotNull);
+    expect(rows[1], isA<CategoryFeedBannerRow>());
+    expect(rows[2], isA<CategoryFeedPairRow>());
+    expect((rows[2] as CategoryFeedPairRow).second, isNull);
+  });
+}

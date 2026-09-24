@@ -1,0 +1,23 @@
+meta {
+  name: Активные тарифы
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/subscription-plans
+  body: none
+  auth: inherit
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && body && Array.isArray(body.data) && body.data.length > 0) {
+    bru.setEnvVar("planId", body.data[0].id);
+  }
+}
+
+docs {
+  Список активных тарифных планов для экрана подписки.
+  Скрипт кладёт id первого плана в переменную `planId`.
+}

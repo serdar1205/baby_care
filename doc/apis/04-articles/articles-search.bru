@@ -1,0 +1,21 @@
+meta {
+  name: Поиск статей
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/articles/search?q=Habar
+  body: none
+  auth: inherit
+}
+
+params:query {
+  q: Habar
+}
+
+docs {
+  Поиск по `title_tm` и `title_ru` (ILIKE, лимит 50, сортировка по дате).
+  
+  - `q` — строка поиска. Пустая строка вернёт `{ "success": true, "data": [] }`.
+}

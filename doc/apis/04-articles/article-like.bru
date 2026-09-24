@@ -1,0 +1,15 @@
+meta {
+  name: Лайк статьи
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/articles/{{articleId}}/like
+  body: none
+  auth: inherit
+}
+
+docs {
+  Переключает лайк статьи для текущего пользователя. Тело запроса не нужно.
+}

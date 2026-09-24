@@ -65,10 +65,7 @@ class _ArticlePageView extends StatelessWidget {
         }
 
         if (state is ArticleDetailsLoaded) {
-          return _Content(
-            article: state.article,
-            fallbackTitle: fallbackTitle,
-          );
+          return _Content(article: state.article, fallbackTitle: fallbackTitle);
         }
 
         // Error / Unauthorized уже обработали listener-ом
@@ -85,10 +82,7 @@ class _Content extends StatelessWidget {
   final ArticleModel article;
   final String fallbackTitle;
 
-  const _Content({
-    required this.article,
-    required this.fallbackTitle,
-  });
+  const _Content({required this.article, required this.fallbackTitle});
 
   @override
   Widget build(BuildContext context) {

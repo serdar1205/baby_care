@@ -1,0 +1,38 @@
+meta {
+  name: Инициировать оплату
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/payment/initiate
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "plan_id": {{planId}},
+    "gateway": "mpi"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && body && body.payment_id) {
+    bru.setEnvVar("paymentId", body.payment_id);
+  }
+}
+
+docs {
+  Создание платежа и получение ссылки на платёжную форму банка.
+  
+  - `plan_id` — required, integer, `exists:subscription_plans,id`
+  - `gateway` — nullable, `rysgal` | `senagat` | `mpi` (по умолчанию — шлюз из конфига)
+  
+  `200 { "success": true, "payment_url": "...", "payment_id": 123 }` —
+  `payment_url` открывается в WebView приложения.
+  `422 { "success": false, "message": "..." }` — ошибка шлюза.
+  
+  Скрипт сохраняет `payment_id` в переменную `paymentId`.
+}

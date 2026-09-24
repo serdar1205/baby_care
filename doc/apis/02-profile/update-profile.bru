@@ -1,0 +1,40 @@
+meta {
+  name: Обновить профиль
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{baseUrl}}/api/profile
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "full_name": "Мария Петрова",
+    "age": 30,
+    "gender": "female",
+    "location": "Мары",
+    "children_count": 2,
+    "youngest_child_age_months": "14",
+    "is_pregnant": false
+  }
+}
+
+docs {
+  Частичное обновление профиля (все поля `sometimes`).
+  
+  - `full_name` — string, max 255
+  - `phone` — string, max 20, уникальный (текущий пользователь исключён)
+  - `age` — int 10..80
+  - `gender` — `female` | `male`
+  - `location` — string, max 500
+  - `children_count` — int >= 0
+  - `youngest_child_age_months` — string, max 100
+  - `is_pregnant` — boolean
+  - `password` + `password_confirmation` — min 6, `confirmed`
+  
+  Маршрут объявлен вне группы `auth:api`, но `UpdateProfileRequest` обращается
+  к `$this->user('api')` — Bearer-токен обязателен.
+}

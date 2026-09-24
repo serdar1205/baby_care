@@ -1,0 +1,17 @@
+meta {
+  name: Статус API
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/status
+  body: none
+  auth: none
+}
+
+docs {
+  Health-check. Не требует токена.
+  
+  `200 { "success": true, "message": "API is working", "timestamp": "...", "version": "1.0.0" }`
+}

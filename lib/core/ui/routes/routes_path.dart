@@ -6,6 +6,8 @@ abstract final class AppRoutes {
 
   static const String login = '/login';
   static const String register = '/register';
+  static const String otp = '/otp';
+  static const String forceUpdate = '/force-update';
 
   static const String home = '/home';
   static const String search = 'search';

@@ -1,0 +1,21 @@
+meta {
+  name: Категории медиа
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/media/categories?type=video
+  body: none
+  auth: inherit
+}
+
+params:query {
+  type: video
+}
+
+docs {
+  Активные категории медиа.
+  
+  - `type` — необязательный фильтр: `audio` | `video`. Другие значения игнорируются.
+}

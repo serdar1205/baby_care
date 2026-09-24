@@ -1,0 +1,19 @@
+meta {
+  name: Проверка версии
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v2/app-version?platform=android&version=1.1.0
+  body: none
+  auth: none
+}
+
+docs {
+  **Новое приложение.** При старте: `platform=android|ios`, `version` — текущая версия сборки.
+  
+  - `update_available` — в админке есть более новая версия
+  - `force_update` — версия устарела И в админке включён force → блокировать приложение
+  - `update_available` без force — мягкое предложение обновиться
+}

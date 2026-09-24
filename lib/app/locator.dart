@@ -10,6 +10,8 @@ import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
+import 'package:baby_care/features/app_version/data/app_version_api.dart';
+import 'package:baby_care/features/app_version/data/app_version_repository.dart';
 import 'package:baby_care/features/auth/data/auth_datasource.dart';
 import 'package:baby_care/features/auth/data/auth_repository.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
@@ -67,6 +69,10 @@ Future<void> initLocator() async {
   ///datasource
   locator.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSource(locator()),
+  );
+  locator.registerLazySingleton<AppVersionApi>(() => AppVersionApi(locator()));
+  locator.registerLazySingleton<AppVersionRepository>(
+    () => AppVersionRepository(locator()),
   );
 
   locator.registerLazySingleton<ArticlesApi>(() => ArticlesApi(locator()));

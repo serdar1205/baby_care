@@ -1,0 +1,15 @@
+meta {
+  name: Статья по ID
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/articles/{{articleId}}
+  body: none
+  auth: inherit
+}
+
+docs {
+  Детальная статья: изображения, видео/аудио, счётчики просмотров и лайков.
+}

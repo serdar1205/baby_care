@@ -1,0 +1,16 @@
+meta {
+  name: Отметить прочитанной
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/articles/{{articleId}}/read
+  body: none
+  auth: inherit
+}
+
+docs {
+  Фиксирует прочтение статьи текущим пользователем (инкремент `read_count`).
+  Тело запроса не нужно.
+}

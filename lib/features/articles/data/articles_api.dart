@@ -6,7 +6,8 @@ import 'package:baby_care/core/result/dio_error_mapper.dart';
 import 'package:dio/dio.dart';
 
 import 'models/article_details_dto.dart';
-import 'models/category_dto.dart';
+import 'models/articles_page_result.dart';
+import 'models/category_feed.dart';
 
 class ArticlesApi {
   final DioClient client;
@@ -53,46 +54,30 @@ class ArticlesApi {
     }
   }
 
-  Future<ApiResult<List<ArticleCategoryModel>>> getMainCategories() async {
-    try {
-      final response = await client.dio.get(ApiEndpoints.mainCategories);
-      final model = CategoriesResponse.fromJson(response.data);
-      return ApiResult.success(model.data);
-    } on DioException catch (e) {
-      return ApiResult.failure(DioErrorMapper.map(e));
-    } catch (e) {
-      return ApiResult.failure(
-        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
-      );
-    }
+  Future<ApiResult<CategoryFeedResponse>> getMainCategories() async {
+    return _getCategoryFeed(ApiEndpoints.mainCategories);
   }
 
-  Future<ApiResult<List<ArticleCategoryModel>>> getArticleCategories() async {
-    try {
-      final response = await client.dio.get(ApiEndpoints.rootCategories);
-
-      final model = CategoriesResponse.fromJson(response.data);
-      return ApiResult.success(model.data);
-    } on DioException catch (e) {
-      return ApiResult.failure(DioErrorMapper.map(e));
-    } catch (e) {
-      return ApiResult.failure(
-        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
-      );
-    }
+  Future<ApiResult<CategoryFeedResponse>> getArticleCategories() async {
+    return _getCategoryFeed(ApiEndpoints.rootCategories);
   }
 
-  Future<ApiResult<List<ArticleCategoryModel>>> getArticleSubCategories(
+  Future<ApiResult<CategoryFeedResponse>> getArticleSubCategories(
     int id,
   ) async {
+    return _getCategoryFeed(ApiEndpoints.articleSubCategories(id));
+  }
+
+  Future<ApiResult<CategoryFeedResponse>> _getCategoryFeed(String path) async {
     try {
-      final response = await client.dio.get(
-        ApiEndpoints.articleSubCategories(id),
-      );
-
-      final model = CategoriesResponse.fromJson(response.data);
-
-      return ApiResult.success(model.data);
+      final response = await client.dio.get(path);
+      final data = response.data;
+      if (data is! Map<String, dynamic>) {
+        return ApiResult.failure(
+          ApiError(message: 'Invalid response', type: ApiErrorType.unknown),
+        );
+      }
+      return ApiResult.success(CategoryFeedResponse.fromJson(data));
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (e) {
@@ -102,13 +87,16 @@ class ArticlesApi {
     }
   }
 
-  Future<ApiResult<List<ArticleCategoryModel>>> getArticles(int id) async {
+  Future<ApiResult<ArticlesPageResult>> getArticles(int id) async {
     try {
       final response = await client.dio.get(ApiEndpoints.articles(id));
-
-      final model = CategoriesResponse.fromJson(response.data);
-
-      return ApiResult.success(model.data);
+      final data = response.data;
+      if (data is! Map<String, dynamic>) {
+        return ApiResult.failure(
+          ApiError(message: 'Invalid response', type: ApiErrorType.unknown),
+        );
+      }
+      return ApiResult.success(ArticlesPageResult.fromJson(data));
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (e) {
@@ -155,11 +143,9 @@ class ArticlesApi {
       final json = response.data as Map<String, dynamic>;
       final data = json['data'] as Map<String, dynamic>;
       final likeCount = data['like_count'] as int? ?? 0;
-      final isLiked =
-          (json['liked'] as bool?) ??
-          (json['recorded'] as bool?) ??
-          (data['is_liked'] as bool?) ??
-          false;
+      final isLiked = ArticleModel.parseIsLiked(
+        json['liked'] ?? json['recorded'] ?? data['is_liked'],
+      );
       return ApiResult.success((likeCount: likeCount, isLiked: isLiked));
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));

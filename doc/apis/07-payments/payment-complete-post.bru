@@ -1,0 +1,32 @@
+meta {
+  name: Возврат из банка (callback, POST)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/payment/complete
+  body: formUrlEncoded
+  auth: none
+}
+
+body:form-urlencoded {
+  orderId: bank-order-id
+  ~mdOrder: bank-order-id
+}
+
+docs {
+  Тот же маршрут, что и «Возврат из банка (callback)», но методом POST:
+  `Route::match(['GET', 'POST'], 'payment/complete', ...)`.
+
+  Часть банков возвращает пользователя редиректом с параметрами в строке запроса,
+  часть отправляет их формой. Контроллер читает идентификатор через
+  `$request->input()`, поэтому обрабатывает оба варианта одинаково — этот запрос
+  нужен, чтобы проверить второй путь, не дожидаясь реального платежа.
+
+  - `orderId` или `mdOrder` — идентификатор заказа на стороне банка
+
+  Ответ — редирект на `config('payment.redirect_url')` с
+  `?status=success|failed|pending&payment_id=...`. Отключи авто-следование
+  редиректам, чтобы увидеть заголовок `Location`.
+}

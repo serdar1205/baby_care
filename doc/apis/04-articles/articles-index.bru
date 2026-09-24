@@ -1,0 +1,25 @@
+meta {
+  name: Статьи категории
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v2/articles?category_id={{categoryId}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  category_id: {{categoryId}}
+}
+
+docs {
+  **Новое приложение (`/api/v2`).**
+  
+  - `category_id` — required
+  - `data` — статьи, у каждой `is_liked` (0/1)
+  - `meta.banners` — слайдер описания категории
+  
+  Старое: `GET /api/articles?category_id=` (без `meta.banners`).
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Применить промокод
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/promo-codes/redeem
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "code": "{{promoCode}}"
+  }
+}
+
+docs {
+  Активация промокода: продление подписки без оплаты + инкремент счётчика использований.
+  
+  - `code` — required, string, max 8. (`plan_id` в контроллере закомментирован и не принимается.)
+  
+  `200` → `data: { user, subscription, payment }`.
+  `422` → `{ "success": false, "message": "Promokody ulanmak başartmady" }`.
+}

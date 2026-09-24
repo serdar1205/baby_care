@@ -16,11 +16,13 @@ final class ArticlesLoading extends ArticlesState {
 }
 
 final class ArticlesLoaded extends ArticlesState {
-  final List<ArticleCategoryModel> items; // замени на свою модель статьи
-  const ArticlesLoaded(this.items);
+  const ArticlesLoaded({required this.items, this.banners = const []});
+
+  final List<ArticleModel> items;
+  final List<CategoryBannerModel> banners;
 
   @override
-  List<Object?> get props => [items];
+  List<Object?> get props => [items, banners];
 }
 
 final class ArticlesEmpty extends ArticlesState {
@@ -28,8 +30,9 @@ final class ArticlesEmpty extends ArticlesState {
 }
 
 final class ArticlesError extends ArticlesState {
-  final String message;
   const ArticlesError(this.message);
+
+  final String message;
 
   @override
   List<Object?> get props => [message];

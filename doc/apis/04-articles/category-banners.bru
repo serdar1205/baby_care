@@ -1,0 +1,17 @@
+meta {
+  name: Баннеры категории
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v2/article-categories/{{categoryId}}/banners
+  body: none
+  auth: inherit
+}
+
+docs {
+  **Новое приложение (`/api/v2`).** Слайдер баннеров описания категории.
+  
+  Тот же список, что в `meta.banners` у children / articles.
+}

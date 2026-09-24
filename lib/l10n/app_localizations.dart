@@ -63,7 +63,8 @@ import 'app_localizations_tr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,7 +72,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -83,24 +85,25 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('ru'),
-    Locale('tr')
+    Locale('tr'),
   ];
 
   /// No description provided for @app_name.
   ///
   /// In en, this message translates to:
-  /// **'Baby Care'**
+  /// **'Balam care'**
   String get app_name;
 
   /// No description provided for @auth_login.
@@ -514,7 +517,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_welcome_message.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to the baby care advice platform!'**
+  /// **'Welcome to the Balam care online platform'**
   String get splash_welcome_message;
 
   /// No description provided for @splash_disclaimer.
@@ -588,6 +591,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No articles yet'**
   String get articles_empty;
+
+  /// No description provided for @articles_view_list.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get articles_view_list;
+
+  /// No description provided for @articles_view_categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get articles_view_categories;
 
   /// No description provided for @no_data.
   ///
@@ -1188,9 +1203,100 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill in information'**
   String get fill_information;
+
+  /// No description provided for @auth_send_code.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get auth_send_code;
+
+  /// No description provided for @auth_otp_phone_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number to sign in'**
+  String get auth_otp_phone_subtitle;
+
+  /// No description provided for @auth_otp_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification code'**
+  String get auth_otp_title;
+
+  /// No description provided for @auth_otp_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to your phone'**
+  String get auth_otp_subtitle;
+
+  /// No description provided for @auth_otp_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get auth_otp_hint;
+
+  /// No description provided for @auth_otp_verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get auth_otp_verify;
+
+  /// No description provided for @auth_otp_resend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get auth_otp_resend;
+
+  /// No description provided for @auth_otp_delivery_manual.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS was not sent. Ask an administrator for the code.'**
+  String get auth_otp_delivery_manual;
+
+  /// No description provided for @force_update_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Update required'**
+  String get force_update_title;
+
+  /// No description provided for @force_update_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Please update the app to continue.'**
+  String get force_update_body;
+
+  /// No description provided for @force_update_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get force_update_button;
+
+  /// No description provided for @soft_update_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get soft_update_title;
+
+  /// No description provided for @soft_update_body.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer version is available. Update to get the latest features.'**
+  String get soft_update_body;
+
+  /// No description provided for @soft_update_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get soft_update_later;
+
+  /// No description provided for @soft_update_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get soft_update_now;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1199,26 +1305,28 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'ru', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ru', 'tr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'ru': return AppLocalizationsRu();
-    case 'tr': return AppLocalizationsTr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'tr':
+      return AppLocalizationsTr();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

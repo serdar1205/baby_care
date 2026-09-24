@@ -1,0 +1,17 @@
+meta {
+  name: Выход
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/logout
+  body: none
+  auth: inherit
+}
+
+docs {
+  Инвалидация текущего JWT и сброс cookie `refresh_token`.
+  
+  Маршрут закрыт `auth:api` + `check.subscription` — без активной подписки вернёт ошибку подписки.
+}

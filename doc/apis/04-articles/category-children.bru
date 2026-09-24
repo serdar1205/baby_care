@@ -1,0 +1,22 @@
+meta {
+  name: Подкатегории категории
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v2/article-categories/{{categoryId}}/children
+  body: none
+  auth: inherit
+}
+
+docs {
+  **Новое приложение (`/api/v2`).**
+  
+  - `data` — подкатегории + рекламные баннеры (`item_type`)
+  - `meta.banners` — слайдер описания родительской категории
+  
+  Нужны `auth:api` + активная подписка.
+  
+  Старое: `GET /api/article-categories/{id}/children` (без баннеров и без meta).
+}

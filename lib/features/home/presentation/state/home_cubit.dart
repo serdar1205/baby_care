@@ -2,6 +2,7 @@ import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
+import 'package:baby_care/features/articles/data/models/category_feed.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:equatable/equatable.dart';
@@ -31,7 +32,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(
         state.copyWith(
           mainCategoriesStatus: MainCategoriesStatus.success,
-          mainCategories: result.data ?? [],
+          mainFeed: result.data?.items ?? const [],
         ),
       );
       return;
@@ -40,7 +41,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(
       state.copyWith(
         mainCategoriesStatus: MainCategoriesStatus.failure,
-        mainCategories: const [],
+        mainFeed: const [],
         mainCategoriesErrorType: result.error?.type,
       ),
     );

@@ -1,0 +1,31 @@
+meta {
+  name: Стрим файла (Range)
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/stream/articles/video.mp4
+  body: none
+  auth: none
+}
+
+headers {
+  Range: bytes=0-1048575
+}
+
+params:path {
+  folder: articles
+  filename: video.mp4
+}
+
+docs {
+  Отдача видео/аудио с поддержкой `Range` и `Content-Length` — для ExoPlayer и др.
+  Без авторизации.
+  
+  - `{folder}` — `articles` | `slides` | `article-categories` | `media-files`
+  - `{filename}` — имя файла (без слэшей)
+  
+  Заголовок `Range` необязателен: без него отдаётся весь файл (`200`),
+  с ним — частичный контент (`206`).
+}

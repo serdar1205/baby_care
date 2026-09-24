@@ -1,0 +1,29 @@
+meta {
+  name: Сохранить FCM-токен устройства
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/device/token
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "installation_id": "5f2c1c60-1a2b-4c3d-9e8f-0123456789ab",
+    "fcm_token": "fcm-token-example",
+    "platform": "android"
+  }
+}
+
+docs {
+  Регистрация устройства для push-уведомлений.
+  
+  - `installation_id` — required, string, max 255
+  - `fcm_token` — required, string, max 255
+  - `platform` — required, `android` | `ios` | `web`
+  
+  Маршрут публичный; если передан Bearer — токен привязывается к пользователю.
+}

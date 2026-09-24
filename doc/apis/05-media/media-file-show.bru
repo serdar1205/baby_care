@@ -1,0 +1,17 @@
+meta {
+  name: Медиа-файл по ID
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/media-files/{{mediaFileId}}
+  body: none
+  auth: inherit
+}
+
+docs {
+  Один активный медиа-файл. При открытии записывается просмотр (один раз на пользователя).
+  
+  - `{id}` — required, integer, `exists:media_files,id`
+}

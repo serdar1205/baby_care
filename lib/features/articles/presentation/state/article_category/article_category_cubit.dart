@@ -1,6 +1,7 @@
 import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
+import 'package:baby_care/features/articles/data/models/category_feed.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,10 +18,8 @@ class ArticleCategoriesCubit extends Cubit<ArticleCategoriesState> {
     final result = await repository.getArticleCategories();
 
     if (result.isSuccess) {
-      // ВАЖНО: предполагаем что remote возвращает List<CategoryModel>
-      final categories = result.data as List<ArticleCategoryModel>;
-
-      emit(ArticleCategoriesLoaded(categories));
+      final feed = result.data ?? const CategoryFeedResponse(items: []);
+      emit(ArticleCategoriesLoaded(feed));
     } else {
       emit(ArticleCategoriesError(result.error?.type));
     }

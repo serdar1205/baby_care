@@ -1,0 +1,65 @@
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{appToken}}
+}
+
+headers {
+  Accept: application/json
+  Lang: {{lang}}
+}
+
+docs {
+  # Ene Mahri — API для нового мобильного приложения
+  
+  Коллекция для мобильщика. Новое приложение ходит в **`/api/v2/...`** там, где контракт изменился.
+  Остальные пути без версии (`/api/...`) — общие и для старых, и для новых клиентов.
+  
+  ---
+  
+  ## Что использовать в НОВОМ приложении
+  
+  | Фича | Метод | Путь |
+  |---|---|---|
+  | Проверка версии / force update | GET | `/api/v2/app-version?platform=android\|ios&version=x.y.z` |
+  | Запрос OTP | POST | `/api/v2/auth/request-otp` |
+  | Проверка OTP (вход/регистрация) | POST | `/api/v2/auth/verify-otp` |
+  | Корневые категории + реклама в ленте | GET | `/api/v2/article-categories/roots` |
+  | Главные категории + реклама | GET | `/api/v2/article-categories/main` |
+  | Подкатегории + реклама + meta.banners | GET | `/api/v2/article-categories/{id}/children` |
+  | Слайдер описания категории | GET | `/api/v2/article-categories/{id}/banners` |
+  | Статьи категории + meta.banners | GET | `/api/v2/articles?category_id=` |
+  
+  Вход/регистрация по **паролю** (`POST /api/login`, `POST /api/register`) — только для **старых** приложений. В новом приложении не использовать.
+  
+  ---
+  
+  ## Лента категорий (v2) — важно
+  
+  В `data` смешанный список:
+  - `item_type: "category"` — обычная категория (`id`, `title`, `image`, …)
+  - `item_type: "banner"` — реклама после каждых 4 категорий
+  
+  Баннер:
+  - `link_type`: `article` | `url`
+  - `article_id` + `deeplink` (`babejigim://article/{id}`)
+  - `link` — готовая ссылка
+  
+  В `children` и `articles` дополнительно `meta.banners` — слайдер описания категории (картинки).
+  
+  ---
+  
+  ## Как начать в Bruno
+  
+  1. Окружение `Local` или `Production`.
+  2. Новый поток: `Запрос OTP` → `Проверка OTP` — токен попадёт в `appToken`.
+  3. Остальные запросы наследуют Bearer из коллекции.
+  4. Заголовок `Lang`: `tk` или `ru`.
+  
+  ## Подписка
+  
+  Статьи, медиа, logout закрыты `check.subscription`.
+  Без подписки — `403 { "message": "Требуется активная подписка." }`.
+}

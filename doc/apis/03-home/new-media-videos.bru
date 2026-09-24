@@ -1,0 +1,15 @@
+meta {
+  name: Новые видео
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/new-media-videos
+  body: none
+  auth: none
+}
+
+docs {
+  Последние 4 видео-файла для главного экрана. Без авторизации.
+}

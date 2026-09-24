@@ -1,0 +1,21 @@
+meta {
+  name: Категории медиа по типу
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/media/categories/type/video
+  body: none
+  auth: inherit
+}
+
+params:path {
+  type: video
+}
+
+docs {
+  Активные категории заданного типа.
+  
+  - `{type}` — `audio` | `video`. Иное значение → `400 { "success": false, "message": "Invalid type. Use audio or video." }`.
+}
