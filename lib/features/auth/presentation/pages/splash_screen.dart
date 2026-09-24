@@ -5,6 +5,7 @@ import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -58,15 +59,7 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(100),
-                child: Image.asset(
-                  ImageAssets.logo,
-                  width: 300,
-                  height: 300,
-                  fit: BoxFit.fill,
-                ),
-              ),
+              const AppLogo(size: 280),
               // SizedBox(height: 80),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

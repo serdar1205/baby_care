@@ -1,6 +1,7 @@
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -37,16 +38,9 @@ class Splash2Page extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8.0),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: Image.asset(
-                        ImageAssets.logo2,
-                        fit: BoxFit.contain,
-                        height: 300,
-                      ),
-                    ),
+                  const Padding(
+                    padding: EdgeInsets.only(top: 8.0),
+                    child: AppLogo(size: 280),
                   ),
                   // Opacity(
                   //   opacity: 0.2,
