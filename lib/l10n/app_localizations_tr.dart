@@ -220,7 +220,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get language_change_later => 'Dili soňra sazlamalardan üýtgedip bilersiňiz';
 
   @override
-  String get splash_welcome_message => 'döwrebap maslahat beriş onlaýn platformasyna hoş geldiňiz!';
+  String get splash_welcome_message => 'Balam care onlaýn platformasyna hoş geldiňiz';
 
   @override
   String get splash_disclaimer => '«Bäbejigimiň idegi» onlaýn platformasy göwrelilik döwründäki aýallar we 3 ýaşa çenli çagasy bolan eneler üçin niýetlenendir.\n\nProgrammada göwreliligiň aýlaryna görä peýdaly maslahatlar, bäbeklik döwri baradaky maglumatlar, şeýle hem 3 ýaşa çenli çagalaryň sagdyn, rahat we dogry ösmegi üçin maslahatlar ýerleşdirilen. Maglumatlar lukmançylyk bilimleriniň, pediatrlaryň amaly tejribesiniň esasynda taýýarlanyldy we ene-atalaryň iň köp berýän soraglaryny hem-de ýüzbe-ýüz bolýan kynçylyklaryny göz öňünde tutýar.\n\nProgrammadaky maslahatlar we materiallar bejergi üçin niýetlenmedikdir. Bu diňe maglumat çeşmesi we ýaş eneler üçin jemgyýetçilik goldawydyr.\n\nEger sizde ýa-da çagaňyzda haýsydyr bir näsazlyk ýüze çyksa, hökman we gijikdirmän lukmana ýüz tutuň.';

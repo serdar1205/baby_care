@@ -220,7 +220,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language_change_later => 'You can change language later in settings';
 
   @override
-  String get splash_welcome_message => 'Welcome to the baby care advice platform!';
+  String get splash_welcome_message => 'Welcome to the Balam care online platform';
 
   @override
   String get splash_disclaimer => 'This platform is for pregnant women and mothers with children up to 3 years. Advice is for information only. Consult a doctor.';

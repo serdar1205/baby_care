@@ -4,7 +4,6 @@ import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
-import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -19,13 +18,21 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  static const _splashDuration = Duration(seconds: 3);
+
   final _appPreferences = locator<AppPreferences>();
+  Timer? _navigationTimer;
 
   @override
   void initState() {
     super.initState();
-    // Start delay after initializing state
-    Future.delayed(const Duration(seconds: 6), _goNext);
+    _navigationTimer = Timer(_splashDuration, _goNext);
+  }
+
+  @override
+  void dispose() {
+    _navigationTimer?.cancel();
+    super.dispose();
   }
 
   void _goNext() async {
@@ -34,12 +41,12 @@ class _SplashScreenState extends State<SplashScreen> {
     if (!mounted) return;
 
     _appPreferences.isOnBoardingScreenViewed().then((isNotFirstTime) async {
+      if (!mounted) return;
       if (isNotFirstTime) {
         context.go(AppRoutes.home);
       } else {
-        // context.go(AppRoutes.language);
         await locator<AppPreferences>().setOnBoardingScreenViewed();
-
+        if (!mounted) return;
         context.go(AppRoutes.splash2);
       }
     });
@@ -60,33 +67,14 @@ class _SplashScreenState extends State<SplashScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const AppLogo(size: 280),
-              // SizedBox(height: 80),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text.rich(
-                  TextSpan(
-                    style: const TextStyle(
-                      fontSize: 34,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    children: [
-                      TextSpan(
-                        text: 'Bäbejigimiň ',
-                        style: TextStyle(color: AppColors.primaryDark),
-                      ),
-                      TextSpan(
-                        text: 'idegi',
-                        style: TextStyle(color: AppColors.accentPink),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
                   AppLocalizations.of(context)!.splash_welcome_message,
-                  style: Theme.of(context).textTheme.titleLarge,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 24,
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),
