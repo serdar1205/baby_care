@@ -8,6 +8,7 @@ import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
@@ -657,34 +658,49 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   }
 
   Widget _buildArtwork() {
+    final rawImage = _media?.image?.trim();
+    final imageUrl = (rawImage != null && rawImage.isNotEmpty)
+        ? rawImage
+        : null;
+
     return Container(
       width: 240,
       height: 240,
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppColors.primary.withOpacity(0.15),
-            AppColors.primary.withOpacity(0.05),
+            AppColors.primary.withValues(alpha: 0.15),
+            AppColors.primary.withValues(alpha: 0.05),
           ],
         ),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withOpacity(0.25),
+            color: AppColors.primary.withValues(alpha: 0.25),
             blurRadius: 40,
             offset: const Offset(0, 20),
           ),
         ],
       ),
-      child: const Center(
-        child: Icon(
-          Icons.graphic_eq_rounded,
-          size: 64,
-          color: AppColors.primary,
-        ),
-      ),
+      child: imageUrl == null
+          ? _artworkFallback()
+          : CachedNetworkImage(
+              imageUrl: imageUrl,
+              width: 240,
+              height: 240,
+              fit: BoxFit.cover,
+              placeholder: (_, __) => _artworkFallback(),
+              errorWidget: (_, __, ___) => _artworkFallback(),
+            ),
+    );
+  }
+
+  Widget _artworkFallback() {
+    return const Center(
+      child: Icon(Icons.graphic_eq_rounded, size: 64, color: AppColors.primary),
     );
   }
 
