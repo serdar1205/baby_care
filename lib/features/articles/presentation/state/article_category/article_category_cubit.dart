@@ -12,6 +12,13 @@ class ArticleCategoriesCubit extends Cubit<ArticleCategoriesState> {
 
   ArticleCategoriesCubit(this.repository) : super(ArticleCategoriesInitial());
 
+  Future<void> loadArticleCategoriesIfNeeded() async {
+    if (state is ArticleCategoriesLoading || state is ArticleCategoriesLoaded) {
+      return;
+    }
+    await loadArticleCategories();
+  }
+
   Future<void> loadArticleCategories() async {
     emit(ArticleCategoriesLoading());
 

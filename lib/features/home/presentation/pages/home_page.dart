@@ -24,6 +24,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'home_banner.dart';
+import 'home_main_categories.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -92,8 +93,7 @@ class _HomePageState extends State<HomePage> {
 
               _NewArticlesSection(),
               SizedBox(height: 8),
-              _MainCategories(),
-              // _MiniAdBanner(),
+              const HomeMainCategories(),
               const SizedBox(height: 8),
               const _NewVideosSection(),
               const SizedBox(height: 16),
@@ -427,138 +427,6 @@ class _ArticleCard extends StatelessWidget {
                     ),
                   ),
                 ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _MainCategories extends StatefulWidget {
-  const _MainCategories();
-
-  @override
-  State<_MainCategories> createState() => _MainCategoriesState();
-}
-
-class _MainCategoriesState extends State<_MainCategories> {
-  @override
-  void initState() {
-    super.initState();
-    context.read<HomeCubit>().loadMainCategories();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 165,
-      child: BlocBuilder<HomeCubit, HomeState>(
-        builder: (context, state) {
-          if (state.mainCategoriesStatus == MainCategoriesStatus.loading &&
-              state.mainCategories.isEmpty) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              child: const ShimmerMainCategoriesPlaceholder(height: 140),
-            );
-          }
-
-          if (state.mainCategoriesStatus == MainCategoriesStatus.failure &&
-              state.mainCategories.isEmpty) {
-            final l10n = AppLocalizations.of(context)!;
-            final text = state.mainCategoriesErrorType != null
-                ? l10n.errorForType(state.mainCategoriesErrorType)
-                : l10n.error_load_categories;
-
-            return Center(
-              child: Text(
-                text,
-                style: const TextStyle(color: AppColors.textSecondary),
-              ),
-            );
-          }
-
-          if (state.mainCategories.isEmpty) {
-            return const SizedBox.shrink();
-          }
-
-          final categories = state.mainCategories;
-
-          return ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: categories.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
-            itemBuilder: (context, index) {
-              return SizedBox(
-                width: 124,
-                child: _MainCategoryTile(category: categories[index]),
-              );
-            },
-          );
-        },
-      ),
-    );
-  }
-}
-
-class _MainCategoryTile extends StatelessWidget {
-  const _MainCategoryTile({required this.category});
-
-  final ArticleCategoryModel category;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: () async {
-        final hasSubscribedAccess = await canAccessSubscribedContent(context);
-        if (!context.mounted) return;
-
-        if (!hasSubscribedAccess) {
-          showPaywallBottomSheet(context);
-          return;
-        }
-
-        if (category.hasSubCat) {
-          context.push(
-            '/sections/${category.id}?title=${Uri.encodeComponent(category.title)}',
-          );
-        } else {
-          context.push(
-            '/articles?categoryId=${category.id}&title=${Uri.encodeComponent(category.title)}',
-          );
-        }
-      },
-      child: Container(
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-          color: AppColors.bannerBackground,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Column(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: ImageWithShimmer(
-                imageUrl: category.image,
-                width: double.infinity,
-                height: 90,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Center(
-              child: Text(
-                category.title,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 15,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
               ),
             ),
           ],

@@ -62,6 +62,21 @@ class CategoryBannerModel {
   }
 }
 
+/// An ad banner is inserted after each full group of this many categories.
+const int adBannerCategoryInterval = 4;
+
+List<AdBannerModel> uniqueAdBanners(Iterable<CategoryFeedItem> items) {
+  final seen = <int>{};
+  final banners = <AdBannerModel>[];
+  for (final item in items) {
+    if (item is! CategoryFeedBanner) continue;
+    if (seen.add(item.banner.id)) {
+      banners.add(item.banner);
+    }
+  }
+  return banners;
+}
+
 sealed class CategoryFeedItem {
   const CategoryFeedItem();
 }
