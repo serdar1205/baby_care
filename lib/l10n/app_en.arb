@@ -232,6 +232,7 @@
   "not_loaded": "Failed to load",
   "new_videos": "New videos",
   "fill_information": "Fill in information",
+  "auth_fill_info_subtitle": "Tell us about yourself to continue",
 
   "auth_send_code": "Send code",
   "auth_otp_phone_subtitle": "Enter your phone number to sign in",

@@ -11,6 +11,7 @@ import 'package:baby_care/features/articles/presentation/state/search/search_cub
 import 'package:baby_care/features/app_version/presentation/pages/force_update_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/language_selection_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/login_page.dart';
+import 'package:baby_care/features/auth/presentation/pages/register.dart';
 import 'package:baby_care/features/auth/presentation/pages/otp_page.dart';
 import 'package:baby_care/features/auth/presentation/pages/splash2.dart';
 import 'package:baby_care/features/auth/presentation/pages/splash_screen.dart';
@@ -238,7 +239,7 @@ class AppRouter {
       ),
       GoRoute(
         path: AppRoutes.register,
-        builder: (context, state) => const LoginPage(),
+        builder: (context, state) => const RegisterPage(),
       ),
       GoRoute(
         path: AppRoutes.otp,

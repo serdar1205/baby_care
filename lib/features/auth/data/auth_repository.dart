@@ -23,7 +23,7 @@ class AuthRepository {
     return remote.requestOtp(phone);
   }
 
-  Future<ApiResult<void>> verifyOtp({
+  Future<ApiResult<VerifyOtpResult>> verifyOtp({
     required String phone,
     required String code,
   }) {

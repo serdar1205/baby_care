@@ -1,6 +1,6 @@
-import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/features/auth/presentation/auth_navigation.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
@@ -76,7 +76,7 @@ class _OtpPageState extends State<OtpPage> {
               child: BlocConsumer<AuthBloc, AuthState>(
                 listener: (context, state) {
                   if (state is Authenticated) {
-                    context.go(AppRoutes.home);
+                    goAfterOtpAuth(context, state);
                   }
                   if (state is OtpSent) {
                     setState(() {

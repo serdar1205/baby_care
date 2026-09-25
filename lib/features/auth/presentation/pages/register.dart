@@ -1,14 +1,14 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
-import 'package:baby_care/features/auth/data/models/register_request.dart';
-import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/auth/application/registration_profile.dart';
+import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -19,105 +19,57 @@ class RegisterPage extends StatefulWidget {
 
 class _RegisterPageState extends State<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
-
   final _fullNameController = TextEditingController();
-  final _phoneController = TextEditingController();
-  final _passwordController = TextEditingController();
-
-  late final MaskTextInputFormatter _phoneFormatter;
+  final _ageController = TextEditingController();
+  final _locationController = TextEditingController();
+  final _youngestChildAgeController = TextEditingController();
+  int? _childrenCount;
+  String? _gender;
+  bool? _isPregnant;
+  var _submitted = false;
 
   @override
   void initState() {
     super.initState();
-
-    _phoneFormatter = MaskTextInputFormatter(
-      mask: '+993 ## ## ## ##',
-      filter: {'#': RegExp(r'\d')},
-    );
-
-    _setCountryTM();
-
-    for (final c in [
-      _fullNameController,
-      _phoneController,
-      _passwordController,
-    ]) {
-      c.addListener(_onTextChanged);
-    }
+    _fullNameController.addListener(_onTextChanged);
   }
 
   @override
   void dispose() {
-    for (final c in [
-      _fullNameController,
-      _phoneController,
-      _passwordController,
-    ]) {
-      c.removeListener(_onTextChanged);
-      c.dispose();
-    }
+    _fullNameController.removeListener(_onTextChanged);
+    _fullNameController.dispose();
+    _ageController.dispose();
+    _locationController.dispose();
+    _youngestChildAgeController.dispose();
     super.dispose();
   }
 
   void _onTextChanged() => setState(() {});
 
-  void _setCountryTM() {
-    _phoneController.text = '+993 ';
-    _phoneController.selection = TextSelection.collapsed(
-      offset: _phoneController.text.length,
-    );
+  bool get _isButtonDisabled => _fullNameController.text.trim().length < 3;
+
+  String? _fullNameValidator(String? value, AppLocalizations l10n) {
+    if (value == null || value.trim().isEmpty) return l10n.auth_enter_full_name;
+    if (value.trim().length < 3) return l10n.validation_name_too_short;
+    return null;
   }
 
-  bool get _isButtonDisabled {
-    final phoneDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
-
-    return _fullNameController.text.trim().isEmpty ||
-        phoneDigits.length != 11 ||
-        _passwordController.text.trim().length < 6;
-  }
-
-  void _submit() {
+  Future<void> _submit() async {
     final isValid = _formKey.currentState?.validate() ?? false;
     if (!isValid) return;
-    final allDigits = _phoneController.text.replaceAll(RegExp(r'\D'), '');
-
-    final request = RegisterRequest(
-      fullName: _fullNameController.text.trim(),
-      phone: allDigits,
-      password: _passwordController.text.trim(),
+    _submitted = true;
+    final cubit = context.read<ProfileCubit>();
+    await cubit.completeRegistration(
+      registrationUserFromForm(
+        fullName: _fullNameController.text,
+        ageText: _ageController.text,
+        location: _locationController.text,
+        gender: _gender,
+        childrenCount: _childrenCount,
+        youngestChildAgeMonths: _youngestChildAgeController.text,
+        isPregnant: _isPregnant,
+      ),
     );
-
-    context.read<AuthBloc>().add(RegisterEvent(request: request));
-  }
-
-  String? _fullNameValidator(String? v, AppLocalizations l10n) {
-    if (v == null || v.trim().isEmpty) return l10n.auth_enter_full_name;
-    if (v.trim().length < 3) return l10n.validation_name_too_short;
-    return null;
-  }
-
-  String? _phoneValidator(String? value, AppLocalizations l10n) {
-    if (value == null) return l10n.auth_enter_phone;
-
-    final digits = value.replaceAll(RegExp(r'\D'), '');
-
-    if (digits.length != 11) {
-      return l10n.auth_enter_full_phone;
-    }
-
-    if (!digits.startsWith('993')) {
-      return l10n.auth_invalid_country_code;
-    }
-
-    return null;
-  }
-
-  String? _passwordValidator(String? v, AppLocalizations l10n) {
-    if (v == null || v.trim().isEmpty) return l10n.auth_enter_password;
-    if (v.trim().length < 6) {
-      return l10n.auth_password_six_digits;
-    }
-    return null;
   }
 
   @override
@@ -133,60 +85,19 @@ class _RegisterPageState extends State<RegisterPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Padding(
-                  //   padding: const EdgeInsets.symmetric(vertical: 30),
-                  //   child: SizedBox(
-                  //     height: 62,
-                  //     child: Center(
-                  //       child: Text(
-                  //         l10n.app_name,
-                  //         style: Theme.of(context).textTheme.titleLarge,
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      IconButton(
-                        onPressed: () {
-                          if (context.canPop()) {
-                            context.pop();
-                            return;
-                          }
-                          context.go(AppRoutes.home);
-                        },
-                        icon: const Icon(Icons.arrow_back),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 35),
-                        child: Text.rich(
-                          TextSpan(
-                            style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            children: [
-                              TextSpan(
-                                text: 'Balam ',
-                                style: TextStyle(color: AppColors.primaryDark),
-                              ),
-                              TextSpan(
-                                text: 'care',
-                                style: TextStyle(color: AppColors.accentPink),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(16, 35, 16, 0),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: _BrandTitle(),
+                    ),
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        l10n.auth_register,
+                        l10n.fill_information,
                         style: const TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 32,
@@ -201,7 +112,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        l10n.auth_register_subtitle,
+                        l10n.auth_fill_info_subtitle,
                         style: const TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 16,
@@ -210,117 +121,183 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                   ),
                   const SizedBox(height: 28),
-
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: CustomTextField(
-                      controller: _fullNameController,
-                      label: l10n.field_full_name,
-                      prefixIcon: Icons.person,
-                      validator: (v) => _fullNameValidator(v, l10n),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: TextFormField(
-                      controller: _phoneController,
-                      keyboardType: TextInputType.phone,
-                      inputFormatters: [_phoneFormatter],
+                      controller: _fullNameController,
+                      textCapitalization: TextCapitalization.words,
                       decoration: InputDecoration(
-                        labelText: l10n.field_phone,
+                        labelText: l10n.field_full_name,
                         prefixIcon: const Icon(
-                          Icons.phone,
+                          Icons.person,
                           color: AppColors.primary,
                         ),
                       ),
-                      validator: (v) => _phoneValidator(v, l10n),
-                      onTap: () {
-                        // защищаем "+993 " от удаления
-                        if (_phoneController.text.trim().isEmpty ||
-                            _phoneController.text == '+993') {
-                          _setCountryTM();
-                        }
-                        if (_phoneController.selection.baseOffset < 5) {
-                          _phoneController.selection = TextSelection.collapsed(
-                            offset: _phoneController.text.length,
-                          );
-                        }
-                      },
+                      validator: (value) => _fullNameValidator(value, l10n),
                     ),
                   ),
                   const SizedBox(height: 16),
-
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        l10n.auth_create_password,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        l10n.auth_password_six_digits,
-                        style: TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 13,
+                    child: TextFormField(
+                      controller: _ageController,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      decoration: InputDecoration(
+                        labelText: l10n.field_age,
+                        prefixIcon: const Icon(
+                          Icons.cake,
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
-
+                  const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: PasswordField(
-                      controller: _passwordController,
-                      validator: (v) => _passwordValidator(v, l10n),
+                    child: TextFormField(
+                      controller: _locationController,
+                      decoration: InputDecoration(
+                        labelText: l10n.field_address,
+                        prefixIcon: const Icon(
+                          Icons.location_on,
+                          color: AppColors.primary,
+                        ),
+                      ),
                     ),
                   ),
-
-                  const SizedBox(height: 22),
-
+                  const SizedBox(height: 16),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: BlocConsumer<AuthBloc, AuthState>(
-                      listener: (context, state) {
-                        if (state is Authenticated) {
-                          context.go(AppRoutes.subscriptionPayment);
-                        }
-                        if (state is AuthFailure) {
-                          final l10nListener = AppLocalizations.of(context)!;
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                l10nListener.authFailureMessage(
-                                  errorType: state.errorType,
-                                  detailMessage: state.message,
-                                ),
+                    child: DropdownButtonFormField<int>(
+                      initialValue: _childrenCount,
+                      decoration: InputDecoration(
+                        labelText: l10n.field_children_count,
+                        prefixIcon: const Icon(
+                          Icons.family_restroom,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      items: [
+                        DropdownMenuItem(
+                          value: 0,
+                          child: Text(l10n.children_count_none),
+                        ),
+                        for (var i = 1; i <= 4; i++)
+                          DropdownMenuItem(value: i, child: Text('$i')),
+                        DropdownMenuItem(
+                          value: 5,
+                          child: Text(l10n.children_count_5_plus),
+                        ),
+                      ],
+                      onChanged: (value) {
+                        setState(() => _childrenCount = value);
+                      },
+                    ),
+                  ),
+                  if (_childrenCount != null && _childrenCount! > 0) ...[
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: TextFormField(
+                        controller: _youngestChildAgeController,
+                        decoration: InputDecoration(
+                          labelText: l10n.field_youngest_child_age,
+                          prefixIcon: const Icon(
+                            Icons.child_care,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: _ChoiceCard(
+                      title: l10n.field_gender,
+                      child: RadioGroup<String>(
+                        groupValue: _gender,
+                        onChanged: (value) {
+                          setState(() {
+                            _gender = value;
+                            if (_gender != 'female') _isPregnant = null;
+                          });
+                        },
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: RadioListTile<String>(
+                                title: Text(l10n.field_male),
+                                value: 'male',
+                                activeColor: AppColors.primary,
                               ),
                             ),
-                          );
+                            Expanded(
+                              child: RadioListTile<String>(
+                                title: Text(l10n.field_female),
+                                value: 'female',
+                                activeColor: AppColors.primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (_gender == 'female') ...[
+                    const SizedBox(height: 12),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: _ChoiceCard(
+                        title: l10n.field_pregnant,
+                        child: RadioGroup<bool>(
+                          groupValue: _isPregnant,
+                          onChanged: (value) {
+                            setState(() => _isPregnant = value);
+                          },
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: RadioListTile<bool>(
+                                  title: Text(l10n.field_yes),
+                                  value: true,
+                                  activeColor: AppColors.primary,
+                                ),
+                              ),
+                              Expanded(
+                                child: RadioListTile<bool>(
+                                  title: Text(l10n.field_no),
+                                  value: false,
+                                  activeColor: AppColors.primary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 22),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: BlocConsumer<ProfileCubit, ProfileState>(
+                      listener: (context, state) {
+                        if (!_submitted) return;
+                        if (state is ProfileLoaded) {
+                          context.go(AppRoutes.subscriptionPayment);
                         }
-                        if (state is AuthConnectionError) {
+                        if (state is ProfileError) {
+                          _submitted = false;
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(
-                                AppLocalizations.of(context)!.error_connection,
-                              ),
+                              content: Text(l10n.errorForType(state.errorType)),
                             ),
                           );
                         }
                       },
                       builder: (context, state) {
-                        final isLoading = state is AuthLoading;
+                        final isLoading = state is ProfileLoading;
                         return SizedBox(
                           width: double.infinity,
                           height: 48,
@@ -345,7 +322,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     ),
                                   )
                                 : Text(
-                                    l10n.auth_create_account,
+                                    l10n.auth_continue,
                                     style: const TextStyle(
                                       color: AppColors.textOnPrimary,
                                       fontSize: 16,
@@ -356,12 +333,6 @@ class _RegisterPageState extends State<RegisterPage> {
                         );
                       },
                     ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: _SignInPrompt(l10n: l10n),
                   ),
                   const SizedBox(height: 18),
                 ],
@@ -374,106 +345,58 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 }
 
-class PasswordField extends StatefulWidget {
-  final TextEditingController controller;
-  final String? Function(String?)? validator;
-
-  const PasswordField({super.key, required this.controller, this.validator});
-
-  @override
-  State<PasswordField> createState() => _PasswordFieldState();
-}
-
-class _PasswordFieldState extends State<PasswordField> {
-  bool _obscured = true;
+class _BrandTitle extends StatelessWidget {
+  const _BrandTitle();
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return TextFormField(
-      controller: widget.controller,
-      keyboardType: TextInputType.text,
-      obscureText: _obscured,
-      decoration: InputDecoration(
-        labelText: l10n.field_password,
-        prefixIcon: const Icon(Icons.lock, color: AppColors.primary),
-        suffixIcon: IconButton(
-          onPressed: () => setState(() => _obscured = !_obscured),
-          icon: Icon(
-            _obscured ? Icons.visibility_off : Icons.visibility,
-            color: AppColors.primary,
+    return Text.rich(
+      TextSpan(
+        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        children: [
+          TextSpan(
+            text: 'Balam ',
+            style: TextStyle(color: AppColors.primaryDark),
           ),
-        ),
+          TextSpan(
+            text: 'care',
+            style: TextStyle(color: AppColors.accentPink),
+          ),
+        ],
       ),
-      validator: widget.validator,
     );
   }
 }
 
-class _SignInPrompt extends StatelessWidget {
-  const _SignInPrompt({required this.l10n});
+class _ChoiceCard extends StatelessWidget {
+  const _ChoiceCard({required this.title, required this.child});
 
-  final AppLocalizations l10n;
+  final String title;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(
-          l10n.auth_already_have_account,
-          style: const TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        SizedBox(width: 5),
-        GestureDetector(
-          onTap: () => context.go(AppRoutes.login),
-          child: Text(
-            l10n.auth_login,
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
             style: const TextStyle(
-              color: AppColors.primary,
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
             ),
           ),
-        ),
-      ],
-    );
-  }
-}
-
-class CustomTextField extends StatelessWidget {
-  final TextEditingController controller;
-  final String label;
-  final IconData prefixIcon;
-  final TextInputType? keyboardType;
-  final String? helperText;
-  final String? Function(String?)? validator;
-
-  const CustomTextField({
-    super.key,
-    required this.controller,
-    required this.label,
-    required this.prefixIcon,
-    this.keyboardType,
-    this.helperText,
-    this.validator,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return TextFormField(
-      controller: controller,
-      keyboardType: keyboardType,
-      decoration: InputDecoration(
-        labelText: label,
-        helperText: helperText,
-        prefixIcon: Icon(prefixIcon, color: AppColors.primary),
+          const SizedBox(height: 8),
+          child,
+        ],
       ),
-      validator: validator,
     );
   }
 }

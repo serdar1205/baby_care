@@ -587,6 +587,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get fill_information => 'Maglumatlary doldurmak';
 
   @override
+  String get auth_fill_info_subtitle =>
+      'Dowam etmek üçin özüňiz barada maglumat beriň';
+
+  @override
   String get auth_send_code => 'Kody ugrat';
 
   @override

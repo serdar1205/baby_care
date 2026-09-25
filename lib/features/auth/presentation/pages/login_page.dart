@@ -1,6 +1,7 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/features/auth/presentation/auth_navigation.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
@@ -157,8 +158,9 @@ class _LoginPageState extends State<LoginPage> {
                             const SizedBox(height: 22),
                             BlocConsumer<AuthBloc, AuthState>(
                               listener: (context, state) {
-                                if (state is Authenticated) {
-                                  context.go(AppRoutes.home);
+                                if (state is Authenticated &&
+                                    ModalRoute.of(context)?.isCurrent == true) {
+                                  goAfterOtpAuth(context, state);
                                 }
                                 if (state is OtpSent &&
                                     ModalRoute.of(context)?.isCurrent == true) {

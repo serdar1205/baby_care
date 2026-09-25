@@ -592,6 +592,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fill_information => 'Fill in information';
 
   @override
+  String get auth_fill_info_subtitle => 'Tell us about yourself to continue';
+
+  @override
   String get auth_send_code => 'Send code';
 
   @override

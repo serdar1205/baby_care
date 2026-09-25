@@ -95,7 +95,7 @@ class AuthRemoteDataSource {
     }
   }
 
-  Future<ApiResult<void>> verifyOtp({
+  Future<ApiResult<VerifyOtpResult>> verifyOtp({
     required String phone,
     required String code,
   }) async {
@@ -115,7 +115,7 @@ class AuthRemoteDataSource {
         );
       }
 
-      return ApiResult.success(null);
+      return ApiResult.success(VerifyOtpResult.fromResponse(response.data));
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (_) {

@@ -9,7 +9,14 @@ final class AuthInitial extends AuthState {}
 
 final class AuthLoading extends AuthState {}
 
-final class Authenticated extends AuthState {}
+final class Authenticated extends AuthState {
+  Authenticated({this.isNew = false});
+
+  final bool isNew;
+
+  @override
+  List<Object?> get props => [isNew];
+}
 
 final class OtpSent extends AuthState {
   final String phone;

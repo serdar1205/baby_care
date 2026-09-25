@@ -590,6 +590,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fill_information => 'Заполнить информацию';
 
   @override
+  String get auth_fill_info_subtitle => 'Расскажите о себе, чтобы продолжить';
+
+  @override
   String get auth_send_code => 'Отправить код';
 
   @override

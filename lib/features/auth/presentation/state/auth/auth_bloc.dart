@@ -109,7 +109,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     if (!emit.isDone) {
       if (result.isSuccess) {
-        emit(Authenticated());
+        emit(Authenticated(isNew: result.data?.isNew ?? false));
       } else {
         final err = result.error;
         if (err?.type == ApiErrorType.network ||

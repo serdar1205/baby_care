@@ -238,6 +238,7 @@
   "not_loaded": "Ýüklenmedi",
   "new_videos": "Täze wideolar",
   "fill_information": "Maglumatlary doldurmak",
+  "auth_fill_info_subtitle": "Dowam etmek üçin özüňiz barada maglumat beriň",
 
   "auth_send_code": "Kody ugrat",
   "auth_otp_phone_subtitle": "Girmek üçin telefon belgiňizi giriziň",

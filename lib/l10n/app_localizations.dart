@@ -1204,6 +1204,12 @@ abstract class AppLocalizations {
   /// **'Fill in information'**
   String get fill_information;
 
+  /// No description provided for @auth_fill_info_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about yourself to continue'**
+  String get auth_fill_info_subtitle;
+
   /// No description provided for @auth_send_code.
   ///
   /// In en, this message translates to:

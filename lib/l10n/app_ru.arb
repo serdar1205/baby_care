@@ -231,6 +231,7 @@
   "not_loaded": "Не удалось загрузить",
   "new_videos": "Новые видео",
   "fill_information": "Заполнить информацию",
+  "auth_fill_info_subtitle": "Расскажите о себе, чтобы продолжить",
 
   "auth_send_code": "Отправить код",
   "auth_otp_phone_subtitle": "Введите номер телефона, чтобы войти",

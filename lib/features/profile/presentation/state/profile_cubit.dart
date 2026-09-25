@@ -26,6 +26,16 @@ class ProfileCubit extends Cubit<ProfileState> {
     await load();
   }
 
+  Future<void> completeRegistration(UserModel user) async {
+    emit(const ProfileLoading());
+    final result = await repository.updateProfile(user);
+    if (result.isSuccess) {
+      emit(ProfileLoaded(result.data ?? user));
+    } else {
+      emit(ProfileError(result.error?.type));
+    }
+  }
+
   Future<void> updateProfile(UserModel user) async {
     final current = state;
     if (current is! ProfileLoaded) return;
