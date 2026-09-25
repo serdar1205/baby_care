@@ -68,6 +68,25 @@ class ArticlesApi {
     return _getCategoryFeed(ApiEndpoints.articleSubCategories(id));
   }
 
+  Future<ApiResult<CategoryBannersResult>> getCategoryBanners(int id) async {
+    try {
+      final response = await client.dio.get(ApiEndpoints.categoryBanners(id));
+      final data = response.data;
+      if (data is! Map<String, dynamic>) {
+        return ApiResult.failure(
+          ApiError(message: 'Invalid response', type: ApiErrorType.unknown),
+        );
+      }
+      return ApiResult.success(CategoryBannersResult.fromJson(data));
+    } on DioException catch (e) {
+      return ApiResult.failure(DioErrorMapper.map(e));
+    } catch (e) {
+      return ApiResult.failure(
+        ApiError(message: 'Unknown error', type: ApiErrorType.unknown),
+      );
+    }
+  }
+
   Future<ApiResult<CategoryFeedResponse>> _getCategoryFeed(String path) async {
     try {
       final response = await client.dio.get(path);

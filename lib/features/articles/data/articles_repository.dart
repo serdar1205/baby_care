@@ -30,6 +30,10 @@ class ArticlesRepository {
     return remote.getArticleSubCategories(id);
   }
 
+  Future<ApiResult<CategoryBannersResult>> getCategoryBanners(int id) {
+    return remote.getCategoryBanners(id);
+  }
+
   Future<ApiResult<ArticlesPageResult>> getArticles(int id) {
     return remote.getArticles(id);
   }

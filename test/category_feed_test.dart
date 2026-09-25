@@ -53,6 +53,24 @@ void main() {
       expect(banner.linkType, 'article');
       expect(feed.categories, hasLength(2));
       expect(feed.banners.map((item) => item.id), [2, 1]);
+      expect(feed.description, isEmpty);
+    });
+
+    test('parses meta.description for the parent category', () {
+      final feed = CategoryFeedResponse.fromJson({
+        'data': [
+          {'item_type': 'category', 'id': 1, 'title': 'Sleep'},
+        ],
+        'meta': {
+          'description': '  How babies sleep  ',
+          'banners': [
+            {'id': 4, 'image': 'http://img/slide', 'sort_order': 0},
+          ],
+        },
+      });
+
+      expect(feed.description, 'How babies sleep');
+      expect(feed.banners.single.image, 'http://img/slide');
     });
 
     test('treats missing item_type as category', () {
@@ -114,6 +132,50 @@ void main() {
     ]);
 
     expect(banners.map((item) => item.id), [1, 2, 3]);
+  });
+
+  test('insertCyclingAdBanners repeats a banner after every 4 categories', () {
+    final categories = List.generate(
+      16,
+      (index) => CategoryFeedCategory(
+        ArticleCategoryModel(
+          id: index,
+          title: '$index',
+          image: '',
+          order: index,
+        ),
+      ),
+    );
+    const banners = [
+      AdBannerModel(id: 1, image: 'a', linkType: 'url'),
+      AdBannerModel(id: 2, image: 'b', linkType: 'url'),
+      AdBannerModel(id: 3, image: 'c', linkType: 'url'),
+    ];
+
+    final items = insertCyclingAdBanners(categories, banners);
+    final inserted = items.whereType<CategoryFeedBanner>().toList();
+
+    expect(inserted.map((item) => item.banner.id), [1, 2, 3, 1]);
+    expect(items.length, 20);
+
+    final withExisting = insertCyclingAdBanners([
+      categories.first,
+      CategoryFeedBanner(banners.first),
+    ], banners);
+    expect(withExisting, hasLength(2));
+  });
+
+  test('CategoryBannersResult parses slider images and description', () {
+    final result = CategoryBannersResult.fromJson({
+      'data': [
+        {'id': 2, 'image': 'http://img/2', 'sort_order': 2},
+        {'id': 1, 'image': 'http://img/1', 'sort_order': 0},
+      ],
+      'meta': {'description': 'About this category'},
+    });
+
+    expect(result.description, 'About this category');
+    expect(result.banners.map((item) => item.id), [1, 2]);
   });
 
   test(

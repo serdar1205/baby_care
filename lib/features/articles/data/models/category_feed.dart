@@ -93,11 +93,41 @@ class CategoryFeedBanner extends CategoryFeedItem {
   final AdBannerModel banner;
 }
 
+/// Inserts [banners] after every [adBannerCategoryInterval] categories.
+/// A feed that already contains banners is left unchanged.
+List<CategoryFeedItem> insertCyclingAdBanners(
+  List<CategoryFeedItem> items,
+  List<AdBannerModel> banners,
+) {
+  if (banners.isEmpty || items.any((item) => item is CategoryFeedBanner)) {
+    return items;
+  }
+
+  final result = <CategoryFeedItem>[];
+  var categoryCount = 0;
+  var bannerSlot = 0;
+  for (final item in items) {
+    result.add(item);
+    if (item is! CategoryFeedCategory) continue;
+    categoryCount++;
+    if (categoryCount % adBannerCategoryInterval == 0) {
+      result.add(CategoryFeedBanner(banners[bannerSlot % banners.length]));
+      bannerSlot++;
+    }
+  }
+  return result;
+}
+
 class CategoryFeedResponse {
-  const CategoryFeedResponse({required this.items, this.banners = const []});
+  const CategoryFeedResponse({
+    required this.items,
+    this.banners = const [],
+    this.description = '',
+  });
 
   final List<CategoryFeedItem> items;
   final List<CategoryBannerModel> banners;
+  final String description;
 
   List<ArticleCategoryModel> get categories => items
       .whereType<CategoryFeedCategory>()
@@ -122,6 +152,38 @@ class CategoryFeedResponse {
     return CategoryFeedResponse(
       items: items,
       banners: parseCategoryBanners(json['meta']),
+      description: parseCategoryDescription(json['meta']),
+    );
+  }
+}
+
+String parseCategoryDescription(dynamic meta) {
+  if (meta is! Map) return '';
+  return meta['description']?.toString().trim() ?? '';
+}
+
+class CategoryBannersResult {
+  const CategoryBannersResult({this.description = '', this.banners = const []});
+
+  final String description;
+  final List<CategoryBannerModel> banners;
+
+  factory CategoryBannersResult.fromJson(Map<String, dynamic> json) {
+    final data = json['data'];
+    final banners = <CategoryBannerModel>[];
+    if (data is List) {
+      for (final item in data) {
+        if (item is Map) {
+          banners.add(
+            CategoryBannerModel.fromJson(Map<String, dynamic>.from(item)),
+          );
+        }
+      }
+    }
+    banners.sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    return CategoryBannersResult(
+      description: parseCategoryDescription(json['meta']),
+      banners: banners,
     );
   }
 }

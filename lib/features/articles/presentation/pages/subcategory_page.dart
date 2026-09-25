@@ -1,6 +1,8 @@
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
+import 'package:baby_care/features/articles/data/models/category_feed.dart';
+import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/widgets/articles_view_mode.dart';
 import 'package:baby_care/features/articles/presentation/widgets/category_description_slider.dart';
@@ -30,6 +32,7 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
   void initState() {
     super.initState();
     locator<ArticleSubCategoryCubit>().loadArticleCategories(widget.sectionId);
+    context.read<ArticleCategoriesCubit>().loadArticleCategoriesIfNeeded();
   }
 
   @override
@@ -54,31 +57,49 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
             }
 
             if (state is ArticleSubCategoriesLoaded) {
-              if (state.items.isEmpty && state.banners.isEmpty) {
+              if (state.items.isEmpty &&
+                  state.banners.isEmpty &&
+                  state.description.isEmpty) {
                 return Center(
                   child: Text(AppLocalizations.of(context)!.no_data),
                 );
               }
 
-              return CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  if (state.banners.isNotEmpty)
-                    SliverToBoxAdapter(
-                      child: CategoryDescriptionSlider(banners: state.banners),
-                    ),
-                  CategoryFeedSliver(
-                    items: state.items,
-                    onCategoryTap: (category) {
-                      context.push(
-                        '/articles?categoryId=${category.id}&title=${Uri.encodeComponent(category.title)}',
-                      );
-                    },
-                    padding: const EdgeInsets.all(
-                      ArticlesViewLayout.gridPadding,
-                    ),
-                  ),
-                ],
+              return BlocBuilder<
+                ArticleCategoriesCubit,
+                ArticleCategoriesState
+              >(
+                builder: (context, categoryState) {
+                  final pool = categoryState is ArticleCategoriesLoaded
+                      ? uniqueAdBanners(categoryState.items)
+                      : const <AdBannerModel>[];
+                  final items = insertCyclingAdBanners(state.items, pool);
+
+                  return CustomScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      if (state.banners.isNotEmpty ||
+                          state.description.isNotEmpty)
+                        SliverToBoxAdapter(
+                          child: CategoryDescriptionSlider(
+                            banners: state.banners,
+                            description: state.description,
+                          ),
+                        ),
+                      CategoryFeedSliver(
+                        items: items,
+                        onCategoryTap: (category) {
+                          context.push(
+                            '/articles?categoryId=${category.id}&title=${Uri.encodeComponent(category.title)}',
+                          );
+                        },
+                        padding: const EdgeInsets.all(
+                          ArticlesViewLayout.gridPadding,
+                        ),
+                      ),
+                    ],
+                  );
+                },
               );
             }
 

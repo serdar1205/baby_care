@@ -16,8 +16,10 @@ final class ArticleSubCategoriesLoaded extends ArticleSubCategoryState {
 
   List<CategoryBannerModel> get banners => feed.banners;
 
+  String get description => feed.description;
+
   @override
-  List<Object?> get props => [feed.items, feed.banners];
+  List<Object?> get props => [feed.items, feed.banners, feed.description];
 }
 
 final class ArticleSubCategoriesError extends ArticleSubCategoryState {

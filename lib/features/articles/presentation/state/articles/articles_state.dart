@@ -16,13 +16,18 @@ final class ArticlesLoading extends ArticlesState {
 }
 
 final class ArticlesLoaded extends ArticlesState {
-  const ArticlesLoaded({required this.items, this.banners = const []});
+  const ArticlesLoaded({
+    required this.items,
+    this.banners = const [],
+    this.description = '',
+  });
 
   final List<ArticleModel> items;
   final List<CategoryBannerModel> banners;
+  final String description;
 
   @override
-  List<Object?> get props => [items, banners];
+  List<Object?> get props => [items, banners, description];
 }
 
 final class ArticlesEmpty extends ArticlesState {

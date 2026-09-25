@@ -2,10 +2,15 @@ import 'article_details_dto.dart';
 import 'category_feed.dart';
 
 class ArticlesPageResult {
-  const ArticlesPageResult({required this.articles, this.banners = const []});
+  const ArticlesPageResult({
+    required this.articles,
+    this.banners = const [],
+    this.description = '',
+  });
 
   final List<ArticleModel> articles;
   final List<CategoryBannerModel> banners;
+  final String description;
 
   factory ArticlesPageResult.fromJson(Map<String, dynamic> json) {
     final data = json['data'];
@@ -20,6 +25,7 @@ class ArticlesPageResult {
     return ArticlesPageResult(
       articles: articles,
       banners: parseCategoryBanners(json['meta']),
+      description: parseCategoryDescription(json['meta']),
     );
   }
 }

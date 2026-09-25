@@ -13,6 +13,7 @@ void main() {
           {'id': 3, 'title': 'Play', 'is_liked': true},
         ],
         'meta': {
+          'description': 'Category intro',
           'banners': [
             {'id': 8, 'image': 'http://slide', 'sort_order': 0},
           ],
@@ -25,6 +26,7 @@ void main() {
       expect(page.articles[2].isLiked, isTrue);
       expect(page.banners, hasLength(1));
       expect(page.banners.first.image, 'http://slide');
+      expect(page.description, 'Category intro');
     });
   });
 

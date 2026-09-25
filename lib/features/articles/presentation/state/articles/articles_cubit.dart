@@ -14,16 +14,31 @@ class ArticlesCubit extends Cubit<ArticlesState> {
   Future<void> load(int categoryId) async {
     emit(const ArticlesLoading());
 
-    final result = await repository.getArticles(categoryId);
+    final articlesFuture = repository.getArticles(categoryId);
+    final bannersFuture = repository.getCategoryBanners(categoryId);
+    final result = await articlesFuture;
+    final bannersResult = await bannersFuture;
 
     if (result.isSuccess) {
       final page = result.data;
       final items = page?.articles ?? [];
-      final banners = page?.banners ?? const <CategoryBannerModel>[];
-      if (items.isEmpty && banners.isEmpty) {
+      final intro = bannersResult.isSuccess ? bannersResult.data : null;
+      final banners = intro != null && intro.banners.isNotEmpty
+          ? intro.banners
+          : (page?.banners ?? const <CategoryBannerModel>[]);
+      final description = intro != null && intro.description.isNotEmpty
+          ? intro.description
+          : (page?.description ?? '');
+      if (items.isEmpty && banners.isEmpty && description.isEmpty) {
         emit(const ArticlesEmpty());
       } else {
-        emit(ArticlesLoaded(items: items, banners: banners));
+        emit(
+          ArticlesLoaded(
+            items: items,
+            banners: banners,
+            description: description,
+          ),
+        );
       }
     } else {
       emit(ArticlesError(result.error?.message ?? 'Error'));

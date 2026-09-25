@@ -15,11 +15,27 @@ class ArticleSubCategoryCubit extends Cubit<ArticleSubCategoryState> {
   Future<void> loadArticleCategories(int id) async {
     emit(ArticleSubCategoriesLoading());
 
-    final result = await repository.getArticleSubCategories(id);
+    final feedFuture = repository.getArticleSubCategories(id);
+    final bannersFuture = repository.getCategoryBanners(id);
+    final result = await feedFuture;
+    final bannersResult = await bannersFuture;
 
     if (result.isSuccess) {
       final feed = result.data ?? const CategoryFeedResponse(items: []);
-      emit(ArticleSubCategoriesLoaded(feed));
+      final intro = bannersResult.isSuccess ? bannersResult.data : null;
+      emit(
+        ArticleSubCategoriesLoaded(
+          CategoryFeedResponse(
+            items: feed.items,
+            banners: intro != null && intro.banners.isNotEmpty
+                ? intro.banners
+                : feed.banners,
+            description: intro != null && intro.description.isNotEmpty
+                ? intro.description
+                : feed.description,
+          ),
+        ),
+      );
     } else {
       emit(ArticleSubCategoriesError(result.error?.type));
     }

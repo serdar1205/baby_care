@@ -99,7 +99,10 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
     if (state is ArticlesLoaded) {
       return Column(
         children: [
-          CategoryDescriptionSlider(banners: state.banners),
+          CategoryDescriptionSlider(
+            banners: state.banners,
+            description: state.description,
+          ),
           Expanded(
             child: state.items.isEmpty
                 ? Center(
