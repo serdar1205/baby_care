@@ -282,6 +282,9 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                 } else if (state is SubscriptionCardCheckoutStatusResolved) {
                   if (state.status == SubscriptionPaymentStatus.success) {
                     context.read<ProfileCubit>().refresh();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(l10n.payment_success_thanks)),
+                    );
                   }
                 } else if (state is SubscriptionCardCheckoutFailure) {
                   ScaffoldMessenger.of(
@@ -293,9 +296,9 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     Navigator.of(context).pop();
                     _isPromoDialogOpen = false;
                   }
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text(state.message)));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l10n.payment_success_thanks)),
+                  );
                   context.read<ProfileCubit>().refresh();
                   context.read<SubscriptionCardCheckoutCubit>().reset();
                 } else if (state is SubscriptionPromoRedeemFailure) {

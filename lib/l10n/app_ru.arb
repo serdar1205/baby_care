@@ -149,6 +149,7 @@
   "payment_bank_senagat": "Банк Сенагат",
   "payment_bank_halk": "Халк банк",
   "payment_status_subscription_activated": "Подписка активирована/продлена",
+  "payment_success_thanks": "Спасибо! Подписка активирована.",
   "payment_status_processing": "Платеж обрабатывается",
   "payment_status_failed": "Оплата не прошла",
   "payment_status_polling_attempt": "Проверка платежа ({current}/{total})",

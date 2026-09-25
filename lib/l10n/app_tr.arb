@@ -156,6 +156,7 @@
   "payment_bank_senagat": "Senagat bank",
   "payment_bank_halk": "Halk bank we beýlekiler",
   "payment_status_subscription_activated": "Ýazylyşyk işjeňleşdirildi/uzaldyldy",
+  "payment_success_thanks": "Sag boluň! Ýazylyşygyňyz işjeňleşdirildi.",
   "payment_status_processing": "Töleg işlenýär",
   "payment_status_failed": "Töleg şowsuz boldy",
   "payment_status_polling_attempt": "Töleg barlanýar ({current}/{total})",

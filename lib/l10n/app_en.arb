@@ -150,6 +150,7 @@
   "payment_bank_senagat": "Senagat bank",
   "payment_bank_halk": "Halk bank we beýlekiler",
   "payment_status_subscription_activated": "Subscription activated/renewed",
+  "payment_success_thanks": "Thank you! Your subscription is activated.",
   "payment_status_processing": "Payment is being processed",
   "payment_status_failed": "Payment failed",
   "payment_status_polling_attempt": "Checking payment ({current}/{total})",
