@@ -2,6 +2,7 @@ import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
+import 'package:baby_care/features/home/presentation/free_home_categories.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
@@ -75,7 +76,10 @@ class _HomeMainCategoriesState extends State<HomeMainCategories> {
             itemBuilder: (context, index) {
               return SizedBox(
                 width: _categoryTileWidth,
-                child: _MainCategoryTile(category: categories[index]),
+                child: _MainCategoryTile(
+                  category: categories[index],
+                  isFree: isFreeHomeCategory(index),
+                ),
               );
             },
           ),
@@ -86,22 +90,27 @@ class _HomeMainCategoriesState extends State<HomeMainCategories> {
 }
 
 class _MainCategoryTile extends StatelessWidget {
-  const _MainCategoryTile({required this.category});
+  const _MainCategoryTile({required this.category, required this.isFree});
 
   final ArticleCategoryModel category;
+  final bool isFree;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: () async {
-        final hasSubscribedAccess = await canAccessSubscribedContent(context);
-        if (!context.mounted) return;
+        if (!isFree) {
+          final hasSubscribedAccess = await canAccessSubscribedContent(context);
+          if (!context.mounted) return;
 
-        if (!hasSubscribedAccess) {
-          showPaywallBottomSheet(context);
-          return;
+          if (!hasSubscribedAccess) {
+            showPaywallBottomSheet(context);
+            return;
+          }
         }
+
+        if (!context.mounted) return;
 
         if (category.hasSubCat) {
           context.push(
