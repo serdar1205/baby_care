@@ -6,6 +6,7 @@ import 'package:baby_care/features/articles/presentation/state/article_category/
 import 'package:baby_care/features/articles/presentation/widgets/articles_view_mode.dart';
 import 'package:baby_care/features/articles/presentation/widgets/category_feed_list.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +32,18 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
     }
   }
 
-  void _openCategory(BuildContext context, ArticleCategoryModel item) {
+  Future<void> _openCategory(
+    BuildContext context,
+    ArticleCategoryModel item,
+  ) async {
+    final hasSubscribedAccess = await canAccessSubscribedContent(context);
+    if (!context.mounted) return;
+
+    if (!hasSubscribedAccess) {
+      showPaywallBottomSheet(context);
+      return;
+    }
+
     if (item.hasSubCat) {
       context.push(
         '/sections/${item.id}?title=${Uri.encodeComponent(item.title)}',

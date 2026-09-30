@@ -197,8 +197,8 @@ class AppShell extends StatelessWidget {
   final bool isAuthenticated;
 
   Future<void> _onTap(BuildContext context, int index) async {
-    // Home is always accessible
-    if (index == 0) {
+    // Home and Articles are open. Category content inside Articles is gated.
+    if (index == 0 || index == 1) {
       navigationShell.goBranch(
         index,
         initialLocation: index == navigationShell.currentIndex,
@@ -219,7 +219,7 @@ class AppShell extends StatelessWidget {
       return;
     }
 
-    // Articles (1) and Media (2): require subscription
+    // Media requires a subscription
     final hasSubscribedAccess = await canAccessSubscribedContent(context);
     if (!context.mounted) return;
 
