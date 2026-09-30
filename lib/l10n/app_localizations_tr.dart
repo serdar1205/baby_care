@@ -423,7 +423,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_status_subscription_activated => 'Ýazylyşyk işjeňleşdirildi/uzaldyldy';
 
   @override
-  String get payment_success_thanks => 'Sag boluň! Ýazylyşygyňyz işjeňleşdirildi.';
+  String get payment_success_thanks => 'Salam! Tölegiňiz üstünlikli kabul edildi ✔. Platformanyň ähli bölümleri siziň üçin elýeter bolar,\nGüle-güle ulanyň, ýakynlaryňyza, dost-ýaryňyza maslahat bermegi unutmaň.';
 
   @override
   String get payment_status_processing => 'Töleg işlenýär';

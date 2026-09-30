@@ -916,7 +916,7 @@ abstract class AppLocalizations {
   /// No description provided for @payment_success_thanks.
   ///
   /// In en, this message translates to:
-  /// **'Thank you! Your subscription is activated.'**
+  /// **'Salam! Tölegiňiz üstünlikli kabul edildi ✔. Platformanyň ähli bölümleri siziň üçin elýeter bolar,\nGüle-güle ulanyň, ýakynlaryňyza, dost-ýaryňyza maslahat bermegi unutmaň.'**
   String get payment_success_thanks;
 
   /// No description provided for @payment_status_processing.

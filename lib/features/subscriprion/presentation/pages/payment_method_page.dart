@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_toast.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/features/subscriprion/domain/subscription_payment_gateway.dart';
@@ -282,9 +283,7 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                 } else if (state is SubscriptionCardCheckoutStatusResolved) {
                   if (state.status == SubscriptionPaymentStatus.success) {
                     context.read<ProfileCubit>().refresh();
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.payment_success_thanks)),
-                    );
+                    AppToast.show(context, l10n.payment_success_thanks);
                   }
                 } else if (state is SubscriptionCardCheckoutFailure) {
                   ScaffoldMessenger.of(
@@ -296,9 +295,7 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     Navigator.of(context).pop();
                     _isPromoDialogOpen = false;
                   }
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(l10n.payment_success_thanks)),
-                  );
+                  AppToast.show(context, l10n.payment_success_thanks);
                   context.read<ProfileCubit>().refresh();
                   context.read<SubscriptionCardCheckoutCubit>().reset();
                 } else if (state is SubscriptionPromoRedeemFailure) {

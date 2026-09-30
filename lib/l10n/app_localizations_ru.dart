@@ -423,7 +423,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_status_subscription_activated => 'Подписка активирована/продлена';
 
   @override
-  String get payment_success_thanks => 'Спасибо! Подписка активирована.';
+  String get payment_success_thanks => 'Salam! Tölegiňiz üstünlikli kabul edildi ✔. Platformanyň ähli bölümleri siziň üçin elýeter bolar,\nGüle-güle ulanyň, ýakynlaryňyza, dost-ýaryňyza maslahat bermegi unutmaň.';
 
   @override
   String get payment_status_processing => 'Платеж обрабатывается';
