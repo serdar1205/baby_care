@@ -28,58 +28,71 @@ class _HomeMainCategoriesState extends State<HomeMainCategories> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<HomeCubit, HomeState>(
-      builder: (context, state) {
-        if (state.mainCategoriesStatus == MainCategoriesStatus.loading &&
-            state.mainCategories.isEmpty) {
-          return const SizedBox(
-            height: _categoryRowHeight,
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: ShimmerMainCategoriesPlaceholder(height: 140),
-            ),
-          );
-        }
-
-        if (state.mainCategoriesStatus == MainCategoriesStatus.failure &&
-            state.mainCategories.isEmpty) {
-          final l10n = AppLocalizations.of(context)!;
-          final text = state.mainCategoriesErrorType != null
-              ? l10n.errorForType(state.mainCategoriesErrorType)
-              : l10n.error_load_categories;
-
-          return SizedBox(
-            height: _categoryRowHeight,
-            child: Center(
-              child: Text(
-                text,
-                style: const TextStyle(color: AppColors.textSecondary),
-              ),
-            ),
-          );
-        }
-
-        final categories = state.mainCategories;
-        if (categories.isEmpty) {
-          return const SizedBox.shrink();
-        }
-
-        return SizedBox(
-          height: _categoryRowHeight,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: categories.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
-            itemBuilder: (context, index) {
-              return SizedBox(
-                width: _categoryTileWidth,
-                child: _MainCategoryTile(category: categories[index]),
-              );
-            },
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(
+            AppLocalizations.of(context)!.free_sections,
+            style: Theme.of(context).textTheme.titleLarge,
           ),
-        );
-      },
+        ),
+        const SizedBox(height: 4),
+        BlocBuilder<HomeCubit, HomeState>(
+          builder: (context, state) {
+            if (state.mainCategoriesStatus == MainCategoriesStatus.loading &&
+                state.mainCategories.isEmpty) {
+              return const SizedBox(
+                height: _categoryRowHeight,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  child: ShimmerMainCategoriesPlaceholder(height: 140),
+                ),
+              );
+            }
+
+            if (state.mainCategoriesStatus == MainCategoriesStatus.failure &&
+                state.mainCategories.isEmpty) {
+              final l10n = AppLocalizations.of(context)!;
+              final text = state.mainCategoriesErrorType != null
+                  ? l10n.errorForType(state.mainCategoriesErrorType)
+                  : l10n.error_load_categories;
+
+              return SizedBox(
+                height: _categoryRowHeight,
+                child: Center(
+                  child: Text(
+                    text,
+                    style: const TextStyle(color: AppColors.textSecondary),
+                  ),
+                ),
+              );
+            }
+
+            final categories = state.mainCategories;
+            if (categories.isEmpty) {
+              return const SizedBox.shrink();
+            }
+
+            return SizedBox(
+              height: _categoryRowHeight,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                itemCount: categories.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    width: _categoryTileWidth,
+                    child: _MainCategoryTile(category: categories[index]),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 }

@@ -3,7 +3,7 @@ const String iconPath = "assets/icons";
 const String json = "assets/json";
 
 class ImageAssets {
-  static const String noImage = "$imagePath/image.png";
+  static const String noImage = "$imagePath/image.jpg";
   static const String main = "$imagePath/main.png";
   static const String gelin = "$imagePath/gelin.png";
   static const String logo = "$imagePath/applogo.png";
