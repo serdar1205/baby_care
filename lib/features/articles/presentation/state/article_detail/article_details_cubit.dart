@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:equatable/equatable.dart';
@@ -29,6 +30,10 @@ class ArticleDetailsCubit extends Cubit<ArticleDetailsState> {
     }
 
     final err = result.error;
+    if (err?.type == ApiErrorType.unauthorized) {
+      emit(const ArticleDetailsUnauthorized());
+      return;
+    }
     emit(ArticleDetailsError(err?.message ?? 'Error'));
   }
 

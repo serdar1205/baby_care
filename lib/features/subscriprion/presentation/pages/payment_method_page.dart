@@ -32,6 +32,12 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
     super.dispose();
   }
 
+  void _showApiSuccessToast(BuildContext context, String? message) {
+    final text = message?.trim();
+    if (text == null || text.isEmpty) return;
+    AppToast.show(context, text);
+  }
+
   Future<SubscriptionPaymentGateway?> _selectBank(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return showModalBottomSheet<SubscriptionPaymentGateway>(
@@ -283,7 +289,7 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                 } else if (state is SubscriptionCardCheckoutStatusResolved) {
                   if (state.status == SubscriptionPaymentStatus.success) {
                     context.read<ProfileCubit>().refresh();
-                    AppToast.show(context, l10n.payment_success_thanks);
+                    _showApiSuccessToast(context, state.message);
                   }
                 } else if (state is SubscriptionCardCheckoutFailure) {
                   ScaffoldMessenger.of(
@@ -295,7 +301,7 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     Navigator.of(context).pop();
                     _isPromoDialogOpen = false;
                   }
-                  AppToast.show(context, l10n.payment_success_thanks);
+                  _showApiSuccessToast(context, state.message);
                   context.read<ProfileCubit>().refresh();
                   context.read<SubscriptionCardCheckoutCubit>().reset();
                 } else if (state is SubscriptionPromoRedeemFailure) {

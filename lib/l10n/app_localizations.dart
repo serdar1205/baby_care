@@ -913,12 +913,6 @@ abstract class AppLocalizations {
   /// **'Subscription activated/renewed'**
   String get payment_status_subscription_activated;
 
-  /// No description provided for @payment_success_thanks.
-  ///
-  /// In en, this message translates to:
-  /// **'Salam! Tölegiňiz üstünlikli kabul edildi ✔. Platformanyň ähli bölümleri siziň üçin elýeter bolar,\nGüle-güle ulanyň, ýakynlaryňyza, dost-ýaryňyza maslahat bermegi unutmaň.'**
-  String get payment_success_thanks;
-
   /// No description provided for @payment_status_processing.
   ///
   /// In en, this message translates to:

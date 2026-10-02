@@ -150,7 +150,6 @@
   "payment_bank_senagat": "Senagat bank",
   "payment_bank_halk": "Halk bank we beýlekiler",
   "payment_status_subscription_activated": "Subscription activated/renewed",
-  "payment_success_thanks": "Salam! Tölegiňiz üstünlikli kabul edildi ✔. Platformanyň ähli bölümleri siziň üçin elýeter bolar,\nGüle-güle ulanyň, ýakynlaryňyza, dost-ýaryňyza maslahat bermegi unutmaň.",
   "payment_status_processing": "Payment is being processed",
   "payment_status_failed": "Payment failed",
   "payment_status_polling_attempt": "Checking payment ({current}/{total})",

@@ -10,6 +10,8 @@ import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/presentation/pages/article_audio_player_page.dart';
 import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
+import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chewie/chewie.dart';
@@ -30,12 +32,44 @@ class ArticlePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isAuthenticated = context.read<AuthBloc>().state is Authenticated;
+    if (!isAuthenticated) {
+      return _GuestArticleBlock(title: title);
+    }
+
     final id = int.tryParse(articleId) ?? 0;
 
     return BlocProvider(
       create: (_) => locator<ArticleDetailsCubit>()..load(id),
       child: _ArticlePageView(fallbackTitle: title),
     );
+  }
+}
+
+class _GuestArticleBlock extends StatefulWidget {
+  const _GuestArticleBlock({required this.title});
+
+  final String title;
+
+  @override
+  State<_GuestArticleBlock> createState() => _GuestArticleBlockState();
+}
+
+class _GuestArticleBlockState extends State<_GuestArticleBlock> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final rootContext = Navigator.of(context, rootNavigator: true).context;
+      if (context.canPop()) context.pop();
+      if (rootContext.mounted) showPaywallBottomSheet(rootContext);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(appBar: AppBar(title: Text(widget.title)));
   }
 }
 
@@ -48,6 +82,10 @@ class _ArticlePageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<ArticleDetailsCubit, ArticleDetailsState>(
       listener: (context, state) {
+        if (state is ArticleDetailsUnauthorized) {
+          if (context.canPop()) context.pop();
+          return;
+        }
         if (state is ArticleDetailsError) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

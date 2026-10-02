@@ -34,9 +34,12 @@ final class SubscriptionCardCheckoutStatusPolling
 
 final class SubscriptionCardCheckoutStatusResolved
     extends SubscriptionCardCheckoutState {
-  const SubscriptionCardCheckoutStatusResolved(this.status);
+  const SubscriptionCardCheckoutStatusResolved(this.status, {this.message});
 
   final SubscriptionPaymentStatus status;
+
+  /// Admin text from the payment status response. Present on success.
+  final String? message;
 }
 
 final class SubscriptionCardCheckoutFailure

@@ -53,15 +53,15 @@ class SubscriptionPaymentApi {
     }
   }
 
-  Future<ApiResult<SubscriptionPaymentStatus>> checkPaymentStatus({
+  Future<ApiResult<SubscriptionPaymentStatusResult>> checkPaymentStatus({
     required int paymentId,
   }) async {
     try {
       final response = await _client.dio.get<dynamic>(
         ApiEndpoints.paymentStatus(paymentId),
       );
-      final data = response.data;
-      if (data is! Map<String, dynamic>) {
+      final parsed = parsePaymentStatusBody(response.data);
+      if (parsed == null) {
         return ApiResult.failure(
           const ApiError(
             message: 'Unexpected payment status response',
@@ -69,18 +69,7 @@ class SubscriptionPaymentApi {
           ),
         );
       }
-      final status = SubscriptionPaymentStatusX.fromApiValue(
-        data['status'] as String?,
-      );
-      if (status == null) {
-        return ApiResult.failure(
-          const ApiError(
-            message: 'Unknown payment status',
-            type: ApiErrorType.unknown,
-          ),
-        );
-      }
-      return ApiResult.success(status);
+      return ApiResult.success(parsed);
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (_) {
@@ -115,9 +104,7 @@ class SubscriptionPaymentApi {
           ),
         );
       }
-      return ApiResult.success(
-        data['message']?.toString() ?? 'Subscription extended by promo code',
-      );
+      return ApiResult.success(readApiSuccessMessage(data) ?? '');
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));
     } catch (_) {
@@ -172,4 +159,62 @@ Map<String, dynamic> buildInitiateCardPaymentPayload({
   required SubscriptionPaymentGateway gateway,
 }) {
   return {'plan_id': planId, 'gateway': gateway.apiValue};
+}
+
+/// Reads `status` and `message` from a payment status or payment/complete body.
+///
+/// `message` is the admin text returned on a successful payment. It may sit on
+/// the root object or inside `data`.
+SubscriptionPaymentStatusResult? parsePaymentStatusBody(Object? body) {
+  final data = _asStringKeyMap(body);
+  if (data == null) return null;
+
+  final payload = _statusPayload(data);
+  final status = SubscriptionPaymentStatusX.fromApiValue(
+    payload['status']?.toString(),
+  );
+  if (status == null) return null;
+
+  return SubscriptionPaymentStatusResult(
+    status: status,
+    message: readApiSuccessMessage(payload) ?? readApiSuccessMessage(data),
+  );
+}
+
+/// Non-empty `message` from a success payload, including a nested `data` map.
+String? readApiSuccessMessage(Map<String, dynamic> data) {
+  final direct = _nonEmptyMessage(data['message']);
+  if (direct != null) return direct;
+
+  final nested = _asStringKeyMap(data['data']);
+  if (nested == null) return null;
+  return _nonEmptyMessage(nested['message']);
+}
+
+Map<String, dynamic> _statusPayload(Map<String, dynamic> data) {
+  if (SubscriptionPaymentStatusX.fromApiValue(data['status']?.toString()) !=
+      null) {
+    return data;
+  }
+  final nested = _asStringKeyMap(data['data']);
+  if (nested != null &&
+      SubscriptionPaymentStatusX.fromApiValue(nested['status']?.toString()) !=
+          null) {
+    return nested;
+  }
+  return data;
+}
+
+Map<String, dynamic>? _asStringKeyMap(Object? value) {
+  if (value is Map<String, dynamic>) return value;
+  if (value is Map) {
+    return value.map((key, item) => MapEntry(key.toString(), item));
+  }
+  return null;
+}
+
+String? _nonEmptyMessage(Object? value) {
+  final text = value?.toString().trim();
+  if (text == null || text.isEmpty) return null;
+  return text;
 }

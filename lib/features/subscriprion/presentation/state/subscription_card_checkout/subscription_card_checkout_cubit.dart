@@ -55,13 +55,18 @@ class SubscriptionCardCheckoutCubit
       );
       final result = await _repository.checkPaymentStatus(paymentId: paymentId);
       if (result.isSuccess && result.data != null) {
-        final status = result.data!;
-        if (status == SubscriptionPaymentStatus.pending &&
+        final snapshot = result.data!;
+        if (snapshot.status == SubscriptionPaymentStatus.pending &&
             attempt < maxAttempts) {
           await Future<void>.delayed(interval);
           continue;
         }
-        emit(SubscriptionCardCheckoutStatusResolved(status));
+        emit(
+          SubscriptionCardCheckoutStatusResolved(
+            snapshot.status,
+            message: snapshot.message,
+          ),
+        );
         return;
       }
 
@@ -89,11 +94,7 @@ class SubscriptionCardCheckoutCubit
     emit(const SubscriptionPromoRedeemLoading());
     final result = await _repository.redeemPromoCode(code: code.trim());
     if (result.isSuccess) {
-      emit(
-        SubscriptionPromoRedeemSuccess(
-          result.data ?? 'Subscription extended by promo code',
-        ),
-      );
+      emit(SubscriptionPromoRedeemSuccess(result.data?.trim() ?? ''));
       return;
     }
     developer.log(

@@ -19,7 +19,7 @@ class SubscriptionPaymentRepositoryImpl
   }) => _api.initiateCardPayment(planId: planId, gateway: gateway);
 
   @override
-  Future<ApiResult<SubscriptionPaymentStatus>> checkPaymentStatus({
+  Future<ApiResult<SubscriptionPaymentStatusResult>> checkPaymentStatus({
     required int paymentId,
   }) => _api.checkPaymentStatus(paymentId: paymentId);
 

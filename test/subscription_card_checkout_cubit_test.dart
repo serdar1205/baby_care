@@ -11,7 +11,14 @@ void main() {
   group('SubscriptionCardCheckoutCubit polling', () {
     test('stops immediately on success status', () async {
       final repo = _FakeSubscriptionPaymentRepository(
-        pollResponses: [ApiResult.success(SubscriptionPaymentStatus.success)],
+        pollResponses: [
+          ApiResult.success(
+            const SubscriptionPaymentStatusResult(
+              status: SubscriptionPaymentStatus.success,
+              message: 'Salam! Töleg kabul edildi',
+            ),
+          ),
+        ],
       );
       final cubit = SubscriptionCardCheckoutCubit(repo);
       final emitted = <SubscriptionCardCheckoutState>[];
@@ -29,6 +36,7 @@ void main() {
           .whereType<SubscriptionCardCheckoutStatusResolved>();
       expect(resolved, isNotEmpty);
       expect(resolved.last.status, SubscriptionPaymentStatus.success);
+      expect(resolved.last.message, 'Salam! Töleg kabul edildi');
 
       await sub.cancel();
       await cubit.close();
@@ -37,9 +45,21 @@ void main() {
     test('keeps polling pending until exhausted', () async {
       final repo = _FakeSubscriptionPaymentRepository(
         pollResponses: [
-          ApiResult.success(SubscriptionPaymentStatus.pending),
-          ApiResult.success(SubscriptionPaymentStatus.pending),
-          ApiResult.success(SubscriptionPaymentStatus.pending),
+          ApiResult.success(
+            const SubscriptionPaymentStatusResult(
+              status: SubscriptionPaymentStatus.pending,
+            ),
+          ),
+          ApiResult.success(
+            const SubscriptionPaymentStatusResult(
+              status: SubscriptionPaymentStatus.pending,
+            ),
+          ),
+          ApiResult.success(
+            const SubscriptionPaymentStatusResult(
+              status: SubscriptionPaymentStatus.pending,
+            ),
+          ),
         ],
       );
       final cubit = SubscriptionCardCheckoutCubit(repo);
@@ -83,18 +103,22 @@ class _FakeSubscriptionPaymentRepository
              ),
            );
 
-  final List<ApiResult<SubscriptionPaymentStatus>> pollResponses;
+  final List<ApiResult<SubscriptionPaymentStatusResult>> pollResponses;
   final ApiResult<SubscriptionCheckoutSession> checkoutResult;
   int pollCalls = 0;
 
   @override
-  Future<ApiResult<SubscriptionPaymentStatus>> checkPaymentStatus({
+  Future<ApiResult<SubscriptionPaymentStatusResult>> checkPaymentStatus({
     required int paymentId,
   }) async {
     final index = pollCalls;
     pollCalls++;
     if (index >= pollResponses.length) {
-      return ApiResult.success(SubscriptionPaymentStatus.pending);
+      return ApiResult.success(
+        const SubscriptionPaymentStatusResult(
+          status: SubscriptionPaymentStatus.pending,
+        ),
+      );
     }
     return pollResponses[index];
   }

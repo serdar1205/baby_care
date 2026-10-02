@@ -7,6 +7,7 @@ import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
+import 'package:baby_care/features/articles/presentation/open_article_detail.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
@@ -333,6 +334,17 @@ class _ArticleCard extends StatelessWidget {
   final ArticleModel article;
   final int index;
 
+  Future<void> _openArticle(BuildContext context, int id, String title) async {
+    final hasSubscribedAccess = await canAccessSubscribedContent(context);
+    if (!context.mounted) return;
+
+    if (!hasSubscribedAccess) {
+      showPaywallBottomSheet(context);
+      return;
+    }
+    openArticleDetail(context, id: id, title: title);
+  }
+
   @override
   Widget build(BuildContext context) {
     final id = article.id;
@@ -342,22 +354,7 @@ class _ArticleCard extends StatelessWidget {
         : '';
 
     return InkWell(
-      onTap: id != null
-          ? () async {
-              final hasSubscribedAccess = await canAccessSubscribedContent(
-                context,
-              );
-              if (!context.mounted) return;
-
-              if (!hasSubscribedAccess) {
-                showPaywallBottomSheet(context);
-                return;
-              }
-              context.push(
-                '${AppRoutes.articles}/$id?title=${Uri.encodeComponent(title)}',
-              );
-            }
-          : null,
+      onTap: id != null ? () => _openArticle(context, id, title) : null,
       child: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
@@ -396,19 +393,7 @@ class _ArticleCard extends StatelessWidget {
               width: double.infinity,
               child: InkWell(
                 onTap: id != null
-                    ? () async {
-                        final hasSubscribedAccess =
-                            await canAccessSubscribedContent(context);
-                        if (!context.mounted) return;
-
-                        if (!hasSubscribedAccess) {
-                          showPaywallBottomSheet(context);
-                          return;
-                        }
-                        context.push(
-                          '${AppRoutes.articles}/$id?title=${Uri.encodeComponent(title)}',
-                        );
-                      }
+                    ? () => _openArticle(context, id, title)
                     : null,
                 child: Container(
                   padding: const EdgeInsets.all(8),

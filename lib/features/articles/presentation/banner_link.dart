@@ -1,7 +1,7 @@
 import 'package:baby_care/core/utils/open_url.dart';
 import 'package:baby_care/features/articles/data/models/category_feed.dart';
+import 'package:baby_care/features/articles/presentation/open_article_detail.dart';
 import 'package:flutter/widgets.dart';
-import 'package:go_router/go_router.dart';
 
 enum BannerLinkTarget { article, url, none }
 
@@ -59,7 +59,9 @@ abstract final class BannerLink {
     final action = resolve(banner);
     switch (action.target) {
       case BannerLinkTarget.article:
-        context.push('/articles/${action.articleId}');
+        final articleId = action.articleId;
+        if (articleId == null) return;
+        openArticleDetail(context, id: articleId);
       case BannerLinkTarget.url:
         await openAttachmentUrl(action.url!);
       case BannerLinkTarget.none:

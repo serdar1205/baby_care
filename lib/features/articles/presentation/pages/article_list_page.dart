@@ -3,6 +3,7 @@ import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
+import 'package:baby_care/features/articles/presentation/open_article_detail.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
 import 'package:baby_care/features/articles/presentation/widgets/article_list_tile.dart';
 import 'package:baby_care/features/articles/presentation/widgets/articles_view_mode.dart';
@@ -12,7 +13,6 @@ import 'package:baby_care/features/articles/presentation/widgets/category_descri
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 class ArticlesListPage extends StatefulWidget {
   const ArticlesListPage({
@@ -51,7 +51,7 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
   void _openArticle(ArticleModel article) {
     final id = article.id;
     if (id == null) return;
-    context.push('/articles/$id?title=${Uri.encodeComponent(widget.title)}');
+    openArticleDetail(context, id: id, title: widget.title);
   }
 
   @override

@@ -1,17 +1,16 @@
 import 'package:baby_care/core/ui/app_scaffold.dart';
-import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
+import 'package:baby_care/features/articles/presentation/open_article_detail.dart';
 import 'package:baby_care/features/articles/presentation/state/search/search_cubit.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 class SearchResultsPage extends StatelessWidget {
   const SearchResultsPage({super.key, required this.query});
@@ -75,7 +74,9 @@ class _SearchResultItem extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: () {
-        if (article.id == null) return;
+        final id = article.id;
+        if (id == null) return;
+
         final authState = context.read<AuthBloc>().state;
         final profileState = context.read<ProfileCubit>().state;
         final isSubscribed =
@@ -86,9 +87,7 @@ class _SearchResultItem extends StatelessWidget {
           showPaywallBottomSheet(context);
           return;
         }
-        context.push(
-          '${AppRoutes.articles}/${article.id}?title=${Uri.encodeComponent(title)}',
-        );
+        openArticleDetail(context, id: id, title: title);
       },
       child: Container(
         height: 110,
