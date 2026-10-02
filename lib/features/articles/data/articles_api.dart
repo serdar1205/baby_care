@@ -1,4 +1,5 @@
 import 'package:baby_care/core/constants/strings/endpoints.dart';
+import 'package:baby_care/core/network/content_access.dart';
 import 'package:baby_care/core/network/dio_client.dart';
 import 'package:baby_care/core/result/api_error.dart';
 import 'package:baby_care/core/result/api_result.dart';
@@ -125,11 +126,52 @@ class ArticlesApi {
     }
   }
 
-  Future<ApiResult<ArticleModel>> getArticleDetails(int id) async {
+  Future<ApiResult<ArticleModel>> getArticleDetails(
+    int id, {
+    bool skipAccessPrompt = false,
+  }) async {
     try {
-      final response = await client.dio.get(ApiEndpoints.articleDetail(id));
+      final response = await client.dio.get(
+        ApiEndpoints.articleDetail(id),
+        options: Options(extra: {skipAccessPromptExtraKey: skipAccessPrompt}),
+      );
 
-      final model = ArticleModel.fromJson(response.data['data']);
+      final body = response.data;
+      if (body is! Map) {
+        return ApiResult.failure(
+          ApiError(message: 'Invalid response', type: ApiErrorType.unknown),
+        );
+      }
+      final message = body['message']?.toString();
+      final denied = accessDenialFor(
+        statusCode: response.statusCode,
+        message: message,
+      );
+      final data = body['data'];
+      if (denied != null || data is! Map) {
+        return ApiResult.failure(
+          denied ??
+              ApiError(
+                message: message ?? 'Invalid response',
+                type: ApiErrorType.unknown,
+                statusCode: response.statusCode,
+              ),
+        );
+      }
+      final json = data is Map<String, dynamic>
+          ? data
+          : Map<String, dynamic>.from(data);
+      final model = ArticleModel.fromJson(json);
+      if (model.id == null) {
+        return ApiResult.failure(
+          denied ??
+              ApiError(
+                message: message ?? 'Invalid response',
+                type: ApiErrorType.unknown,
+                statusCode: response.statusCode,
+              ),
+        );
+      }
 
       return ApiResult.success(model);
     } on DioException catch (e) {

@@ -106,6 +106,7 @@
   "search_title_with_query": "Поиск: {query}",
   "search_no_results": "Ничего не найдено",
   "search_hint": "Поиск...",
+  "search_subscribe_hint": "Оформите подписку, чтобы искать по всем статьям",
   "section_fallback_title": "Раздел",
   "article_fallback_title": "Статья",
 

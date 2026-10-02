@@ -54,11 +54,13 @@ class CategoryFeedSliver extends StatelessWidget {
     super.key,
     required this.items,
     required this.onCategoryTap,
+    this.locked = false,
     this.padding = const EdgeInsets.all(16),
   });
 
   final List<CategoryFeedItem> items;
   final ValueChanged<ArticleCategoryModel> onCategoryTap;
+  final bool locked;
   final EdgeInsets padding;
 
   @override
@@ -73,6 +75,7 @@ class CategoryFeedSliver extends StatelessWidget {
         itemBuilder: (context, index) {
           return _CategoryFeedRowView(
             row: rows[index],
+            locked: locked,
             onCategoryTap: onCategoryTap,
           );
         },
@@ -82,10 +85,15 @@ class CategoryFeedSliver extends StatelessWidget {
 }
 
 class _CategoryFeedRowView extends StatelessWidget {
-  const _CategoryFeedRowView({required this.row, required this.onCategoryTap});
+  const _CategoryFeedRowView({
+    required this.row,
+    required this.onCategoryTap,
+    required this.locked,
+  });
 
   final CategoryFeedRow row;
   final ValueChanged<ArticleCategoryModel> onCategoryTap;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -98,13 +106,21 @@ class _CategoryFeedRowView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: _CategoryTile(category: first, onTap: onCategoryTap),
+            child: _CategoryTile(
+              category: first,
+              locked: locked,
+              onTap: onCategoryTap,
+            ),
           ),
           const SizedBox(width: ArticlesViewLayout.gridSpacing),
           Expanded(
             child: second == null
                 ? const SizedBox.shrink()
-                : _CategoryTile(category: second, onTap: onCategoryTap),
+                : _CategoryTile(
+                    category: second,
+                    locked: locked,
+                    onTap: onCategoryTap,
+                  ),
           ),
         ],
       ),
@@ -113,10 +129,15 @@ class _CategoryFeedRowView extends StatelessWidget {
 }
 
 class _CategoryTile extends StatelessWidget {
-  const _CategoryTile({required this.category, required this.onTap});
+  const _CategoryTile({
+    required this.category,
+    required this.onTap,
+    required this.locked,
+  });
 
   final ArticleCategoryModel category;
   final ValueChanged<ArticleCategoryModel> onTap;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +146,11 @@ class _CategoryTile extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () => onTap(category),
-        child: CategoryCard(title: category.title, image: category.coverImage),
+        child: CategoryCard(
+          title: category.title,
+          image: category.coverImage,
+          locked: locked,
+        ),
       ),
     );
   }

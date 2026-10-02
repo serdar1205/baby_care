@@ -1,4 +1,5 @@
 import 'package:baby_care/app/locator.dart';
+import 'package:baby_care/core/network/content_access.dart';
 import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
@@ -13,6 +14,7 @@ import 'package:baby_care/features/articles/presentation/widgets/category_descri
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class ArticlesListPage extends StatefulWidget {
   const ArticlesListPage({
@@ -56,17 +58,27 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
-      title: widget.title,
-      child: Column(
-        children: [
-          ArticlesViewSwitcher(mode: _viewMode, onChanged: _onViewModeChanged),
-          Expanded(
-            child: BlocBuilder<ArticlesCubit, ArticlesState>(
-              builder: (context, state) => _buildContent(context, state),
+    return BlocListener<ArticlesCubit, ArticlesState>(
+      listener: (context, state) {
+        if (state is ArticlesError && isContentAccessError(state.errorType)) {
+          if (context.canPop()) context.pop();
+        }
+      },
+      child: AppScaffold(
+        title: widget.title,
+        child: Column(
+          children: [
+            ArticlesViewSwitcher(
+              mode: _viewMode,
+              onChanged: _onViewModeChanged,
             ),
-          ),
-        ],
+            Expanded(
+              child: BlocBuilder<ArticlesCubit, ArticlesState>(
+                builder: (context, state) => _buildContent(context, state),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -81,6 +93,9 @@ class _ArticlesListPageState extends State<ArticlesListPage> {
     }
 
     if (state is ArticlesError) {
+      if (isContentAccessError(state.errorType)) {
+        return const SizedBox.shrink();
+      }
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(16),

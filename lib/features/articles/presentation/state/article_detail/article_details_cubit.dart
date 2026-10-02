@@ -13,7 +13,15 @@ class ArticleDetailsCubit extends Cubit<ArticleDetailsState> {
 
   ArticleDetailsCubit(this.repository) : super(const ArticleDetailsInitial());
 
-  Future<void> load(int id) async {
+  void present(ArticleModel article, {bool trackRead = false}) {
+    emit(ArticleDetailsLoaded(article));
+    final id = article.id;
+    if (trackRead && id != null) {
+      unawaited(repository.recordRead(id));
+    }
+  }
+
+  Future<void> load(int id, {bool trackRead = false}) async {
     emit(const ArticleDetailsLoading());
 
     final result = await repository.getArticleDetails(id);
@@ -25,12 +33,15 @@ class ArticleDetailsCubit extends Cubit<ArticleDetailsState> {
         return;
       }
       emit(ArticleDetailsLoaded(article));
-      unawaited(repository.recordRead(id));
+      if (trackRead) {
+        unawaited(repository.recordRead(id));
+      }
       return;
     }
 
     final err = result.error;
-    if (err?.type == ApiErrorType.unauthorized) {
+    if (err?.type == ApiErrorType.unauthorized ||
+        err?.type == ApiErrorType.forbidden) {
       emit(const ArticleDetailsUnauthorized());
       return;
     }

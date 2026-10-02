@@ -10,8 +10,8 @@ import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/presentation/pages/article_audio_player_page.dart';
 import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
+import 'package:baby_care/features/articles/presentation/widgets/article_engagement_bar.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
-import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:chewie/chewie.dart';
@@ -27,49 +27,33 @@ import 'package:flutter_html/flutter_html.dart';
 class ArticlePage extends StatelessWidget {
   final String articleId;
   final String title;
+  final ArticleModel? initialArticle;
 
-  const ArticlePage({super.key, required this.articleId, required this.title});
+  const ArticlePage({
+    super.key,
+    required this.articleId,
+    required this.title,
+    this.initialArticle,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final isAuthenticated = context.read<AuthBloc>().state is Authenticated;
-    if (!isAuthenticated) {
-      return _GuestArticleBlock(title: title);
-    }
-
     final id = int.tryParse(articleId) ?? 0;
+    final trackRead = context.read<AuthBloc>().state is Authenticated;
+    final loaded = initialArticle;
 
     return BlocProvider(
-      create: (_) => locator<ArticleDetailsCubit>()..load(id),
+      create: (_) {
+        final cubit = locator<ArticleDetailsCubit>();
+        if (loaded != null) {
+          cubit.present(loaded, trackRead: trackRead);
+        } else {
+          cubit.load(id, trackRead: trackRead);
+        }
+        return cubit;
+      },
       child: _ArticlePageView(fallbackTitle: title),
     );
-  }
-}
-
-class _GuestArticleBlock extends StatefulWidget {
-  const _GuestArticleBlock({required this.title});
-
-  final String title;
-
-  @override
-  State<_GuestArticleBlock> createState() => _GuestArticleBlockState();
-}
-
-class _GuestArticleBlockState extends State<_GuestArticleBlock> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final rootContext = Navigator.of(context, rootNavigator: true).context;
-      if (context.canPop()) context.pop();
-      if (rootContext.mounted) showPaywallBottomSheet(rootContext);
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: Text(widget.title)));
   }
 }
 
@@ -149,6 +133,8 @@ class _Content extends StatelessWidget {
             child: Text(title, style: Theme.of(context).textTheme.titleLarge),
           ),
 
+          const SizedBox(height: 12),
+          ArticleEngagementBar(article: article),
           const SizedBox(height: 12),
           // Audio block (optional)
           if (article.hasAudioTm || article.hasAudioRu)
@@ -287,8 +273,6 @@ class _Content extends StatelessWidget {
       ];
     }
 
-    final sliderUrls = urls.skip(1).toList();
-
     return [
       BlocProvider(
         create: (_) => CarouselBloc(),
@@ -309,7 +293,7 @@ class _Content extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(16),
                       child: CarouselSlider.builder(
-                        itemCount: sliderUrls.length,
+                        itemCount: urls.length,
                         options: CarouselOptions(
                           onPageChanged: (index, reason) {
                             context.read<CarouselBloc>().updateCurrentIndex(
@@ -319,8 +303,8 @@ class _Content extends StatelessWidget {
                           aspectRatio: 16 / 9,
                           viewportFraction: 1,
                           initialPage: 0,
-                          enableInfiniteScroll: sliderUrls.length > 1,
-                          autoPlay: sliderUrls.length > 1,
+                          enableInfiniteScroll: urls.length > 1,
+                          autoPlay: urls.length > 1,
                           autoPlayInterval: const Duration(seconds: 4),
                           autoPlayAnimationDuration: const Duration(
                             milliseconds: 300,
@@ -330,13 +314,10 @@ class _Content extends StatelessWidget {
                         ),
                         itemBuilder: (context, index, realIndex) {
                           return GestureDetector(
-                            onTap: () => _openImageFullscreen(
-                              context,
-                              sliderUrls,
-                              index,
-                            ),
+                            onTap: () =>
+                                _openImageFullscreen(context, urls, index),
                             child: ImageWithShimmer(
-                              imageUrl: sliderUrls[index],
+                              imageUrl: urls[index],
                               width: double.infinity,
                               height: double.infinity,
                             ),
@@ -349,7 +330,7 @@ class _Content extends StatelessWidget {
                 const SizedBox(height: 8),
                 AnimatedSmoothIndicator(
                   activeIndex: currentIndex,
-                  count: sliderUrls.length,
+                  count: urls.length,
                   effect: ExpandingDotsEffect(
                     dotHeight: 8,
                     dotWidth: 8,

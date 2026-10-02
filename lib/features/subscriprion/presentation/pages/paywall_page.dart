@@ -11,9 +11,10 @@ import 'package:go_router/go_router.dart';
 /// Shows the paywall as a modal bottom sheet when a non-subscribed user
 /// tries to access gated content. No navigation; user can dismiss or tap
 /// Register to go to the register flow.
-void showPaywallBottomSheet(BuildContext context) {
-  showModalBottomSheet<void>(
+Future<void> showPaywallBottomSheet(BuildContext context) {
+  return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     builder: (context) => const _PaywallBottomSheet(),

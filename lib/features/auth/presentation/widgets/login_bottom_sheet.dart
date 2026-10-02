@@ -4,8 +4,8 @@ import 'package:baby_care/features/auth/presentation/widgets/login_phone_form.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-void showLoginBottomSheet(BuildContext context) {
-  showModalBottomSheet<void>(
+Future<void> showLoginBottomSheet(BuildContext context) {
+  return showModalBottomSheet<void>(
     context: context,
     useRootNavigator: true,
     isScrollControlled: true,

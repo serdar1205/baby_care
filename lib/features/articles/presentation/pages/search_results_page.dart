@@ -1,5 +1,4 @@
 import 'package:baby_care/core/ui/app_scaffold.dart';
-import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
@@ -17,47 +16,90 @@ class SearchResultsPage extends StatelessWidget {
 
   final String query;
 
+  bool _showSubscribeHint(BuildContext context) {
+    if (context.watch<AuthBloc>().state is! Authenticated) return true;
+    final profile = context.watch<ProfileCubit>().state;
+    if (profile is! ProfileLoaded) return true;
+    return !profile.user.isSubscribed;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final showHint = _showSubscribeHint(context);
     return AppScaffold(
       title: query.isEmpty
           ? l10n.search_title
           : l10n.search_title_with_query(query),
       child: BlocBuilder<SearchCubit, SearchState>(
         builder: (context, state) {
-          if (state.status == SearchStatus.loading) {
-            return const ShimmerArticleListPlaceholder();
-          }
-
-          if (state.status == SearchStatus.failure) {
-            final text = l10n.error_message;
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(text, textAlign: TextAlign.center),
-              ),
-            );
-          }
-
-          if (state.status == SearchStatus.empty) {
-            return Center(child: Text(l10n.search_no_results));
-          }
-
-          if (state.status == SearchStatus.success && state.items.isNotEmpty) {
-            return ListView.separated(
-              padding: const EdgeInsets.all(16),
-              itemCount: state.items.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final a = state.items[index];
-                return _SearchResultItem(article: a);
-              },
-            );
-          }
-
-          return const SizedBox.shrink();
+          final content = _buildContent(context, state, l10n);
+          final hintVisible =
+              showHint &&
+              (state.status == SearchStatus.success ||
+                  state.status == SearchStatus.empty);
+          if (!hintVisible) return content;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const _SearchSubscribeHint(),
+              Expanded(child: content),
+            ],
+          );
         },
+      ),
+    );
+  }
+
+  Widget _buildContent(
+    BuildContext context,
+    SearchState state,
+    AppLocalizations l10n,
+  ) {
+    if (state.status == SearchStatus.loading) {
+      return const ShimmerArticleListPlaceholder();
+    }
+
+    if (state.status == SearchStatus.failure) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Text(l10n.error_message, textAlign: TextAlign.center),
+        ),
+      );
+    }
+
+    if (state.status == SearchStatus.empty) {
+      return Center(child: Text(l10n.search_no_results));
+    }
+
+    if (state.status == SearchStatus.success && state.items.isNotEmpty) {
+      return ListView.separated(
+        padding: const EdgeInsets.all(16),
+        itemCount: state.items.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          return _SearchResultItem(article: state.items[index]);
+        },
+      );
+    }
+
+    return const SizedBox.shrink();
+  }
+}
+
+class _SearchSubscribeHint extends StatelessWidget {
+  const _SearchSubscribeHint();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Text(
+        AppLocalizations.of(context)!.search_subscribe_hint,
+        style: Theme.of(
+          context,
+        ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
       ),
     );
   }
@@ -76,17 +118,6 @@ class _SearchResultItem extends StatelessWidget {
       onTap: () {
         final id = article.id;
         if (id == null) return;
-
-        final authState = context.read<AuthBloc>().state;
-        final profileState = context.read<ProfileCubit>().state;
-        final isSubscribed =
-            authState is Authenticated &&
-            profileState is ProfileLoaded &&
-            profileState.user.isSubscribed;
-        if (!isSubscribed) {
-          showPaywallBottomSheet(context);
-          return;
-        }
         openArticleDetail(context, id: id, title: title);
       },
       child: Container(
@@ -105,7 +136,7 @@ class _SearchResultItem extends StatelessWidget {
                   left: Radius.circular(16),
                 ),
                 child: ImageWithShimmer(
-                  imageUrl: article.image,
+                  imageUrl: article.coverImage,
                   width: double.infinity,
                   height: double.infinity,
                 ),

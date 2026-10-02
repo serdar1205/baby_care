@@ -107,6 +107,7 @@
   "search_title_with_query": "Search: {query}",
   "search_no_results": "No results found",
   "search_hint": "Search...",
+  "search_subscribe_hint": "Subscribe to search across all articles",
   "section_fallback_title": "Section",
   "article_fallback_title": "Article",
 

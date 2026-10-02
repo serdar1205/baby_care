@@ -1,4 +1,5 @@
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
+import 'package:baby_care/core/network/content_access.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
@@ -7,8 +8,10 @@ import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
+import 'package:baby_care/features/articles/presentation/content_access_prompt.dart';
 import 'package:baby_care/features/articles/presentation/open_article_detail.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
+import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
@@ -62,7 +65,9 @@ class _HomePageState extends State<HomePage> {
           await homeCubit.loadNewVideos();
           if (!context.mounted) return;
           context.read<ArticleCategoriesCubit>().loadArticleCategories();
-          context.read<ProfileCubit>().refresh();
+          if (context.read<AuthBloc>().state is Authenticated) {
+            context.read<ProfileCubit>().refresh();
+          }
         },
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -114,6 +119,11 @@ class _QuickFiltersSection extends StatefulWidget {
 }
 
 class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
+  bool _profileIsSubscribed(BuildContext context) {
+    final profile = context.watch<ProfileCubit>().state;
+    return profile is ProfileLoaded && profile.user.isSubscribed;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -122,6 +132,10 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
 
   @override
   Widget build(BuildContext context) {
+    final showLock = rootsCategoryShowsLock(
+      isAuthenticated: context.watch<AuthBloc>().state is Authenticated,
+      isSubscribed: _profileIsSubscribed(context),
+    );
     return BlocBuilder<ArticleCategoriesCubit, ArticleCategoriesState>(
       builder: (context, state) {
         if (state is ArticleCategoriesLoading) {
@@ -168,24 +182,29 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  label: Text(
-                    category.title,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Colors.white,
-                      // fontWeight: FontWeight.w600,
-                      letterSpacing: 1.3,
-                    ),
+                  label: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (showLock) ...[
+                        const Icon(
+                          Icons.lock_outline,
+                          size: 16,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(width: 4),
+                      ],
+                      Text(
+                        category.title,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(color: Colors.white, letterSpacing: 1.3),
+                      ),
+                    ],
                   ),
-                  onPressed: () async {
-                    final hasSubscribedAccess =
-                        await canAccessSubscribedContent(context);
-                    if (!context.mounted) return; // ✅ good
-
-                    if (!hasSubscribedAccess) {
-                      showPaywallBottomSheet(context);
+                  onPressed: () {
+                    if (showLock) {
+                      showBlockedContentPrompt(context);
                       return;
                     }
-
                     if (category.hasSubCat) {
                       context.push(
                         '${AppRoutes.sections}/${category.id}?title=${Uri.encodeComponent(category.title)}',
@@ -334,14 +353,7 @@ class _ArticleCard extends StatelessWidget {
   final ArticleModel article;
   final int index;
 
-  Future<void> _openArticle(BuildContext context, int id, String title) async {
-    final hasSubscribedAccess = await canAccessSubscribedContent(context);
-    if (!context.mounted) return;
-
-    if (!hasSubscribedAccess) {
-      showPaywallBottomSheet(context);
-      return;
-    }
+  void _openArticle(BuildContext context, int id, String title) {
     openArticleDetail(context, id: id, title: title);
   }
 
@@ -349,9 +361,7 @@ class _ArticleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = article.id;
     final title = article.title ?? '';
-    final imageUrl = article.images.isNotEmpty
-        ? article.images.first.image
-        : '';
+    final imageUrl = article.coverImage;
 
     return InkWell(
       onTap: id != null ? () => _openArticle(context, id, title) : null,

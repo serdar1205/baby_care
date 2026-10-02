@@ -28,11 +28,11 @@ class ApiEndpoints {
   static String categoryBanners(int id) => '/v2/article-categories/$id/banners';
 
   static String articles(int id) => '/v2/articles?category_id=$id';
-  static String articleDetail(int id) => '/articles/$id';
+  static String articleDetail(int id) => '/v2/articles/$id';
   static String articleLike(int id) => '/articles/$id/like';
   static String articleRead(int id) => '/articles/$id/read';
   static String articleSearch(String q) =>
-      '/articles/search?q=${Uri.encodeQueryComponent(q)}';
+      '/v2/articles/search?q=${Uri.encodeQueryComponent(q)}';
   static String banners(String type) => '/slides?type=$type';
 
   static String mediaItem(int id) => '/media-files/$id';

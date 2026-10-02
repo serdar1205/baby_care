@@ -35,10 +35,11 @@ final class ArticlesEmpty extends ArticlesState {
 }
 
 final class ArticlesError extends ArticlesState {
-  const ArticlesError(this.message);
+  const ArticlesError(this.message, {this.errorType});
 
   final String message;
+  final ApiErrorType? errorType;
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [message, errorType];
 }

@@ -38,8 +38,11 @@ class ArticlesRepository {
     return remote.getArticles(id);
   }
 
-  Future<ApiResult<ArticleModel>> getArticleDetails(int id) {
-    return remote.getArticleDetails(id);
+  Future<ApiResult<ArticleModel>> getArticleDetails(
+    int id, {
+    bool skipAccessPrompt = false,
+  }) {
+    return remote.getArticleDetails(id, skipAccessPrompt: skipAccessPrompt);
   }
 
   Future<ApiResult<void>> recordRead(int id) {

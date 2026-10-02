@@ -1,4 +1,5 @@
 import 'package:baby_care/core/connectivity/connectivity_cubit.dart';
+import 'package:baby_care/core/network/access_prompts.dart';
 import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/app_router.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
@@ -8,6 +9,7 @@ import 'package:baby_care/features/articles/presentation/state/article_category/
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/auth/presentation/widgets/login_bottom_sheet.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/features/media/presentation/state/media_cubit.dart';
@@ -25,6 +27,7 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    _bindAccessPrompts();
     return MultiBlocProvider(
       providers: [
         BlocProvider<LanguageCubit>(
@@ -89,6 +92,16 @@ class App extends StatelessWidget {
       ),
     );
   }
+}
+
+void _bindAccessPrompts() {
+  AccessPrompts.showLogin ??= showLoginBottomSheet;
+  AccessPrompts.showPaywall ??= showPaywallBottomSheet;
+  AccessPrompts.onSessionDropped ??= () {
+    final ctx = rootNavKey.currentContext;
+    if (ctx == null || !ctx.mounted) return;
+    ctx.read<AuthBloc>().add(InitialEvent());
+  };
 }
 
 class _OfflineBanner extends StatelessWidget {
@@ -176,6 +189,10 @@ class _ShellWithProfileLoadState extends State<ShellWithProfileLoad> {
 
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, authState) {
+        if (authState is AuthInitial && _profileLoadTriggered) {
+          setState(() => _profileLoadTriggered = false);
+          return;
+        }
         _loadProfileIfAuthenticated(context);
       },
       child: AppShell(

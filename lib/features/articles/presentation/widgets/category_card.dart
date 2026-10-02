@@ -3,10 +3,16 @@ import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:flutter/material.dart';
 
 class CategoryCard extends StatelessWidget {
-  const CategoryCard({super.key, required this.title, required this.image});
+  const CategoryCard({
+    super.key,
+    required this.title,
+    required this.image,
+    this.locked = false,
+  });
 
   final String image;
   final String title;
+  final bool locked;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +52,25 @@ class CategoryCard extends StatelessWidget {
               ),
             ),
           ),
+          if (locked)
+            const Positioned(
+              top: 8,
+              right: 8,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.card,
+                  shape: BoxShape.circle,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(6),
+                  child: Icon(
+                    Icons.lock_outline,
+                    size: 18,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

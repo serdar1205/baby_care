@@ -3,6 +3,7 @@ import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/features/articles/data/articles_repository.dart';
+import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/presentation/pages/article_list_page.dart';
 import 'package:baby_care/features/articles/presentation/pages/articles_category_page.dart';
 import 'package:baby_care/features/articles/presentation/pages/search_results_page.dart';
@@ -126,8 +127,15 @@ class AppRouter {
                   final title =
                       state.uri.queryParameters['title'] ??
                       AppLocalizations.of(context)!.article_fallback_title;
+                  final initialArticle = state.extra is ArticleModel
+                      ? state.extra! as ArticleModel
+                      : null;
                   return MaterialPage(
-                    child: ArticlePage(articleId: id, title: title),
+                    child: ArticlePage(
+                      articleId: id,
+                      title: title,
+                      initialArticle: initialArticle,
+                    ),
                   );
                 },
               ),

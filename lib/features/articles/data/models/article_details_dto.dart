@@ -51,8 +51,10 @@ class ArticleModel {
     final List<ArticleImageItem> imagesList = [];
     if (imagesRaw is List) {
       for (final e in imagesRaw) {
-        if (e is Map<String, dynamic>) {
-          imagesList.add(ArticleImageItem.fromJson(e));
+        if (e is Map) {
+          imagesList.add(
+            ArticleImageItem.fromJson(Map<String, dynamic>.from(e)),
+          );
         }
       }
     }
@@ -83,12 +85,15 @@ class ArticleModel {
     return false;
   }
 
+  /// Card cover: [image] when set, otherwise the first non-empty [images] URL.
   String get coverImage {
-    if (images.isNotEmpty) {
-      final url = images.first.image;
+    final primary = image?.trim();
+    if (primary != null && primary.isNotEmpty) return primary;
+    for (final item in images) {
+      final url = item.image?.trim();
       if (url != null && url.isNotEmpty) return url;
     }
-    return image ?? '';
+    return '';
   }
 
   /// URLs to show in article detail: [images] if non-empty, else [image] as single item.

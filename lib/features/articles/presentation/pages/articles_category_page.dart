@@ -1,12 +1,15 @@
+import 'package:baby_care/core/network/content_access.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/features/articles/data/models/category_dto.dart';
+import 'package:baby_care/features/articles/presentation/content_access_prompt.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/widgets/articles_view_mode.dart';
 import 'package:baby_care/features/articles/presentation/widgets/category_feed_list.dart';
+import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
-import 'package:baby_care/features/subscriprion/presentation/pages/paywall_page.dart';
+import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:baby_care/l10n/error_message_helper.dart';
 import 'package:flutter/material.dart';
@@ -32,18 +35,20 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
     }
   }
 
-  Future<void> _openCategory(
-    BuildContext context,
-    ArticleCategoryModel item,
-  ) async {
-    final hasSubscribedAccess = await canAccessSubscribedContent(context);
-    if (!context.mounted) return;
+  bool _profileIsSubscribed(BuildContext context) {
+    final profile = context.watch<ProfileCubit>().state;
+    return profile is ProfileLoaded && profile.user.isSubscribed;
+  }
 
-    if (!hasSubscribedAccess) {
-      showPaywallBottomSheet(context);
+  void _openCategory(
+    BuildContext context,
+    ArticleCategoryModel item, {
+    required bool locked,
+  }) {
+    if (locked) {
+      showBlockedContentPrompt(context);
       return;
     }
-
     if (item.hasSubCat) {
       context.push(
         '/sections/${item.id}?title=${Uri.encodeComponent(item.title)}',
@@ -57,6 +62,10 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
 
   @override
   Widget build(BuildContext context) {
+    final rootsLocked = rootsCategoryShowsLock(
+      isAuthenticated: context.watch<AuthBloc>().state is Authenticated,
+      isSubscribed: _profileIsSubscribed(context),
+    );
     return RefreshIndicator(
       onRefresh: () async {
         await Future.wait([
@@ -85,7 +94,9 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
                 slivers: [
                   CategoryFeedSliver(
                     items: state.items,
-                    onCategoryTap: (item) => _openCategory(context, item),
+                    locked: rootsLocked,
+                    onCategoryTap: (item) =>
+                        _openCategory(context, item, locked: rootsLocked),
                   ),
                   _mainCategoriesFooter(context),
                 ],
@@ -141,7 +152,7 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
 
         return CategoryFeedSliver(
           items: homeState.mainFeed,
-          onCategoryTap: (item) => _openCategory(context, item),
+          onCategoryTap: (item) => _openCategory(context, item, locked: false),
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         );
       },
