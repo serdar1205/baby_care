@@ -13,7 +13,7 @@ post {
 body:json {
   {
     "phone": "{{userPhone}}",
-    "code": "123456"
+    "code": "1234"
   }
 }
 
@@ -36,7 +36,7 @@ docs {
   **Новое приложение.** Проверка OTP → JWT.
   
   - `phone` — required
-  - `code` — required, 6 цифр
+  - `code` — required, 4 цифры
   
   Новый номер создаёт пользователя (`data.is_new: true`).
   Формат ответа как у login: `{ user, token, token_type, expires_in }` + cookie `refresh_token`.

@@ -593,7 +593,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get auth_otp_title => 'Код подтверждения';
 
   @override
-  String get auth_otp_subtitle => 'Введите 6-значный код, отправленный на телефон';
+  String get auth_otp_subtitle => 'Введите 4-значный код, отправленный на телефон';
 
   @override
   String get auth_otp_hint => 'Код';

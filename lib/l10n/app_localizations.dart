@@ -1240,7 +1240,7 @@ abstract class AppLocalizations {
   /// No description provided for @auth_otp_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter the 6-digit code sent to your phone'**
+  /// **'Enter the 4-digit code sent to your phone'**
   String get auth_otp_subtitle;
 
   /// No description provided for @auth_otp_hint.

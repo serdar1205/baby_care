@@ -593,7 +593,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get auth_otp_title => 'Tassyklama kody';
 
   @override
-  String get auth_otp_subtitle => 'Telefona gelen 6 belgili kody giriziň';
+  String get auth_otp_subtitle => 'Telefona gelen 4 belgili kody giriziň';
 
   @override
   String get auth_otp_hint => 'Kod';

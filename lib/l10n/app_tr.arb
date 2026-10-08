@@ -245,7 +245,7 @@
   "auth_send_code": "Kody ugrat",
   "auth_otp_phone_subtitle": "Girmek üçin telefon belgiňizi giriziň",
   "auth_otp_title": "Tassyklama kody",
-  "auth_otp_subtitle": "Telefona gelen 6 belgili kody giriziň",
+  "auth_otp_subtitle": "Telefona gelen 4 belgili kody giriziň",
   "auth_otp_hint": "Kod",
   "auth_otp_verify": "Tassykla",
   "auth_otp_resend": "Kody täzeden ugrat",

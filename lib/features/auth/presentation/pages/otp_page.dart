@@ -26,6 +26,8 @@ class OtpPage extends StatefulWidget {
 }
 
 class _OtpPageState extends State<OtpPage> {
+  static const _codeLength = 4;
+
   final _codeController = TextEditingController();
   late String _delivery;
   late String? _deliveryMessage;
@@ -44,7 +46,7 @@ class _OtpPageState extends State<OtpPage> {
     super.dispose();
   }
 
-  bool get _canVerify => _codeController.text.length == 6;
+  bool get _canVerify => _codeController.text.length == _codeLength;
 
   void _verify() {
     if (!_canVerify) return;
@@ -156,7 +158,7 @@ class _OtpPageState extends State<OtpPage> {
                       TextField(
                         controller: _codeController,
                         keyboardType: TextInputType.number,
-                        maxLength: 6,
+                        maxLength: _codeLength,
                         autofillHints: const [AutofillHints.oneTimeCode],
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,

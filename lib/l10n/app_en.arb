@@ -239,7 +239,7 @@
   "auth_send_code": "Send code",
   "auth_otp_phone_subtitle": "Enter your phone number to sign in",
   "auth_otp_title": "Verification code",
-  "auth_otp_subtitle": "Enter the 6-digit code sent to your phone",
+  "auth_otp_subtitle": "Enter the 4-digit code sent to your phone",
   "auth_otp_hint": "Code",
   "auth_otp_verify": "Verify",
   "auth_otp_resend": "Resend code",
