@@ -10,6 +10,7 @@ import 'package:baby_care/features/subscriprion/presentation/state/subscription/
 import 'package:baby_care/features/subscriprion/presentation/state/subscription_card_checkout/subscription_card_checkout_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -21,6 +22,8 @@ class PaymentMethodPage extends StatefulWidget {
 }
 
 class _PaymentMethodPageState extends State<PaymentMethodPage> {
+  static const _promoCodeLength = 4;
+
   bool _showCardTariffs = false;
   final TextEditingController _promoCodeController = TextEditingController();
   String? _promoCodeErrorText;
@@ -130,53 +133,76 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     previous is SubscriptionPromoRedeemFailure,
                 builder: (context, state) {
                   final isLoading = state is SubscriptionPromoRedeemLoading;
-                  return AlertDialog(
-                    title: Text(l10n.payment_method_promo_dialog_title),
-                    titleTextStyle: Theme.of(context).textTheme.titleMedium,
-                    content: TextField(
-                      controller: _promoCodeController,
-                      enabled: !isLoading,
-                      textCapitalization: TextCapitalization.characters,
-                      decoration: InputDecoration(
-                        hintText: l10n.payment_method_promo_code_hint,
-                        errorText: _promoCodeErrorText,
-                      ),
-                    ),
-                    actions: [
-                      TextButton(
-                        onPressed: isLoading
-                            ? null
-                            : () => Navigator.of(dialogContext).pop(),
-                        child: Text(l10n.payment_method_promo_cancel),
-                      ),
-                      FilledButton(
-                        onPressed: isLoading
-                            ? null
-                            : () {
-                                final code = _promoCodeController.text.trim();
-                                if (code.isEmpty) {
-                                  setState(
-                                    () => _promoCodeErrorText = l10n
-                                        .payment_method_promo_validation_required,
-                                  );
-                                  return;
-                                }
-                                setState(() => _promoCodeErrorText = null);
-                                context
-                                    .read<SubscriptionCardCheckoutCubit>()
-                                    .redeemPromoCode(code: code);
-                              },
-                        child: isLoading
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : Text(l10n.payment_method_promo_submit),
-                      ),
-                    ],
+                  return StatefulBuilder(
+                    builder: (dialogStateContext, setDialogState) {
+                      final canSubmit =
+                          _promoCodeController.text.trim().length ==
+                          _promoCodeLength;
+                      return AlertDialog(
+                        title: Text(l10n.payment_method_promo_dialog_title),
+                        titleTextStyle: Theme.of(
+                          dialogStateContext,
+                        ).textTheme.titleMedium,
+                        content: TextField(
+                          controller: _promoCodeController,
+                          enabled: !isLoading,
+                          keyboardType: TextInputType.number,
+                          maxLength: _promoCodeLength,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                          ],
+                          onChanged: (_) {
+                            if (_promoCodeErrorText != null) {
+                              _promoCodeErrorText = null;
+                            }
+                            setDialogState(() {});
+                          },
+                          decoration: InputDecoration(
+                            hintText: l10n.payment_method_promo_code_hint,
+                            errorText: _promoCodeErrorText,
+                            counterText: '',
+                          ),
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: isLoading
+                                ? null
+                                : () => Navigator.of(dialogContext).pop(),
+                            child: Text(l10n.payment_method_promo_cancel),
+                          ),
+                          FilledButton(
+                            onPressed: (!canSubmit || isLoading)
+                                ? null
+                                : () {
+                                    final code = _promoCodeController.text
+                                        .trim();
+                                    if (code.length != _promoCodeLength) {
+                                      setDialogState(
+                                        () => _promoCodeErrorText = l10n
+                                            .payment_method_promo_validation_required,
+                                      );
+                                      return;
+                                    }
+                                    setDialogState(
+                                      () => _promoCodeErrorText = null,
+                                    );
+                                    dialogStateContext
+                                        .read<SubscriptionCardCheckoutCubit>()
+                                        .redeemPromoCode(code: code);
+                                  },
+                            child: isLoading
+                                ? const SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : Text(l10n.payment_method_promo_submit),
+                          ),
+                        ],
+                      );
+                    },
                   );
                 },
               ),

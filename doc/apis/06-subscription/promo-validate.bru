@@ -20,7 +20,7 @@ body:json {
 docs {
   Проверка промокода **без списания** использования.
   
-  - `code` — required, string, max 8
+  - `code` — required, 4 цифры
   - `plan_id` — nullable, `exists:subscription_plans,id`
   
   Ответ: `data: { valid, message, subscription_grant_unit, subscription_grant_value, grant_calendar_days }`.

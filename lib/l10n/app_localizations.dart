@@ -976,7 +976,7 @@ abstract class AppLocalizations {
   /// No description provided for @payment_method_promo_code_hint.
   ///
   /// In en, this message translates to:
-  /// **'Enter promo code'**
+  /// **'Enter a 4-digit promo code'**
   String get payment_method_promo_code_hint;
 
   /// No description provided for @payment_method_promo_submit.
@@ -994,7 +994,7 @@ abstract class AppLocalizations {
   /// No description provided for @payment_method_promo_validation_required.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a promo code'**
+  /// **'Enter a 4-digit promo code'**
   String get payment_method_promo_validation_required;
 
   /// No description provided for @payment_transfer_page_title.

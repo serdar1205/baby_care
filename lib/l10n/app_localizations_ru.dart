@@ -455,7 +455,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_method_promo_dialog_title => 'Активация промокода';
 
   @override
-  String get payment_method_promo_code_hint => 'Введите промокод';
+  String get payment_method_promo_code_hint => 'Введите 4-значный промокод';
 
   @override
   String get payment_method_promo_submit => 'Активировать';
@@ -464,7 +464,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_method_promo_cancel => 'Отмена';
 
   @override
-  String get payment_method_promo_validation_required => 'Введите промокод';
+  String get payment_method_promo_validation_required => 'Введите 4-значный промокод';
 
   @override
   String get payment_transfer_page_title => 'Оплата через перевод';

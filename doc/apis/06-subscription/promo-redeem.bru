@@ -19,7 +19,7 @@ body:json {
 docs {
   Активация промокода: продление подписки без оплаты + инкремент счётчика использований.
   
-  - `code` — required, string, max 8. (`plan_id` в контроллере закомментирован и не принимается.)
+  - `code` — required, 4 цифры. (`plan_id` в контроллере закомментирован и не принимается.)
   
   `200` → `data: { user, subscription, payment }`.
   `422` → `{ "success": false, "message": "Promokody ulanmak başartmady" }`.

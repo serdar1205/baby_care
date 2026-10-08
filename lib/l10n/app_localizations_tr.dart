@@ -455,7 +455,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_method_promo_dialog_title => 'Promokody işjeňleşdirmek';
 
   @override
-  String get payment_method_promo_code_hint => 'Promokody giriziň';
+  String get payment_method_promo_code_hint => '4 belgili promokody giriziň';
 
   @override
   String get payment_method_promo_submit => 'Işjeňleşdir';
@@ -464,7 +464,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get payment_method_promo_cancel => 'Ýatyr';
 
   @override
-  String get payment_method_promo_validation_required => 'Promokody giriziň';
+  String get payment_method_promo_validation_required => '4 belgili promokody giriziň';
 
   @override
   String get payment_transfer_page_title => 'Geçiriş bilen töleg';

@@ -455,7 +455,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payment_method_promo_dialog_title => 'Redeem promo code';
 
   @override
-  String get payment_method_promo_code_hint => 'Enter promo code';
+  String get payment_method_promo_code_hint => 'Enter a 4-digit promo code';
 
   @override
   String get payment_method_promo_submit => 'Redeem';
@@ -464,7 +464,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payment_method_promo_cancel => 'Cancel';
 
   @override
-  String get payment_method_promo_validation_required => 'Please enter a promo code';
+  String get payment_method_promo_validation_required => 'Enter a 4-digit promo code';
 
   @override
   String get payment_transfer_page_title => 'Payment by transfer';
