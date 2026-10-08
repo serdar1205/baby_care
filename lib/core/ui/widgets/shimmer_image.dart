@@ -11,11 +11,13 @@ class ImageWithShimmer extends StatelessWidget {
     required this.imageUrl,
     required this.width,
     required this.height,
+    this.fit = BoxFit.contain,
   });
 
   final String? imageUrl;
   final double height;
   final double width;
+  final BoxFit fit;
 
   @override
   Widget build(BuildContext context) {
@@ -23,20 +25,20 @@ class ImageWithShimmer extends StatelessWidget {
       imageUrl: imageUrl ?? AppStrings.img,
       height: height,
       width: width,
-      fit: BoxFit.contain,
+      fit: fit,
       placeholder: (_, __) => Shimmer.fromColors(
         baseColor: Theme.of(context).cardColor,
         highlightColor: AppColors.success,
         child: SizedBox(
           height: height,
           width: width,
-          child: Image.asset(ImageAssets.noImage, fit: BoxFit.contain),
+          child: Image.asset(ImageAssets.noImage, fit: fit),
         ),
       ),
       errorWidget: (_, __, ___) => SizedBox(
         height: height,
         width: width,
-        child: Image.asset(ImageAssets.noImage, fit: BoxFit.contain),
+        child: Image.asset(ImageAssets.noImage, fit: fit),
       ),
     );
   }

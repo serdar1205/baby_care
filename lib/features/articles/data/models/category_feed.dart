@@ -16,26 +16,45 @@ class AdBannerModel {
     this.articleId,
     this.deeplink,
     this.sortOrder = 0,
+    this.images = const [],
   });
 
   final int id;
   final String image;
+  final List<String> images;
   final String linkType;
   final String? link;
   final int? articleId;
   final String? deeplink;
   final int sortOrder;
 
+  /// Image URLs for the carousel. Falls back to [image] when [images] is empty.
+  List<String> get resolvedImages {
+    if (images.isNotEmpty) return images;
+    final single = image.trim();
+    if (single.isNotEmpty) return [single];
+    return const [];
+  }
+
   factory AdBannerModel.fromJson(Map<String, dynamic> json) {
     return AdBannerModel(
       id: parseJsonInt(json['id']) ?? 0,
       image: json['image']?.toString() ?? '',
+      images: _parseImageUrls(json['images']),
       linkType: json['link_type']?.toString() ?? '',
       link: json['link']?.toString(),
       articleId: parseJsonInt(json['article_id']),
       deeplink: json['deeplink']?.toString(),
       sortOrder: parseJsonInt(json['sort_order']) ?? 0,
     );
+  }
+
+  static List<String> _parseImageUrls(dynamic raw) {
+    if (raw is! List) return const [];
+    return raw
+        .map((item) => item?.toString().trim() ?? '')
+        .where((url) => url.isNotEmpty)
+        .toList(growable: false);
   }
 }
 

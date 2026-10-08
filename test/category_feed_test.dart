@@ -51,9 +51,76 @@ void main() {
       final banner = (feed.items[1] as CategoryFeedBanner).banner;
       expect(banner.articleId, 55);
       expect(banner.linkType, 'article');
+      expect(banner.images, isEmpty);
+      expect(banner.resolvedImages, ['http://img/banner']);
       expect(feed.categories, hasLength(2));
       expect(feed.banners.map((item) => item.id), [2, 1]);
       expect(feed.description, isEmpty);
+    });
+
+    test('parses banner images list when present', () {
+      final feed = CategoryFeedResponse.fromJson({
+        'data': [
+          {
+            'item_type': 'banner',
+            'id': 5,
+            'image': 'http://img/main',
+            'images': [
+              'http://img/main',
+              'http://img/second',
+              'http://img/third',
+            ],
+            'link_type': 'article',
+            'article_id': 42,
+          },
+        ],
+      });
+
+      final banner = (feed.items.single as CategoryFeedBanner).banner;
+      expect(banner.images, [
+        'http://img/main',
+        'http://img/second',
+        'http://img/third',
+      ]);
+      expect(banner.resolvedImages, banner.images);
+    });
+
+    test('falls back to image when images is missing or empty', () {
+      final withoutImages = AdBannerModel.fromJson({
+        'id': 1,
+        'image': 'http://img/only',
+        'link_type': 'url',
+      });
+      expect(withoutImages.images, isEmpty);
+      expect(withoutImages.resolvedImages, ['http://img/only']);
+
+      final emptyImages = AdBannerModel.fromJson({
+        'id': 2,
+        'image': 'http://img/fallback',
+        'images': <String>[],
+        'link_type': 'url',
+      });
+      expect(emptyImages.images, isEmpty);
+      expect(emptyImages.resolvedImages, ['http://img/fallback']);
+
+      final nullImages = AdBannerModel.fromJson({
+        'id': 3,
+        'image': 'http://img/null',
+        'images': null,
+        'link_type': 'url',
+      });
+      expect(nullImages.images, isEmpty);
+      expect(nullImages.resolvedImages, ['http://img/null']);
+    });
+
+    test('resolvedImages is empty when banner has no pictures', () {
+      final banner = AdBannerModel.fromJson({
+        'id': 4,
+        'link_type': 'url',
+        'images': <String>[],
+      });
+      expect(banner.image, isEmpty);
+      expect(banner.resolvedImages, isEmpty);
     });
 
     test('parses meta.description for the parent category', () {

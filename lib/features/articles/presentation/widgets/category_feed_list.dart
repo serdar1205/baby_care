@@ -75,6 +75,7 @@ class CategoryFeedSliver extends StatelessWidget {
         itemBuilder: (context, index) {
           return _CategoryFeedRowView(
             row: rows[index],
+            rowIndex: index,
             locked: locked,
             onCategoryTap: onCategoryTap,
           );
@@ -87,11 +88,13 @@ class CategoryFeedSliver extends StatelessWidget {
 class _CategoryFeedRowView extends StatelessWidget {
   const _CategoryFeedRowView({
     required this.row,
+    required this.rowIndex,
     required this.onCategoryTap,
     required this.locked,
   });
 
   final CategoryFeedRow row;
+  final int rowIndex;
   final ValueChanged<ArticleCategoryModel> onCategoryTap;
   final bool locked;
 
@@ -99,7 +102,8 @@ class _CategoryFeedRowView extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (row) {
       CategoryFeedBannerRow(:final banner) => AdBannerCard(
-        imageUrl: banner.image,
+        key: ValueKey('ad_banner_${banner.id}_$rowIndex'),
+        images: banner.resolvedImages,
         onTap: () => BannerLink.open(context, banner),
       ),
       CategoryFeedPairRow(:final first, :final second) => Row(

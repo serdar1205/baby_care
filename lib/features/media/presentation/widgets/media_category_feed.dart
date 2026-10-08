@@ -73,7 +73,8 @@ class MediaCategoryFeed extends StatelessWidget {
       itemBuilder: (context, index) {
         return switch (rows[index]) {
           MediaCategoryBannerRow(:final banner) => AdBannerCard(
-            imageUrl: banner.image,
+            key: ValueKey('ad_banner_${banner.id}_$index'),
+            images: banner.resolvedImages,
             onTap: () => BannerLink.open(context, banner),
           ),
           MediaCategoryPairRow(:final first, :final second) => Row(
