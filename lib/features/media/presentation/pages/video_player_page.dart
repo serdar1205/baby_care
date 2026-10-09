@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
@@ -12,6 +13,8 @@ import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
+
+enum _VideoLoopMode { off, one, all }
 
 class VideoPlayerPage extends StatefulWidget {
   const VideoPlayerPage({super.key, required this.mediaId, this.listArgs});
@@ -28,10 +31,14 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   VideoPlayerController? _videoController;
   ChewieController? _chewieController;
   Timer? _timeoutTimer;
+  VoidCallback? _videoListener;
 
   bool _isLoading = true;
   bool _isLocked = false;
   bool _isChangingSource = false;
+  bool _isTransitioningToNext = false;
+  bool _shuffleEnabled = false;
+  _VideoLoopMode _loopMode = _VideoLoopMode.off;
   String? _errorMessage;
 
   late int _currentIndex;
@@ -47,14 +54,25 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   }
 
   bool get _hasList => _mediaIds != null && _mediaIds!.isNotEmpty;
+  bool get _hasMultipleItems => _mediaIds != null && _mediaIds!.length > 1;
   bool get _hasPrevious => _hasList && _currentIndex > 0;
   bool get _hasNext => _hasList && _currentIndex < _mediaIds!.length - 1;
+
+  bool get _canGoPrevious =>
+      !_isLoading &&
+      !_isChangingSource &&
+      (_hasPrevious || (_shuffleEnabled && _hasMultipleItems));
+
+  bool get _canGoNext =>
+      !_isLoading &&
+      !_isChangingSource &&
+      (_hasNext || (_shuffleEnabled && _hasMultipleItems));
 
   @override
   void initState() {
     super.initState();
     _currentIndex = _resolveInitialIndex();
-    _fetchAndPlay();
+    unawaited(_fetchAndPlay());
   }
 
   int _resolveInitialIndex() {
@@ -121,6 +139,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   }
 
   void _setVideoLoadError() {
+    _detachVideoListener();
     _chewieController?.dispose();
     _videoController?.dispose();
     _chewieController = null;
@@ -133,8 +152,18 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     });
   }
 
+  void _detachVideoListener() {
+    final vc = _videoController;
+    final listener = _videoListener;
+    if (vc != null && listener != null) {
+      vc.removeListener(listener);
+    }
+    _videoListener = null;
+  }
+
   Future<void> _initVideo(String videoUrl) async {
     _timeoutTimer?.cancel();
+    _detachVideoListener();
 
     final token = await locator<SecureStorage>().getAccessToken();
     final headers = <String, String>{
@@ -154,7 +183,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     }
 
     if (!mounted) {
-      vc.dispose();
+      await vc.dispose();
       return;
     }
 
@@ -177,14 +206,10 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
         );
       },
     );
-    vc.addListener(() {
-      if (vc.value.isInitialized &&
-          !vc.value.isPlaying &&
-          !vc.value.isBuffering &&
-          vc.value.position >= vc.value.duration) {
-        vc.seekTo(Duration.zero);
-      }
-    });
+
+    void listener() => _onVideoTick(vc);
+    _videoListener = listener;
+    vc.addListener(listener);
 
     _chewieController?.dispose();
     _videoController?.dispose();
@@ -195,21 +220,163 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     setState(() => _isLoading = false);
   }
 
+  void _onVideoTick(VideoPlayerController vc) {
+    if (!mounted) return;
+    if (!vc.value.isInitialized) return;
+    if (vc.value.isPlaying || vc.value.isBuffering) return;
+    if (vc.value.duration <= Duration.zero) return;
+    if (vc.value.position < vc.value.duration) return;
+    if (_isChangingSource || _isTransitioningToNext) return;
+
+    if (_loopMode == _VideoLoopMode.one) {
+      unawaited(_replayCurrent(vc));
+      return;
+    }
+
+    if (!_hasMultipleItems) {
+      unawaited(vc.seekTo(Duration.zero));
+      return;
+    }
+
+    final shouldAutoAdvance =
+        _shuffleEnabled || _loopMode == _VideoLoopMode.all;
+    if (!shouldAutoAdvance) {
+      unawaited(vc.seekTo(Duration.zero));
+      return;
+    }
+
+    unawaited(_handleAutoAdvance());
+  }
+
+  Future<void> _replayCurrent(VideoPlayerController vc) async {
+    if (_isTransitioningToNext) return;
+    _isTransitioningToNext = true;
+    try {
+      await vc.seekTo(Duration.zero);
+      await vc.play();
+    } finally {
+      _isTransitioningToNext = false;
+    }
+  }
+
+  Future<void> _handleAutoAdvance() async {
+    final ids = _mediaIds;
+    if (ids == null || ids.length <= 1) return;
+
+    setState(() => _isTransitioningToNext = true);
+
+    try {
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      if (!mounted) return;
+
+      if (_shuffleEnabled) {
+        final nextIndex = _pickRandomIndexExcludingCurrent(ids.length);
+        if (nextIndex == null) return;
+
+        setState(() => _currentIndex = nextIndex);
+        await _fetchAndPlay();
+        return;
+      }
+
+      if (_loopMode == _VideoLoopMode.all) {
+        setState(() {
+          _currentIndex = _currentIndex >= ids.length - 1
+              ? 0
+              : _currentIndex + 1;
+        });
+        await _fetchAndPlay();
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isTransitioningToNext = false);
+      }
+    }
+  }
+
+  int? _pickRandomIndexExcludingCurrent(int length) {
+    if (length <= 1) return null;
+
+    final random = Random();
+    int nextIndex;
+    do {
+      nextIndex = random.nextInt(length);
+    } while (nextIndex == _currentIndex);
+
+    return nextIndex;
+  }
+
+  void _cycleLoopMode() {
+    if (_isChangingSource) return;
+
+    final hasListLoop = _hasMultipleItems;
+    final nextMode = switch (_loopMode) {
+      _VideoLoopMode.off => _VideoLoopMode.one,
+      _VideoLoopMode.one =>
+        hasListLoop ? _VideoLoopMode.all : _VideoLoopMode.off,
+      _VideoLoopMode.all => _VideoLoopMode.off,
+    };
+
+    setState(() {
+      _loopMode = nextMode;
+      if (nextMode == _VideoLoopMode.all && _shuffleEnabled) {
+        _shuffleEnabled = false;
+      }
+    });
+  }
+
+  void _toggleShuffle() {
+    if (_isChangingSource || !_hasMultipleItems) return;
+
+    setState(() {
+      _shuffleEnabled = !_shuffleEnabled;
+      if (_shuffleEnabled && _loopMode == _VideoLoopMode.all) {
+        _loopMode = _VideoLoopMode.off;
+      }
+    });
+  }
+
   void _goToPrevious() {
-    if (!_hasPrevious || _isChangingSource) return;
+    if (!_canGoPrevious) return;
+
+    final ids = _mediaIds;
+    if (ids == null || ids.isEmpty) return;
+
+    if (_shuffleEnabled && ids.length > 1) {
+      final nextIndex = _pickRandomIndexExcludingCurrent(ids.length);
+      if (nextIndex == null) return;
+      setState(() => _currentIndex = nextIndex);
+      unawaited(_fetchAndPlay());
+      return;
+    }
+
+    if (!_hasPrevious) return;
     setState(() => _currentIndex--);
-    _fetchAndPlay();
+    unawaited(_fetchAndPlay());
   }
 
   void _goToNext() {
-    if (!_hasNext || _isChangingSource) return;
+    if (!_canGoNext) return;
+
+    final ids = _mediaIds;
+    if (ids == null || ids.isEmpty) return;
+
+    if (_shuffleEnabled && ids.length > 1) {
+      final nextIndex = _pickRandomIndexExcludingCurrent(ids.length);
+      if (nextIndex == null) return;
+      setState(() => _currentIndex = nextIndex);
+      unawaited(_fetchAndPlay());
+      return;
+    }
+
+    if (!_hasNext) return;
     setState(() => _currentIndex++);
-    _fetchAndPlay();
+    unawaited(_fetchAndPlay());
   }
 
   @override
   void dispose() {
     _timeoutTimer?.cancel();
+    _detachVideoListener();
     _chewieController?.dispose();
     _videoController?.dispose();
     super.dispose();
@@ -279,6 +446,11 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   }
 
   Widget _buildVideoCard() {
+    final loopIcon = _loopMode == _VideoLoopMode.one
+        ? Icons.repeat_one_rounded
+        : Icons.repeat_rounded;
+    final loopActive = _loopMode != _VideoLoopMode.off;
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Container(
@@ -286,7 +458,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.15),
+              color: Colors.black.withValues(alpha: 0.15),
               blurRadius: 30,
               offset: const Offset(0, 15),
             ),
@@ -309,7 +481,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                         begin: Alignment.bottomCenter,
                         end: Alignment.center,
                         colors: [
-                          Colors.black.withOpacity(0.35),
+                          Colors.black.withValues(alpha: 0.35),
                           Colors.transparent,
                         ],
                       ),
@@ -322,16 +494,14 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                   left: 8,
                   child: _VideoOverlayButton(
                     icon: Icons.skip_previous_rounded,
-                    onTap: _hasPrevious && !_isChangingSource
-                        ? _goToPrevious
-                        : null,
+                    onTap: _canGoPrevious ? _goToPrevious : null,
                   ),
                 ),
                 Positioned(
                   right: 8,
                   child: _VideoOverlayButton(
                     icon: Icons.skip_next_rounded,
-                    onTap: _hasNext && !_isChangingSource ? _goToNext : null,
+                    onTap: _canGoNext ? _goToNext : null,
                   ),
                 ),
               ],
@@ -339,21 +509,40 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                 Positioned(
                   top: 8,
                   right: 8,
-                  child: Material(
-                    color: Colors.black45,
-                    borderRadius: BorderRadius.circular(20),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(20),
-                      onTap: () => setState(() => _isLocked = true),
-                      child: const Padding(
-                        padding: EdgeInsets.all(8),
-                        child: Icon(
-                          Icons.lock_rounded,
-                          color: Colors.white,
-                          size: 20,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (_hasMultipleItems) ...[
+                        _ChromeIconButton(
+                          icon: loopIcon,
+                          active: loopActive,
+                          onTap: _isChangingSource ? null : _cycleLoopMode,
+                        ),
+                        const SizedBox(width: 4),
+                        _ChromeIconButton(
+                          icon: Icons.shuffle_rounded,
+                          active: _shuffleEnabled,
+                          onTap: _isChangingSource ? null : _toggleShuffle,
+                        ),
+                        const SizedBox(width: 4),
+                      ],
+                      Material(
+                        color: Colors.black45,
+                        borderRadius: BorderRadius.circular(20),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(20),
+                          onTap: () => setState(() => _isLocked = true),
+                          child: const Padding(
+                            padding: EdgeInsets.all(8),
+                            child: Icon(
+                              Icons.lock_rounded,
+                              color: Colors.white,
+                              size: 20,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
             ],
@@ -389,12 +578,12 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
                     vertical: 6,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withOpacity(0.08),
+                    color: AppColors.primary.withValues(alpha: 0.08),
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(
                     _media!.category!.title,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: AppColors.primary,
@@ -443,6 +632,38 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
             const SizedBox(height: 24),
             FilledButton(onPressed: _fetchAndPlay, child: Text(l10n.retry)),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ChromeIconButton extends StatelessWidget {
+  const _ChromeIconButton({
+    required this.icon,
+    required this.active,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final bool active;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.black45,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Icon(
+            icon,
+            color: active ? AppColors.primary : Colors.white,
+            size: 20,
+          ),
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
@@ -27,6 +28,8 @@ import 'package:visibility_detector/visibility_detector.dart';
 const double _kVideoTileMinVisibleFraction = 0.2;
 const Duration _kTrackSwitchThrottle = Duration(milliseconds: 180);
 
+enum VideoPlaybackLoopMode { off, one, all }
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Immutable snapshot pushed to the fullscreen OverlayEntry via ValueNotifier.
 // This is the key fix: the overlay builder subscribes to the notifier instead
@@ -37,18 +40,24 @@ class _OverlaySnapshot {
   const _OverlaySnapshot({
     required this.controller,
     required this.hasList,
-    required this.hasPrevious,
-    required this.hasNext,
+    required this.hasMultipleItems,
+    required this.canGoPrevious,
+    required this.canGoNext,
     required this.isChangingSource,
     required this.isLocked,
+    required this.shuffleEnabled,
+    required this.loopMode,
   });
 
   final ChewieController? controller;
   final bool hasList;
-  final bool hasPrevious;
-  final bool hasNext;
+  final bool hasMultipleItems;
+  final bool canGoPrevious;
+  final bool canGoNext;
   final bool isChangingSource;
   final bool isLocked;
+  final bool shuffleEnabled;
+  final VideoPlaybackLoopMode loopMode;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -325,9 +334,13 @@ class _VideoItemTileState extends State<_VideoItemTile>
   bool _disposed = false;
   bool _isLoadingVideo = false;
   bool _isChangingSource = false;
+  bool _isTransitioningToNext = false;
   bool _isLocked = false;
   bool _pausedByVisibility = false;
+  bool _shuffleEnabled = false;
+  VideoPlaybackLoopMode _loopMode = VideoPlaybackLoopMode.off;
   String? _errorMessage;
+  VoidCallback? _videoListener;
 
   // ── playlist ──────────────────────────────────────────────────────────────
   late int _currentIndex;
@@ -356,16 +369,30 @@ class _VideoItemTileState extends State<_VideoItemTile>
   }
 
   bool get _hasList => _mediaIds != null && _mediaIds!.isNotEmpty;
+  bool get _hasMultipleItems => _mediaIds != null && _mediaIds!.length > 1;
   bool get _hasPrevious => _hasList && _currentIndex > 0;
   bool get _hasNext => _hasList && _currentIndex < _mediaIds!.length - 1;
+
+  bool get _canGoPrevious =>
+      !_isLoadingVideo &&
+      !_isChangingSource &&
+      (_hasPrevious || (_shuffleEnabled && _hasMultipleItems));
+
+  bool get _canGoNext =>
+      !_isLoadingVideo &&
+      !_isChangingSource &&
+      (_hasNext || (_shuffleEnabled && _hasMultipleItems));
 
   _OverlaySnapshot get _snapshot => _OverlaySnapshot(
     controller: _chewieController,
     hasList: _hasList,
-    hasPrevious: _hasPrevious,
-    hasNext: _hasNext,
+    hasMultipleItems: _hasMultipleItems,
+    canGoPrevious: _canGoPrevious,
+    canGoNext: _canGoNext,
     isChangingSource: _isChangingSource,
     isLocked: _isLocked,
+    shuffleEnabled: _shuffleEnabled,
+    loopMode: _loopMode,
   );
 
   /// Call after every state mutation that the overlay needs to reflect.
@@ -408,6 +435,7 @@ class _VideoItemTileState extends State<_VideoItemTile>
     }
 
     _overlayNotifier.dispose();
+    _detachVideoListener();
     _chewieController?.dispose();
     _videoController?.dispose();
     super.dispose();
@@ -431,8 +459,18 @@ class _VideoItemTileState extends State<_VideoItemTile>
 
   // ── player management ─────────────────────────────────────────────────────
 
+  void _detachVideoListener() {
+    final vc = _videoController;
+    final listener = _videoListener;
+    if (vc != null && listener != null) {
+      vc.removeListener(listener);
+    }
+    _videoListener = null;
+  }
+
   void _disposePlayer({bool clearActiveTile = true}) {
     ++_sourceRequestId;
+    _detachVideoListener();
     _chewieController?.dispose();
     _videoController?.dispose();
     _chewieController = null;
@@ -440,6 +478,7 @@ class _VideoItemTileState extends State<_VideoItemTile>
     _pausedByVisibility = false;
     _isLoadingVideo = false;
     _isChangingSource = false;
+    _isTransitioningToNext = false;
     _isLocked = false;
     _errorMessage = null;
     _displayMedia = null;
@@ -475,16 +514,6 @@ class _VideoItemTileState extends State<_VideoItemTile>
       return;
     }
 
-    vc.addListener(() {
-      if (vc.value.isInitialized &&
-          !vc.value.isPlaying &&
-          !vc.value.isBuffering &&
-          vc.value.duration > Duration.zero &&
-          vc.value.position >= vc.value.duration) {
-        vc.seekTo(Duration.zero);
-      }
-    });
-
     final cc = ChewieController(
       videoPlayerController: vc,
       autoPlay: true,
@@ -499,6 +528,12 @@ class _VideoItemTileState extends State<_VideoItemTile>
 
     final oldCc = _chewieController;
     final oldVc = _videoController;
+    _detachVideoListener();
+
+    void listener() => _onVideoTick(vc);
+    _videoListener = listener;
+    vc.addListener(listener);
+
     _videoController = vc;
     _chewieController = cc;
 
@@ -516,11 +551,128 @@ class _VideoItemTileState extends State<_VideoItemTile>
         oldVc?.dispose();
       });
     } else {
+      vc.removeListener(listener);
+      _videoListener = null;
       oldCc?.dispose();
       oldVc?.dispose();
       vc.dispose();
       cc.dispose();
     }
+  }
+
+  void _onVideoTick(VideoPlayerController vc) {
+    if (_disposed || !mounted) return;
+    if (!vc.value.isInitialized) return;
+    if (vc.value.isPlaying || vc.value.isBuffering) return;
+    if (vc.value.duration <= Duration.zero) return;
+    if (vc.value.position < vc.value.duration) return;
+    if (_isChangingSource || _isTransitioningToNext) return;
+
+    if (_loopMode == VideoPlaybackLoopMode.one) {
+      unawaited(_replayCurrent(vc));
+      return;
+    }
+
+    if (!_hasMultipleItems) {
+      unawaited(vc.seekTo(Duration.zero));
+      return;
+    }
+
+    final shouldAutoAdvance =
+        _shuffleEnabled || _loopMode == VideoPlaybackLoopMode.all;
+    if (!shouldAutoAdvance) {
+      unawaited(vc.seekTo(Duration.zero));
+      return;
+    }
+
+    unawaited(_handleAutoAdvance());
+  }
+
+  Future<void> _replayCurrent(VideoPlayerController vc) async {
+    if (_isTransitioningToNext) return;
+    _isTransitioningToNext = true;
+    try {
+      await vc.seekTo(Duration.zero);
+      await vc.play();
+    } finally {
+      _isTransitioningToNext = false;
+    }
+  }
+
+  Future<void> _handleAutoAdvance() async {
+    final ids = _mediaIds;
+    if (ids == null || ids.length <= 1) return;
+
+    setState(() => _isTransitioningToNext = true);
+    _pushSnapshot();
+
+    try {
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      if (_disposed || !mounted) return;
+
+      if (_shuffleEnabled) {
+        final nextIndex = _pickRandomIndexExcludingCurrent(ids.length);
+        if (nextIndex == null) return;
+        await _jumpToIndex(nextIndex);
+        return;
+      }
+
+      if (_loopMode == VideoPlaybackLoopMode.all) {
+        final nextIndex = _currentIndex >= ids.length - 1
+            ? 0
+            : _currentIndex + 1;
+        await _jumpToIndex(nextIndex);
+      }
+    } finally {
+      if (!_disposed && mounted) {
+        setState(() => _isTransitioningToNext = false);
+        _pushSnapshot();
+      }
+    }
+  }
+
+  int? _pickRandomIndexExcludingCurrent(int length) {
+    if (length <= 1) return null;
+
+    final random = Random();
+    int nextIndex;
+    do {
+      nextIndex = random.nextInt(length);
+    } while (nextIndex == _currentIndex);
+
+    return nextIndex;
+  }
+
+  void _cycleLoopMode() {
+    if (_isChangingSource) return;
+
+    final hasListLoop = _hasMultipleItems;
+    final nextMode = switch (_loopMode) {
+      VideoPlaybackLoopMode.off => VideoPlaybackLoopMode.one,
+      VideoPlaybackLoopMode.one =>
+        hasListLoop ? VideoPlaybackLoopMode.all : VideoPlaybackLoopMode.off,
+      VideoPlaybackLoopMode.all => VideoPlaybackLoopMode.off,
+    };
+
+    setState(() {
+      _loopMode = nextMode;
+      if (nextMode == VideoPlaybackLoopMode.all && _shuffleEnabled) {
+        _shuffleEnabled = false;
+      }
+    });
+    _pushSnapshot();
+  }
+
+  void _toggleShuffle() {
+    if (_isChangingSource || !_hasMultipleItems) return;
+
+    setState(() {
+      _shuffleEnabled = !_shuffleEnabled;
+      if (_shuffleEnabled && _loopMode == VideoPlaybackLoopMode.all) {
+        _loopMode = VideoPlaybackLoopMode.off;
+      }
+    });
+    _pushSnapshot();
   }
 
   Future<void> _playWithFallback(
@@ -647,10 +799,9 @@ class _VideoItemTileState extends State<_VideoItemTile>
 
   // ── track switching ───────────────────────────────────────────────────────
 
-  Future<void> _changeTrack(int delta) async {
-    if (_isChangingSource) return;
-    if (delta < 0 && !_hasPrevious) return;
-    if (delta > 0 && !_hasNext) return;
+  Future<void> _jumpToIndex(int index) async {
+    final ids = _mediaIds;
+    if (ids == null || index < 0 || index >= ids.length) return;
 
     final now = DateTime.now();
     if (_lastTrackSwitchAt != null &&
@@ -661,13 +812,32 @@ class _VideoItemTileState extends State<_VideoItemTile>
 
     final rid = ++_sourceRequestId;
     setState(() {
-      _currentIndex += delta;
+      _currentIndex = index;
       _isLocked = false;
       _isChangingSource = true;
     });
     _pushSnapshot();
 
     await _fetchAndPlay(requestId: rid);
+  }
+
+  Future<void> _changeTrack(int delta) async {
+    if (_isChangingSource) return;
+
+    final ids = _mediaIds;
+    if (ids == null || ids.isEmpty) return;
+
+    if (_shuffleEnabled && ids.length > 1) {
+      final nextIndex = _pickRandomIndexExcludingCurrent(ids.length);
+      if (nextIndex == null) return;
+      await _jumpToIndex(nextIndex);
+      return;
+    }
+
+    if (delta < 0 && !_hasPrevious) return;
+    if (delta > 0 && !_hasNext) return;
+
+    await _jumpToIndex(_currentIndex + delta);
   }
 
   void _goToPrevious() => unawaited(_changeTrack(-1));
@@ -701,6 +871,8 @@ class _VideoItemTileState extends State<_VideoItemTile>
                     onExitFullScreen: _exitFullScreen,
                     onPrevious: _goToPrevious,
                     onNext: _goToNext,
+                    onCycleLoopMode: _cycleLoopMode,
+                    onToggleShuffle: _toggleShuffle,
                     onLock: () {
                       setState(() => _isLocked = true);
                       _pushSnapshot();
@@ -904,13 +1076,18 @@ class _VideoItemTileState extends State<_VideoItemTile>
             // because it lives inside the tile's own subtree.
             _InlineChrome(
               hasList: _hasList,
-              hasPrevious: _hasPrevious,
-              hasNext: _hasNext,
+              hasMultipleItems: _hasMultipleItems,
+              canGoPrevious: _canGoPrevious,
+              canGoNext: _canGoNext,
               isChangingSource: _isChangingSource,
               isLocked: _isLocked,
+              shuffleEnabled: _shuffleEnabled,
+              loopMode: _loopMode,
               onEnterFullScreen: _enterFullScreen,
               onPrevious: _goToPrevious,
               onNext: _goToNext,
+              onCycleLoopMode: _cycleLoopMode,
+              onToggleShuffle: _toggleShuffle,
               onLock: () => setState(() => _isLocked = true),
               onUnlock: () => setState(() => _isLocked = false),
             ),
@@ -1031,25 +1208,35 @@ class _VideoItemTileState extends State<_VideoItemTile>
 class _InlineChrome extends StatelessWidget {
   const _InlineChrome({
     required this.hasList,
-    required this.hasPrevious,
-    required this.hasNext,
+    required this.hasMultipleItems,
+    required this.canGoPrevious,
+    required this.canGoNext,
     required this.isChangingSource,
     required this.isLocked,
+    required this.shuffleEnabled,
+    required this.loopMode,
     required this.onEnterFullScreen,
     required this.onPrevious,
     required this.onNext,
+    required this.onCycleLoopMode,
+    required this.onToggleShuffle,
     required this.onLock,
     required this.onUnlock,
   });
 
   final bool hasList;
-  final bool hasPrevious;
-  final bool hasNext;
+  final bool hasMultipleItems;
+  final bool canGoPrevious;
+  final bool canGoNext;
   final bool isChangingSource;
   final bool isLocked;
+  final bool shuffleEnabled;
+  final VideoPlaybackLoopMode loopMode;
   final VoidCallback onEnterFullScreen;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
+  final VoidCallback onCycleLoopMode;
+  final VoidCallback onToggleShuffle;
   final VoidCallback onLock;
   final VoidCallback onUnlock;
 
@@ -1059,14 +1246,19 @@ class _InlineChrome extends StatelessWidget {
       fit: StackFit.expand,
       children: buildChrome(
         hasList: hasList,
-        hasPrevious: hasPrevious,
-        hasNext: hasNext,
+        hasMultipleItems: hasMultipleItems,
+        canGoPrevious: canGoPrevious,
+        canGoNext: canGoNext,
         isChangingSource: isChangingSource,
         isLocked: isLocked,
+        shuffleEnabled: shuffleEnabled,
+        loopMode: loopMode,
         isFullScreen: false,
         onFullScreenToggle: onEnterFullScreen,
         onPrevious: onPrevious,
         onNext: onNext,
+        onCycleLoopMode: onCycleLoopMode,
+        onToggleShuffle: onToggleShuffle,
         onLock: onLock,
         onUnlock: onUnlock,
       ),
@@ -1084,6 +1276,8 @@ class _FullScreenChrome extends StatelessWidget {
     required this.onExitFullScreen,
     required this.onPrevious,
     required this.onNext,
+    required this.onCycleLoopMode,
+    required this.onToggleShuffle,
     required this.onLock,
     required this.onUnlock,
   });
@@ -1092,6 +1286,8 @@ class _FullScreenChrome extends StatelessWidget {
   final VoidCallback onExitFullScreen;
   final VoidCallback onPrevious;
   final VoidCallback onNext;
+  final VoidCallback onCycleLoopMode;
+  final VoidCallback onToggleShuffle;
   final VoidCallback onLock;
   final VoidCallback onUnlock;
 
@@ -1101,14 +1297,19 @@ class _FullScreenChrome extends StatelessWidget {
       fit: StackFit.expand,
       children: buildChrome(
         hasList: snapshot.hasList,
-        hasPrevious: snapshot.hasPrevious,
-        hasNext: snapshot.hasNext,
+        hasMultipleItems: snapshot.hasMultipleItems,
+        canGoPrevious: snapshot.canGoPrevious,
+        canGoNext: snapshot.canGoNext,
         isChangingSource: snapshot.isChangingSource,
         isLocked: snapshot.isLocked,
+        shuffleEnabled: snapshot.shuffleEnabled,
+        loopMode: snapshot.loopMode,
         isFullScreen: true,
         onFullScreenToggle: onExitFullScreen,
         onPrevious: onPrevious,
         onNext: onNext,
+        onCycleLoopMode: onCycleLoopMode,
+        onToggleShuffle: onToggleShuffle,
         onLock: onLock,
         onUnlock: onUnlock,
       ),
@@ -1123,17 +1324,27 @@ class _FullScreenChrome extends StatelessWidget {
 @visibleForTesting
 List<Widget> buildChrome({
   required bool hasList,
-  required bool hasPrevious,
-  required bool hasNext,
+  required bool hasMultipleItems,
+  required bool canGoPrevious,
+  required bool canGoNext,
   required bool isChangingSource,
   required bool isLocked,
+  required bool shuffleEnabled,
+  required VideoPlaybackLoopMode loopMode,
   required bool isFullScreen,
   required VoidCallback onFullScreenToggle,
   required VoidCallback onPrevious,
   required VoidCallback onNext,
+  required VoidCallback onCycleLoopMode,
+  required VoidCallback onToggleShuffle,
   required VoidCallback onLock,
   required VoidCallback onUnlock,
 }) {
+  final loopIcon = loopMode == VideoPlaybackLoopMode.one
+      ? Icons.repeat_one_rounded
+      : Icons.repeat_rounded;
+  final loopActive = loopMode != VideoPlaybackLoopMode.off;
+
   return [
     Positioned.fill(
       child: IgnorePointer(
@@ -1160,7 +1371,7 @@ List<Widget> buildChrome({
           alignment: Alignment.centerLeft,
           child: _VideoOverlayButton(
             icon: Icons.skip_previous_rounded,
-            onTap: hasPrevious && !isChangingSource ? onPrevious : null,
+            onTap: canGoPrevious ? onPrevious : null,
           ),
         ),
       ),
@@ -1172,7 +1383,7 @@ List<Widget> buildChrome({
           alignment: Alignment.centerRight,
           child: _VideoOverlayButton(
             icon: Icons.skip_next_rounded,
-            onTap: hasNext && !isChangingSource ? onNext : null,
+            onTap: canGoNext ? onNext : null,
           ),
         ),
       ),
@@ -1185,6 +1396,20 @@ List<Widget> buildChrome({
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (hasMultipleItems) ...[
+                _ChromeButton(
+                  icon: loopIcon,
+                  active: loopActive,
+                  onTap: isChangingSource ? null : onCycleLoopMode,
+                ),
+                const SizedBox(width: 4),
+                _ChromeButton(
+                  icon: Icons.shuffle_rounded,
+                  active: shuffleEnabled,
+                  onTap: isChangingSource ? null : onToggleShuffle,
+                ),
+                const SizedBox(width: 4),
+              ],
               _ChromeButton(
                 icon: isFullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
                 onTap: onFullScreenToggle,
@@ -1246,10 +1471,11 @@ class _LockOverlay extends StatelessWidget {
 }
 
 class _ChromeButton extends StatelessWidget {
-  const _ChromeButton({required this.icon, required this.onTap});
+  const _ChromeButton({required this.icon, this.onTap, this.active = false});
 
   final IconData icon;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
+  final bool active;
 
   @override
   Widget build(BuildContext context) {
@@ -1261,7 +1487,11 @@ class _ChromeButton extends StatelessWidget {
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(8),
-          child: Icon(icon, color: Colors.white, size: 20),
+          child: Icon(
+            icon,
+            color: active ? AppColors.primary : Colors.white,
+            size: 20,
+          ),
         ),
       ),
     );
