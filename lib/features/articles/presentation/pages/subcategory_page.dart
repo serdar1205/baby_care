@@ -101,7 +101,9 @@ class _SubcategoryPageState extends State<SubcategoryPage> {
                           items: items,
                           onCategoryTap: (category) {
                             context.push(
-                              '/articles?categoryId=${category.id}&title=${Uri.encodeComponent(category.title)}',
+                              '/sections/${widget.sectionId}/articles'
+                              '?categoryId=${category.id}'
+                              '&title=${Uri.encodeComponent(category.title)}',
                             );
                           },
                           padding: const EdgeInsets.all(

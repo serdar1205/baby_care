@@ -1,5 +1,6 @@
 import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
+import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/features/home/presentation/pages/home_banner.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
@@ -25,7 +26,8 @@ class MediaPage extends StatelessWidget {
                     child: _MediaTile(
                       title: 'Video',
                       image: ImageAssets.video,
-                      onTap: () => context.push('/media/video'),
+                      onTap: () =>
+                          context.push('${AppRoutes.media}/${AppRoutes.video}'),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -34,7 +36,8 @@ class MediaPage extends StatelessWidget {
                       title: 'Audio',
                       image: ImageAssets.audio,
 
-                      onTap: () => context.push('/media/audio'),
+                      onTap: () =>
+                          context.push('${AppRoutes.media}/${AppRoutes.audio}'),
                     ),
                   ),
                 ],

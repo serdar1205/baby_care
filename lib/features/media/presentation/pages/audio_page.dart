@@ -62,7 +62,10 @@ class _AudioPageState extends State<AudioPage> {
                 banners: banners,
                 onCategoryTap: (category) {
                   context.push(
-                    '${AppRoutes.media}/files/${category.id}?title=${Uri.encodeComponent(category.title)}',
+                    AppRoutes.mediaAudioFiles(
+                      category.id,
+                      title: category.title,
+                    ),
                   );
                 },
               );

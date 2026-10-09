@@ -62,7 +62,10 @@ class _VideoPageState extends State<VideoPage> {
                 banners: banners,
                 onCategoryTap: (category) {
                   context.push(
-                    '${AppRoutes.media}/files/${category.id}?title=${Uri.encodeComponent(category.title)}',
+                    AppRoutes.mediaVideoFiles(
+                      category.id,
+                      title: category.title,
+                    ),
                   );
                 },
               );

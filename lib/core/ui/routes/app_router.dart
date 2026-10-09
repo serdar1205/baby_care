@@ -99,6 +99,28 @@ class AppRouter {
                         child: SubcategoryPage(sectionId: id, title: title),
                       );
                     },
+                    routes: [
+                      // Nested under subcategory so back from the list
+                      // returns to the subcategory, not the roots screen.
+                      GoRoute(
+                        path: 'articles',
+                        pageBuilder: (context, state) {
+                          final categoryId =
+                              state.uri.queryParameters['categoryId'] ?? '';
+                          final title =
+                              state.uri.queryParameters['title'] ??
+                              AppLocalizations.of(
+                                context,
+                              )!.article_fallback_title;
+                          return MaterialPage(
+                            child: ArticlesListPage(
+                              categoryId: categoryId,
+                              title: title,
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -119,38 +141,6 @@ class AppRouter {
                   );
                 },
               ),
-
-              GoRoute(
-                path: AppRoutes.article,
-                pageBuilder: (context, state) {
-                  final id = state.pathParameters['id']!;
-                  final title =
-                      state.uri.queryParameters['title'] ??
-                      AppLocalizations.of(context)!.article_fallback_title;
-                  final initialArticle = state.extra is ArticleModel
-                      ? state.extra! as ArticleModel
-                      : null;
-                  return MaterialPage(
-                    child: ArticlePage(
-                      articleId: id,
-                      title: title,
-                      initialArticle: initialArticle,
-                    ),
-                  );
-                },
-              ),
-              GoRoute(
-                path: AppRoutes.articleAudioPlayer,
-                pageBuilder: (context, state) {
-                  final args = state.extra! as ArticleAudioPlayerArgs;
-                  return MaterialPage(
-                    child: ArticleAudioPlayerPage(
-                      audioUrl: args.audioUrl,
-                      title: args.title,
-                    ),
-                  );
-                },
-              ),
             ],
           ),
 
@@ -165,35 +155,60 @@ class AppRouter {
                   GoRoute(
                     path: AppRoutes.video,
                     pageBuilder: (context, state) =>
-                        MaterialPage(child: VideoPage()),
+                        const MaterialPage(child: VideoPage()),
+                    routes: [
+                      GoRoute(
+                        path: AppRoutes.mediaFiles,
+                        pageBuilder: (context, state) {
+                          final categoryId = int.parse(
+                            state.pathParameters['categoryId']!,
+                          );
+                          final title =
+                              state.uri.queryParameters['title'] ??
+                              AppLocalizations.of(context)!.media_title;
+                          return MaterialPage(
+                            child: BlocProvider(
+                              create: (_) => locator<MediaFilesCubit>(),
+                              child: MediaItemsPage(
+                                categoryId: categoryId,
+                                title: title,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: AppRoutes.audio,
                     pageBuilder: (context, state) =>
                         const MaterialPage(child: AudioPage()),
-                  ),
-                  GoRoute(
-                    path: AppRoutes.mediaFiles,
-                    pageBuilder: (context, state) {
-                      final categoryId = int.parse(
-                        state.pathParameters['categoryId']!,
-                      );
-                      final title =
-                          state.uri.queryParameters['title'] ??
-                          AppLocalizations.of(context)!.media_title;
-                      return MaterialPage(
-                        child: BlocProvider(
-                          create: (_) => locator<MediaFilesCubit>(),
-                          child: MediaItemsPage(
-                            categoryId: categoryId,
-                            title: title,
-                          ),
-                        ),
-                      );
-                    },
+                    routes: [
+                      GoRoute(
+                        path: AppRoutes.mediaFiles,
+                        pageBuilder: (context, state) {
+                          final categoryId = int.parse(
+                            state.pathParameters['categoryId']!,
+                          );
+                          final title =
+                              state.uri.queryParameters['title'] ??
+                              AppLocalizations.of(context)!.media_title;
+                          return MaterialPage(
+                            child: BlocProvider(
+                              create: (_) => locator<MediaFilesCubit>(),
+                              child: MediaItemsPage(
+                                categoryId: categoryId,
+                                title: title,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: AppRoutes.audioPlayer,
+                    parentNavigatorKey: rootNavKey,
                     pageBuilder: (context, state) {
                       final id = int.parse(state.pathParameters['id']!);
                       final listArgs = state.extra is AudioPlayerListArgs
@@ -206,6 +221,7 @@ class AppRouter {
                   ),
                   GoRoute(
                     path: AppRoutes.videoPlayer,
+                    parentNavigatorKey: rootNavKey,
                     pageBuilder: (context, state) {
                       final id = int.parse(state.pathParameters['id']!);
                       final listArgs = state.extra is AudioPlayerListArgs
@@ -231,6 +247,41 @@ class AppRouter {
             ],
           ),
         ],
+      ),
+
+      // Above the tab shell so back restores the category/subcategory stack.
+      GoRoute(
+        path: AppRoutes.article,
+        parentNavigatorKey: rootNavKey,
+        pageBuilder: (context, state) {
+          final id = state.pathParameters['id']!;
+          final title =
+              state.uri.queryParameters['title'] ??
+              AppLocalizations.of(context)!.article_fallback_title;
+          final initialArticle = state.extra is ArticleModel
+              ? state.extra! as ArticleModel
+              : null;
+          return MaterialPage(
+            child: ArticlePage(
+              articleId: id,
+              title: title,
+              initialArticle: initialArticle,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.articleAudioPlayer,
+        parentNavigatorKey: rootNavKey,
+        pageBuilder: (context, state) {
+          final args = state.extra! as ArticleAudioPlayerArgs;
+          return MaterialPage(
+            child: ArticleAudioPlayerPage(
+              audioUrl: args.audioUrl,
+              title: args.title,
+            ),
+          );
+        },
       ),
 
       GoRoute(

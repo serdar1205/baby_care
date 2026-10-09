@@ -32,8 +32,27 @@ abstract final class AppRoutes {
       '/subscription/payment/transfer';
   static const String profile = '/profile';
   static const String contacts = '/contacts';
-  static const String video = '/video';
-  static const String audio = '/audio';
+
+  /// Relative child of [media] → `/media/video`.
+  static const String video = 'video';
+
+  /// Relative child of [media] → `/media/audio`.
+  static const String audio = 'audio';
+
+  static String mediaVideoFiles(int categoryId, {String? title}) {
+    final titleQuery = title == null || title.isEmpty
+        ? ''
+        : '?title=${Uri.encodeComponent(title)}';
+    return '$media/$video/files/$categoryId$titleQuery';
+  }
+
+  static String mediaAudioFiles(int categoryId, {String? title}) {
+    final titleQuery = title == null || title.isEmpty
+        ? ''
+        : '?title=${Uri.encodeComponent(title)}';
+    return '$media/$audio/files/$categoryId$titleQuery';
+  }
+
   static const String user = '/user';
   static const String payments = '/payments';
   static const String language = '/language';

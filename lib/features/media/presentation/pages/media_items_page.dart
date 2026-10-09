@@ -73,6 +73,10 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
   final ScrollController _scrollController = ScrollController();
   final ValueNotifier<int?> _activeTileItemId = ValueNotifier<int?>(null);
 
+  /// Non-null while a tile's custom fullscreen overlay is open.
+  /// Used so system/AppBar back exits fullscreen instead of leaving the category.
+  final ValueNotifier<VoidCallback?> _exitFullScreen = ValueNotifier(null);
+
   @override
   void initState() {
     super.initState();
@@ -83,6 +87,7 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
   @override
   void dispose() {
     _activeTileItemId.dispose();
+    _exitFullScreen.dispose();
     _scrollController
       ..removeListener(_onScroll)
       ..dispose();
@@ -101,99 +106,119 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return AppScaffold(
-      title: widget.title,
-      child: SafeArea(
-        child: BlocBuilder<MediaFilesCubit, MediaFilesState>(
-          builder: (context, state) {
-            if (state.status == MediaFilesStatus.loading &&
-                state.items.isEmpty) {
-              return const ShimmerArticleListPlaceholder(
-                itemCount: 6,
-                itemHeight: 80,
-              );
-            }
-            if (state.status == MediaFilesStatus.failure &&
-                state.items.isEmpty) {
-              final l10n = AppLocalizations.of(context)!;
-              final text =
-                  (state.errorMessage == null || state.errorMessage == 'Error')
-                  ? l10n.error_load_media_files
-                  : l10n.error_message;
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(text, textAlign: TextAlign.center),
-                ),
-              );
-            }
-            if (state.items.isEmpty) {
-              return Center(
-                child: Text(AppLocalizations.of(context)!.media_no_media_files),
-              );
-            }
-
-            final audioItems = state.items
-                .where((e) => e.category?.type == 'audio')
-                .toList();
-            final audioIds = audioItems.map((e) => e.id).toList();
-            final videoItems = state.items
-                .where((e) => e.category?.type != 'audio')
-                .toList();
-            final videoIds = videoItems.map((e) => e.id).toList();
-            final itemCount =
-                state.items.length + (state.isLoadingMore ? 1 : 0);
-
-            return ListView.builder(
-              controller: _scrollController,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              itemCount: itemCount,
-              itemBuilder: (context, index) {
-                if (index >= state.items.length) {
-                  return const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Center(child: CircularProgressIndicator()),
-                  );
-                }
-
-                final item = state.items[index];
-                final isAudio = item.category?.type == 'audio';
-                final audioIndex = isAudio
-                    ? audioItems.indexWhere((e) => e.id == item.id)
-                    : -1;
-                final videoIndex = !isAudio
-                    ? videoItems.indexWhere((e) => e.id == item.id)
-                    : -1;
-                final audioArgs = audioIds.isEmpty
-                    ? null
-                    : AudioPlayerListArgs(
-                        mediaIds: audioIds,
-                        currentIndex: audioIndex >= 0 ? audioIndex : 0,
-                      );
-                final videoArgs = videoIds.isEmpty
-                    ? null
-                    : AudioPlayerListArgs(
-                        mediaIds: videoIds,
-                        currentIndex: videoIndex >= 0 ? videoIndex : 0,
-                      );
-
-                if (isAudio) {
-                  return _MediaItemTile(
-                    item: item,
-                    audioListArgs: audioArgs,
-                    videoListArgs: videoArgs,
-                  );
-                }
-                return _VideoItemTile(
-                  item: item,
-                  listArgs: videoArgs,
-                  activeTileItemId: _activeTileItemId,
-                );
-              },
-            );
+    return ValueListenableBuilder<VoidCallback?>(
+      valueListenable: _exitFullScreen,
+      builder: (context, exitFullScreen, _) {
+        final isFullScreen = exitFullScreen != null;
+        return PopScope(
+          canPop: !isFullScreen,
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            exitFullScreen?.call();
           },
-        ),
-      ),
+          child: AppScaffold(
+            title: widget.title,
+            child: SafeArea(
+              child: BlocBuilder<MediaFilesCubit, MediaFilesState>(
+                builder: (context, state) {
+                  if (state.status == MediaFilesStatus.loading &&
+                      state.items.isEmpty) {
+                    return const ShimmerArticleListPlaceholder(
+                      itemCount: 6,
+                      itemHeight: 80,
+                    );
+                  }
+                  if (state.status == MediaFilesStatus.failure &&
+                      state.items.isEmpty) {
+                    final l10n = AppLocalizations.of(context)!;
+                    final text =
+                        (state.errorMessage == null ||
+                            state.errorMessage == 'Error')
+                        ? l10n.error_load_media_files
+                        : l10n.error_message;
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(text, textAlign: TextAlign.center),
+                      ),
+                    );
+                  }
+                  if (state.items.isEmpty) {
+                    return Center(
+                      child: Text(
+                        AppLocalizations.of(context)!.media_no_media_files,
+                      ),
+                    );
+                  }
+
+                  final audioItems = state.items
+                      .where((e) => e.category?.type == 'audio')
+                      .toList();
+                  final audioIds = audioItems.map((e) => e.id).toList();
+                  final videoItems = state.items
+                      .where((e) => e.category?.type != 'audio')
+                      .toList();
+                  final videoIds = videoItems.map((e) => e.id).toList();
+                  final itemCount =
+                      state.items.length + (state.isLoadingMore ? 1 : 0);
+
+                  return ListView.builder(
+                    controller: _scrollController,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    itemCount: itemCount,
+                    itemBuilder: (context, index) {
+                      if (index >= state.items.length) {
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+
+                      final item = state.items[index];
+                      final isAudio = item.category?.type == 'audio';
+                      final audioIndex = isAudio
+                          ? audioItems.indexWhere((e) => e.id == item.id)
+                          : -1;
+                      final videoIndex = !isAudio
+                          ? videoItems.indexWhere((e) => e.id == item.id)
+                          : -1;
+                      final audioArgs = audioIds.isEmpty
+                          ? null
+                          : AudioPlayerListArgs(
+                              mediaIds: audioIds,
+                              currentIndex: audioIndex >= 0 ? audioIndex : 0,
+                            );
+                      final videoArgs = videoIds.isEmpty
+                          ? null
+                          : AudioPlayerListArgs(
+                              mediaIds: videoIds,
+                              currentIndex: videoIndex >= 0 ? videoIndex : 0,
+                            );
+
+                      if (isAudio) {
+                        return _MediaItemTile(
+                          item: item,
+                          audioListArgs: audioArgs,
+                          videoListArgs: videoArgs,
+                        );
+                      }
+                      return _VideoItemTile(
+                        item: item,
+                        listArgs: videoArgs,
+                        activeTileItemId: _activeTileItemId,
+                        exitFullScreenNotifier: _exitFullScreen,
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -278,11 +303,13 @@ class _VideoItemTile extends StatefulWidget {
     required this.item,
     this.listArgs,
     required this.activeTileItemId,
+    required this.exitFullScreenNotifier,
   });
 
   final MediaFileModel item;
   final AudioPlayerListArgs? listArgs;
   final ValueNotifier<int?> activeTileItemId;
+  final ValueNotifier<VoidCallback?> exitFullScreenNotifier;
 
   @override
   State<_VideoItemTile> createState() => _VideoItemTileState();
@@ -362,6 +389,9 @@ class _VideoItemTileState extends State<_VideoItemTile>
     final wasFullScreen = _fullScreenOverlay != null;
     _fullScreenOverlay?.remove();
     _fullScreenOverlay = null;
+    if (widget.exitFullScreenNotifier.value == _exitFullScreen) {
+      widget.exitFullScreenNotifier.value = null;
+    }
     if (wasFullScreen) {
       unawaited(_restoreSystemUi());
     }
@@ -689,6 +719,7 @@ class _VideoItemTileState extends State<_VideoItemTile>
     );
 
     overlayState.insert(_fullScreenOverlay!);
+    widget.exitFullScreenNotifier.value = _exitFullScreen;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _applyFullScreenOrientation();
@@ -701,6 +732,9 @@ class _VideoItemTileState extends State<_VideoItemTile>
   void _exitFullScreen() {
     _fullScreenOverlay?.remove();
     _fullScreenOverlay = null;
+    if (widget.exitFullScreenNotifier.value == _exitFullScreen) {
+      widget.exitFullScreenNotifier.value = null;
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _disposed) return;
       unawaited(_restoreSystemUi());
