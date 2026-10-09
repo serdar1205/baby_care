@@ -271,7 +271,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get no_data => 'Maglumat ýok';
 
   @override
-  String get article_listen_audio_hint => 'Makalany sesi diňlemek (naşnik)';
+  String get article_listen_audio_hint => 'Makalany sesi diňlemek';
 
   @override
   String get play => 'Oýnat';
