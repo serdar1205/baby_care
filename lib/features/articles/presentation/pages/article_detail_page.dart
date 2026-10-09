@@ -10,7 +10,6 @@ import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
 import 'package:baby_care/features/articles/presentation/pages/article_audio_player_page.dart';
 import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
-import 'package:baby_care/features/articles/presentation/widgets/article_engagement_bar.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -133,8 +132,6 @@ class _Content extends StatelessWidget {
             child: Text(title, style: Theme.of(context).textTheme.titleLarge),
           ),
 
-          const SizedBox(height: 12),
-          ArticleEngagementBar(article: article),
           const SizedBox(height: 12),
           // Audio block (optional)
           if (article.hasAudioTm || article.hasAudioRu)
