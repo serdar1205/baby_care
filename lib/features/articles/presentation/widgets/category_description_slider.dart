@@ -34,7 +34,7 @@ class CategoryDescriptionSlider extends StatelessWidget {
         if (models.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: CarouselSliderImage(bannerData: models, aspectRatio: 16 / 7),
+            child: CarouselSliderImage(bannerData: models, aspectRatio: 2 / 1),
           ),
         if (text.isNotEmpty)
           Padding(

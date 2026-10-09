@@ -11,7 +11,7 @@ class AdBannerCard extends StatefulWidget {
   final List<String> images;
   final VoidCallback onTap;
 
-  static const double aspectRatio = 16 / 7;
+  static const double aspectRatio = 2 / 1;
   static const Duration autoPlayInterval = Duration(seconds: 4);
 
   @override
