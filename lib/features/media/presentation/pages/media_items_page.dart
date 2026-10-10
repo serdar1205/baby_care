@@ -615,8 +615,12 @@ class _VideoItemTileState extends State<_VideoItemTile>
       return;
     }
 
+    // Default: advance to next when one exists. Shuffle / loop-all
+    // also auto-advance (loop-all wraps at the end).
     final shouldAutoAdvance =
-        _shuffleEnabled || _loopMode == VideoPlaybackLoopMode.all;
+        _shuffleEnabled ||
+        _hasNext ||
+        _loopMode == VideoPlaybackLoopMode.all;
     if (!shouldAutoAdvance) {
       unawaited(vc.seekTo(Duration.zero));
       return;
@@ -654,11 +658,13 @@ class _VideoItemTileState extends State<_VideoItemTile>
         return;
       }
 
+      if (_hasNext) {
+        await _jumpToIndex(_currentIndex + 1);
+        return;
+      }
+
       if (_loopMode == VideoPlaybackLoopMode.all) {
-        final nextIndex = _currentIndex >= ids.length - 1
-            ? 0
-            : _currentIndex + 1;
-        await _jumpToIndex(nextIndex);
+        await _jumpToIndex(0);
       }
     } finally {
       if (!_disposed && mounted) {

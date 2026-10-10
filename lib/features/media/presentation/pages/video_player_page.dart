@@ -239,8 +239,10 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
       return;
     }
 
+    // Default: advance to next when one exists. Shuffle / loop-all
+    // also auto-advance (loop-all wraps at the end).
     final shouldAutoAdvance =
-        _shuffleEnabled || _loopMode == _VideoLoopMode.all;
+        _shuffleEnabled || _hasNext || _loopMode == _VideoLoopMode.all;
     if (!shouldAutoAdvance) {
       unawaited(vc.seekTo(Duration.zero));
       return;
@@ -279,12 +281,14 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
         return;
       }
 
+      if (_hasNext) {
+        setState(() => _currentIndex++);
+        await _fetchAndPlay();
+        return;
+      }
+
       if (_loopMode == _VideoLoopMode.all) {
-        setState(() {
-          _currentIndex = _currentIndex >= ids.length - 1
-              ? 0
-              : _currentIndex + 1;
-        });
+        setState(() => _currentIndex = 0);
         await _fetchAndPlay();
       }
     } finally {
