@@ -5,6 +5,7 @@ import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart'
@@ -387,11 +388,13 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     final l10n = AppLocalizations.of(context)!;
     final title = _media?.title ?? l10n.media_video;
 
-    return AppScaffold(
-      title: title,
-      child: SafeArea(
-        child: Stack(
-          children: [_buildBody(), if (_isLocked) _buildLockOverlay()],
+    return SplashBackground(
+      child: AppScaffold(
+        title: title,
+        child: SafeArea(
+          child: Stack(
+            children: [_buildBody(), if (_isLocked) _buildLockOverlay()],
+          ),
         ),
       ),
     );

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audio_session/audio_session.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/app_logo.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -224,32 +225,34 @@ class _ArticleAudioPlayerPageState extends State<ArticleAudioPlayerPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
+    return SplashBackground(
+      child: Scaffold(
         backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          widget.title,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_rounded),
+            onPressed: () => Navigator.pop(context),
           ),
-          overflow: TextOverflow.ellipsis,
+          title: Text(
+            widget.title,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+          actions: const [AppLogo(), SizedBox(width: 12)],
         ),
-        actions: const [AppLogo(), SizedBox(width: 12)],
-      ),
-      body: SafeArea(
-        child: _errorMessage != null
-            ? _buildError(context)
-            : _isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : _buildPlayer(),
+        body: SafeArea(
+          child: _errorMessage != null
+              ? _buildError(context)
+              : _isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : _buildPlayer(),
+        ),
       ),
     );
   }

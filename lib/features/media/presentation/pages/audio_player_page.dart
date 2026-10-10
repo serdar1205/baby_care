@@ -5,6 +5,7 @@ import 'package:audio_session/audio_session.dart';
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/app_scaffold.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
@@ -459,14 +460,16 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     final l10n = AppLocalizations.of(context)!;
     final title = _media?.title ?? l10n.media_audio;
 
-    return AppScaffold(
-      title: title,
-      child: SafeArea(
-        child: _errorMessage != null
-            ? _buildError(context)
-            : _isLoading || _media == null
-            ? const Center(child: CircularProgressIndicator())
-            : _buildPlayer(context),
+    return SplashBackground(
+      child: AppScaffold(
+        title: title,
+        child: SafeArea(
+          child: _errorMessage != null
+              ? _buildError(context)
+              : _isLoading || _media == null
+              ? const Center(child: CircularProgressIndicator())
+              : _buildPlayer(context),
+        ),
       ),
     );
   }
