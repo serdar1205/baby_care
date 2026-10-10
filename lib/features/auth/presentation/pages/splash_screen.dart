@@ -115,7 +115,7 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const AppLogo(size: 280),
+              const AppLogo(size: 280, asset: ImageAssets.logo),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(

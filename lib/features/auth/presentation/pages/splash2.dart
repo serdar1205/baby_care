@@ -40,7 +40,7 @@ class Splash2Page extends StatelessWidget {
                 children: [
                   const Padding(
                     padding: EdgeInsets.only(top: 8.0),
-                    child: AppLogo(size: 280),
+                    child: AppLogo(size: 280, asset: ImageAssets.logo),
                   ),
                   // Opacity(
                   //   opacity: 0.2,

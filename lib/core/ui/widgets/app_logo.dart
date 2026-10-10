@@ -2,14 +2,19 @@ import 'package:baby_care/core/constants/strings/assets_manager.dart';
 import 'package:flutter/material.dart';
 
 class AppLogo extends StatelessWidget {
-  const AppLogo({super.key, this.size = 56});
+  const AppLogo({
+    super.key,
+    this.size = 56,
+    this.asset = ImageAssets.appBarLogo,
+  });
 
   final double size;
+  final String asset;
 
   @override
   Widget build(BuildContext context) {
     return Image.asset(
-      ImageAssets.logo,
+      asset,
       height: size,
       width: size,
       fit: BoxFit.contain,
