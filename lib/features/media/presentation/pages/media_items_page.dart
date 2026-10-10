@@ -9,6 +9,7 @@ import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
+import 'package:baby_care/features/articles/presentation/widgets/category_description_slider.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart';
@@ -152,7 +153,7 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
                       ),
                     );
                   }
-                  if (state.items.isEmpty) {
+                  if (state.items.isEmpty && state.banners.isEmpty) {
                     return Center(
                       child: Text(
                         AppLocalizations.of(context)!.media_no_media_files,
@@ -171,56 +172,92 @@ class _MediaItemsPageState extends State<MediaItemsPage> {
                   final itemCount =
                       state.items.length + (state.isLoadingMore ? 1 : 0);
 
-                  return ListView.builder(
+                  return CustomScrollView(
                     controller: _scrollController,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    itemCount: itemCount,
-                    itemBuilder: (context, index) {
-                      if (index >= state.items.length) {
-                        return const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 16),
-                          child: Center(child: CircularProgressIndicator()),
-                        );
-                      }
+                    slivers: [
+                      if (state.banners.isNotEmpty)
+                        SliverToBoxAdapter(
+                          child: CategoryDescriptionSlider(
+                            banners: state.banners,
+                          ),
+                        ),
+                      if (state.items.isEmpty)
+                        SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: Center(
+                            child: Text(
+                              AppLocalizations.of(
+                                context,
+                              )!.media_no_media_files,
+                            ),
+                          ),
+                        )
+                      else
+                        SliverPadding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          sliver: SliverList(
+                            delegate: SliverChildBuilderDelegate((
+                              context,
+                              index,
+                            ) {
+                              if (index >= state.items.length) {
+                                return const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 16),
+                                  child: Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                );
+                              }
 
-                      final item = state.items[index];
-                      final isAudio = item.category?.type == 'audio';
-                      final audioIndex = isAudio
-                          ? audioItems.indexWhere((e) => e.id == item.id)
-                          : -1;
-                      final videoIndex = !isAudio
-                          ? videoItems.indexWhere((e) => e.id == item.id)
-                          : -1;
-                      final audioArgs = audioIds.isEmpty
-                          ? null
-                          : AudioPlayerListArgs(
-                              mediaIds: audioIds,
-                              currentIndex: audioIndex >= 0 ? audioIndex : 0,
-                            );
-                      final videoArgs = videoIds.isEmpty
-                          ? null
-                          : AudioPlayerListArgs(
-                              mediaIds: videoIds,
-                              currentIndex: videoIndex >= 0 ? videoIndex : 0,
-                            );
+                              final item = state.items[index];
+                              final isAudio = item.category?.type == 'audio';
+                              final audioIndex = isAudio
+                                  ? audioItems.indexWhere(
+                                      (e) => e.id == item.id,
+                                    )
+                                  : -1;
+                              final videoIndex = !isAudio
+                                  ? videoItems.indexWhere(
+                                      (e) => e.id == item.id,
+                                    )
+                                  : -1;
+                              final audioArgs = audioIds.isEmpty
+                                  ? null
+                                  : AudioPlayerListArgs(
+                                      mediaIds: audioIds,
+                                      currentIndex: audioIndex >= 0
+                                          ? audioIndex
+                                          : 0,
+                                    );
+                              final videoArgs = videoIds.isEmpty
+                                  ? null
+                                  : AudioPlayerListArgs(
+                                      mediaIds: videoIds,
+                                      currentIndex: videoIndex >= 0
+                                          ? videoIndex
+                                          : 0,
+                                    );
 
-                      if (isAudio) {
-                        return _MediaItemTile(
-                          item: item,
-                          audioListArgs: audioArgs,
-                          videoListArgs: videoArgs,
-                        );
-                      }
-                      return _VideoItemTile(
-                        item: item,
-                        listArgs: videoArgs,
-                        activeTileItemId: _activeTileItemId,
-                        exitFullScreenNotifier: _exitFullScreen,
-                      );
-                    },
+                              if (isAudio) {
+                                return _MediaItemTile(
+                                  item: item,
+                                  audioListArgs: audioArgs,
+                                  videoListArgs: videoArgs,
+                                );
+                              }
+                              return _VideoItemTile(
+                                item: item,
+                                listArgs: videoArgs,
+                                activeTileItemId: _activeTileItemId,
+                                exitFullScreenNotifier: _exitFullScreen,
+                              );
+                            }, childCount: itemCount),
+                          ),
+                        ),
+                    ],
                   );
                 },
               ),

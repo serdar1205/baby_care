@@ -1,3 +1,4 @@
+import 'package:baby_care/features/articles/data/models/category_feed.dart';
 import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:equatable/equatable.dart';
@@ -17,6 +18,7 @@ class MediaFilesCubit extends Cubit<MediaFilesState> {
         state.copyWith(
           status: MediaFilesStatus.loading,
           items: const [],
+          banners: const [],
           meta: null,
           errorMessage: null,
           isLoadingMore: false,
@@ -38,11 +40,14 @@ class MediaFilesCubit extends Cubit<MediaFilesState> {
       final newItems = page == 1
           ? response.data
           : [...state.items, ...response.data];
+      // Banners come with every page when category_media_id is set; keep page 1.
+      final banners = page == 1 ? response.banners : state.banners;
       emit(
         state.copyWith(
           status: MediaFilesStatus.success,
           items: newItems,
-          meta: response.meta,
+          banners: banners,
+          meta: response.meta.copyWith(banners: banners),
           isLoadingMore: false,
         ),
       );

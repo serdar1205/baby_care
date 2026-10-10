@@ -1,3 +1,5 @@
+import 'package:baby_care/features/articles/data/models/category_feed.dart';
+
 class MediaFileCategoryInfo {
   final int id;
   final String title;
@@ -112,12 +114,14 @@ class MediaFilesMeta {
   final int lastPage;
   final int perPage;
   final int total;
+  final List<CategoryBannerModel> banners;
 
   const MediaFilesMeta({
     required this.currentPage,
     required this.lastPage,
     required this.perPage,
     required this.total,
+    this.banners = const [],
   });
 
   factory MediaFilesMeta.fromJson(Map<String, dynamic> json) {
@@ -126,6 +130,23 @@ class MediaFilesMeta {
       lastPage: json['last_page'] as int? ?? 1,
       perPage: json['per_page'] as int? ?? 15,
       total: json['total'] as int? ?? 0,
+      banners: parseCategoryBanners(json),
+    );
+  }
+
+  MediaFilesMeta copyWith({
+    int? currentPage,
+    int? lastPage,
+    int? perPage,
+    int? total,
+    List<CategoryBannerModel>? banners,
+  }) {
+    return MediaFilesMeta(
+      currentPage: currentPage ?? this.currentPage,
+      lastPage: lastPage ?? this.lastPage,
+      perPage: perPage ?? this.perPage,
+      total: total ?? this.total,
+      banners: banners ?? this.banners,
     );
   }
 
@@ -137,4 +158,6 @@ class MediaFilesResponse {
   final MediaFilesMeta meta;
 
   const MediaFilesResponse({required this.data, required this.meta});
+
+  List<CategoryBannerModel> get banners => meta.banners;
 }
