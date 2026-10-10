@@ -10,12 +10,11 @@ import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart'
     show AudioPlayerListArgs;
+import 'package:baby_care/features/media/presentation/video_playback_prefs.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
-
-enum _VideoLoopMode { off, one, all }
 
 class VideoPlayerPage extends StatefulWidget {
   const VideoPlayerPage({super.key, required this.mediaId, this.listArgs});
@@ -38,11 +37,12 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   bool _isLocked = false;
   bool _isChangingSource = false;
   bool _isTransitioningToNext = false;
-  bool _shuffleEnabled = false;
-  _VideoLoopMode _loopMode = _VideoLoopMode.off;
   String? _errorMessage;
 
   late int _currentIndex;
+
+  bool get _shuffleEnabled => VideoPlaybackPrefsStore.current.shuffleEnabled;
+  VideoPlaybackLoopMode get _loopMode => VideoPlaybackPrefsStore.current.loopMode;
 
   List<int>? get _mediaIds => widget.listArgs?.mediaIds;
 
@@ -73,7 +73,13 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   void initState() {
     super.initState();
     _currentIndex = _resolveInitialIndex();
+    VideoPlaybackPrefsStore.notifier.addListener(_onPlaybackPrefsChanged);
     unawaited(_fetchAndPlay());
+  }
+
+  void _onPlaybackPrefsChanged() {
+    if (!mounted) return;
+    setState(() {});
   }
 
   int _resolveInitialIndex() {
@@ -229,7 +235,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     if (vc.value.position < vc.value.duration) return;
     if (_isChangingSource || _isTransitioningToNext) return;
 
-    if (_loopMode == _VideoLoopMode.one) {
+    if (_loopMode == VideoPlaybackLoopMode.one) {
       unawaited(_replayCurrent(vc));
       return;
     }
@@ -242,7 +248,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
     // Default: advance to next when one exists. Shuffle / loop-all
     // also auto-advance (loop-all wraps at the end).
     final shouldAutoAdvance =
-        _shuffleEnabled || _hasNext || _loopMode == _VideoLoopMode.all;
+        _shuffleEnabled || _hasNext || _loopMode == VideoPlaybackLoopMode.all;
     if (!shouldAutoAdvance) {
       unawaited(vc.seekTo(Duration.zero));
       return;
@@ -287,7 +293,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
         return;
       }
 
-      if (_loopMode == _VideoLoopMode.all) {
+      if (_loopMode == VideoPlaybackLoopMode.all) {
         setState(() => _currentIndex = 0);
         await _fetchAndPlay();
       }
@@ -315,29 +321,34 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
 
     final hasListLoop = _hasMultipleItems;
     final nextMode = switch (_loopMode) {
-      _VideoLoopMode.off => _VideoLoopMode.one,
-      _VideoLoopMode.one =>
-        hasListLoop ? _VideoLoopMode.all : _VideoLoopMode.off,
-      _VideoLoopMode.all => _VideoLoopMode.off,
+      VideoPlaybackLoopMode.off => VideoPlaybackLoopMode.one,
+      VideoPlaybackLoopMode.one =>
+        hasListLoop ? VideoPlaybackLoopMode.all : VideoPlaybackLoopMode.off,
+      VideoPlaybackLoopMode.all => VideoPlaybackLoopMode.off,
     };
 
-    setState(() {
-      _loopMode = nextMode;
-      if (nextMode == _VideoLoopMode.all && _shuffleEnabled) {
-        _shuffleEnabled = false;
-      }
-    });
+    VideoPlaybackPrefsStore.set(
+      VideoPlaybackPrefs(
+        loopMode: nextMode,
+        shuffleEnabled: nextMode == VideoPlaybackLoopMode.all
+            ? false
+            : _shuffleEnabled,
+      ),
+    );
   }
 
   void _toggleShuffle() {
     if (_isChangingSource || !_hasMultipleItems) return;
 
-    setState(() {
-      _shuffleEnabled = !_shuffleEnabled;
-      if (_shuffleEnabled && _loopMode == _VideoLoopMode.all) {
-        _loopMode = _VideoLoopMode.off;
-      }
-    });
+    final enabling = !_shuffleEnabled;
+    VideoPlaybackPrefsStore.set(
+      VideoPlaybackPrefs(
+        shuffleEnabled: enabling,
+        loopMode: enabling && _loopMode == VideoPlaybackLoopMode.all
+            ? VideoPlaybackLoopMode.off
+            : _loopMode,
+      ),
+    );
   }
 
   void _goToPrevious() {
@@ -380,6 +391,7 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
 
   @override
   void dispose() {
+    VideoPlaybackPrefsStore.notifier.removeListener(_onPlaybackPrefsChanged);
     _timeoutTimer?.cancel();
     _detachVideoListener();
     _chewieController?.dispose();
@@ -453,10 +465,10 @@ class _VideoPlayerPageState extends State<VideoPlayerPage> {
   }
 
   Widget _buildVideoCard() {
-    final loopIcon = _loopMode == _VideoLoopMode.one
+    final loopIcon = _loopMode == VideoPlaybackLoopMode.one
         ? Icons.repeat_one_rounded
         : Icons.repeat_rounded;
-    final loopActive = _loopMode != _VideoLoopMode.off;
+    final loopActive = _loopMode != VideoPlaybackLoopMode.off;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),

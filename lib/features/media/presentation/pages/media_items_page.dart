@@ -14,6 +14,7 @@ import 'package:baby_care/features/media/data/media_repository.dart';
 import 'package:baby_care/features/media/data/models/media_file_model.dart';
 import 'package:baby_care/features/media/presentation/pages/audio_player_page.dart';
 import 'package:baby_care/features/media/presentation/state/media_files_cubit.dart';
+import 'package:baby_care/features/media/presentation/video_playback_prefs.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:chewie/chewie.dart';
@@ -28,8 +29,6 @@ import 'package:visibility_detector/visibility_detector.dart';
 
 const double _kVideoTileMinVisibleFraction = 0.2;
 const Duration _kTrackSwitchThrottle = Duration(milliseconds: 180);
-
-enum VideoPlaybackLoopMode { off, one, all }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Immutable snapshot pushed to the fullscreen OverlayEntry via ValueNotifier.
@@ -374,10 +373,11 @@ class _VideoItemTileState extends State<_VideoItemTile>
   bool _isTransitioningToNext = false;
   bool _isLocked = false;
   bool _pausedByVisibility = false;
-  bool _shuffleEnabled = false;
-  VideoPlaybackLoopMode _loopMode = VideoPlaybackLoopMode.off;
   String? _errorMessage;
   VoidCallback? _videoListener;
+
+  bool get _shuffleEnabled => VideoPlaybackPrefsStore.current.shuffleEnabled;
+  VideoPlaybackLoopMode get _loopMode => VideoPlaybackPrefsStore.current.loopMode;
 
   // ── playlist ──────────────────────────────────────────────────────────────
   late int _currentIndex;
@@ -445,6 +445,7 @@ class _VideoItemTileState extends State<_VideoItemTile>
     _currentIndex = _resolveInitialIndex();
     _overlayNotifier = ValueNotifier(_snapshot);
     widget.activeTileItemId.addListener(_onActiveTileChanged);
+    VideoPlaybackPrefsStore.notifier.addListener(_onPlaybackPrefsChanged);
   }
 
   @override
@@ -461,6 +462,7 @@ class _VideoItemTileState extends State<_VideoItemTile>
     }
 
     widget.activeTileItemId.removeListener(_onActiveTileChanged);
+    VideoPlaybackPrefsStore.notifier.removeListener(_onPlaybackPrefsChanged);
 
     // Must NOT set the notifier value synchronously here — dispose() can be
     // called during BuildOwner.finalizeTree (tree locked).  Defer it.
@@ -476,6 +478,12 @@ class _VideoItemTileState extends State<_VideoItemTile>
     _chewieController?.dispose();
     _videoController?.dispose();
     super.dispose();
+  }
+
+  void _onPlaybackPrefsChanged() {
+    if (!mounted || _disposed) return;
+    setState(() {});
+    _pushSnapshot();
   }
 
   // ── active-tile listener ──────────────────────────────────────────────────
@@ -697,25 +705,28 @@ class _VideoItemTileState extends State<_VideoItemTile>
       VideoPlaybackLoopMode.all => VideoPlaybackLoopMode.off,
     };
 
-    setState(() {
-      _loopMode = nextMode;
-      if (nextMode == VideoPlaybackLoopMode.all && _shuffleEnabled) {
-        _shuffleEnabled = false;
-      }
-    });
-    _pushSnapshot();
+    VideoPlaybackPrefsStore.set(
+      VideoPlaybackPrefs(
+        loopMode: nextMode,
+        shuffleEnabled: nextMode == VideoPlaybackLoopMode.all
+            ? false
+            : _shuffleEnabled,
+      ),
+    );
   }
 
   void _toggleShuffle() {
     if (_isChangingSource || !_hasMultipleItems) return;
 
-    setState(() {
-      _shuffleEnabled = !_shuffleEnabled;
-      if (_shuffleEnabled && _loopMode == VideoPlaybackLoopMode.all) {
-        _loopMode = VideoPlaybackLoopMode.off;
-      }
-    });
-    _pushSnapshot();
+    final enabling = !_shuffleEnabled;
+    VideoPlaybackPrefsStore.set(
+      VideoPlaybackPrefs(
+        shuffleEnabled: enabling,
+        loopMode: enabling && _loopMode == VideoPlaybackLoopMode.all
+            ? VideoPlaybackLoopMode.off
+            : _loopMode,
+      ),
+    );
   }
 
   Future<void> _playWithFallback(
