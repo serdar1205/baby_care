@@ -511,11 +511,17 @@ abstract class AppLocalizations {
   /// **'You can change language later in settings'**
   String get language_change_later;
 
-  /// No description provided for @splash_welcome_message.
+  /// No description provided for @splash_welcome_brand.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to the Balam care online platform'**
-  String get splash_welcome_message;
+  /// **'Balam care'**
+  String get splash_welcome_brand;
+
+  /// No description provided for @splash_welcome_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to the online platform'**
+  String get splash_welcome_subtitle;
 
   /// No description provided for @splash_disclaimer.
   ///

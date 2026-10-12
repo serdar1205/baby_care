@@ -103,6 +103,11 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final welcomeSubtitleStyle = Theme.of(
+      context,
+    ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold, fontSize: 24);
+
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -115,16 +120,26 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const AppLogo(size: 280, asset: ImageAssets.logo),
+              const AppLogo(size: 220, asset: ImageAssets.logo),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  AppLocalizations.of(context)!.splash_welcome_message,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 24,
-                  ),
-                  textAlign: TextAlign.center,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 20,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      l10n.splash_welcome_brand,
+                      style: welcomeSubtitleStyle?.copyWith(fontSize: 30),
+                      textAlign: TextAlign.center,
+                    ),
+                    Text(
+                      l10n.splash_welcome_subtitle,
+                      style: welcomeSubtitleStyle,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ),
               ),
             ],
