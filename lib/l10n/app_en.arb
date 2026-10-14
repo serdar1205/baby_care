@@ -171,10 +171,9 @@
   "payment_method_transfer_subtitle": "Pay by transfer and confirm with the administrator.",
   "payment_method_promo_title": "Promo code",
   "payment_method_promo_dialog_title": "Redeem promo code",
-  "payment_method_promo_code_hint": "Enter a 4-digit promo code",
+  "payment_method_promo_code_hint": "Enter a promo code",
   "payment_method_promo_submit": "Redeem",
   "payment_method_promo_cancel": "Cancel",
-  "payment_method_promo_validation_required": "Enter a 4-digit promo code",
   "payment_transfer_page_title": "Payment by transfer",
   "payment_transfer_intro": "Use this option if you pay by bank transfer. After the transfer, call the administrator so your subscription can be activated.",
   "payment_transfer_admin_phone_label": "Administrator phone",
@@ -250,7 +249,7 @@
   "force_update_body": "Please update the app to continue.",
   "force_update_button": "Update",
   "soft_update_title": "Update available",
-  "soft_update_body": "A newer version is available. Update to get the latest features.",
+  "soft_update_body": "Täze wersiýany gurnap, täze mümkinçiliklerden peýdalanyň. (Eger-de täzeläp bolmadyk ýagdaýynda köne wesiýasyny öçürip soňra täzeden synanyşyp görüň)",
   "soft_update_later": "Later",
   "soft_update_now": "Update"
 }

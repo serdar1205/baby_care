@@ -982,7 +982,7 @@ abstract class AppLocalizations {
   /// No description provided for @payment_method_promo_code_hint.
   ///
   /// In en, this message translates to:
-  /// **'Enter a 4-digit promo code'**
+  /// **'Enter a promo code'**
   String get payment_method_promo_code_hint;
 
   /// No description provided for @payment_method_promo_submit.
@@ -996,12 +996,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get payment_method_promo_cancel;
-
-  /// No description provided for @payment_method_promo_validation_required.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a 4-digit promo code'**
-  String get payment_method_promo_validation_required;
 
   /// No description provided for @payment_transfer_page_title.
   ///
@@ -1300,7 +1294,7 @@ abstract class AppLocalizations {
   /// No description provided for @soft_update_body.
   ///
   /// In en, this message translates to:
-  /// **'A newer version is available. Update to get the latest features.'**
+  /// **'Täze wersiýany gurnap, täze mümkinçiliklerden peýdalanyň. (Eger-de täzeläp bolmadyk ýagdaýynda köne wesiýasyny öçürip soňra täzeden synanyşyp görüň)'**
   String get soft_update_body;
 
   /// No description provided for @soft_update_later.

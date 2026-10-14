@@ -10,7 +10,6 @@ import 'package:baby_care/features/subscriprion/presentation/state/subscription/
 import 'package:baby_care/features/subscriprion/presentation/state/subscription_card_checkout/subscription_card_checkout_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,11 +21,8 @@ class PaymentMethodPage extends StatefulWidget {
 }
 
 class _PaymentMethodPageState extends State<PaymentMethodPage> {
-  static const _promoCodeLength = 4;
-
   bool _showCardTariffs = false;
   final TextEditingController _promoCodeController = TextEditingController();
-  String? _promoCodeErrorText;
   bool _isPromoDialogOpen = false;
 
   @override
@@ -113,7 +109,6 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
     final l10n = AppLocalizations.of(context)!;
     final checkoutCubit = context.read<SubscriptionCardCheckoutCubit>();
     _promoCodeController.clear();
-    setState(() => _promoCodeErrorText = null);
     _isPromoDialogOpen = true;
     await showDialog<void>(
       context: context,
@@ -135,9 +130,9 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                   final isLoading = state is SubscriptionPromoRedeemLoading;
                   return StatefulBuilder(
                     builder: (dialogStateContext, setDialogState) {
-                      final canSubmit =
-                          _promoCodeController.text.trim().length ==
-                          _promoCodeLength;
+                      final canSubmit = _promoCodeController.text
+                          .trim()
+                          .isNotEmpty;
                       return AlertDialog(
                         title: Text(l10n.payment_method_promo_dialog_title),
                         titleTextStyle: Theme.of(
@@ -146,21 +141,10 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                         content: TextField(
                           controller: _promoCodeController,
                           enabled: !isLoading,
-                          keyboardType: TextInputType.number,
-                          maxLength: _promoCodeLength,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          onChanged: (_) {
-                            if (_promoCodeErrorText != null) {
-                              _promoCodeErrorText = null;
-                            }
-                            setDialogState(() {});
-                          },
+                          keyboardType: TextInputType.text,
+                          onChanged: (_) => setDialogState(() {}),
                           decoration: InputDecoration(
                             hintText: l10n.payment_method_promo_code_hint,
-                            errorText: _promoCodeErrorText,
-                            counterText: '',
                           ),
                         ),
                         actions: [
@@ -176,16 +160,6 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                                 : () {
                                     final code = _promoCodeController.text
                                         .trim();
-                                    if (code.length != _promoCodeLength) {
-                                      setDialogState(
-                                        () => _promoCodeErrorText = l10n
-                                            .payment_method_promo_validation_required,
-                                      );
-                                      return;
-                                    }
-                                    setDialogState(
-                                      () => _promoCodeErrorText = null,
-                                    );
                                     dialogStateContext
                                         .read<SubscriptionCardCheckoutCubit>()
                                         .redeemPromoCode(code: code);

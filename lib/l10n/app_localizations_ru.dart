@@ -458,16 +458,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get payment_method_promo_dialog_title => 'Активация промокода';
 
   @override
-  String get payment_method_promo_code_hint => 'Введите 4-значный промокод';
+  String get payment_method_promo_code_hint => 'Введите промокод';
 
   @override
   String get payment_method_promo_submit => 'Активировать';
 
   @override
   String get payment_method_promo_cancel => 'Отмена';
-
-  @override
-  String get payment_method_promo_validation_required => 'Введите 4-значный промокод';
 
   @override
   String get payment_transfer_page_title => 'Оплата через перевод';
@@ -623,7 +620,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get soft_update_title => 'Доступно обновление';
 
   @override
-  String get soft_update_body => 'Вышла новая версия. Обновите приложение, чтобы получить новые возможности.';
+  String get soft_update_body => 'Täze wersiýany gurnap, täze mümkinçiliklerden peýdalanyň. (Eger-de täzeläp bolmadyk ýagdaýynda köne wesiýasyny öçürip soňra täzeden synanyşyp görüň)';
 
   @override
   String get soft_update_later => 'Позже';

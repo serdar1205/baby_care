@@ -177,10 +177,9 @@
   "payment_method_transfer_subtitle": "Bank geçirişi we dolandyryjy bilen tassyklama.",
   "payment_method_promo_title": "Promokod bilen",
   "payment_method_promo_dialog_title": "Promokody işjeňleşdirmek",
-  "payment_method_promo_code_hint": "4 belgili promokody giriziň",
+  "payment_method_promo_code_hint": "Promokody giriziň",
   "payment_method_promo_submit": "Işjeňleşdir",
   "payment_method_promo_cancel": "Ýatyr",
-  "payment_method_promo_validation_required": "4 belgili promokody giriziň",
   "payment_transfer_page_title": "Geçiriş bilen töleg",
   "payment_transfer_intro": "Bank geçirişi bilen töleýän bolsaňyz, bu usuly ulanyň. Geçirişden soň ýazylyşygy işjeňleşdirmek üçin dolandyryja jaň ediň.",
   "payment_transfer_admin_phone_label": "Dolandyryjynyň telefony",
@@ -256,7 +255,7 @@
   "force_update_body": "Programmany dowam etmek üçin täzeläň.",
   "force_update_button": "Täzelemek",
   "soft_update_title": "Täze wersiýa bar",
-  "soft_update_body": "Täze wersiýany gurup, täze mümkinçiliklerden peýdalanyň.",
+  "soft_update_body": "Täze wersiýany gurnap, täze mümkinçiliklerden peýdalanyň. (Eger-de täzeläp bolmadyk ýagdaýynda köne wesiýasyny öçürip soňra täzeden synanyşyp görüň)",
   "soft_update_later": "Soňra",
   "soft_update_now": "Täzelemek"
 }

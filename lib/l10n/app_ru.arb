@@ -170,10 +170,9 @@
   "payment_method_transfer_subtitle": "Перевод в банке и подтверждение у администратора.",
   "payment_method_promo_title": "Промокод",
   "payment_method_promo_dialog_title": "Активация промокода",
-  "payment_method_promo_code_hint": "Введите 4-значный промокод",
+  "payment_method_promo_code_hint": "Введите промокод",
   "payment_method_promo_submit": "Активировать",
   "payment_method_promo_cancel": "Отмена",
-  "payment_method_promo_validation_required": "Введите 4-значный промокод",
   "payment_transfer_page_title": "Оплата через перевод",
   "payment_transfer_intro": "Этот способ подходит, если вы оплачиваете банковским переводом. После перевода позвоните администратору, чтобы активировать подписку.",
   "payment_transfer_admin_phone_label": "Телефон администратора",
@@ -249,7 +248,7 @@
   "force_update_body": "Чтобы продолжить, обновите приложение.",
   "force_update_button": "Обновить",
   "soft_update_title": "Доступно обновление",
-  "soft_update_body": "Вышла новая версия. Обновите приложение, чтобы получить новые возможности.",
+  "soft_update_body": "Täze wersiýany gurnap, täze mümkinçiliklerden peýdalanyň. (Eger-de täzeläp bolmadyk ýagdaýynda köne wesiýasyny öçürip soňra täzeden synanyşyp görüň)",
   "soft_update_later": "Позже",
   "soft_update_now": "Обновить"
 }

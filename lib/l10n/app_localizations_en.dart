@@ -458,16 +458,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payment_method_promo_dialog_title => 'Redeem promo code';
 
   @override
-  String get payment_method_promo_code_hint => 'Enter a 4-digit promo code';
+  String get payment_method_promo_code_hint => 'Enter a promo code';
 
   @override
   String get payment_method_promo_submit => 'Redeem';
 
   @override
   String get payment_method_promo_cancel => 'Cancel';
-
-  @override
-  String get payment_method_promo_validation_required => 'Enter a 4-digit promo code';
 
   @override
   String get payment_transfer_page_title => 'Payment by transfer';
@@ -623,7 +620,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soft_update_title => 'Update available';
 
   @override
-  String get soft_update_body => 'A newer version is available. Update to get the latest features.';
+  String get soft_update_body => 'Täze wersiýany gurnap, täze mümkinçiliklerden peýdalanyň. (Eger-de täzeläp bolmadyk ýagdaýynda köne wesiýasyny öçürip soňra täzeden synanyşyp görüň)';
 
   @override
   String get soft_update_later => 'Later';
