@@ -220,7 +220,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get language_change_later => 'Язык можно изменить позже в настройках';
 
   @override
-  String get splash_welcome_brand => 'Balam care';
+  String get splash_welcome_brand => 'Balam Care';
 
   @override
   String get splash_welcome_subtitle => 'Добро пожаловать на онлайн-платформу';

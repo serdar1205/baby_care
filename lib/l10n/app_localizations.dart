@@ -514,7 +514,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_welcome_brand.
   ///
   /// In en, this message translates to:
-  /// **'Balam care'**
+  /// **'Balam Care'**
   String get splash_welcome_brand;
 
   /// No description provided for @splash_welcome_subtitle.

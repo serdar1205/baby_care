@@ -220,7 +220,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get language_change_later => 'Dili soňra sazlamalardan üýtgedip bilersiňiz';
 
   @override
-  String get splash_welcome_brand => 'Balam care';
+  String get splash_welcome_brand => 'Balam Care';
 
   @override
   String get splash_welcome_subtitle => 'onlaýn platformasyna hoş geldiňiz';

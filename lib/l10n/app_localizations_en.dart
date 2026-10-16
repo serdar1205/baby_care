@@ -220,7 +220,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language_change_later => 'You can change language later in settings';
 
   @override
-  String get splash_welcome_brand => 'Balam care';
+  String get splash_welcome_brand => 'Balam Care';
 
   @override
   String get splash_welcome_subtitle => 'Welcome to the online platform';
