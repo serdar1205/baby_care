@@ -1,5 +1,6 @@
 import 'package:baby_care/core/constants/subscription_payment_constants.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_toast.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/subscriprion/domain/subscription_plan.dart';
 import 'package:baby_care/features/subscriprion/presentation/state/subscription/subscription_cubit.dart';
@@ -17,8 +18,10 @@ class BankTransferPaymentPage extends StatelessWidget {
       mode: LaunchMode.externalApplication,
     );
     if (ok || !context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Could not open phone dialer')),
+    AppToast.show(
+      context,
+      'Could not open phone dialer',
+      kind: AppToastKind.error,
     );
   }
 

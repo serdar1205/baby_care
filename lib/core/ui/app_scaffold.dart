@@ -38,7 +38,7 @@ class AppScaffold extends StatelessWidget {
                       ),
                     ),
                     TextSpan(
-                      text: 'care',
+                      text: 'Care',
                       style: TextStyle(
                         color: AppColors.primaryDark,
                         fontFamily: TextFonts.natoSerif,

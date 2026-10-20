@@ -5,6 +5,7 @@ import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_toast.dart';
 import 'package:baby_care/core/ui/widgets/banner_slider.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_image.dart';
 import 'package:baby_care/features/articles/data/models/article_details_dto.dart';
@@ -70,10 +71,10 @@ class _ArticlePageView extends StatelessWidget {
           return;
         }
         if (state is ArticleDetailsError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppLocalizations.of(context)!.error_message),
-            ),
+          AppToast.show(
+            context,
+            AppLocalizations.of(context)!.error_message,
+            kind: AppToastKind.error,
           );
         }
       },
@@ -162,12 +163,10 @@ class _Content extends StatelessWidget {
                             : article.fullAudioRuUrl;
                       }
                       if (audioUrl.isEmpty) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              AppLocalizations.of(context)!.error_load_audio,
-                            ),
-                          ),
+                        AppToast.show(
+                          context,
+                          AppLocalizations.of(context)!.error_load_audio,
+                          kind: AppToastKind.error,
                         );
                         return;
                       }

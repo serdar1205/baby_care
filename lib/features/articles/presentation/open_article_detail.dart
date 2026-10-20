@@ -1,5 +1,6 @@
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/network/content_access.dart';
+import 'package:baby_care/core/ui/widgets/app_toast.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/presentation/content_access_prompt.dart';
@@ -50,7 +51,9 @@ Future<void> _openArticleDetail(
     return;
   }
 
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(content: Text(AppLocalizations.of(context)!.error_message)),
+  AppToast.show(
+    context,
+    AppLocalizations.of(context)!.error_message,
+    kind: AppToastKind.error,
   );
 }

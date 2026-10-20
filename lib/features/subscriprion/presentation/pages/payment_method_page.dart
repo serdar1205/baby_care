@@ -34,7 +34,11 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
   void _showApiSuccessToast(BuildContext context, String? message) {
     final text = message?.trim();
     if (text == null || text.isEmpty) return;
-    AppToast.show(context, text);
+    FocusManager.instance.primaryFocus?.unfocus();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!context.mounted) return;
+      AppToast.show(context, text, kind: AppToastKind.success);
+    });
   }
 
   Future<SubscriptionPaymentGateway?> _selectBank(BuildContext context) {
@@ -292,9 +296,11 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                     _showApiSuccessToast(context, state.message);
                   }
                 } else if (state is SubscriptionCardCheckoutFailure) {
-                  ScaffoldMessenger.of(
+                  AppToast.show(
                     context,
-                  ).showSnackBar(SnackBar(content: Text(state.message)));
+                    state.message,
+                    kind: AppToastKind.error,
+                  );
                   context.read<SubscriptionCardCheckoutCubit>().reset();
                 } else if (state is SubscriptionPromoRedeemSuccess) {
                   if (_isPromoDialogOpen) {
@@ -305,9 +311,11 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
                   context.read<ProfileCubit>().refresh();
                   context.read<SubscriptionCardCheckoutCubit>().reset();
                 } else if (state is SubscriptionPromoRedeemFailure) {
-                  ScaffoldMessenger.of(
+                  AppToast.show(
                     context,
-                  ).showSnackBar(SnackBar(content: Text(state.message)));
+                    state.message,
+                    kind: AppToastKind.error,
+                  );
                 }
               },
               child: ListView(

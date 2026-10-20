@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_toast.dart';
 import 'package:baby_care/features/auth/presentation/auth_navigation.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
@@ -179,21 +180,21 @@ class _LoginPhoneFormState extends State<LoginPhoneForm> {
                 _openOtp(context, state);
               }
               if (state is AuthFailure) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      l10n.authFailureMessage(
-                        errorType: state.errorType,
-                        detailMessage: state.message,
-                      ),
-                    ),
+                AppToast.show(
+                  context,
+                  l10n.authFailureMessage(
+                    errorType: state.errorType,
+                    detailMessage: state.message,
                   ),
+                  kind: AppToastKind.error,
                 );
               }
               if (state is AuthConnectionError) {
-                ScaffoldMessenger.of(
+                AppToast.show(
                   context,
-                ).showSnackBar(SnackBar(content: Text(l10n.error_connection)));
+                  l10n.error_connection,
+                  kind: AppToastKind.error,
+                );
               }
             },
             builder: (context, state) {

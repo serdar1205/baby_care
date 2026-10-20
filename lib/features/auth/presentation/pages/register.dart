@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_toast.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/auth/application/registration_profile.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
@@ -289,10 +290,10 @@ class _RegisterPageState extends State<RegisterPage> {
                         }
                         if (state is ProfileError) {
                           _submitted = false;
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(l10n.errorForType(state.errorType)),
-                            ),
+                          AppToast.show(
+                            context,
+                            l10n.errorForType(state.errorType),
+                            kind: AppToastKind.error,
                           );
                         }
                       },

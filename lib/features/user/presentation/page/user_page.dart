@@ -1,4 +1,5 @@
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/app_toast.dart';
 import 'package:baby_care/core/ui/widgets/shimmer_skeleton.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/profile/data/models/user_dto.dart';
@@ -113,9 +114,7 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
               ? l10n.errorForType(state.errorType)
               : l10n.error_load_profile;
 
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(msg)));
+          AppToast.show(context, msg, kind: AppToastKind.error);
         }
 
         if (state is ProfileLoaded &&
@@ -123,9 +122,11 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
             _isSaving &&
             mounted) {
           _isSaving = false;
-          ScaffoldMessenger.of(
+          AppToast.show(
             context,
-          ).showSnackBar(SnackBar(content: Text(l10n.profile_updated)));
+            l10n.profile_updated,
+            kind: AppToastKind.success,
+          );
           setState(() => _isEditing = false);
         }
       },
