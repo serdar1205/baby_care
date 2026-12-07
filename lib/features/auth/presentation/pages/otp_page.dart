@@ -44,7 +44,7 @@ class _OtpPageState extends State<OtpPage> {
     super.dispose();
   }
 
-  bool get _canVerify => _codeController.text.length == 6;
+  bool get _canVerify => _codeController.text.length == 4;
 
   void _verify() {
     if (!_canVerify) return;
@@ -156,7 +156,7 @@ class _OtpPageState extends State<OtpPage> {
                       TextField(
                         controller: _codeController,
                         keyboardType: TextInputType.number,
-                        maxLength: 6,
+                        maxLength: 4,
                         autofillHints: const [AutofillHints.oneTimeCode],
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,

@@ -829,6 +829,18 @@ abstract class AppLocalizations {
   /// **'TM'**
   String get locale_tm;
 
+  /// No description provided for @profile_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get profile_language;
+
+  /// No description provided for @error_open_dialer.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open phone dialer'**
+  String get error_open_dialer;
+
   /// No description provided for @error_load_profile.
   ///
   /// In en, this message translates to:
@@ -1240,7 +1252,7 @@ abstract class AppLocalizations {
   /// No description provided for @auth_otp_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter the 6-digit code sent to your phone'**
+  /// **'Enter the 4-digit code sent to your phone'**
   String get auth_otp_subtitle;
 
   /// No description provided for @auth_otp_hint.

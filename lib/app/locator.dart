@@ -59,6 +59,18 @@ Future<void> initLocator() async {
     () => AppPreferences(locator()),
   );
 
+  // Migrate language from SecureStorage → SharedPreferences once.
+  final appPrefs = locator<AppPreferences>();
+  if (!appPrefs.hasLanguageCode()) {
+    final secureLang = await locator<SecureStorage>().getLanguage();
+    if (secureLang != null && secureLang.isNotEmpty) {
+      await appPrefs.setLanguageCode(secureLang);
+    }
+  } else {
+    // Keep SecureStorage Lang header in sync with prefs.
+    await locator<SecureStorage>().setLanguage(appPrefs.languageCode());
+  }
+
   locator.registerLazySingleton<DioClient>(
     () => DioClient(
       secureStorage: locator<SecureStorage>(),

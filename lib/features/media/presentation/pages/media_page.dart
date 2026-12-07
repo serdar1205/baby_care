@@ -23,7 +23,7 @@ class MediaPage extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _MediaTile(
-                      title: 'Video',
+                      title: AppLocalizations.of(context)!.media_video,
                       image: ImageAssets.video,
                       onTap: () => context.push('/media/video'),
                     ),
@@ -31,9 +31,8 @@ class MediaPage extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: _MediaTile(
-                      title: 'Audio',
+                      title: AppLocalizations.of(context)!.media_audio,
                       image: ImageAssets.audio,
-
                       onTap: () => context.push('/media/audio'),
                     ),
                   ),

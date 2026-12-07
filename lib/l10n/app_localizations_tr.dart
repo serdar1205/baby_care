@@ -381,6 +381,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get locale_tm => 'TM';
 
   @override
+  String get profile_language => 'Dil';
+
+  @override
+  String get error_open_dialer => 'Telefon belgisini açyp bolmady';
+
+  @override
   String get error_load_profile => 'Profil ýüklenmedi';
 
   @override
@@ -593,7 +599,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get auth_otp_title => 'Tassyklama kody';
 
   @override
-  String get auth_otp_subtitle => 'Telefona gelen 6 belgili kody giriziň';
+  String get auth_otp_subtitle => 'Telefona gelen 4 belgili kody giriziň';
 
   @override
   String get auth_otp_hint => 'Kod';

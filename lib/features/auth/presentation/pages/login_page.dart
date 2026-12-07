@@ -1,5 +1,6 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/language_toggle.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/auth/presentation/auth_navigation.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
@@ -143,7 +144,21 @@ class _LoginPageState extends State<LoginPage> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 40),
+                            const SizedBox(height: 20),
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                l10n.profile_language,
+                                style: const TextStyle(
+                                  color: AppColors.textSecondary,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            const LanguageToggle(),
+                            const SizedBox(height: 28),
                             TextFormField(
                               controller: _phoneController,
                               keyboardType: TextInputType.phone,

@@ -1,3 +1,5 @@
+import 'package:baby_care/core/localization/localized_content.dart';
+
 class MediaFileCategoryInfo {
   final int id;
   final String title;
@@ -12,7 +14,7 @@ class MediaFileCategoryInfo {
   factory MediaFileCategoryInfo.fromJson(Map<String, dynamic> json) {
     return MediaFileCategoryInfo(
       id: json['id'] as int,
-      title: json['title'] as String? ?? '',
+      title: localizedJsonField(json, baseKey: 'title'),
       type: json['type'] as String? ?? '',
     );
   }
@@ -53,7 +55,7 @@ class MediaFileModel {
   factory MediaFileModel.fromJson(Map<String, dynamic> json) {
     return MediaFileModel(
       id: json['id'] as int,
-      title: json['title'] as String? ?? '',
+      title: localizedJsonField(json, baseKey: 'title'),
       image: json['image'],
       streamUrl: json['stream_url'] as String? ?? '',
       hlsUrl: _optionalUrl(json['hls_url']),

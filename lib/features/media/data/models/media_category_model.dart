@@ -1,3 +1,5 @@
+import 'package:baby_care/core/localization/localized_content.dart';
+
 class MediaCategoryModel {
   final int id;
   final String title;
@@ -14,7 +16,7 @@ class MediaCategoryModel {
   factory MediaCategoryModel.fromJson(Map<String, dynamic> json) {
     return MediaCategoryModel(
       id: json['id'] as int,
-      title: json['title'] as String? ?? '',
+      title: localizedJsonField(json, baseKey: 'title'),
       cover: json['cover'] as String? ?? '',
       type: json['type'] as String? ?? '',
     );

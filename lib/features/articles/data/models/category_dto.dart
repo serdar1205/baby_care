@@ -1,3 +1,5 @@
+import 'package:baby_care/core/localization/localized_content.dart';
+
 import 'article_details_dto.dart';
 
 class CategoriesResponse {
@@ -53,7 +55,7 @@ class ArticleCategoryModel {
     }
     return ArticleCategoryModel(
       id: json['id'],
-      title: json['title'] ?? '',
+      title: localizedJsonField(json, baseKey: 'title'),
       // titleTm: json['title_tm'] ?? '',
       // titleRu: json['title_ru'] ?? '',
       images: imagesList,

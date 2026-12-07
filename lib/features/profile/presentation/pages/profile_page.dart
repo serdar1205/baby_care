@@ -1,14 +1,16 @@
 import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/ui/widgets/language_toggle.dart';
+import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
+import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
+import 'package:baby_care/features/home/presentation/state/home_cubit.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-enum AppLang { ru, tm }
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -18,9 +20,36 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  @override
-  void initState() {
-    super.initState();
+  bool _languageBusy = false;
+
+  Future<void> _changeLanguage(AppLanguage language) async {
+    if (_languageBusy) return;
+
+    final languageCubit = context.read<LanguageCubit>();
+    if (languageCubit.currentLanguage == language) return;
+
+    setState(() => _languageBusy = true);
+    try {
+      await languageCubit.setLanguage(language);
+      if (!mounted) return;
+
+      // Lang header is stored before emit; refresh localized API content.
+      final bannerCubit = context.read<BannerCubit>();
+      final homeCubit = context.read<HomeCubit>();
+      await Future.wait([
+        bannerCubit.loadAll(['first', 'second', 'third']),
+        homeCubit.loadNewArticles(),
+        homeCubit.loadMainCategories(),
+        homeCubit.loadNewVideos(),
+      ]);
+      if (!mounted) return;
+      context.read<ArticleCategoriesCubit>().loadArticleCategories();
+      if (context.read<AuthBloc>().state is Authenticated) {
+        context.read<ProfileCubit>().refresh();
+      }
+    } finally {
+      if (mounted) setState(() => _languageBusy = false);
+    }
   }
 
   @override
@@ -29,10 +58,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        title: Text(l10n.profile),
-        // actions: [const LanguageSwitcher(), const SizedBox(width: 8)],
-      ),
+      appBar: AppBar(title: Text(l10n.profile)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -43,10 +69,8 @@ class _ProfilePageState extends State<ProfilePage> {
           _card(l10n.subscription_title, l10n.subscriptionSub, () {
             context.push(AppRoutes.subscription);
           }),
-          // const SizedBox(height: 12),
-          // _card(l10n.payment_history, l10n.paymentsSub, () {
-          //   context.push(AppRoutes.payments);
-          // }),
+          const SizedBox(height: 12),
+          _LanguageCard(busy: _languageBusy, onChanged: _changeLanguage),
           const SizedBox(height: 12),
 
           BlocBuilder<ProfileCubit, ProfileState>(
@@ -63,9 +87,7 @@ class _ProfilePageState extends State<ProfilePage> {
               );
             },
           ),
-
           const SizedBox(height: 8),
-
           OutlinedButton(
             onPressed: () async {
               final confirmed = await showDialog<bool>(
@@ -74,7 +96,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 builder: (_) => const _LogoutDialog(),
               );
 
-              if (confirmed == true) {
+              if (confirmed == true && context.mounted) {
                 context.read<AuthBloc>().add(LogOutEvent());
                 context.go(AppRoutes.splash1);
               }
@@ -108,6 +130,42 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _LanguageCard extends StatelessWidget {
+  const _LanguageCard({required this.busy, required this.onChanged});
+
+  final bool busy;
+  final ValueChanged<AppLanguage> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.profile_language,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 12),
+          LanguageToggle(busy: busy, onChanged: onChanged),
+          if (busy) ...[
+            const SizedBox(height: 12),
+            const LinearProgressIndicator(minHeight: 2),
+          ],
+        ],
       ),
     );
   }
@@ -188,52 +246,6 @@ class _LogoutDialog extends StatelessWidget {
               ],
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class LanguageSwitcher extends StatelessWidget {
-  const LanguageSwitcher({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final locale = context.watch<LanguageCubit>().state;
-
-    return DropdownButtonHideUnderline(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        decoration: BoxDecoration(
-          color: AppColors.card,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: DropdownButton<Locale>(
-          value: locale,
-          icon: const Icon(Icons.expand_more_rounded),
-          items: [
-            DropdownMenuItem(
-              value: const Locale('ru'),
-              child: Text(AppLocalizations.of(context)!.locale_ru),
-            ),
-            DropdownMenuItem(
-              value: const Locale('tr'),
-              child: Text(AppLocalizations.of(context)!.locale_tm),
-            ),
-          ],
-          onChanged: (locale) {
-            if (locale == null) return;
-
-            final cubit = context.read<LanguageCubit>();
-
-            if (locale.languageCode == 'ru') {
-              cubit.setLanguage(AppLanguage.russian);
-            } else {
-              cubit.setLanguage(AppLanguage.turkmen);
-            }
-            context.go(AppRoutes.splash1);
-          },
         ),
       ),
     );

@@ -1,8 +1,10 @@
+import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/constants/strings/endpoints.dart';
 import 'package:baby_care/core/network/access_prompts.dart';
 import 'package:baby_care/core/network/auth_tokens.dart';
 import 'package:baby_care/core/network/content_access.dart';
 import 'package:baby_care/core/network/refresh_cordinator.dart';
+import 'package:baby_care/core/storage/app_prefs.dart';
 import 'package:baby_care/core/storage/secure_storage.dart';
 import 'package:baby_care/core/ui/routes/app_router.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
@@ -139,7 +141,17 @@ class AuthInterceptor extends Interceptor {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    String lang = (await _storage.getLanguage()) ?? 'tr';
+    // Prefer SharedPreferences; fall back to SecureStorage for older installs.
+    String lang = 'tr';
+    try {
+      if (locator.isRegistered<AppPreferences>()) {
+        lang = locator<AppPreferences>().languageCode();
+      } else {
+        lang = (await _storage.getLanguage()) ?? 'tr';
+      }
+    } catch (_) {
+      lang = (await _storage.getLanguage()) ?? 'tr';
+    }
     if (lang == 'tr') lang = 'tk';
     options.headers['Lang'] = lang;
 

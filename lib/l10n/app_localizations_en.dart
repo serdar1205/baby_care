@@ -381,6 +381,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get locale_tm => 'TM';
 
   @override
+  String get profile_language => 'Language';
+
+  @override
+  String get error_open_dialer => 'Could not open phone dialer';
+
+  @override
   String get error_load_profile => 'Failed to load profile';
 
   @override
@@ -593,7 +599,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_otp_title => 'Verification code';
 
   @override
-  String get auth_otp_subtitle => 'Enter the 6-digit code sent to your phone';
+  String get auth_otp_subtitle => 'Enter the 4-digit code sent to your phone';
 
   @override
   String get auth_otp_hint => 'Code';

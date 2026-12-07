@@ -1,3 +1,4 @@
+import 'package:baby_care/core/localization/localized_content.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/app_toast.dart';
@@ -88,16 +89,13 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
   }
 
   String _planName(BuildContext context, SubscriptionPlan plan) {
-    final code = Localizations.localeOf(context).languageCode.toLowerCase();
-    final tm = plan.nameTm.trim();
-    final ru = plan.nameRu.trim();
-    if (code == 'ru') {
-      if (ru.isNotEmpty) return ru;
-      if (tm.isNotEmpty) return tm;
-    } else {
-      if (tm.isNotEmpty) return tm;
-      if (ru.isNotEmpty) return ru;
-    }
+    final name = localizedContent(
+      ru: plan.nameRu,
+      tm: plan.nameTm,
+      preferRussian:
+          Localizations.localeOf(context).languageCode.toLowerCase() == 'ru',
+    );
+    if (name.isNotEmpty) return name;
     return '${plan.days} days';
   }
 
@@ -208,7 +206,7 @@ class _PaymentMethodPageState extends State<PaymentMethodPage> {
               const SizedBox(height: 8),
               TextButton(
                 onPressed: () => context.read<SubscriptionCubit>().loadPlans(),
-                child: const Text('Gaýtadan'),
+                child: Text(AppLocalizations.of(context)!.retry),
               ),
             ],
           );

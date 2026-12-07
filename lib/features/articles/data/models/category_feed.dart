@@ -1,3 +1,5 @@
+import 'package:baby_care/core/localization/localized_content.dart';
+
 import 'category_dto.dart';
 
 int? parseJsonInt(dynamic value) {
@@ -159,7 +161,7 @@ class CategoryFeedResponse {
 
 String parseCategoryDescription(dynamic meta) {
   if (meta is! Map) return '';
-  return meta['description']?.toString().trim() ?? '';
+  return localizedJsonField(meta, baseKey: 'description');
 }
 
 class CategoryBannersResult {

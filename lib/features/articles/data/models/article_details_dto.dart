@@ -1,4 +1,5 @@
 import 'package:baby_care/core/constants/strings/endpoints.dart';
+import 'package:baby_care/core/localization/localized_content.dart';
 
 /// Single image entry from API (e.g. articles detail "images" array).
 class ArticleImageItem {
@@ -60,8 +61,8 @@ class ArticleModel {
     }
     return ArticleModel(
       id: json['id'] as int?,
-      title: json['title'] as String?,
-      description: json['description'] as String?,
+      title: localizedJsonField(json, baseKey: 'title'),
+      description: localizedJsonField(json, baseKey: 'description'),
       image: json['image'] as String?,
       images: imagesList,
       video: json['video'] as String?,

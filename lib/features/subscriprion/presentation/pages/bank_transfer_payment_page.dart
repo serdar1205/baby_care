@@ -1,4 +1,5 @@
 import 'package:baby_care/core/constants/subscription_payment_constants.dart';
+import 'package:baby_care/core/localization/localized_content.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
 import 'package:baby_care/features/subscriprion/domain/subscription_plan.dart';
@@ -18,7 +19,7 @@ class BankTransferPaymentPage extends StatelessWidget {
     );
     if (ok || !context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Could not open phone dialer')),
+      SnackBar(content: Text(AppLocalizations.of(context)!.error_open_dialer)),
     );
   }
 
@@ -36,16 +37,13 @@ class BankTransferPaymentPage extends StatelessWidget {
   }
 
   String _planTitle(BuildContext context, SubscriptionPlan plan) {
-    final code = Localizations.localeOf(context).languageCode.toLowerCase();
-    final ru = plan.nameRu.trim();
-    final tm = plan.nameTm.trim();
-    if (code == 'ru') {
-      if (ru.isNotEmpty) return ru;
-      if (tm.isNotEmpty) return tm;
-    } else {
-      if (tm.isNotEmpty) return tm;
-      if (ru.isNotEmpty) return ru;
-    }
+    final name = localizedContent(
+      ru: plan.nameRu,
+      tm: plan.nameTm,
+      preferRussian:
+          Localizations.localeOf(context).languageCode.toLowerCase() == 'ru',
+    );
+    if (name.isNotEmpty) return name;
     return '${plan.days} days';
   }
 
@@ -95,7 +93,7 @@ class BankTransferPaymentPage extends StatelessWidget {
               const SizedBox(height: 8),
               TextButton(
                 onPressed: () => context.read<SubscriptionCubit>().loadPlans(),
-                child: const Text('Retry'),
+                child: Text(l10n.retry),
               ),
             ],
           );
