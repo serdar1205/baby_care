@@ -1,6 +1,6 @@
-import 'package:baby_care/core/ui/restart_widget.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
+import 'package:baby_care/core/utils/open_url.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
@@ -49,23 +49,9 @@ class _PaywallBottomSheet extends StatelessWidget {
   const _PaywallBottomSheet();
 
   Future<void> _handleExpiredPressed(BuildContext context) async {
-    // Capture cubits BEFORE any async gap, while context is still valid.
-    final profileCubit = context.read<ProfileCubit>();
-
+    final rootContext = Navigator.of(context, rootNavigator: true).context;
     Navigator.of(context).pop();
-
-    await context.push(AppRoutes.subscriptionPayment);
-
-    // After an await, the widget may be gone — always guard with mounted.
-    if (!context.mounted) return;
-
-    await profileCubit.refresh();
-
-    final profileState = profileCubit.state;
-    if (profileState is ProfileLoaded && profileState.user.isSubscribed) {
-      if (!context.mounted) return;
-      RestartWidget.restartApp(context);
-    }
+    await openSubscriptionLanding(rootContext);
   }
 
   @override

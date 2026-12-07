@@ -2,6 +2,7 @@ import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/language_toggle.dart';
+import 'package:baby_care/core/utils/open_url.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/auth/presentation/state/auth/auth_bloc.dart';
 import 'package:baby_care/features/banner/banner_cubit/banner_cubit.dart';
@@ -82,7 +83,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ? l10n.subscription_extend
                   : l10n.subscription_buy;
               return ElevatedButton(
-                onPressed: () => context.push(AppRoutes.subscriptionPayment),
+                onPressed: () => openSubscriptionLanding(context),
                 child: Text(label),
               );
             },

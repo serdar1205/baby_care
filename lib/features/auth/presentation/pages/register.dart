@@ -1,6 +1,7 @@
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/core/utils/open_url.dart';
 import 'package:baby_care/features/auth/application/registration_profile.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
@@ -52,6 +53,12 @@ class _RegisterPageState extends State<RegisterPage> {
     if (value == null || value.trim().isEmpty) return l10n.auth_enter_full_name;
     if (value.trim().length < 3) return l10n.validation_name_too_short;
     return null;
+  }
+
+  Future<void> _openLandingThenHome(BuildContext context) async {
+    final opened = await openSubscriptionLanding(context);
+    if (!context.mounted || !opened) return;
+    context.go(AppRoutes.home);
   }
 
   Future<void> _submit() async {
@@ -285,7 +292,8 @@ class _RegisterPageState extends State<RegisterPage> {
                       listener: (context, state) {
                         if (!_submitted) return;
                         if (state is ProfileLoaded) {
-                          context.go(AppRoutes.subscriptionPayment);
+                          _submitted = false;
+                          _openLandingThenHome(context);
                         }
                         if (state is ProfileError) {
                           _submitted = false;

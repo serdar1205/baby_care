@@ -6,6 +6,14 @@ import 'package:baby_care/core/result/dio_error_mapper.dart';
 import 'package:baby_care/features/profile/data/models/user_dto.dart';
 import 'package:dio/dio.dart';
 
+Map<String, dynamic> _asStringKeyMap(Object? value) {
+  if (value is Map<String, dynamic>) return value;
+  if (value is Map) {
+    return value.map((key, item) => MapEntry(key.toString(), item));
+  }
+  throw const FormatException('Profile response has no user object');
+}
+
 class ProfileApi {
   final DioClient client;
 
@@ -13,9 +21,17 @@ class ProfileApi {
 
   Future<ApiResult<UserModel>> getProfile() async {
     try {
-      final response = await client.dio.get(ApiEndpoints.profile);
+      final response = await client.dio.get(
+        ApiEndpoints.profile,
+        queryParameters: {'_': DateTime.now().millisecondsSinceEpoch},
+        options: Options(
+          headers: const {'Cache-Control': 'no-cache', 'Pragma': 'no-cache'},
+        ),
+      );
 
-      final model = UserModel.fromJson(response.data['data']);
+      final data = response.data;
+      final payload = data is Map ? data['data'] : null;
+      final model = UserModel.fromJson(_asStringKeyMap(payload));
       return ApiResult.success(model);
     } on DioException catch (e) {
       return ApiResult.failure(DioErrorMapper.map(e));

@@ -26,6 +26,7 @@ abstract final class AppRoutes {
   static const String audioPlayer = 'play-audio/:id';
   static const String videoPlayer = 'play-video/:id';
   static const String subscription = '/subscription';
+  static const String subscriptionLanding = '/subscription/landing';
   static const String subscriptionPayment = '/subscription/payment';
   static const String subscriptionPaymentWeb = '/subscription/payment/web';
   static const String subscriptionPaymentTransfer =

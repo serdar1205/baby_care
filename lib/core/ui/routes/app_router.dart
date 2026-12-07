@@ -27,6 +27,7 @@ import 'package:baby_care/features/subscriprion/presentation/pages/bank_transfer
 import 'package:baby_care/features/subscriprion/presentation/pages/payment_method_page.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/payment_result_page.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/subscription_checkout_webview_page.dart';
+import 'package:baby_care/features/subscriprion/presentation/pages/subscription_landing_page.dart';
 import 'package:baby_care/features/subscriprion/presentation/pages/subscription_page.dart';
 import 'package:baby_care/features/subscriprion/presentation/state/subscription/subscription_cubit.dart';
 import 'package:baby_care/features/subscriprion/presentation/state/subscription_card_checkout/subscription_card_checkout_cubit.dart';
@@ -267,6 +268,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.user,
         builder: (context, state) => UserDetailsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.subscriptionLanding,
+        builder: (context, state) => const SubscriptionLandingPage(),
       ),
       GoRoute(
         path: AppRoutes.subscription,

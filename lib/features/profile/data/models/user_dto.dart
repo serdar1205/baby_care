@@ -16,7 +16,7 @@ class UserModel {
   final DateTime? updatedAt;
 
   /// True when the user has an active subscription (from API subscription_status).
-  bool get isSubscribed => subscriptionStatus == 'active';
+  bool get isSubscribed => subscriptionStatus?.toLowerCase() == 'active';
 
   const UserModel({
     this.id,
@@ -49,17 +49,28 @@ class UserModel {
       youngestChildAgeMonths: json['youngest_child_age_months'] as String?,
       isPregnant: _parseBool(json['is_pregnant']), // ✅
       status: _parseBool(json['status']), // ✅
-      subscriptionStatus: json['subscription_status'] as String?,
-      subscriptionEndsAt: json['subscription_ends_at'] != null
-          ? DateTime.tryParse(json['subscription_ends_at'])
-          : null,
-      createdAt: json['created_at'] != null
-          ? DateTime.tryParse(json['created_at'])
-          : null,
-      updatedAt: json['updated_at'] != null
-          ? DateTime.tryParse(json['updated_at'])
-          : null,
+      subscriptionStatus: _parseStatus(json['subscription_status']),
+      subscriptionEndsAt: _parseDate(json['subscription_ends_at']),
+      createdAt: _parseDate(json['created_at']),
+      updatedAt: _parseDate(json['updated_at']),
     );
+  }
+
+  static String? _parseStatus(dynamic value) {
+    if (value == null) return null;
+    final text = value.toString().trim();
+    if (text.isEmpty) return null;
+    return text;
+  }
+
+  static DateTime? _parseDate(dynamic value) {
+    if (value == null) return null;
+    if (value is DateTime) return value;
+    if (value is! String || value.isEmpty) return null;
+    final normalized = value.contains(' ') && !value.contains('T')
+        ? value.replaceFirst(' ', 'T')
+        : value;
+    return DateTime.tryParse(normalized);
   }
 
   static bool? _parseBool(dynamic value) {

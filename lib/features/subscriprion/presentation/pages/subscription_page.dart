@@ -1,14 +1,10 @@
-import 'package:baby_care/core/ui/restart_widget.dart';
-import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/core/utils/open_url.dart';
 import 'package:baby_care/features/profile/presentation/state/profile_cubit.dart';
-import 'package:baby_care/features/subscriprion/domain/subscription_plan.dart';
-import 'package:baby_care/features/subscriprion/presentation/state/subscription/subscription_cubit.dart';
 import 'package:baby_care/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 class SubscriptionDetailsPage extends StatelessWidget {
@@ -58,17 +54,7 @@ class SubscriptionDetailsPage extends StatelessWidget {
                     height: 48,
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () async {
-                        await context.push(AppRoutes.subscriptionPayment);
-                        if (!context.mounted) return;
-                        final profileCubit = context.read<ProfileCubit>();
-                        await profileCubit.refresh();
-                        final next = profileCubit.state;
-                        if (next is ProfileLoaded && next.user.isSubscribed) {
-                          if (!context.mounted) return;
-                          RestartWidget.restartApp(context);
-                        }
-                      },
+                      onPressed: () => openSubscriptionLanding(context),
                       child: Text(l10n.subscription_renew),
                     ),
                   ),
