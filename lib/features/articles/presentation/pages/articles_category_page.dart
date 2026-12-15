@@ -35,9 +35,9 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
     }
   }
 
-  bool _profileIsSubscribed(BuildContext context) {
+  bool _profileHasContentAccess(BuildContext context) {
     final profile = context.watch<ProfileCubit>().state;
-    return profile is ProfileLoaded && profile.user.isSubscribed;
+    return profile is ProfileLoaded && profile.user.hasContentAccess;
   }
 
   void _openCategory(
@@ -64,7 +64,7 @@ class _ArticlesCategoryPageState extends State<ArticlesCategoryPage> {
   Widget build(BuildContext context) {
     final rootsLocked = rootsCategoryShowsLock(
       isAuthenticated: context.watch<AuthBloc>().state is Authenticated,
-      isSubscribed: _profileIsSubscribed(context),
+      isSubscribed: _profileHasContentAccess(context),
     );
     return RefreshIndicator(
       onRefresh: () async {

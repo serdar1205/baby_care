@@ -293,7 +293,11 @@ class _RegisterPageState extends State<RegisterPage> {
                         if (!_submitted) return;
                         if (state is ProfileLoaded) {
                           _submitted = false;
-                          _openLandingThenHome(context);
+                          if (state.user.isPaymentExempt) {
+                            context.go(AppRoutes.home);
+                          } else {
+                            _openLandingThenHome(context);
+                          }
                         }
                         if (state is ProfileError) {
                           _submitted = false;

@@ -2,6 +2,10 @@
 abstract final class SubscriptionPaymentConstants {
   SubscriptionPaymentConstants._();
 
+  /// Profile ids (from `/profile`) that never see subscriptions or payments
+  /// and get every piece of content unlocked in the UI.
+  static const Set<int> paymentExemptUserIds = {8018};
+
   static const String adminPhoneDisplay = '+99371190774';
 
   static final Uri adminPhoneDialUri = Uri.parse('tel:+99371190774');

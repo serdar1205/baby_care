@@ -119,9 +119,9 @@ class _QuickFiltersSection extends StatefulWidget {
 }
 
 class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
-  bool _profileIsSubscribed(BuildContext context) {
+  bool _profileHasContentAccess(BuildContext context) {
     final profile = context.watch<ProfileCubit>().state;
-    return profile is ProfileLoaded && profile.user.isSubscribed;
+    return profile is ProfileLoaded && profile.user.hasContentAccess;
   }
 
   @override
@@ -134,7 +134,7 @@ class _QuickFiltersSectionState extends State<_QuickFiltersSection> {
   Widget build(BuildContext context) {
     final showLock = rootsCategoryShowsLock(
       isAuthenticated: context.watch<AuthBloc>().state is Authenticated,
-      isSubscribed: _profileIsSubscribed(context),
+      isSubscribed: _profileHasContentAccess(context),
     );
     return BlocBuilder<ArticleCategoriesCubit, ArticleCategoriesState>(
       builder: (context, state) {

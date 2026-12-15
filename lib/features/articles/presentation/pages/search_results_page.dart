@@ -20,7 +20,7 @@ class SearchResultsPage extends StatelessWidget {
     if (context.watch<AuthBloc>().state is! Authenticated) return true;
     final profile = context.watch<ProfileCubit>().state;
     if (profile is! ProfileLoaded) return true;
-    return !profile.user.isSubscribed;
+    return !profile.user.hasContentAccess;
   }
 
   @override

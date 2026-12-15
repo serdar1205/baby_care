@@ -11,7 +11,12 @@ import 'package:go_router/go_router.dart';
 /// Shows the paywall as a modal bottom sheet when a non-subscribed user
 /// tries to access gated content. No navigation; user can dismiss or tap
 /// Register to go to the register flow.
-Future<void> showPaywallBottomSheet(BuildContext context) {
+Future<void> showPaywallBottomSheet(BuildContext context) async {
+  // Single choke point: the 403 interceptor, tab bar and content taps all
+  // come through here, so payment-exempt users never see the paywall.
+  final profile = context.read<ProfileCubit>().state;
+  if (profile is ProfileLoaded && profile.user.isPaymentExempt) return;
+
   return showModalBottomSheet<void>(
     context: context,
     useRootNavigator: true,
@@ -30,7 +35,7 @@ Future<bool> canAccessSubscribedContent(BuildContext context) async {
   // If already loaded, use cached state immediately
   final current = profileCubit.state;
   if (current is ProfileLoaded) {
-    return current.user.isSubscribed;
+    return current.user.hasContentAccess;
   }
 
   // Not loaded yet — trigger refresh and wait for a definitive state
@@ -41,7 +46,7 @@ Future<bool> canAccessSubscribedContent(BuildContext context) async {
   );
 
   if (!context.mounted) return false;
-  if (nextState is ProfileLoaded) return nextState.user.isSubscribed;
+  if (nextState is ProfileLoaded) return nextState.user.hasContentAccess;
   return false;
 }
 

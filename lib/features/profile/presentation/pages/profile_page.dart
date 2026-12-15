@@ -53,6 +53,15 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
+  bool _isPaymentExempt(BuildContext context) {
+    return context.select(
+      (ProfileCubit cubit) => switch (cubit.state) {
+        ProfileLoaded(:final user) => user.isPaymentExempt,
+        _ => false,
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -67,28 +76,18 @@ class _ProfilePageState extends State<ProfilePage> {
             context.push(AppRoutes.user);
           }),
           const SizedBox(height: 12),
-          _card(l10n.subscription_title, l10n.subscriptionSub, () {
-            context.push(AppRoutes.subscription);
-          }),
-          const SizedBox(height: 12),
+          if (!_isPaymentExempt(context)) ...[
+            _card(l10n.subscription_title, l10n.subscriptionSub, () {
+              context.push(AppRoutes.subscription);
+            }),
+            const SizedBox(height: 12),
+          ],
           _LanguageCard(busy: _languageBusy, onChanged: _changeLanguage),
           const SizedBox(height: 12),
-
-          BlocBuilder<ProfileCubit, ProfileState>(
-            builder: (context, profileState) {
-              final subscribed =
-                  profileState is ProfileLoaded &&
-                  profileState.user.isSubscribed;
-              final label = subscribed
-                  ? l10n.subscription_extend
-                  : l10n.subscription_buy;
-              return ElevatedButton(
-                onPressed: () => openSubscriptionLanding(context),
-                child: Text(label),
-              );
-            },
-          ),
-          const SizedBox(height: 8),
+          if (!_isPaymentExempt(context)) ...[
+            const _SubscriptionButton(),
+            const SizedBox(height: 8),
+          ],
           OutlinedButton(
             onPressed: () async {
               final confirmed = await showDialog<bool>(
@@ -132,6 +131,28 @@ class _ProfilePageState extends State<ProfilePage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _SubscriptionButton extends StatelessWidget {
+  const _SubscriptionButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, profileState) {
+        final subscribed =
+            profileState is ProfileLoaded && profileState.user.isSubscribed;
+        final label = subscribed
+            ? l10n.subscription_extend
+            : l10n.subscription_buy;
+        return ElevatedButton(
+          onPressed: () => openSubscriptionLanding(context),
+          child: Text(label),
+        );
+      },
     );
   }
 }
