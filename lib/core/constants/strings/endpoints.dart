@@ -5,6 +5,7 @@ class ApiEndpoints {
   static const login = '/login';
   static const refresh = '/refresh';
   static const appVersion = '/v2/app-version';
+  static const appSettings = '/v2/app-settings';
   static const requestOtp = '/v2/auth/request-otp';
   static const verifyOtp = '/v2/auth/verify-otp';
 

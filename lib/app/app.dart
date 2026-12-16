@@ -5,6 +5,9 @@ import 'package:baby_care/core/ui/routes/app_router.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/theme/app_theme.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
+import 'package:baby_care/features/app_settings/data/models/app_settings.dart';
+import 'package:baby_care/features/app_settings/presentation/state/app_settings_cubit.dart';
+import 'package:baby_care/features/app_settings/presentation/widgets/seasonal_effects.dart';
 import 'package:baby_care/features/articles/presentation/state/article_category/article_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
@@ -21,6 +24,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'locator.dart';
+import 'seasonal_effects_routes.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -52,6 +56,10 @@ class App extends StatelessWidget {
         BlocProvider<ConnectivityCubit>(
           create: (context) => locator<ConnectivityCubit>(),
         ),
+        BlocProvider<AppSettingsCubit>(
+          create: (context) => locator<AppSettingsCubit>()..load(),
+          lazy: false,
+        ),
       ],
       child: Builder(
         builder: (context) {
@@ -80,6 +88,7 @@ class App extends StatelessWidget {
                     return Stack(
                       children: [
                         child ?? const SizedBox.shrink(),
+                        const Positioned.fill(child: _SeasonalEffectsLayer()),
                         if (!isConnected) const _OfflineBanner(),
                       ],
                     );
@@ -102,6 +111,34 @@ void _bindAccessPrompts() {
     if (ctx == null || !ctx.mounted) return;
     ctx.read<AuthBloc>().add(InitialEvent());
   };
+}
+
+class _SeasonalEffectsLayer extends StatelessWidget {
+  const _SeasonalEffectsLayer();
+
+  @override
+  Widget build(BuildContext context) {
+    final routerDelegate = AppRouter.router.routerDelegate;
+
+    return BlocListener<ConnectivityCubit, bool>(
+      // The app may start offline; fetch the settings once we're back online.
+      listenWhen: (wasConnected, isConnected) => !wasConnected && isConnected,
+      listener: (context, _) =>
+          context.read<AppSettingsCubit>().retryIfNeeded(),
+      child: BlocSelector<AppSettingsCubit, AppSettings, SeasonalTheme>(
+        selector: (settings) => settings.theme,
+        builder: (context, theme) => ListenableBuilder(
+          listenable: routerDelegate,
+          builder: (context, _) => SeasonalEffects(
+            theme: theme,
+            isPaused: isSeasonalEffectHiddenOn(
+              routerDelegate.currentConfiguration.uri,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _OfflineBanner extends StatelessWidget {

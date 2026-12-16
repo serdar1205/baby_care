@@ -61,4 +61,17 @@ class AppColors {
   // =========================
   static const Color overlayLight = Color(0x33000000);
   static const Color overlayDark = Color(0x66000000);
+
+  // =========================
+  // Seasonal effects
+  // =========================
+  // Pale blue rather than pure white so snow stays visible on the light background.
+  static const Color snowflake = Color(0xFFB7D4EA);
+  static const Color flowerCenter = Color(0xFFFFD15C);
+  static const List<Color> flowerPetals = [
+    Color(0xFFF48FB1),
+    Color(0xFFF06292),
+    Color(0xFFFFB3C7),
+    Color(0xFFE57373),
+  ];
 }

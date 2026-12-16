@@ -10,6 +10,9 @@ import 'package:baby_care/features/articles/data/articles_repository.dart';
 import 'package:baby_care/features/articles/presentation/state/article_detail/article_details_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/article_subcategory/article_sub_category_cubit.dart';
 import 'package:baby_care/features/articles/presentation/state/articles/articles_cubit.dart';
+import 'package:baby_care/features/app_settings/data/app_settings_api.dart';
+import 'package:baby_care/features/app_settings/data/app_settings_repository.dart';
+import 'package:baby_care/features/app_settings/presentation/state/app_settings_cubit.dart';
 import 'package:baby_care/features/app_version/data/app_version_api.dart';
 import 'package:baby_care/features/app_version/data/app_version_repository.dart';
 import 'package:baby_care/features/auth/data/auth_datasource.dart';
@@ -75,6 +78,13 @@ Future<void> initLocator() async {
     () => AppVersionRepository(locator()),
   );
 
+  locator.registerLazySingleton<AppSettingsApi>(
+    () => AppSettingsApi(locator()),
+  );
+  locator.registerLazySingleton<AppSettingsRepository>(
+    () => AppSettingsRepository(locator(), locator()),
+  );
+
   locator.registerLazySingleton<ArticlesApi>(() => ArticlesApi(locator()));
   locator.registerLazySingleton<ProfileApi>(() => ProfileApi(locator()));
   locator.registerLazySingleton<SubscriptionPaymentApi>(
@@ -124,6 +134,9 @@ Future<void> initLocator() async {
   );
   locator.registerSingleton<ArticlesCubit>(ArticlesCubit(locator()));
   locator.registerSingleton<ProfileCubit>(ProfileCubit(locator()));
+  locator.registerLazySingleton<AppSettingsCubit>(
+    () => AppSettingsCubit(locator()),
+  );
   locator.registerLazySingleton<BannerCubit>(() => BannerCubit(locator()));
   locator.registerLazySingleton<HomeCubit>(
     () => HomeCubit(locator<ArticlesRepository>(), locator<MediaRepository>()),
