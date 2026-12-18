@@ -22,7 +22,8 @@ class UserModel {
 
   /// Accounts that must never see subscription or payment UI.
   bool get isPaymentExempt =>
-      SubscriptionPaymentConstants.paymentExemptUserIds.contains(id);
+      SubscriptionPaymentConstants.paymentExemptUserIds.contains(id) ||
+      SubscriptionPaymentConstants.isPaymentExemptPhone(phone);
 
   /// Whether gated content should be shown unlocked.
   bool get hasContentAccess => isPaymentExempt || isSubscribed;

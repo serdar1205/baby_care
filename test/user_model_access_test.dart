@@ -25,6 +25,22 @@ void main() {
       expect(user.hasContentAccess, isTrue);
     });
 
+    test('phone 61138385 is exempt in any format', () {
+      for (final phone in ['61138385', '+99361138385', '+993 61 13 83 85']) {
+        final user = UserModel.fromJson({'id': 42, 'phone': phone});
+        expect(user.isPaymentExempt, isTrue, reason: phone);
+        expect(user.hasContentAccess, isTrue, reason: phone);
+      }
+    });
+
+    test('other phones are not exempt', () {
+      final user = UserModel.fromJson(const {
+        'id': 42,
+        'phone': '+99361138386',
+      });
+      expect(user.isPaymentExempt, isFalse);
+    });
+
     test('missing id is not exempt', () {
       const user = UserModel();
       expect(user.isPaymentExempt, isFalse);
