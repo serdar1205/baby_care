@@ -34,7 +34,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Микрофон может понадобиться при воспроизведении видео или на странице оплаты, если она запрашивает запись звука.</string>
+	<string>Микрофон может понадобиться при воспроизведении видео, если оно запрашивает запись звука.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>

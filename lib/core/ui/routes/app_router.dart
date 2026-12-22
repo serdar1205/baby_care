@@ -1,3 +1,4 @@
+import 'package:baby_care/core/constants/payment_availability.dart';
 import 'package:baby_care/app/app.dart';
 import 'package:baby_care/app/locator.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
@@ -42,10 +43,22 @@ import '../../../features/profile/presentation/pages/profile_page.dart';
 
 final GlobalKey<NavigatorState> rootNavKey = GlobalKey<NavigatorState>();
 
+/// Subscription, checkout and payment screens, which must never open where
+/// [PaymentAvailability.isPurchaseUiAllowed] is false (iOS).
+bool _isPurchaseRoute(String location) =>
+    location == AppRoutes.subscription ||
+    location.startsWith('${AppRoutes.subscription}/') ||
+    location == AppRoutes.payments ||
+    location == AppRoutes.paywall;
+
 class AppRouter {
   static final GoRouter router = GoRouter(
     initialLocation: AppRoutes.splash1,
     navigatorKey: rootNavKey,
+    redirect: (context, state) {
+      if (PaymentAvailability.isPurchaseUiAllowed) return null;
+      return _isPurchaseRoute(state.matchedLocation) ? AppRoutes.home : null;
+    },
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

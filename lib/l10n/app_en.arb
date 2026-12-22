@@ -253,5 +253,17 @@
   "soft_update_title": "Update available",
   "soft_update_body": "A newer version is available. Update to get the latest features.",
   "soft_update_later": "Later",
-  "soft_update_now": "Update"
+  "soft_update_now": "Update",
+  "subscribers_only_title": "Subscribers only",
+  "@subscribers_only_title": {
+    "description": "iOS sheet title for a signed-in user without a subscription. Must not mention buying or prices (App Store 3.1.3a)."
+  },
+  "subscribers_only_message": "This content is available to accounts with an active subscription.",
+  "@subscribers_only_message": {
+    "description": "iOS sheet body for locked content. Must not mention prices, payment or where to buy."
+  },
+  "subscribers_only_close": "OK",
+  "@subscribers_only_close": {
+    "description": "Button that closes the subscribers-only sheet."
+  }
 }

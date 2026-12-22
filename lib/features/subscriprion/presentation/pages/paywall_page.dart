@@ -1,3 +1,4 @@
+import 'package:baby_care/core/constants/payment_availability.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/utils/open_url.dart';
@@ -13,16 +14,18 @@ import 'package:go_router/go_router.dart';
 /// Register to go to the register flow.
 Future<void> showPaywallBottomSheet(BuildContext context) async {
   // Single choke point: the 403 interceptor, tab bar and content taps all
-  // come through here, so payment-exempt users never see the paywall.
-  final profile = context.read<ProfileCubit>().state;
-  if (profile is ProfileLoaded && profile.user.isPaymentExempt) return;
+  // come through here. On iOS everyone gets a neutral notice with no route
+  // to buying (App Store Guideline 3.1.3(a)); guests can still sign in.
+  final isAuthenticated = context.read<AuthBloc>().state is Authenticated;
 
   return showModalBottomSheet<void>(
     context: context,
     useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (context) => const _PaywallBottomSheet(),
+    builder: (context) => PaymentAvailability.isPurchaseUiAllowed
+        ? const _PaywallBottomSheet()
+        : _SubscribersOnlyBottomSheet(isGuest: !isAuthenticated),
   );
 }
 
@@ -145,6 +148,85 @@ class _PaywallBottomSheet extends StatelessWidget {
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// iOS replacement for the paywall: says the content needs a subscription
+/// without prices, buttons to buy or any hint of where to pay.
+class _SubscribersOnlyBottomSheet extends StatelessWidget {
+  const _SubscribersOnlyBottomSheet({required this.isGuest});
+
+  /// Guests get a Login button instead of a plain close button.
+  final bool isGuest;
+
+  void _onPressed(BuildContext context) {
+    Navigator.of(context).pop();
+    if (isGuest) context.push(AppRoutes.login);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Container(
+      padding: EdgeInsets.only(
+        left: 24,
+        right: 24,
+        top: 24,
+        bottom: 24 + MediaQuery.paddingOf(context).bottom,
+      ),
+      decoration: const BoxDecoration(
+        color: AppColors.background,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: AppColors.textHint,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Text(
+              l10n.subscribers_only_title,
+              style: textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              l10n.subscribers_only_message,
+              style: textTheme.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              height: 48,
+              child: OutlinedButton(
+                onPressed: () => _onPressed(context),
+                style: OutlinedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                child: Text(
+                  isGuest ? l10n.auth_login : l10n.subscribers_only_close,
                 ),
               ),
             ),

@@ -633,4 +633,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get soft_update_now => 'Update';
+
+  @override
+  String get subscribers_only_title => 'Subscribers only';
+
+  @override
+  String get subscribers_only_message => 'This content is available to accounts with an active subscription.';
+
+  @override
+  String get subscribers_only_close => 'OK';
 }

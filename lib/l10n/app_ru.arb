@@ -252,5 +252,8 @@
   "soft_update_title": "Доступно обновление",
   "soft_update_body": "Вышла новая версия. Обновите приложение, чтобы получить новые возможности.",
   "soft_update_later": "Позже",
-  "soft_update_now": "Обновить"
+  "soft_update_now": "Обновить",
+  "subscribers_only_title": "Только для подписчиков",
+  "subscribers_only_message": "Этот материал доступен для аккаунтов с активной подпиской.",
+  "subscribers_only_close": "Понятно"
 }

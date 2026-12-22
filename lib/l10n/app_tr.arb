@@ -259,5 +259,8 @@
   "soft_update_title": "Täze wersiýa bar",
   "soft_update_body": "Täze wersiýany gurup, täze mümkinçiliklerden peýdalanyň.",
   "soft_update_later": "Soňra",
-  "soft_update_now": "Täzelemek"
+  "soft_update_now": "Täzelemek",
+  "subscribers_only_title": "Diňe agzalar üçin",
+  "subscribers_only_message": "Bu maglumat işjeň agzalygy bolan hasaplar üçin elýeterlidir.",
+  "subscribers_only_close": "Düşnükli"
 }

@@ -633,4 +633,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get soft_update_now => 'Обновить';
+
+  @override
+  String get subscribers_only_title => 'Только для подписчиков';
+
+  @override
+  String get subscribers_only_message => 'Этот материал доступен для аккаунтов с активной подпиской.';
+
+  @override
+  String get subscribers_only_close => 'Понятно';
 }

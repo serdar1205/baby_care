@@ -1320,6 +1320,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update'**
   String get soft_update_now;
+
+  /// iOS sheet title for a signed-in user without a subscription. Must not mention buying or prices (App Store 3.1.3a).
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribers only'**
+  String get subscribers_only_title;
+
+  /// iOS sheet body for locked content. Must not mention prices, payment or where to buy.
+  ///
+  /// In en, this message translates to:
+  /// **'This content is available to accounts with an active subscription.'**
+  String get subscribers_only_message;
+
+  /// Button that closes the subscribers-only sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get subscribers_only_close;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

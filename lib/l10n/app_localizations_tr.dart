@@ -633,4 +633,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get soft_update_now => 'Täzelemek';
+
+  @override
+  String get subscribers_only_title => 'Diňe agzalar üçin';
+
+  @override
+  String get subscribers_only_message => 'Bu maglumat işjeň agzalygy bolan hasaplar üçin elýeterlidir.';
+
+  @override
+  String get subscribers_only_close => 'Düşnükli';
 }

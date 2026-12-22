@@ -1,3 +1,4 @@
+import 'package:baby_care/core/constants/payment_availability.dart';
 import 'package:baby_care/core/states/language_cubit.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
@@ -53,18 +54,10 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
-  bool _isPaymentExempt(BuildContext context) {
-    return context.select(
-      (ProfileCubit cubit) => switch (cubit.state) {
-        ProfileLoaded(:final user) => user.isPaymentExempt,
-        _ => false,
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final showPurchaseUi = PaymentAvailability.isPurchaseUiAllowed;
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -76,7 +69,7 @@ class _ProfilePageState extends State<ProfilePage> {
             context.push(AppRoutes.user);
           }),
           const SizedBox(height: 12),
-          if (!_isPaymentExempt(context)) ...[
+          if (showPurchaseUi) ...[
             _card(l10n.subscription_title, l10n.subscriptionSub, () {
               context.push(AppRoutes.subscription);
             }),
@@ -84,7 +77,7 @@ class _ProfilePageState extends State<ProfilePage> {
           ],
           _LanguageCard(busy: _languageBusy, onChanged: _changeLanguage),
           const SizedBox(height: 12),
-          if (!_isPaymentExempt(context)) ...[
+          if (showPurchaseUi) ...[
             const _SubscriptionButton(),
             const SizedBox(height: 8),
           ],

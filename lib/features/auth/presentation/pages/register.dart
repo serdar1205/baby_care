@@ -1,3 +1,4 @@
+import 'package:baby_care/core/constants/payment_availability.dart';
 import 'package:baby_care/core/ui/routes/routes_path.dart';
 import 'package:baby_care/core/ui/theme/app_colors.dart';
 import 'package:baby_care/core/ui/widgets/splash_background.dart';
@@ -293,7 +294,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         if (!_submitted) return;
                         if (state is ProfileLoaded) {
                           _submitted = false;
-                          if (state.user.isPaymentExempt) {
+                          if (!PaymentAvailability.isPurchaseUiAllowed) {
                             context.go(AppRoutes.home);
                           } else {
                             _openLandingThenHome(context);
